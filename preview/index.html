@@ -748,6 +748,29 @@ button:focus-visible,textarea:focus-visible,.project-item:focus-visible{outline-
  #assist-orb,#assist-orb:before{animation:none!important;transition:none!important}
 }
 
+
+/* Web — chat e fluxo de aplicação de prompts */
+#assist-orb{display:flex!important;align-items:center!important;justify-content:center!important}
+#assist-orb .orb-label{
+ display:block!important;position:absolute!important;right:70px!important;top:50%!important;
+ transform:translateY(-50%)!important;padding:8px 13px!important;border:1px solid #414141!important;
+ border-radius:11px!important;background:#171717!important;color:#f3f3f3!important;
+ font:700 12px Manrope,sans-serif!important;letter-spacing:.2px!important;pointer-events:none!important;
+ box-shadow:0 7px 22px #0009!important;
+}
+#assist-orb:hover .orb-label{border-color:#777!important;background:#222!important}
+.assist-panel{width:min(410px,calc(100vw - 28px))!important}
+.assist-panel-head .web-status-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#d4d4d4;box-shadow:0 0 0 5px #ffffff0d}
+.assist-panel-title span{color:#aaa!important}
+.assist-prompt-card{align-self:stretch;padding:13px;border:1px solid #454545;border-radius:13px;background:#202020;color:#eee}
+.assist-prompt-card strong{display:block;font-size:11px;margin-bottom:7px}
+.assist-prompt-card p{margin:0 0 11px;color:#aaa;font-size:10px;line-height:1.5}
+.assist-prompt-card pre{max-height:170px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px;padding:10px;border-radius:9px;background:#0d0d0d;color:#ddd;font:10px/1.55 "DM Sans",sans-serif}
+.assist-prompt-card button{width:100%;padding:10px;border:1px solid #eee;border-radius:9px;background:#eee;color:#111;font-size:10px;font-weight:700}
+.assist-prompt-card button:disabled{opacity:.55}
+.assist-msg.system{align-self:center;max-width:100%;padding:6px 9px;background:transparent;border:0;color:#888;font-size:9px;text-align:center}
+@media(max-width:650px){#assist-orb .orb-label{right:65px!important;padding:7px 10px!important}.assist-panel{width:calc(100vw - 24px)!important}}
+
 </style>
 </head>
 <body>
@@ -801,12 +824,12 @@ button:focus-visible,textarea:focus-visible,.project-item:focus-visible{outline-
 </main>
 </div>
 
-<button class="assist-orb" id="assist-orb" type="button" aria-label="Abrir assistente" title="Abrir assistente"><span class="discord-emoji discord-emoji--orb"><img src="https://cdn.discordapp.com/emojis/1550967685293154316.gif?size=128&quality=lossless" data-webp="https://cdn.discordapp.com/emojis/1550967685293154316.webp?size=128&quality=lossless" alt="Assistente Talsky" loading="eager" decoding="async" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src=this.dataset.webp}else{this.hidden=true}"></span><i class="orb-dot"></i></button>
-<section class="assist-panel" id="assist-panel" aria-label="Assistente Talsky" aria-hidden="true">
- <header class="assist-panel-head"><span class="discord-emoji discord-emoji--header"><img src="https://cdn.discordapp.com/emojis/1550967685293154316.gif?size=128&quality=lossless" data-webp="https://cdn.discordapp.com/emojis/1550967685293154316.webp?size=128&quality=lossless" alt="Assistente Talsky" loading="eager" decoding="async" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src=this.dataset.webp}else{this.hidden=true}"></span><div class="assist-panel-title"><strong>Assistente Talsky</strong><span>Seu espaço de apoio</span></div><button type="button" id="assist-close" aria-label="Fechar conversa">×</button></header>
- <div class="assist-chat-messages" id="assist-chat-messages"><div class="assist-bot-row"><span class="discord-emoji discord-emoji--chat"><img src="https://cdn.discordapp.com/emojis/1550967685293154316.gif?size=128&quality=lossless" data-webp="https://cdn.discordapp.com/emojis/1550967685293154316.webp?size=128&quality=lossless" alt="Assistente Talsky" loading="eager" decoding="async" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src=this.dataset.webp}else{this.hidden=true}"></span><div class="assist-msg bot">Olá. Este é o espaço de apoio do Talsky para organizar suas ideias e projetos.</div></div></div>
+<button class="assist-orb" id="assist-orb" type="button" aria-label="Abrir Web" title="Abrir Web"><span class="orb-label">Web</span></button>
+<section class="assist-panel" id="assist-panel" aria-label="Chat Web" aria-hidden="true">
+ <header class="assist-panel-head"><span class="web-status-dot" aria-hidden="true"></span><div class="assist-panel-title"><strong>Web</strong><span>Assistente de criação</span></div><button type="button" id="assist-close" aria-label="Fechar conversa">×</button></header>
+ <div class="assist-chat-messages" id="assist-chat-messages"><div class="assist-msg bot">Olá! Sou a Web. Posso ajudar a organizar ideias, planejar funcionalidades e preparar instruções para o seu aplicativo. Você pode conversar sobre qualquer assunto.</div></div>
  <form class="assist-composer" id="assist-form"><textarea id="assist-input" rows="1" maxlength="1200" placeholder="Escreva sua mensagem..." aria-label="Mensagem"></textarea><button type="submit" aria-label="Enviar">↑</button></form>
- <div class="assist-note">Assistente Talsky</div>
+ <div class="assist-note">Web · apoio para criação de aplicativos</div>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -863,7 +886,48 @@ orb.addEventListener('pointerup',e=>{if(!dragState||dragState.id!==e.pointerId)r
 orb.addEventListener('pointercancel',()=>{dragState=null;});
 window.addEventListener('resize',()=>{if(orb.style.left){const r=orb.getBoundingClientRect();orb.style.left=Math.max(8,Math.min(innerWidth-orb.offsetWidth-8,r.left))+'px';orb.style.top=Math.max(8,Math.min(innerHeight-orb.offsetHeight-8,r.top))+'px';}});
 $('assist-close').addEventListener('click',closeAssist);
-$('assist-form').addEventListener('submit',e=>{e.preventDefault();const value=$('assist-input').value.trim();if(!value)return;const node=document.createElement('div');node.className='assist-msg me';node.textContent=value;$('assist-chat-messages').append(node);$('assist-chat-messages').scrollTop=$('assist-chat-messages').scrollHeight;$('assist-input').value='';});
+
+const webHistory=[];
+function webMessage(kind,text){
+ const node=document.createElement('div');node.className='assist-msg '+kind;node.textContent=text;
+ $('assist-chat-messages').append(node);$('assist-chat-messages').scrollTop=$('assist-chat-messages').scrollHeight;return node;
+}
+function buildProjectPrompt(){
+ const context=webHistory.map(m=>(m.role==='user'?'Pedido: ':'Contexto: ')+m.text).join('\n');
+ return 'Atue como uma equipe sênior de produto, UX/UI e engenharia de software. Implemente no projeto as solicitações abaixo, preservando o que já funciona.\n\n'+context+'\n\nEntregue uma solução completa, responsiva, acessível e consistente. Antes de alterar, analise a estrutura existente; não invente integrações ou dados. Defina arquitetura, telas, fluxos, estados de carregamento/erro/vazio, validações e critérios de aceite. Para decisões visuais, mantenha uma interface profissional e coerente. Teste os fluxos afetados e corrija regressões.';
+}
+function addPromptCard(prompt){
+ const card=document.createElement('div');card.className='assist-prompt-card';
+ const title=document.createElement('strong');title.textContent='Prompt preparado';
+ const desc=document.createElement('p');desc.textContent='Revise o pedido e envie diretamente para a conversa do projeto.';
+ const pre=document.createElement('pre');pre.textContent=prompt;
+ const apply=document.createElement('button');apply.type='button';apply.textContent='Aplicar no projeto';
+ apply.addEventListener('click',()=>{
+   const project=projects.find(p=>p.id===activeProject)||projects[0];
+   if(!project){webMessage('system','Crie um projeto primeiro. Depois, abra-o e aplique este prompt.');return;}
+   project.messages=project.messages||[];
+   project.messages.push({role:'user',text:prompt});
+   activeProject=project.id;persist();renderProjects();openProject(project.id);
+   webMessage('system','Prompt enviado para '+project.name+'.');
+   closeAssist();
+ });
+ card.append(title,desc,pre,apply);$('assist-chat-messages').append(card);
+ $('assist-chat-messages').scrollTop=$('assist-chat-messages').scrollHeight;
+}
+$('assist-form').addEventListener('submit',e=>{
+ e.preventDefault();const value=$('assist-input').value.trim();if(!value)return;
+ webHistory.push({role:'user',text:value});webMessage('me',value);$('assist-input').value='';
+ const normalized=value.toLocaleLowerCase('pt-BR');
+ const wantsPrompt=/\b(prompt|crie|criar|monte|montar|desenvolva|desenvolver|implemente|implementar|aplique|aplicativo|app|projeto|construa|construir)\b/.test(normalized);
+ if(wantsPrompt){
+   const prompt=buildProjectPrompt();
+   webMessage('bot','Organizei suas solicitações em um prompt de implementação. Você pode revisar e aplicar no projeto.');
+   addPromptCard(prompt);
+ }else{
+   webMessage('bot','Entendi sua mensagem. Posso ajudar a transformar uma ideia em requisitos e instruções para o aplicativo. Quando quiser que eu prepare o prompt, peça para criar ou montar o prompt.');
+ }
+});
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAssist();});
 
 
