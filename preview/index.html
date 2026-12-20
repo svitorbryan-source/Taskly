@@ -402,6 +402,9 @@ function openStudioPage(id){if(!document.getElementById(id))return;show(id);docu
 addPageNavigation();
 document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openStudioPage(button.dataset.open)));
 const menuToggle=$('studio-menu-toggle'),menuPanel=$('studio-menu');
+const studioTopbar=document.querySelector('.studio-topbar');
+function syncTopbar(){if(studioTopbar)studioTopbar.classList.toggle('is-compact',window.scrollY>24)}
+window.addEventListener('scroll',syncTopbar,{passive:true});syncTopbar();
 function closeStudioMenu(){if(!menuToggle||!menuPanel)return;menuPanel.hidden=true;menuToggle.setAttribute('aria-expanded','false');}
 menuToggle?.addEventListener('click',()=>{const opening=menuPanel.hidden;menuPanel.hidden=!opening;menuToggle.setAttribute('aria-expanded',String(opening));});
 menuPanel?.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',closeStudioMenu));
@@ -446,6 +449,15 @@ $('project-form').addEventListener('submit',e=>{e.preventDefault();const descrip
 @keyframes completionPulse{0%,100%{box-shadow:0 0 25px #4cbb8414}50%{box-shadow:0 0 55px #4cbb8433}}
 @media(max-width:600px){.page-navigation{margin-top:22px}.page-navigation button{min-width:0;flex:1}.completion-wrap{min-height:calc(100svh - 58px)}.completion-card{padding:28px 20px}.completion-actions{flex-direction:column}.completion-actions button{width:100%}}
 @media(prefers-reduced-motion:reduce){.completion-card,.completion-check,.completion-orbit{animation:none!important}}
+</style>
+
+<style>
+/* Cabeçalho persistente com compactação durante a rolagem */
+.studio-topbar{position:sticky;top:0;z-index:25;height:68px;transition:height .22s ease,padding .22s ease,background .22s ease,box-shadow .22s ease;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.studio-topbar.is-compact{height:52px;background:#090a0df2;box-shadow:0 8px 24px #0004}
+.studio-topbar.is-compact .studio-menu-toggle{padding-top:7px;padding-bottom:7px}
+@media(max-width:760px){.studio-topbar{height:58px}.studio-topbar.is-compact{height:48px}}
+@media(prefers-reduced-motion:reduce){.studio-topbar{transition:none}}
 </style>
 </body></html>
 <style>
