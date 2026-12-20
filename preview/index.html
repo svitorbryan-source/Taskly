@@ -157,6 +157,34 @@
  .studio-welcome h1,.studio-welcome p,.studio-welcome .studio-eyebrow,.studio-section-heading,.studio-project-card{animation:none!important}
  .create-panel,.studio-tool,.studio-nav,.studio-create-button,.studio-project-card,.tool-icon{transition:none!important}
 }
+
+/* Refinamento adicional: iconografia vetorial e seis ajustes de experiência */
+.nav-symbol{display:grid;place-items:center;flex:0 0 18px}
+.nav-symbol svg,.tool-icon svg,.create-icon svg,.empty-icon svg,.project-file-icon svg,.studio-tool>b svg,.subtle-action svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.create-icon svg{width:18px;height:18px}
+.studio-tool>b{display:grid;place-items:center}
+.studio-tool>b svg,.subtle-action svg{width:14px;height:14px}
+.project-file-icon svg{width:16px;height:16px}
+.idea-meta{display:flex;justify-content:space-between;gap:12px;margin:8px 2px 0;color:#737e8c;font-size:9px}
+.idea-meta span:last-child{font-variant-numeric:tabular-nums;color:#91bfff}
+.studio-mobile-nav{display:none}
+.studio-nav:focus-visible,.studio-tool:focus-visible,.subtle-action:focus-visible,.studio-create-button:focus-visible,.studio-mobile-nav button:focus-visible{outline:2px solid #70b5ff;outline-offset:3px}
+.studio-welcome{isolation:isolate}
+.welcome-mark{user-select:none;text-shadow:0 0 35px #398fff24}
+.create-panel{isolation:isolate}
+.create-panel:before{z-index:1}
+.studio-project-card:focus-within,.studio-project-card:focus-visible{outline:1px solid #6baeff70;outline-offset:2px}
+.studio-tools .studio-tool:nth-child(2) .tool-icon{color:#c2b4ff;background:linear-gradient(145deg,#9b83ff20,#9b83ff08);border-color:#9b83ff30}
+.studio-tools .studio-tool:nth-child(3) .tool-icon{color:#8bd8c1;background:linear-gradient(145deg,#54c6a220,#54c6a208);border-color:#54c6a230}
+@media(max-width:760px){
+ .studio-mobile-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:9px 12px;border-bottom:1px solid #ffffff12;background:#0b0d11ed}
+ .studio-mobile-nav button{display:grid;justify-items:center;gap:5px;padding:8px 3px;border:1px solid transparent;border-radius:9px;background:transparent;color:#818b99;font:600 9px var(--font)}
+ .studio-mobile-nav button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .studio-mobile-nav button.active{color:#a9d1ff;background:#398fff14;border-color:#398fff25}
+ .studio-content{padding-top:24px}
+ .idea-meta{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.studio-welcome .welcome-mark{animation:none!important}}
 </style>
 </head>
 <body>
@@ -215,26 +243,27 @@
   <aside class="studio-sidebar">
    <div class="studio-brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M3 29C4 20 7 10 13 10C19 10 20 25 24 25C28 25 29 10 35 10C39 10 40 20 41 29" stroke="url(#studioBlue)" stroke-width="4" stroke-linecap="round"/><defs><linearGradient id="studioBlue" x1="3" y1="10" x2="40" y2="29"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg><span>mylo</span></div>
    <div class="studio-nav-label">WORKSPACE</div>
-   <button class="studio-nav active" type="button"><span class="nav-symbol">⌂</span> Estúdio</button>
-   <button class="studio-nav" type="button" data-studio-action="Projetos"><span class="nav-symbol">▧</span> Projetos</button>
-   <button class="studio-nav" type="button" data-studio-action="Editor de código"><span class="nav-symbol">⌘</span> Editor de código</button>
-   <button class="studio-nav" type="button" data-studio-action="Repositórios Git"><span class="nav-symbol">⑂</span> Git e repositórios</button>
+   <button class="studio-nav active" type="button"><span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span> Estúdio</button>
+   <button class="studio-nav" type="button" data-studio-action="Projetos"><span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span> Projetos</button>
+   <button class="studio-nav" type="button" data-studio-action="Editor de código"><span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span> Editor de código</button>
+   <button class="studio-nav" type="button" data-studio-action="Repositórios Git"><span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 7v10a2 2 0 0 0 2 2h8M18 7v4a4 4 0 0 1-4 4h-2"/></svg></span> Git e repositórios</button>
    <div class="studio-sidebar-bottom"><div class="studio-user"><div class="user-avatar" id="studio-avatar">M</div><div class="user-meta"><strong id="studio-user-name">Meu espaço</strong><span>Workspace pessoal</span></div><button class="studio-more" id="logout" aria-label="Sair da conta">···</button></div></div>
   </aside>
   <div class="studio-main">
    <header class="studio-topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Estúdio</strong></div><div class="topbar-right"><span class="status-dot"></span><span>Ambiente pessoal</span><button class="logout studio-logout" id="logout-top">Sair</button></div></header>
-   <div class="studio-content">
+   <nav class="studio-mobile-nav" aria-label="Navegação do estúdio"><button class="active" type="button" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Estúdio</span></button><button type="button" data-studio-action="Projetos"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Projetos</span></button><button type="button" data-studio-action="Editor de código"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span>Editor</span></button><button type="button" data-studio-action="Git e repositórios"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 7v10a2 2 0 0 0 2 2h8M18 7v4a4 4 0 0 1-4 4h-2"/></svg><span>Git</span></button></nav>
+  <div class="studio-content">
     <div class="studio-welcome"><div><p class="studio-eyebrow">SEU AMBIENTE DE DESENVOLVIMENTO</p><h1 id="studio-heading">Bom trabalho. Vamos construir?</h1><p id="user-greeting">Seu próximo aplicativo começa com uma ideia.</p></div><div class="welcome-mark" aria-hidden="true">M<span>.</span></div></div>
-    <section class="create-panel"><div class="create-panel-head"><div><span class="section-overline">NOVO PROJETO</span><h2>O que vamos criar hoje?</h2><p>Descreva sua ideia para iniciar um novo projeto.</p></div><div class="create-icon">✳</div></div>
-     <form id="project-form" class="studio-create-form"><textarea id="project-idea" placeholder="Ex.: Um aplicativo de finanças pessoais com metas, gráficos e controle de despesas..." required></textarea><div class="create-form-bottom"><span>Você poderá estruturar e desenvolver o projeto no estúdio.</span><button class="studio-create-button" type="submit"><span>＋</span> Criar projeto</button></div></form>
+    <section class="create-panel"><div class="create-panel-head"><div><span class="section-overline">NOVO PROJETO</span><h2>O que vamos criar hoje?</h2><p>Descreva sua ideia para iniciar um novo projeto.</p></div><div class="create-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></div></div>
+     <form id="project-form" class="studio-create-form"><textarea id="project-idea" maxlength="600" placeholder="Ex.: Um aplicativo de finanças pessoais com metas, gráficos e controle de despesas..." required></textarea><div class="idea-meta"><span>Descreva com clareza o que deseja desenvolver.</span><span id="idea-count">0 / 600</span></div><div class="create-form-bottom"><span>Você poderá estruturar e desenvolver o projeto no estúdio.</span><button class="studio-create-button" type="submit"><span>＋</span> Criar projeto</button></div></form>
     </section>
-    <div class="studio-section-heading"><div><span class="section-overline">SEU WORKSPACE</span><h2>Continue de onde parou</h2></div><button class="subtle-action" type="button" data-studio-action="Todos os projetos">Ver projetos <span>↗</span></button></div>
-    <div class="studio-projects" id="dash-list"><div class="empty-projects"><div class="empty-icon">▱</div><strong>Nenhum projeto por enquanto</strong><span>As suas criações vão aparecer aqui.</span></div></div>
+    <div class="studio-section-heading"><div><span class="section-overline">SEU WORKSPACE</span><h2>Continue de onde parou</h2></div><button class="subtle-action" type="button" data-studio-action="Todos os projetos">Ver projetos <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></div>
+    <div class="studio-projects" id="dash-list"><div class="empty-projects"><div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5zM14 4v5h5M8 14h8m-8 3h6"/></svg></div><strong>Nenhum projeto por enquanto</strong><span>As suas criações vão aparecer aqui.</span></div></div>
     <div class="studio-section-heading tools-heading"><div><span class="section-overline">FERRAMENTAS</span><h2>Seu fluxo de desenvolvimento</h2></div></div>
     <div class="studio-tools">
-     <button class="studio-tool" type="button" data-studio-action="Editor de código"><span class="tool-icon code-icon">⌘</span><span><strong>Editor de código</strong><small>Edite arquivos e trabalhe no código.</small></span><b>↗</b></button>
-     <button class="studio-tool" type="button" data-studio-action="GitHub"><span class="tool-icon git-icon">⑂</span><span><strong>GitHub</strong><small>Consulte repositórios e alterações.</small></span><b>↗</b></button>
-     <button class="studio-tool" type="button" data-studio-action="Pré-visualização"><span class="tool-icon preview-icon">▣</span><span><strong>Pré-visualização</strong><small>Visualize a interface do projeto.</small></span><b>↗</b></button>
+     <button class="studio-tool" type="button" data-studio-action="Editor de código"><span class="tool-icon code-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span><strong>Editor de código</strong><small>Edite arquivos e trabalhe no código.</small></span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></b></button>
+     <button class="studio-tool" type="button" data-studio-action="GitHub"><span class="tool-icon git-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 7v10a2 2 0 0 0 2 2h8M18 7v4a4 4 0 0 1-4 4h-2"/></svg></span><span><strong>GitHub</strong><small>Consulte repositórios e alterações.</small></span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></b></button>
+     <button class="studio-tool" type="button" data-studio-action="Pré-visualização"><span class="tool-icon preview-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 6.5h.01M11 6.5h.01"/></svg></span><span><strong>Pré-visualização</strong><small>Visualize a interface do projeto.</small></span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></b></button>
     </div>
     <footer class="studio-footer">MYLO STUDIO <span>·</span> Ambiente de criação em desenvolvimento</footer>
    </div>
@@ -259,7 +288,7 @@ $('intro').addEventListener('click',openIntro);$('intro').addEventListener('poin
 $('auth-form').addEventListener('submit',e=>{e.preventDefault();const user=$('username').value.trim(),pass=$('password').value,confirm=$('confirm-password').value;const error=$('auth-error');error.textContent='';if(!user||!pass){error.textContent='Preencha usuário e senha.';return}if(pass.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return}if(authMode==='register'&&pass!==confirm){error.textContent='As senhas não coincidem.';return}if(authMode==='register'){toast('Conta de demonstração criada.');}else{toast('Sessão de demonstração iniciada.')}enter(user);});
 document.querySelectorAll('#logout,#logout-top').forEach(button=>button.addEventListener('click',()=>{currentUser=null;$('auth-form').reset();setMode('login');show('auth')}));
 document.querySelectorAll('[data-studio-action]').forEach(button=>button.addEventListener('click',()=>toast(button.dataset.studioAction+' estará disponível nas próximas etapas do estúdio.')));
-function renderProjects(){const list=$('dash-list');list.replaceChildren();if(!projects.length){const empty=document.createElement('div');empty.className='empty-projects';empty.innerHTML='<div class="empty-icon">▱</div><strong>Nenhum projeto por enquanto</strong><span>As suas criações vão aparecer aqui.</span>';list.append(empty);return}projects.forEach(p=>{const item=document.createElement('article');item.className='studio-project-card';const top=document.createElement('div');top.className='project-card-top';const icon=document.createElement('span');icon.className='project-file-icon';icon.textContent='▧';const kind=document.createElement('span');kind.className='project-kind';kind.textContent='PROJETO';top.append(icon,kind);const title=document.createElement('strong');title.textContent=p.name;const description=document.createElement('p');description.textContent=p.description;item.append(top,title,description);list.append(item)})}
-$('project-form').addEventListener('submit',e=>{e.preventDefault();const description=$('project-idea').value.trim();if(!description)return;const name=description.split(/[.!?\n]/)[0].slice(0,52)||'Novo projeto';projects.unshift({name,description});$('project-idea').value='';renderProjects();toast('Projeto adicionado nesta sessão.');});
+function renderProjects(){const list=$('dash-list');list.replaceChildren();if(!projects.length){const empty=document.createElement('div');empty.className='empty-projects';empty.innerHTML='<div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5zM14 4v5h5M8 14h8m-8 3h6"/></svg></div><strong>Nenhum projeto por enquanto</strong><span>As suas criações vão aparecer aqui.</span>';list.append(empty);return}projects.forEach(p=>{const item=document.createElement('article');item.className='studio-project-card';const top=document.createElement('div');top.className='project-card-top';const icon=document.createElement('span');icon.className='project-file-icon';icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>';const kind=document.createElement('span');kind.className='project-kind';kind.textContent='PROJETO';top.append(icon,kind);const title=document.createElement('strong');title.textContent=p.name;const description=document.createElement('p');description.textContent=p.description;item.append(top,title,description);list.append(item)})}
+$('project-idea').addEventListener('input',()=>{$('idea-count').textContent=$('project-idea').value.length+' / 600'});\n$('project-form').addEventListener('submit',e=>{e.preventDefault();const description=$('project-idea').value.trim();if(!description)return;const name=description.split(/[.!?\n]/)[0].slice(0,52)||'Novo projeto';projects.unshift({name,description});$('project-idea').value='';$('idea-count').textContent='0 / 600';renderProjects();toast('Projeto adicionado nesta sessão.');});
 </script>
 </body></html>
