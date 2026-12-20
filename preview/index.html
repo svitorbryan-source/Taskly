@@ -185,6 +185,9 @@
  .idea-meta{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.studio-welcome .welcome-mark{animation:none!important}}
+
+/* Painel de acesso social */
+.auth-glass{padding:30px}.auth-welcome{margin:0 0 22px}.auth-welcome h1{font-size:24px}.auth-welcome p{font-size:11px}.social-auth{display:grid;grid-template-columns:1fr 1fr;gap:10px}.social-button{min-width:0;height:48px;display:flex;align-items:center;justify-content:center;gap:9px;position:relative;border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(145deg,#ffffff12,#ffffff06);color:#f1f0f5;font-size:11px;font-weight:700;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}.social-button:hover{transform:translateY(-2px);border-color:#ffffff45;background:#ffffff12;box-shadow:0 8px 20px #0003}.social-button:active{transform:scale(.98)}.social-button svg{width:17px;height:17px;flex:0 0 17px}.last-used{position:absolute;top:-9px;right:8px;padding:3px 6px;border:1px solid #b8a5ff55;border-radius:6px;background:#29213e;color:#d5caff;font-size:8px;font-weight:700;white-space:nowrap}.auth-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:#777481;font-size:9px}.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:#ffffff17}.auth-tabs{margin-bottom:17px}.auth-error{min-height:16px}@media(max-width:600px){.auth-glass{padding:24px 19px}.social-button{height:46px;gap:7px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -196,7 +199,19 @@
 <section class="screen" id="auth">
  <div class="auth-wrap">
   <div class="mini-brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M3 29C4 20 7 10 13 10C19 10 20 25 24 25C28 25 29 10 35 10C39 10 40 20 41 29" stroke="url(#miniBlue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="miniBlue" x1="3" y1="10" x2="40" y2="29"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg>Mylo</div>
-  <div class="glass">
+  <div class="glass auth-glass">
+   <div class="welcome auth-welcome"><h1>Acesse sua conta</h1><p>Entre para continuar no seu workspace.</p></div>
+   <div class="social-auth" aria-label="Entrar com provedor">
+    <button class="social-button" type="button" data-provider="Google">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.72-.06-1.42-.18-2.09H12v3.95h5.38a4.6 4.6 0 0 1-2 3.02v2.47h3.24c1.9-1.75 2.98-4.33 2.98-7.35Z"/><path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.42l-3.24-2.47c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.06v2.55A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.41 13.95a6 6 0 0 1 0-3.9V7.5H3.06a10 10 0 0 0 0 9Z"/><path fill="#EA4335" d="M12 5.93c1.47 0 2.8.5 3.84 1.5l2.88-2.88C16.96 2.98 14.7 2 12 2a10 10 0 0 0-8.94 5.5l3.35 2.55C7.2 7.69 9.4 5.93 12 5.93Z"/></svg>
+     <span>Google</span><span class="last-used" hidden>Último uso</span>
+    </button>
+    <button class="social-button" type="button" data-provider="GitHub">
+     <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.27-2.6 5.22-5.08 5.49.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/></svg>
+     <span>GitHub</span><span class="last-used" hidden>Último uso</span>
+    </button>
+   </div>
+   <div class="auth-divider"><span>ou continue com e-mail</span></div>
    <div class="auth-tabs"><button type="button" class="active" data-mode="login">Entrar</button><button type="button" data-mode="register">Criar conta</button></div>
    <form id="auth-form" novalidate>
     <label class="field"><span>Usuário ou e-mail</span><input id="username" name="username" autocomplete="username" placeholder="Seu usuário ou e-mail" required></label>
@@ -282,7 +297,11 @@ $('auth-submit').addEventListener('pointerdown',()=>{$('auth-submit').classList.
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();page(b.dataset.page)}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(previousScreen==='intro'?'auth':previousScreen)));
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
-function enter(user){currentUser=user;$('user-greeting').textContent='Olá, '+user+'. Seu próximo aplicativo começa com uma ideia.';$('studio-user-name').textContent=user;$('studio-avatar').textContent=(user.trim()[0]||'M').toUpperCase();renderProjects();show('dashboard');}
+function markLastUsed(method){try{localStorage.setItem('mylo-last-auth',method)}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=tag.closest('[data-provider]')?.dataset.provider!==method});}
+function restoreLastUsed(){let method='';try{method=localStorage.getItem('mylo-last-auth')||''}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=!method||tag.closest('[data-provider]')?.dataset.provider!==method});}
+document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',()=>toast('A entrada com '+button.dataset.provider+' ainda precisa ser conectada.')));
+restoreLastUsed();
+function enter(user){currentUser=user;markLastUsed('E-mail');$('user-greeting').textContent='Olá, '+user+'. Seu próximo aplicativo começa com uma ideia.';$('studio-user-name').textContent=user;$('studio-avatar').textContent=(user.trim()[0]||'M').toUpperCase();renderProjects();show('dashboard');}
 function openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
 $('intro').addEventListener('click',e=>{e.preventDefault();openIntro()});$('intro').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openIntro()}});
 $('auth-form').addEventListener('submit',e=>{e.preventDefault();const user=$('username').value.trim(),pass=$('password').value,confirm=$('confirm-password').value;const error=$('auth-error');error.textContent='';if(!user||!pass){error.textContent='Preencha usuário e senha.';return}if(pass.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return}if(authMode==='register'&&pass!==confirm){error.textContent='As senhas não coincidem.';return}if(authMode==='register'){toast('Conta de demonstração criada.');}else{toast('Sessão de demonstração iniciada.')}enter(user);});
