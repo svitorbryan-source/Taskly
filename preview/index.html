@@ -195,6 +195,86 @@ body.terms-background:before{background:linear-gradient(90deg,#080809d9,#080809a
 body.privacy-background:before{background:linear-gradient(90deg,#080809dc,#080809a8),url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2000&q=88") center/cover no-repeat}
 @media(prefers-reduced-motion:reduce){.jolly-mascot,.jolly-arm{animation:none!important}.arm-left{transform:rotate(24deg)}.arm-right{transform:rotate(-24deg)}}
 
+
+/* TASKLY HOLIDAY — CSS-only artwork, no external photos */
+:root{--holiday-purple:#8b5cf6;--holiday-green:#1d6b4c;--holiday-red:#b63d4c;--holiday-gold:#e7c77a}
+body{background:radial-gradient(ellipse at 50% 10%,#302044 0%,#15101e 42%,#09080e 100%)!important;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;width:auto;height:auto;border-radius:0;filter:none;opacity:.8;background:
+radial-gradient(circle at 8% 12%,#ffffffa8 0 1px,transparent 2px),
+radial-gradient(circle at 22% 33%,#ffffff7a 0 1px,transparent 2px),
+radial-gradient(circle at 78% 19%,#ffffff9a 0 1px,transparent 2px),
+radial-gradient(circle at 91% 62%,#ffffff7a 0 1px,transparent 2px),
+radial-gradient(circle at 66% 82%,#ffffff70 0 1px,transparent 2px),
+radial-gradient(circle at 35% 74%,#ffffff80 0 1px,transparent 2px),
+radial-gradient(ellipse at 50% 0%,#69408c55,transparent 55%);background-size:180px 180px,230px 230px,210px 210px,260px 260px,190px 190px,240px 240px,100% 100%;animation:twinkle 5s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:radial-gradient(2px 2px at 20px 30px,#fff 45%,transparent 55%),radial-gradient(2px 2px at 90px 110px,#fff 45%,transparent 55%),radial-gradient(1.5px 1.5px at 150px 70px,#fff 45%,transparent 55%);background-size:190px 170px;animation:snowDrift 18s linear infinite}
+.shell{position:relative}
+.topbar{position:relative;padding-bottom:16px}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:radial-gradient(ellipse at 10px 0,#e8d7a8 0 2px,transparent 3px) 0 0/42px 10px repeat-x;opacity:.85}
+.topbar:before{content:"";position:absolute;right:2px;top:-12px;width:100px;height:28px;border-top:2px solid #386a52;border-radius:50%;transform:rotate(3deg);opacity:.8}
+.brand-mark{border-color:#a98ad7;background:linear-gradient(145deg,#7c3aed,#32165b);box-shadow:0 0 22px #8b5cf655}
+.top-note{color:#d6c7e9}
+.intro{transform:translateY(20px)}
+.mascot-stage{height:220px;width:270px;max-width:100%;margin:0 auto 2px;position:relative;display:grid;place-items:center;isolation:isolate}
+.mascot-glow{position:absolute;width:160px;height:36px;bottom:17px;border-radius:50%;background:#9d66ff55;filter:blur(22px);animation:glowPulse 2.8s ease-in-out infinite}
+.taskly-mascot{position:relative;width:150px;height:190px;transform-origin:50% 90%;animation:mascotBounce 3.4s cubic-bezier(.4,0,.2,1) infinite;filter:drop-shadow(0 17px 22px #0009)}
+.mascot-head{position:absolute;z-index:3;top:25px;left:27px;width:96px;height:91px;border-radius:48% 48% 44% 44%;background:radial-gradient(circle at 34% 24%,#fff 0 8%,#f5f2f8 35%,#d8d4e1 76%,#aaa4b9 100%);box-shadow:inset -8px -8px 15px #77718755,inset 5px 5px 12px #fff; }
+.mascot-body{position:absolute;z-index:2;top:96px;left:18px;width:114px;height:84px;border-radius:48% 48% 38% 38%;background:radial-gradient(circle at 32% 18%,#fff 0 8%,#f0edf5 48%,#c5bfd1 100%);box-shadow:inset -8px -7px 15px #77718755,inset 5px 5px 12px #fff}
+.eye{position:absolute;top:37px;width:8px;height:11px;border-radius:50%;background:#24202c;box-shadow:0 1px 1px #fff8}
+.eye-left{left:28px}.eye-right{right:28px}
+.mascot-nose{position:absolute;top:48px;left:43px;width:11px;height:8px;border-radius:80% 20% 70% 30%;background:linear-gradient(135deg,#f5a34b,#c65a31);transform:rotate(15deg)}
+.mascot-smile{position:absolute;top:58px;left:37px;width:23px;height:10px;border-bottom:2px solid #625263;border-radius:0 0 50% 50%}
+.mascot-hat{position:absolute;z-index:4;top:4px;left:39px;width:75px;height:43px;background:linear-gradient(145deg,#e74d5e,#971e39);border-radius:60% 12% 0 0;transform:rotate(-13deg);box-shadow:inset -7px -4px 9px #5b102b66}
+.mascot-hat:before{content:"";position:absolute;left:-7px;bottom:-8px;width:82px;height:15px;border-radius:12px;background:linear-gradient(#fff,#d9d3e1);box-shadow:0 2px 5px #0004}
+.mascot-hat i{position:absolute;right:-12px;top:-8px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset -3px -3px 5px #aaa}
+.scarf{position:absolute;z-index:4;left:0;top:3px;width:114px;height:17px;border-radius:12px;background:linear-gradient(#c94659,#8d1e39);box-shadow:0 3px 6px #0003}
+.scarf-tail{position:absolute;z-index:5;right:20px;top:14px;width:17px;height:44px;border-radius:4px 4px 8px 8px;background:linear-gradient(90deg,#a92843,#e15b69,#9b233d);transform:rotate(-9deg);box-shadow:0 3px 5px #0003}
+.button-dot{position:absolute;left:54px;width:7px;height:7px;border-radius:50%;background:#6b5b78;box-shadow:inset 1px 1px 2px #fff}
+.dot-one{top:39px}.dot-two{top:58px}
+.mascot-arm{position:absolute;z-index:1;top:105px;width:37px;height:15px;border-radius:50%;background:linear-gradient(#f5f1f8,#c5bfd1);transform-origin:90% 50%;box-shadow:inset 0 -3px 5px #8882}
+.mascot-arm.left{left:-1px;transform:rotate(25deg);animation:waveLeft 1.7s ease-in-out infinite}
+.mascot-arm.right{right:-1px;transform:rotate(-25deg);animation:waveRight 1.7s ease-in-out infinite}
+.mascot-foot{position:absolute;z-index:1;bottom:0;width:44px;height:19px;border-radius:50%;background:linear-gradient(#f0edf5,#bcb5ca);box-shadow:inset 0 -3px 5px #7774}
+.mascot-foot.left{left:22px}.mascot-foot.right{right:22px}
+.mascot-name{margin:0 0 24px;text-align:center;color:#e9dafa;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:800;text-shadow:0 0 18px #b88bff88}
+.holiday-banner{height:78px;margin:0 0 22px;border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(120deg,#17463288,#281538cc 50%,#71263c66),radial-gradient(circle at 15% 40%,#f3d58a55,transparent 20%);display:flex;align-items:center;justify-content:space-around;overflow:hidden;position:relative;box-shadow:inset 0 1px #ffffff24,0 14px 32px #0004}
+.holiday-banner:before,.holiday-banner:after{content:"";position:absolute;left:-5%;right:-5%;height:15px;border-top:1px solid #d7c28c88;border-radius:50%}
+.holiday-banner:before{top:12px}.holiday-banner:after{bottom:7px;transform:rotate(180deg)}
+.holiday-banner span{position:relative;z-index:1;color:#f4d98f;font-size:22px;text-shadow:0 0 14px #ffe6a6;animation:ornamentFloat 3s ease-in-out infinite}
+.holiday-banner span:nth-child(2n){color:#e9e2f5;animation-delay:.6s}.holiday-banner span:nth-child(3n){color:#e78b9b;animation-delay:1.1s}
+.legal-banner{height:64px;margin-bottom:18px}
+.login-card{border-color:#ffffff30;background:linear-gradient(145deg,#241b32ed,#110d1bdc);box-shadow:0 28px 90px #0009,inset 0 1px #ffffff25}
+.field input{background:#ffffff0b;border-color:#ffffff25}
+.legal-card,.info-card,.step{border:1px solid #ffffff24;background:linear-gradient(145deg,#2b2138c9,#17121fdb);border-radius:20px;box-shadow:inset 0 1px #ffffff16,0 14px 34px #0004;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding:21px;position:relative}
+.legal-card:after,.info-card:after,.step:after{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,#f1dba866,transparent)}
+.legal-card h3,.info-card h3,.step h3{color:#f6efff}
+.legal-card p,.info-card p,.step p{color:#c5b9d2}
+.step-num{border-color:#d2b6ff66;background:#5a328c44;color:#f1ddff}
+.page h2{color:#f5ebff}.page .lead{color:#d0c1e0}
+.primary{height:55px;border:1px solid #c6a7ff99;border-radius:18px;background:linear-gradient(145deg,#a875ff,#6b35c7 55%,#47218e);color:white;box-shadow:0 9px 26px #753bd866,inset 0 1px #ffffff9c,inset 0 -2px #34115c66;letter-spacing:.01em;transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s,box-shadow .24s}
+.primary:before{background:linear-gradient(115deg,transparent 15%,#ffffff5c 48%,transparent 75%)}
+.primary:hover{background:linear-gradient(145deg,#b88cff,#7a43d4 55%,#51299b);box-shadow:0 12px 34px #8a4ce977,inset 0 1px #fff}
+.primary:active{transform:scale(.965);filter:brightness(1.13)}
+.primary:after{content:"";position:absolute;inset:1px;border-radius:16px;pointer-events:none;box-shadow:inset 0 1px #ffffff35}
+.primary.auth-action{animation:iosConfirm .78s cubic-bezier(.16,1,.3,1) both}
+.login-card.mode-transition{animation:authFlip .62s cubic-bezier(.16,1,.3,1) both}
+.login-card.auth-action{animation:cardConfirm .72s cubic-bezier(.16,1,.3,1) both}
+.auth-toggle{color:#c7b4db}.auth-toggle span{color:#fff}
+.back{color:#d5c4e8}
+.links button,.about-link{color:#c9b8dc}
+footer{color:#c9b8dc}
+@keyframes mascotBounce{0%,100%{transform:translateY(4px) rotate(-2deg)}30%{transform:translateY(-13px) rotate(2deg)}55%{transform:translateY(-8px) rotate(-1deg)}78%{transform:translateY(2px) rotate(1deg)}}
+@keyframes waveLeft{0%,100%{transform:rotate(25deg)}45%,65%{transform:rotate(-48deg)}}
+@keyframes waveRight{0%,100%{transform:rotate(-25deg)}45%,65%{transform:rotate(45deg)}}
+@keyframes glowPulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes twinkle{from{opacity:.5}to{opacity:1}}
+@keyframes snowDrift{from{background-position:0 0,0 0,0 0}to{background-position:0 170px,0 210px,0 140px}}
+@keyframes ornamentFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+@keyframes authFlip{0%{opacity:1;transform:perspective(1000px) rotateY(0) scale(1);filter:blur(0)}45%{opacity:.2;transform:perspective(1000px) rotateY(-8deg) scale(.96);filter:blur(5px)}100%{opacity:1;transform:perspective(1000px) rotateY(0) scale(1);filter:blur(0)}}
+@keyframes cardConfirm{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.018);filter:brightness(1.22)}70%{transform:scale(.99);filter:brightness(1.05)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes iosConfirm{0%{transform:scale(1)}25%{transform:scale(.94)}52%{transform:scale(1.06);filter:brightness(1.35)}100%{transform:scale(1);filter:brightness(1)}}
+@media(max-width:560px){.mascot-stage{height:200px}.taskly-mascot{transform:scale(.92);transform-origin:50% 90%}.holiday-banner{height:66px}.legal-card,.info-card,.step{padding:17px;border-radius:17px}}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.taskly-mascot,.mascot-arm,.mascot-glow,.holiday-banner span{animation:none!important}.taskly-mascot{transform:none}}
 </style>
 </head>
 <body class="intro-background">
@@ -202,12 +282,17 @@ body.privacy-background:before{background:linear-gradient(90deg,#080809dc,#08080
 <header class="topbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TASKLY</div><div class="top-note">Organização pessoal</div></header>
 <main>
 <section id="intro" class="panel intro">
-<div class="gizmo-stage jolly-stage" aria-label="Mascote Jolly do Muse">
-<span class="jolly-arm arm-left" aria-hidden="true"></span><span class="jolly-arm arm-right" aria-hidden="true"></span>
-<img class="jolly-mascot" src="https://img.staticimg.com/news_flash/49639136-66a9-4f55-878e-ec7664457e26.jpeg" alt="Jolly, mascote felpudo creme do Muse, com olhos pretos e sorriso discreto" loading="eager">
-<div class="gizmo-shadow"></div>
+<div class="mascot-stage" aria-label="Mascote de Natal do Taskly">
+  <div class="mascot-glow"></div>
+  <div class="taskly-mascot" role="img" aria-label="Floco, mascote de neve do Taskly">
+    <div class="mascot-hat"><i></i></div>
+    <div class="mascot-head"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="mascot-nose"></i><i class="mascot-smile"></i></div>
+    <div class="mascot-body"><i class="scarf"></i><i class="scarf-tail"></i><i class="button-dot dot-one"></i><i class="button-dot dot-two"></i></div>
+    <i class="mascot-arm left"></i><i class="mascot-arm right"></i>
+    <i class="mascot-foot left"></i><i class="mascot-foot right"></i>
+  </div>
 </div>
-<div class="gizmo-name">Jolly</div>
+<div class="mascot-name">Floco</div>
 <h1>Taskly</h1><p class="sub">Organização pessoal.</p>
 <div class="actions"><button class="primary" id="continue">Começar <span aria-hidden="true">→</span></button></div>
 </section>
@@ -231,7 +316,7 @@ body.privacy-background:before{background:linear-gradient(90deg,#080809dc,#08080
 <section id="legal" class="page hidden"><button class="back" data-back>← Voltar</button><h2 id="legal-title"></h2><div id="legal-body"></div></section>
 <section id="about" class="page hidden">
 <button class="back" data-back>← Voltar</button>
-<div class="about-hero"><div class="about-photo"><img src="https://i.pinimg.com/originals/a7/65/7e/a7657ed8698b45b5d31611cc3be52ffe.png" alt="Espaço de trabalho minimalista com luz natural" loading="lazy"></div><div class="logo-small"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="eyebrow">Conheça o produto</p><h2>Sobre o Taskly</h2><p class="lead">O Taskly é um espaço de organização pessoal feito para reunir tarefas, prioridades e acompanhamento da rotina em uma experiência clara e objetiva.</p></div>
+<div class="about-hero"><div class="holiday-banner" aria-hidden="true"><span>✦</span><span>❄</span><span>✧</span><span>❄</span><span>✦</span></div><div class="logo-small"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="eyebrow">Conheça o produto</p><h2>Sobre o Taskly</h2><p class="lead">O Taskly é um espaço de organização pessoal feito para reunir tarefas, prioridades e acompanhamento da rotina em uma experiência clara e objetiva.</p></div>
 <h3>Como funciona</h3><div class="steps">
 <div class="step"><span class="step-num">01</span><div><h3>Crie sua conta</h3><p>Entre com seu usuário e senha para acessar seu espaço pessoal. Seus dados de acesso devem ser protegidos e não compartilhados.</p></div></div>
 <div class="step"><span class="step-num">02</span><div><h3>Organize suas tarefas</h3><p>Registre o que precisa fazer, defina títulos, detalhes, prazos e prioridades de acordo com sua rotina.</p></div></div>
@@ -254,12 +339,12 @@ body.privacy-background:before{background:linear-gradient(90deg,#080809dc,#08080
 <script>
 const $=id=>document.getElementById(id);const sections=['intro','login','legal','about'];
 let currentSection='intro',transitionLock=false;
-function show(id){if(id===currentSection||transitionLock)return;transitionLock=true;const previous=$(currentSection);previous.classList.add('state-leave');setTimeout(()=>{sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');document.body.classList.toggle('intro-background',id==='intro');document.body.classList.toggle('page-background',['about','legal'].includes(id));document.body.classList.toggle('terms-background',id==='legal'&&$('legal-title').textContent==='Termos de Uso');document.body.classList.toggle('privacy-background',id==='legal'&&$('legal-title').textContent==='Política de Privacidade');const next=$(id);next.classList.remove('state-leave');next.classList.add('state-enter');next.addEventListener('animationend',()=>next.classList.remove('state-enter'),{once:true});currentSection=id;window.scrollTo({top:0,behavior:'smooth'});transitionLock=false;},180);}
+function show(id){if(id===currentSection||transitionLock)return;transitionLock=true;const previous=$(currentSection);previous.classList.add('state-leave');setTimeout(()=>{sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');document.body.classList.toggle('intro-background',id==='intro');document.body.classList.toggle('page-background',['about','legal'].includes(id));const next=$(id);next.classList.remove('state-leave');next.classList.add('state-enter');next.addEventListener('animationend',()=>next.classList.remove('state-enter'),{once:true});currentSection=id;window.scrollTo({top:0,behavior:'smooth'});transitionLock=false;},180);}
 $('continue').addEventListener('click',()=>show('login'));
 $('about-continue').addEventListener('click',()=>show('login'));
 document.querySelectorAll('.field input').forEach(input=>input.addEventListener('input',()=>{input.classList.remove('is-typing');void input.offsetWidth;input.classList.add('is-typing');}));
 let authMode='signin';
-function setAuthMode(mode){authMode=mode;const card=document.querySelector('.login-card');card.classList.remove('mode-transition');void card.offsetWidth;card.classList.add('mode-transition');const signup=mode==='signup';$('login').classList.toggle('is-signup',signup);$('auth-title').textContent=signup?'Criar conta':'Acessar conta';$('auth-submit').innerHTML=(signup?'Criar conta':'Entrar')+' <span aria-hidden="true">→</span>';$('auth-toggle').innerHTML=signup?'Já tem uma conta? <span>Acessar</span>':'Não tem uma conta? <span>Criar conta</span>';$('password').setAttribute('autocomplete',signup?'new-password':'current-password');$('confirm-password').required=signup;$('form-note').textContent='';}
+function setAuthMode(mode){authMode=mode;const card=document.querySelector('.login-card');card.classList.remove('mode-transition');void card.offsetWidth;card.classList.add('mode-transition');const signup=mode==='signup';$('login').classList.toggle('is-signup',signup);$('auth-title').textContent=signup?'Criar conta':'Entrar';$('auth-submit').innerHTML=(signup?'Criar conta':'Entrar')+' <span aria-hidden="true">→</span>';$('auth-toggle').innerHTML=signup?'Já tem uma conta? <span>Acessar</span>':'Não tem uma conta? <span>Criar conta</span>';$('password').setAttribute('autocomplete',signup?'new-password':'current-password');$('confirm-password').required=signup;$('form-note').textContent='';}
 $('auth-toggle').addEventListener('click',()=>setAuthMode(authMode==='signin'?'signup':'signin'));
 $('login-form').addEventListener('submit',e=>{e.preventDefault();const card=document.querySelector('.login-card'),submit=$('auth-submit');card.classList.remove('auth-action');submit.classList.remove('auth-action');void card.offsetWidth;card.classList.add('auth-action');submit.classList.add('auth-action');const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}if(authMode==='signup'&&p!==$('confirm-password').value){$('form-note').textContent='As senhas não coincidem.';$('confirm-password').focus();return;}$('form-note').textContent=authMode==='signup'?'Cadastro visual pronto. A criação de contas ainda não está conectada; nenhum dado foi enviado ou armazenado.':'Acesso visual pronto. A autenticação ainda não está conectada; nenhum dado foi enviado ou armazenado.';});
 const legal={
@@ -278,7 +363,7 @@ privacy:['Política de Privacidade',[
 ['Direitos e contato','Os meios para exercer os direitos previstos na legislação aplicável e entrar em contato serão publicados antes do lançamento.'],
 ['Atualizações','Este documento é provisório e será revisado para corresponder ao funcionamento real do Taskly.']
 ]]};
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];const pagePhoto=document.createElement('div');pagePhoto.className='page-photo '+p;const photo=document.createElement('img');photo.src=p==='terms'?'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=90':'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=90';photo.alt=p==='terms'?'Ambiente de trabalho iluminado':'Mesa organizada com computador e materiais de escritório';pagePhoto.append(photo);$('legal-body').replaceChildren(pagePhoto,...item[1].map(([h,t],i)=>{const block=document.createElement('article'),title=document.createElement('h3'),body=document.createElement('p');block.className='legal-card';block.style.animationDelay=(i*.07)+'s';title.textContent=h;body.textContent=t;body.className='reveal-copy';block.append(title,body);return block;}));show('legal');}));
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];const pagePhoto=document.createElement('div');pagePhoto.className='holiday-banner legal-banner';pagePhoto.setAttribute('aria-hidden','true');pagePhoto.innerHTML='<span>✦</span><span>❄</span><span>✧</span><span>❄</span><span>✦</span>';$('legal-body').replaceChildren(pagePhoto,...item[1].map(([h,t],i)=>{const block=document.createElement('article'),title=document.createElement('h3'),body=document.createElement('p');block.className='legal-card';block.style.animationDelay=(i*.07)+'s';title.textContent=h;body.textContent=t;body.className='reveal-copy';block.append(title,body);return block;}));show('legal');}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('login')));
 document.addEventListener('click',e=>{const button=e.target.closest('button');if(!button||button.disabled)return;button.classList.remove('tap-feedback');void button.offsetWidth;button.classList.add('tap-feedback');button.addEventListener('animationend',()=>button.classList.remove('tap-feedback'),{once:true});});
 </script>
