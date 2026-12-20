@@ -168,6 +168,27 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
 @keyframes webCreatureBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
 @keyframes creatureBlink{0%,46%,49%,100%{transform:scaleY(1)}47%,48%{transform:scaleY(.12)}}
 @media(prefers-reduced-motion:reduce){.web-creature,.web-empty-mascot *{animation:none!important}}
+
+/* Mascote Web: imagem enviada, recorte circular e presença contextual */
+.web-avatar{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;border-radius:50%;background:#08080b;border:1px solid #d9ceff55;box-shadow:0 3px 12px #0007,inset 0 1px 4px #fff2}
+.web-avatar img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(2.12);object-position:50% 48%}
+.web-avatar-orb{width:52px;height:52px;border:1px solid #eee7ff;box-shadow:0 2px 12px #0008,inset 0 1px 5px #fff4}
+.assist-orb{width:66px!important;height:66px!important;border-radius:50%!important;overflow:visible!important;background:linear-gradient(145deg,#c8b8ff,#7760b4 65%,#322641)!important;border:1px solid #e8deff!important;box-shadow:0 10px 30px #000b,0 0 0 6px #b49af51c!important}
+.assist-orb:after{inset:4px!important;border-radius:50%!important}
+.assist-orb .orb-label{right:74px}
+.web-avatar-header{width:36px;height:36px}
+.web-avatar-chat{width:25px;height:25px;margin-top:2px}
+.web-avatar-message{width:25px;height:25px;margin-top:2px}
+.message-row{display:flex;align-items:flex-end;gap:8px;max-width:92%;justify-self:start}
+.message-row .message.assistant{max-width:calc(100% - 33px)}
+.toast{display:flex;align-items:center;gap:9px;max-width:min(390px,calc(100vw - 28px));padding:9px 13px 9px 9px;border-radius:15px}
+.toast-text{min-width:0;line-height:1.45}
+.assist-bot-row{display:flex;align-items:flex-end;gap:8px;align-self:flex-start;max-width:94%}
+.assist-bot-row .assist-msg.bot{max-width:calc(100% - 33px)}
+.assist-panel-head .mini-mascot{display:none}
+@media(max-width:650px){.assist-orb{width:60px!important;height:60px!important;right:15px;bottom:calc(86px + env(safe-area-inset-bottom))}.web-avatar-orb{width:48px;height:48px}.assist-panel{bottom:155px}}
+@media(prefers-reduced-motion:reduce){.assist-orb:before{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -215,24 +236,23 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
 </main>
 </div>
 
-<button class="assist-orb" id="assist-orb" type="button" aria-label="Abrir assistente" title="Arraste para mover ou toque para conversar"><span class="orb-label">Web</span>
- <span class="web-creature" aria-hidden="true"><i class="creature-ear left"></i><i class="creature-ear right"></i><span class="creature-face"><i class="creature-eye"></i><i class="creature-eye"></i><b class="creature-cheek left"></b><b class="creature-cheek right"></b><span class="creature-mouth"></span></span><i class="creature-glint"></i></span><i class="orb-dot"></i>
+<button class="assist-orb" id="assist-orb" type="button" aria-label="Abrir assistente" title="Arraste para mover ou toque para conversar"><span class="orb-label">Web</span><span class="web-avatar web-avatar-orb" aria-hidden="true"><img src="/assets/d1823d5d9471697ee36e9f06e79a4253.jpg" alt=""></span><i class="orb-dot"></i>
 </button>
 <section class="assist-panel" id="assist-panel" aria-label="Conversa com a assistente" aria-hidden="true">
- <header class="assist-panel-head"><span class="mini-mascot"></span><div class="assist-panel-title"><strong>Assistente Web</strong><span>Conversa independente</span></div><button type="button" id="assist-close" aria-label="Fechar conversa">×</button></header>
- <div class="assist-chat-messages" id="assist-chat-messages"><div class="assist-msg bot">Oi! Eu sou a Web. Posso acompanhar você enquanto navega pelo Talsky. Arraste meu ícone para qualquer canto ou toque para abrir esta conversa.</div></div>
+ <header class="assist-panel-head"><span class="web-avatar web-avatar-header" aria-hidden="true"><img src="/assets/d1823d5d9471697ee36e9f06e79a4253.jpg" alt=""></span><div class="assist-panel-title"><strong>Assistente Web</strong><span>Conversa independente</span></div><button type="button" id="assist-close" aria-label="Fechar conversa">×</button></header>
+ <div class="assist-chat-messages" id="assist-chat-messages"><div class="assist-bot-row"><span class="web-avatar web-avatar-chat" aria-hidden="true"><img src="/assets/d1823d5d9471697ee36e9f06e79a4253.jpg" alt=""></span><div class="assist-msg bot">Oi! Eu sou a Web. Posso acompanhar você enquanto navega pelo Talsky. Arraste meu ícone para qualquer canto ou toque para abrir esta conversa.</div></div></div>
  <form class="assist-composer" id="assist-form"><textarea id="assist-input" rows="1" maxlength="1200" placeholder="Escreva sua mensagem..." aria-label="Mensagem"></textarea><button type="submit" aria-label="Enviar">↑</button></form>
  <div class="assist-note">Arraste o mascote para mudar sua posição na tela.</div>
 </section>
 
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id);
 const STORAGE_KEY='talsky.projects.v1';
 let projects=loadProjects(),activeProject=null,toastTimer;
 function loadProjects(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(data)?data:[]}catch{return[]}}
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(projects));$('topbar-status');}catch{notify('Não foi possível salvar neste dispositivo.');}}
-function notify(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+function notify(message){const el=$('toast');el.replaceChildren();const avatar=document.createElement('span');avatar.className='web-avatar web-avatar-toast';const img=document.createElement('img');img.src='/assets/d1823d5d9471697ee36e9f06e79a4253.jpg';img.alt='';avatar.append(img);const label=document.createElement('span');label.className='toast-text';label.textContent=String(message);el.append(avatar,label);el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 function safeText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderProjects(){
   $('project-count').textContent=projects.length;
@@ -243,7 +263,7 @@ function renderProjects(){
   $('project-list').innerHTML=filtered.slice(0,12).map(p=>'<button class="project-item '+(activeProject===p.id?'selected':'')+'" data-project="'+safeText(p.id)+'"><span class="project-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6m-6 4h6m-6 4h3"/></svg></span><span class="project-details"><strong>'+safeText(p.name)+'</strong><span>Rascunho local · '+new Date(p.createdAt).toLocaleDateString('pt-BR')+'</span></span><span class="project-arrow">›</span></button>').join('');
   document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.project)));
 }
-function addMessage(kind,text){const node=document.createElement('div');node.className='message '+kind;node.textContent=text;$('messages').append(node);$('messages').scrollTop=$('messages').scrollHeight}
+function addMessage(kind,text){let node;if(kind==='assistant'){node=document.createElement('div');node.className='message-row';const avatar=document.createElement('span');avatar.className='web-avatar web-avatar-message';const img=document.createElement('img');img.src='/assets/d1823d5d9471697ee36e9f06e79a4253.jpg';img.alt='';avatar.append(img);const bubble=document.createElement('div');bubble.className='message assistant';bubble.textContent=text;node.append(avatar,bubble);}else{node=document.createElement('div');node.className='message user';node.textContent=text;}$('messages').append(node);$('messages').scrollTop=$('messages').scrollHeight}
 function openProject(id){const project=projects.find(p=>p.id===id);if(!project)return;activeProject=id;$('conversation').classList.add('visible');$('conversation-title').textContent=project.name;$('messages').replaceChildren();addMessage('assistant','Este é o espaço de conversa do projeto. Você pode registrar decisões, ajustar a ideia e manter os detalhes organizados aqui.');addMessage('user',project.description);(project.messages||[]).forEach(m=>addMessage(m.role,m.text));renderProjects();$('conversation').scrollIntoView({behavior:'smooth',block:'nearest'});}
 $('idea').addEventListener('input',()=>{$('char-count').textContent=$('idea').value.length+' / 1200'});
 $('project-search').addEventListener('input',renderProjects);
