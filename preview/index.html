@@ -78,6 +78,27 @@ body:after{width:300px;height:300px;background:#45454c;right:-120px;bottom:8%;an
 @media(hover:hover){.legal-card:hover{border-color:#ffffff38;transform:translateY(-2px);transition:transform .2s,border-color .2s}}
 @media(prefers-reduced-motion:reduce){.logo-core,.logo-core:after,.logo-core svg,.intro h1,.intro .sub,.intro .actions,.login-head h1,.page h2,.page h3,.page p,.info-card,.step,.about-hero .logo-small,.legal-card,.legal-card p{animation:none!important;clip-path:none!important;mask-image:none!important;-webkit-mask-image:none!important}}
 
+
+/* Photography, account modes and lower composition */
+.photo-strip{height:142px;width:100%;border-radius:20px;overflow:hidden;position:relative;margin:0 0 26px;border:1px solid #ffffff2b;box-shadow:0 18px 48px #0007;background:#171719}
+.photo-strip img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(1) brightness(.68) contrast(1.08);transform:scale(1.025)}
+.photo-strip:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080809b8,#08080920 65%,#08080988),linear-gradient(0deg,#09090ac9,transparent 65%)}
+.photo-caption{position:absolute;z-index:1;left:18px;bottom:15px;font-size:9px;letter-spacing:.2em;color:#eee;text-transform:uppercase}
+.intro{transform:translateY(34px)}
+.intro .photo-strip{height:185px;margin-bottom:30px;border-radius:23px}
+.login-panel{transform:translateY(24px)}
+.login-card{padding-top:25px}
+.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:0 0 23px;border:1px solid #ffffff20;border-radius:13px;background:#0003}
+.auth-switch button{height:38px;border:0;border-radius:9px;background:transparent;color:#92929a;font-size:12px;font-weight:650;transition:background .2s,color .2s,box-shadow .2s}
+.auth-switch button[aria-selected="true"]{background:#ffffffeb;color:#111;box-shadow:0 3px 12px #0005}
+#confirm-wrap{display:none}
+.login-panel.is-signup #confirm-wrap{display:block}
+.login-panel.is-signup .login-head h1{font-size:25px}
+.login-panel.is-signup .fineprint{margin-top:14px}
+.page{padding-top:24px}
+@media(max-width:560px){.intro{transform:translateY(18px)}.intro .photo-strip{height:155px}.login-panel{transform:translateY(10px)}.photo-strip{height:125px}}
+@media(prefers-reduced-motion:reduce){.photo-strip img{transform:none}}
+
 </style>
 </head>
 <body>
@@ -85,16 +106,19 @@ body:after{width:300px;height:300px;background:#45454c;right:-120px;bottom:8%;an
 <header class="topbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TASKLY</div><div class="top-note">Organização pessoal</div></header>
 <main>
 <section id="intro" class="panel intro">
+<div class="photo-strip" aria-label="Fotografia de um espaço de trabalho minimalista"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85" alt="Mesa de trabalho com notebook e materiais de organização" loading="eager"><span class="photo-caption">Seu espaço. Seu ritmo.</span></div>
 <div class="logo-orbit" aria-hidden="true"><div class="logo-core"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 1 1-4.7-7.3" stroke="#929299" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
 <h1>Taskly</h1><p class="sub">Organização pessoal.</p>
 <div class="actions"><button class="primary" id="continue">Continuar <span aria-hidden="true">→</span></button></div>
 </section>
 <section id="login" class="panel login-panel hidden">
 <div class="login-card">
+<div class="photo-strip" aria-label="Fotografia de um ambiente de trabalho"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Ambiente de trabalho minimalista" loading="lazy"><span class="photo-caption">TASKLY · PERSONAL SPACE</span></div>
 <div class="login-head">
 <div class="logo-small" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div><p class="eyebrow">TASKLY ACCOUNT</p><h1>Acessar conta</h1></div>
+<div><p class="eyebrow">TASKLY ACCOUNT</p><h1 id="auth-title">Acessar conta</h1></div>
 </div>
+<div class="auth-switch" role="tablist" aria-label="Tipo de acesso"><button type="button" id="signin-tab" role="tab" aria-selected="true">Acessar</button><button type="button" id="signup-tab" role="tab" aria-selected="false">Criar conta</button></div>
 <form id="login-form" novalidate>
 <label class="field"><span>Usuário</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário" required minlength="3" maxlength="32"></label>
 <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="8"></label>
@@ -134,7 +158,10 @@ function show(id){sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$(
 $('continue').addEventListener('click',()=>show('login'));
 $('about-continue').addEventListener('click',()=>show('login'));
 document.querySelectorAll('.field input').forEach(input=>input.addEventListener('input',()=>{input.classList.remove('is-typing');void input.offsetWidth;input.classList.add('is-typing');}));
-$('login-form').addEventListener('submit',e=>{e.preventDefault();const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}$('form-note').textContent='A interface está pronta, mas a autenticação ainda não foi conectada. Nenhum dado foi enviado ou armazenado.';});
+let authMode='signin';
+function setAuthMode(mode){authMode=mode;const signup=mode==='signup';$('login').classList.toggle('is-signup',signup);$('signin-tab').setAttribute('aria-selected',String(!signup));$('signup-tab').setAttribute('aria-selected',String(signup));$('auth-title').textContent=signup?'Criar conta':'Acessar conta';$('auth-submit').innerHTML=(signup?'Criar minha conta':'Acessar conta')+' <span aria-hidden="true">→</span>';$('password').setAttribute('autocomplete',signup?'new-password':'current-password');$('confirm-password').required=signup;$('form-note').textContent='';}
+$('signin-tab').addEventListener('click',()=>setAuthMode('signin'));$('signup-tab').addEventListener('click',()=>setAuthMode('signup'));
+$('login-form').addEventListener('submit',e=>{e.preventDefault();const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}if(authMode==='signup'&&p!==$('confirm-password').value){$('form-note').textContent='As senhas não coincidem.';$('confirm-password').focus();return;}$('form-note').textContent=authMode==='signup'?'Cadastro visual pronto. A criação de contas ainda não está conectada; nenhum dado foi enviado ou armazenado.':'Acesso visual pronto. A autenticação ainda não está conectada; nenhum dado foi enviado ou armazenado.';});
 const legal={
 terms:['Termos de Uso',[
 ['Sobre o serviço','O Taskly é um projeto de organização pessoal atualmente em desenvolvimento. Esta versão é uma prévia de interface e não oferece ainda todos os recursos do produto.'],
