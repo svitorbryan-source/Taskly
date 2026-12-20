@@ -669,6 +669,53 @@ button:active,.auth-mode:active{transform:scale(.985)}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* iOS-inspired intro CTA */
+.intro .sub{
+  color:#b8b8bf;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","DM Sans",sans-serif;
+  font-size:15px;
+  font-weight:500;
+  letter-spacing:-.025em;
+  line-height:1.45;
+}
+.intro .actions{width:min(100%,280px);margin:30px auto 0}
+.intro .primary{
+  min-height:56px;
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  border:1px solid #ffffff;
+  border-radius:18px;
+  background:#f5f5f7;
+  color:#111114;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","DM Sans",sans-serif;
+  font-size:15px;
+  font-weight:650;
+  letter-spacing:-.02em;
+  box-shadow:0 5px 18px #0005,inset 0 1px #fff;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.intro .primary span{
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:#dedee3;
+  color:#202024;
+  font-size:17px;
+  line-height:1;
+  transition:transform .18s ease,background .18s ease;
+}
+.intro .primary:hover{background:#fff;box-shadow:0 8px 24px #0006,inset 0 1px #fff}
+.intro .primary:hover span{transform:translateX(2px);background:#d2d2d8}
+.intro .primary:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.intro .primary,.intro .primary span{transition:none}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
