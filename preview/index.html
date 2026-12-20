@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101010">
 <meta name="description" content="Taskly — organize sua rotina, acompanhe tarefas e mantenha tudo em ordem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <title>Taskly — Organização pessoal</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0b0c;--surface:#141416;--surface-2:#1b1b1e;--ink:#f4f4f5;--muted:#96969d;--soft:#c8c8ce;--line:#29292e;--white:#fff;--shadow:0 24px 80px #0008}
@@ -443,6 +446,23 @@ button:focus-visible,input:focus-visible{outline:2px solid #d4d4d8;outline-offse
  #about .about-feature-card{min-height:unset}
 }
 @media(prefers-reduced-motion:reduce){.intro-mark,.intro h1,.intro .sub,.intro .actions{animation:none!important}}
+
+/* Identidade visual acima do painel de acesso */
+.login-identity{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto 22px;text-align:center}
+.login-avatar{width:94px;height:94px;overflow:hidden;position:relative;border-radius:25px;border:1px solid #ffffff36;background:#101012;box-shadow:0 18px 48px #0009,0 0 34px #ffffff12,inset 0 1px #ffffff22}
+.login-avatar img{display:block;width:123%;height:123%;max-width:none;object-fit:cover;transform:translate(-9.35%,-9.35%);border-radius:20px}
+.login-site-name{font-family:"Manrope",Inter,ui-sans-serif,system-ui,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.055em;color:#f4f4f5;line-height:1.2;text-shadow:0 2px 18px #fff2}
+.login-panel .login-card{margin-top:0}
+.login-panel .login-card .fineprint{margin-top:20px}
+/* Interação elástica: estica ao pressionar e retorna com mola */
+.primary,.nav-item,.back,.auth-toggle,.legal-card,.info-card,.step,.field input,.footer-nav{transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+.primary:active,.nav-item:active,.back:active,.auth-toggle:active{transform:scale(1.035,.965);transition-duration:.24s;transition-timing-function:cubic-bezier(.34,1.7,.64,1)}
+.field input:active{transform:scale(1.012,.988);transition:transform .22s cubic-bezier(.34,1.7,.64,1),border-color .2s,box-shadow .2s}
+.legal-card:active,.info-card:active,.step:active{transform:scale(1.012,.988);transition:transform .25s cubic-bezier(.34,1.7,.64,1),border-color .2s,background .2s,box-shadow .2s}
+.nav-item:active{background:#ffffff18}
+@media(prefers-reduced-motion:reduce){.primary:active,.nav-item:active,.back:active,.auth-toggle:active,.field input:active,.legal-card:active,.info-card:active,.step:active{transform:none!important}}
+@media(max-width:560px){.login-avatar{width:86px;height:86px;border-radius:23px}.login-identity{margin-bottom:18px}.login-site-name{font-size:19px}}
+
 </style>
 </head>
 <body class="intro-background">
@@ -455,11 +475,11 @@ button:focus-visible,input:focus-visible{outline:2px solid #d4d4d8;outline-offse
 <div class="actions"><button class="primary" id="continue">Começar <span aria-hidden="true">→</span></button></div>
 </section>
 <section id="login" class="panel login-panel hidden">
-<div class="login-card">
-<div class="login-head">
-<div class="logo-small" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div><h1 id="auth-title">Entrar</h1></div>
+<div class="login-identity" aria-label="Taskly">
+<div class="login-avatar"><img src="./1797752554725.jpg" alt="Símbolo do Taskly"></div>
+<div class="login-site-name">Taskly</div>
 </div>
+<div class="login-card">
 <form id="login-form" novalidate>
 <label class="field"><span>Usuário</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário" required minlength="3" maxlength="32"></label>
 <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="8"></label>
