@@ -43,6 +43,41 @@ body:after{width:300px;height:300px;background:#45454c;right:-120px;bottom:8%;an
 @media(max-width:560px){.login-panel{max-width:430px}.login-card{border-radius:23px}.intro .logo-orbit{margin-bottom:30px}}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.login-card{background:#171719}.field input{background:#202024}}
 
+
+/* Motion and content presentation refinement */
+.logo-core{overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px #ffffff12,inset 0 1px #ffffff22,0 18px 55px #000b,0 0 34px #ffffff12;animation:float 4s ease-in-out infinite,coreGlow 3.8s ease-in-out infinite}
+.logo-core:after{content:"";position:absolute;inset:-60% -90%;z-index:-1;background:linear-gradient(110deg,transparent 42%,#ffffff38 50%,transparent 58%);transform:translateX(-65%) rotate(12deg);animation:iconSweep 4.5s ease-in-out infinite}
+.logo-core svg{filter:drop-shadow(0 0 8px #ffffff55);animation:iconDraw 1.1s cubic-bezier(.2,.8,.2,1) both}
+.intro h1,.intro .sub{animation:wordReveal .9s cubic-bezier(.2,.8,.2,1) both}
+.intro .sub{animation-delay:.14s}.intro .actions{animation:rise .8s .28s both}
+.login-head h1{animation:wordReveal .65s .08s both}
+.field span{transition:color .25s,transform .25s,text-shadow .25s;transform-origin:left center}
+.field:focus-within span{color:#fff;transform:translateX(3px);text-shadow:0 0 15px #ffffff70}
+.field input{caret-color:#fff}
+.field input.is-typing{animation:typingFlash .42s ease-out}
+.field input:focus{letter-spacing:.015em}
+.page h2,.page h3,.page p,.info-card,.step,.about-hero .logo-small{animation:wordReveal .65s both}
+.page h3{animation-delay:.04s}
+.legal-card{position:relative;overflow:hidden;margin:14px 0;padding:20px 21px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(135deg,#ffffff12,#ffffff05);box-shadow:inset 0 1px #ffffff12,0 14px 36px #0003;backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%);animation:cardIn .6s cubic-bezier(.16,1,.3,1) both}
+.legal-card:before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:2px;border-radius:3px;background:linear-gradient(180deg,#ffffff90,#ffffff08)}
+.legal-card h3{margin:0 0 9px;color:#f1f1f3;font-size:14px;letter-spacing:-.015em}
+.legal-card p,.reveal-copy{margin:0;color:#b0b0b7;line-height:1.85;font-size:13px;mask-image:linear-gradient(90deg,#000 0%,#000 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 100%);animation:maskReveal 1.05s .12s both}
+.legal-card:nth-child(2){animation-delay:.07s}.legal-card:nth-child(3){animation-delay:.14s}.legal-card:nth-child(4){animation-delay:.21s}.legal-card:nth-child(5){animation-delay:.28s}.legal-card:nth-child(6){animation-delay:.35s}
+.steps .step{padding:17px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(135deg,#ffffff0d,#ffffff04);box-shadow:inset 0 1px #ffffff0c}
+.step h3{margin:1px 0 7px}.step p{color:#a9a9b0}
+.info-card{transition:transform .25s,border-color .25s,background .25s}
+.info-card:hover{transform:translateY(-3px);border-color:#ffffff40;background:linear-gradient(145deg,#242428,#141416)}
+.about-hero{border-bottom:1px solid #ffffff20}
+.about-hero+.steps{margin-top:20px}
+@keyframes iconSweep{0%,18%{transform:translateX(-70%) rotate(12deg);opacity:0}35%{opacity:1}70%,100%{transform:translateX(70%) rotate(12deg);opacity:0}}
+@keyframes iconDraw{from{opacity:0;transform:scale(.72) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes coreGlow{0%,100%{box-shadow:0 0 0 1px #ffffff12,inset 0 1px #ffffff22,0 18px 55px #000b,0 0 25px #ffffff0a}50%{box-shadow:0 0 0 1px #ffffff25,inset 0 1px #ffffff35,0 18px 55px #000b,0 0 42px #ffffff20}}
+@keyframes wordReveal{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(7px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}}
+@keyframes maskReveal{from{-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 0%);mask-image:linear-gradient(90deg,#000 0%,transparent 0%)}to{-webkit-mask-image:linear-gradient(90deg,#000 100%,#000 100%);mask-image:linear-gradient(90deg,#000 100%,#000 100%)}}
+@keyframes typingFlash{0%{text-shadow:0 0 0 transparent}45%{text-shadow:0 0 13px #ffffff70}100%{text-shadow:0 0 0 transparent}}
+@media(hover:hover){.legal-card:hover{border-color:#ffffff38;transform:translateY(-2px);transition:transform .2s,border-color .2s}}
+@media(prefers-reduced-motion:reduce){.logo-core,.logo-core:after,.logo-core svg,.intro h1,.intro .sub,.intro .actions,.login-head h1,.page h2,.page h3,.page p,.info-card,.step,.about-hero .logo-small,.legal-card,.legal-card p{animation:none!important;clip-path:none!important;mask-image:none!important;-webkit-mask-image:none!important}}
+
 </style>
 </head>
 <body>
@@ -98,6 +133,7 @@ const $=id=>document.getElementById(id);const sections=['intro','login','legal',
 function show(id){sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));window.scrollTo({top:0,behavior:'smooth'});}
 $('continue').addEventListener('click',()=>show('login'));
 $('about-continue').addEventListener('click',()=>show('login'));
+document.querySelectorAll('.field input').forEach(input=>input.addEventListener('input',()=>{input.classList.remove('is-typing');void input.offsetWidth;input.classList.add('is-typing');}));
 $('login-form').addEventListener('submit',e=>{e.preventDefault();const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}$('form-note').textContent='A interface está pronta, mas a autenticação ainda não foi conectada. Nenhum dado foi enviado ou armazenado.';});
 const legal={
 terms:['Termos de Uso',[
@@ -115,7 +151,7 @@ privacy:['Política de Privacidade',[
 ['Direitos e contato','Os meios para exercer os direitos previstos na legislação aplicável e entrar em contato serão publicados antes do lançamento.'],
 ['Atualizações','Este documento é provisório e será revisado para corresponder ao funcionamento real do Taskly.']
 ]]};
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];$('legal-body').replaceChildren(...item[1].map(([h,t])=>{const block=document.createElement('section'),title=document.createElement('h3'),body=document.createElement('p');title.textContent=h;body.textContent=t;block.append(title,body);return block;}));show('legal');}));
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];$('legal-body').replaceChildren(...item[1].map(([h,t],i)=>{const block=document.createElement('article'),title=document.createElement('h3'),body=document.createElement('p');block.className='legal-card';block.style.animationDelay=(i*.07)+'s';title.textContent=h;body.textContent=t;body.className='reveal-copy';block.append(title,body);return block;}));show('legal');}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('login')));
 </script>
 </body></html>
