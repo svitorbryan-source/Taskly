@@ -453,6 +453,52 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
 }
 @keyframes webRobotHover{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
 
+
+/* Web robot v2 — override dos recortes circulares antigos */
+.web-avatar,
+#assist-orb .web-avatar-orb,
+.assist-panel .web-avatar-header,
+.assist-panel .web-avatar-chat,
+.web-avatar-message,
+.web-avatar-conversation,
+.web-avatar-toast{
+  position:relative!important;
+  display:inline-block!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.web-avatar img,
+#assist-orb .web-avatar-orb img,
+.assist-panel .web-avatar-header img,
+.assist-panel .web-avatar-chat img,
+.web-avatar-message img,
+.web-avatar-conversation img,
+.web-avatar-toast img{
+  display:none!important;
+  visibility:hidden!important;
+}
+.web-avatar:before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23f4efff'/%3E%3Cstop offset='.5' stop-color='%23ad9ae8'/%3E%3Cstop offset='1' stop-color='%23544978'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%23d5c9ff'/%3E%3Cstop offset='1' stop-color='%23715fa8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='50' cy='114' rx='23' ry='3' fill='%23000' opacity='.35'/%3E%3Cpath d='M50 9V3m-4 0h8' stroke='%23d6caff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='8' r='4' fill='%2395e9c5'/%3E%3Cpath d='M34 49 24 69l7 5 12-17m13-1 12 18 7-5-10-20' fill='url(%23a)' stroke='%23f0eaff' stroke-width='2'/%3E%3Crect x='32' y='44' width='36' height='36' rx='11' fill='url(%23c)' stroke='%23f0eaff' stroke-width='2'/%3E%3Ccircle cx='50' cy='62' r='4' fill='%2395e9c5'/%3E%3Cpath d='M40 79 37 102h10l3-17 3 17h10l-3-23' fill='url(%23a)' stroke='%23f0eaff' stroke-width='2'/%3E%3Cpath d='M34 100h13v7H31q-3-3 3-7m20 0h13q6 4 2 7H53z' fill='%23483d6a' stroke='%23e5dcff' stroke-width='1.5'/%3E%3Crect x='24' y='15' width='52' height='36' rx='13' fill='url(%23a)' stroke='%23fff' stroke-width='2'/%3E%3Crect x='32' y='27' width='36' height='15' rx='7' fill='%23231e36'/%3E%3Ccircle cx='42' cy='34' r='3.5' fill='%2399f0d0'/%3E%3Ccircle cx='58' cy='34' r='3.5' fill='%2399f0d0'/%3E%3Cpath d='M45 45h10' stroke='%23433862' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:contain!important;
+  filter:drop-shadow(0 2px 4px #0009)!important;
+  pointer-events:none!important;
+}
+#assist-orb .web-avatar-orb{width:46px!important;height:52px!important;min-width:46px!important;max-width:46px!important;min-height:52px!important;max-height:52px!important}
+.assist-panel .web-avatar-header{width:36px!important;height:44px!important;min-width:36px!important;max-width:36px!important;min-height:44px!important;max-height:44px!important;flex:0 0 36px!important}
+.assist-panel .web-avatar-chat,.web-avatar-message,.web-avatar-conversation,.web-avatar-toast{width:27px!important;height:33px!important;min-width:27px!important;max-width:27px!important;min-height:33px!important;max-height:33px!important;flex:0 0 27px!important}
+.web-avatar-empty{width:30px!important;height:36px!important;min-width:30px!important;max-width:30px!important;min-height:36px!important;max-height:36px!important}
+
 </style>
 </head>
 <body>
