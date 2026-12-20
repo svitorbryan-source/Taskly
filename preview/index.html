@@ -168,6 +168,21 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
 @media(max-width:650px){.assist-orb{width:60px!important;height:60px!important;right:15px;bottom:calc(86px + env(safe-area-inset-bottom))}.web-avatar-orb{width:48px;height:48px}.assist-panel{bottom:155px}}
 @media(prefers-reduced-motion:reduce){.assist-orb:before{animation:none!important}}
 
+
+/* Correção rígida de tamanho: a imagem nunca pode expandir o card */
+.project-list .empty-projects{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;text-align:left!important;min-height:64px!important;padding:12px 14px!important}
+.project-list .empty-projects .web-avatar-empty{display:block!important;position:relative!important;flex:0 0 30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;min-height:30px!important;max-height:30px!important;border-radius:50%!important;overflow:hidden!important}
+.project-list .empty-projects .web-avatar-empty img,
+.project-list .project-empty-filter .web-avatar-empty-small img,
+.web-avatar-message img,.web-avatar-conversation img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;transform:scale(2.12)!important}
+.project-list .empty-projects-copy{flex:1 1 auto!important;min-width:0!important}
+.project-list .empty-projects-copy p{max-width:none!important;margin:4px 0 0!important}
+.project-list .project-empty-filter{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;text-align:left!important;padding:11px 12px!important}
+.project-list .project-empty-filter .web-avatar-empty-small{display:block!important;flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;overflow:hidden!important;border-radius:50%!important}
+.web-avatar-message{width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;min-height:24px!important;max-height:24px!important}
+.web-avatar-conversation{width:22px!important;height:22px!important;min-width:22px!important;max-width:22px!important;min-height:22px!important;max-height:22px!important;border-radius:50%!important;overflow:hidden!important}
+.conversation-name .mini-mascot{display:none!important}
+
 </style>
 </head>
 <body>
@@ -207,7 +222,7 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
       </aside>
     </div>
     <section class="conversation" id="conversation" aria-live="polite">
-      <div class="conversation-head"><div class="conversation-name"><span class="mini-mascot"></span><span id="conversation-title">Projeto em desenvolvimento</span></div><button type="button" id="close-conversation">Fechar</button></div>
+      <div class="conversation-head"><div class="conversation-name"><span class="web-avatar web-avatar-conversation" aria-hidden="true"><img src="/assets/d1823d5d9471697ee36e9f06e79a4253.jpg" alt=""></span><span id="conversation-title">Projeto em desenvolvimento</span></div><button type="button" id="close-conversation">Fechar</button></div>
       <div class="messages" id="messages"></div>
       <form class="reply-row" id="reply-form"><input id="reply-input" maxlength="800" placeholder="Escreva uma mensagem sobre o projeto..." autocomplete="off"><button type="submit" aria-label="Enviar mensagem">↑</button></form>
     </section>
