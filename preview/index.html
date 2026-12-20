@@ -692,6 +692,62 @@ button:focus-visible,textarea:focus-visible,.project-item:focus-visible{outline-
  #assist-orb,.page-head h1::after,.nav button.active:before{animation:none!important}
 }
 
+
+/* Assistente Talsky: bolha monocromática interativa */
+#assist-orb{
+ position:fixed!important;display:grid!important;place-items:center!important;
+ width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;
+ padding:0!important;border:1px solid #777!important;border-radius:50%!important;
+ overflow:visible!important;isolation:isolate!important;
+ background:radial-gradient(circle at 32% 25%,#777 0%,#444 24%,#202020 55%,#080808 82%)!important;
+ box-shadow:inset 2px 3px 8px #ffffff50,inset -5px -7px 12px #000c,0 9px 28px #000b!important;
+ transform:translateZ(0);animation:talsky-bubble-float 4.2s ease-in-out infinite;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease!important;
+}
+#assist-orb:before{
+ content:""!important;position:absolute!important;inset:5px!important;z-index:0!important;
+ border-radius:50%!important;border:1px solid #ffffff38!important;
+ background:radial-gradient(ellipse at 35% 23%,#ffffff55 0%,#ffffff12 18%,transparent 43%),
+            radial-gradient(ellipse at 70% 78%,#0009 0%,transparent 55%)!important;
+ animation:talsky-bubble-shift 5s ease-in-out infinite!important;
+ filter:none!important;
+}
+#assist-orb:after{
+ content:""!important;position:absolute!important;z-index:1!important;
+ width:17px!important;height:8px!important;left:15px!important;top:13px!important;
+ border-radius:50%!important;background:#ffffff55!important;filter:blur(3px)!important;
+ transform:rotate(-35deg)!important;display:block!important;
+}
+#assist-orb .orb-dot{display:none!important}
+#assist-orb:hover{
+ transform:translateY(-4px) scale(1.07)!important;
+ border-color:#c7c7c7!important;
+ box-shadow:inset 2px 3px 9px #ffffff65,inset -5px -7px 12px #000d,0 14px 34px #000c,0 0 0 5px #ffffff0c!important;
+}
+#assist-orb:active{transform:scale(.91)!important;animation:talsky-bubble-press .42s ease!important}
+#assist-orb.is-open{
+ border-color:#eee!important;
+ box-shadow:inset 2px 3px 9px #ffffff70,inset -5px -7px 12px #000d,0 0 0 5px #ffffff12,0 12px 32px #000c!important;
+}
+#assist-orb.is-open:before{inset:3px!important;background:radial-gradient(circle at 50% 50%,#ffffff25,transparent 62%)!important}
+@keyframes talsky-bubble-float{
+ 0%,100%{translate:0 0;rotate:-2deg}
+ 50%{translate:0 -5px;rotate:2deg}
+}
+@keyframes talsky-bubble-shift{
+ 0%,100%{transform:translate(-1px,0) scale(.98);opacity:.78}
+ 50%{transform:translate(2px,-2px) scale(1.02);opacity:1}
+}
+@keyframes talsky-bubble-press{
+ 0%{scale:1}45%{scale:.86}100%{scale:1}
+}
+@media(max-width:650px){
+ #assist-orb{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #assist-orb,#assist-orb:before{animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -798,8 +854,8 @@ $('projects-new').addEventListener('click',showCreatePage);
 /* Chat independente da assistente; o mascote pode ser reposicionado por toque ou mouse. */
 const orb=$('assist-orb'),assistPanel=$('assist-panel');
 let dragState=null,dragMoved=false;
-function openAssist(){assistPanel.classList.add('open');assistPanel.setAttribute('aria-hidden','false');$('assist-input').focus({preventScroll:true});}
-function closeAssist(){assistPanel.classList.remove('open');assistPanel.setAttribute('aria-hidden','true');}
+function openAssist(){assistPanel.classList.add('open');orb.classList.add('is-open');assistPanel.setAttribute('aria-hidden','false');$('assist-input').focus({preventScroll:true});}
+function closeAssist(){assistPanel.classList.remove('open');orb.classList.remove('is-open');assistPanel.setAttribute('aria-hidden','true');}
 orb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAssist();}});
 orb.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;const r=orb.getBoundingClientRect();dragState={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};dragMoved=false;orb.setPointerCapture(e.pointerId);});
 orb.addEventListener('pointermove',e=>{if(!dragState||dragState.id!==e.pointerId)return;const dx=e.clientX-dragState.x,dy=e.clientY-dragState.y;if(Math.abs(dx)+Math.abs(dy)>7)dragMoved=true;if(!dragMoved)return;const left=Math.max(8,Math.min(innerWidth-orb.offsetWidth-8,dragState.left+dx));const top=Math.max(8,Math.min(innerHeight-orb.offsetHeight-8,dragState.top+dy));orb.style.left=left+'px';orb.style.top=top+'px';orb.style.right='auto';orb.style.bottom='auto';});
