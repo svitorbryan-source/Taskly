@@ -463,6 +463,24 @@ button:focus-visible,input:focus-visible{outline:2px solid #d4d4d8;outline-offse
 @media(prefers-reduced-motion:reduce){.primary:active,.nav-item:active,.back:active,.auth-toggle:active,.field input:active,.legal-card:active,.info-card:active,.step:active{transform:none!important}}
 @media(max-width:560px){.login-avatar{width:86px;height:86px;border-radius:23px}.login-identity{margin-bottom:18px}.login-site-name{font-size:19px}}
 
+
+/* Avatar circular compartilhado entre intro e acesso */
+.intro-mark.intro-avatar,.login-avatar{width:104px;height:104px;border-radius:50%;overflow:hidden;display:block;padding:0;background:#09090a;border:1px solid #ffffff45;box-shadow:0 18px 52px #0009,0 0 34px #ffffff18,inset 0 1px #ffffff30}
+.intro-mark.intro-avatar{margin:0 auto 28px}
+.intro-avatar img,.login-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.19)}
+.login-avatar{width:96px;height:96px}
+.login-identity{margin-bottom:23px}
+.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:0 0 23px;border:1px solid #ffffff20;border-radius:14px;background:#0004}
+.auth-mode{height:42px;border:1px solid transparent;border-radius:10px;background:transparent;color:#96969f;font-size:12px;font-weight:700;transition:background .25s,color .25s,transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .25s}
+.auth-mode.is-active{background:#f1f1f3;color:#111;box-shadow:0 4px 16px #0006,inset 0 1px #fff}
+.auth-mode:active{transform:scale(1.05,.92)}
+.confirm-field{display:block;animation:fieldReveal .35s cubic-bezier(.16,1,.3,1) both}
+.confirm-field.hidden{display:none}
+.login-card.mode-transition{animation:modeFlip .48s cubic-bezier(.16,1,.3,1) both}
+@keyframes fieldReveal{from{opacity:0;transform:translateY(-8px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}
+@media(max-width:560px){.intro-mark.intro-avatar{width:94px;height:94px}.login-avatar{width:88px;height:88px}}
+@media(prefers-reduced-motion:reduce){.auth-mode,.confirm-field,.login-card.mode-transition{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body class="intro-background">
@@ -470,20 +488,21 @@ button:focus-visible,input:focus-visible{outline:2px solid #d4d4d8;outline-offse
 <header class="topbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TASKLY</div><div class="top-note">Organização pessoal</div></header>
 <main>
 <section id="intro" class="panel intro">
-<div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="5" y="5" width="38" height="38" rx="12" stroke="currentColor" stroke-width="1.5"/><path d="m15 24 6 6 13-14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 14h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></svg></div>
+<div class="intro-mark intro-avatar"><img src="./1797752554725.jpg" alt="Logo do Taskly"></div>
 <h1>Taskly</h1><p class="sub">Organização pessoal.</p>
 <div class="actions"><button class="primary" id="continue">Começar <span aria-hidden="true">→</span></button></div>
 </section>
 <section id="login" class="panel login-panel hidden">
 <div class="login-identity" aria-label="Taskly">
-<div class="login-avatar"><img src="./1797752554725.jpg" alt="Símbolo do Taskly"></div>
+<div class="login-avatar"><img src="./1797752554725.jpg" alt="Logo do Taskly"></div>
 <div class="login-site-name">Taskly</div>
 </div>
 <div class="login-card">
+<div class="auth-switch" role="tablist" aria-label="Tipo de acesso"><button type="button" class="auth-mode is-active" id="mode-login" role="tab" aria-selected="true">Entrar</button><button type="button" class="auth-mode" id="mode-signup" role="tab" aria-selected="false">Criar conta</button></div>
 <form id="login-form" novalidate>
 <label class="field"><span>Usuário</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário" required minlength="3" maxlength="32"></label>
 <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="8"></label>
-
+<label class="field confirm-field hidden" id="confirm-wrap"><span>Confirmar senha</span><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Repita sua senha" minlength="8"></label>
 <button class="primary" id="auth-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
 <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
 </form>
@@ -525,7 +544,11 @@ function show(id){if(id===currentSection||transitionLock)return;transitionLock=t
 $('continue').addEventListener('click',()=>show('login'));
 $('about-continue').addEventListener('click',()=>show('login'));
 document.querySelectorAll('.field input').forEach(input=>input.addEventListener('input',()=>{input.classList.remove('is-typing');void input.offsetWidth;input.classList.add('is-typing');}));
-$('login-form').addEventListener('submit',e=>{e.preventDefault();const card=document.querySelector('.login-card'),submit=$('auth-submit');card.classList.remove('auth-action');submit.classList.remove('auth-action');void card.offsetWidth;card.classList.add('auth-action');submit.classList.add('auth-action');const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}$('form-note').textContent='A autenticação ainda não está conectada. Nenhum dado foi enviado ou armazenado.';});
+let authMode='login';
+function setAuthMode(mode){authMode=mode;const signup=mode==='signup';const card=document.querySelector('.login-card');card.classList.remove('mode-transition');void card.offsetWidth;card.classList.add('mode-transition');$('mode-login').classList.toggle('is-active',!signup);$('mode-signup').classList.toggle('is-active',signup);$('mode-login').setAttribute('aria-selected',String(!signup));$('mode-signup').setAttribute('aria-selected',String(signup));$('confirm-wrap').classList.toggle('hidden',!signup);$('password').autocomplete=signup?'new-password':'current-password';$('auth-submit').innerHTML=(signup?'Criar conta':'Entrar')+' <span aria-hidden="true">→</span>';$('form-note').textContent='';}
+$('mode-login').addEventListener('click',()=>setAuthMode('login'));
+$('mode-signup').addEventListener('click',()=>setAuthMode('signup'));
+$('login-form').addEventListener('submit',e=>{e.preventDefault();const card=document.querySelector('.login-card'),submit=$('auth-submit');card.classList.remove('auth-action');submit.classList.remove('auth-action');void card.offsetWidth;card.classList.add('auth-action');submit.classList.add('auth-action');const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}if(authMode==='signup'&&$('confirm-password').value!==p){$('form-note').textContent='As senhas não coincidem.';$('confirm-password').focus();return;}$('form-note').textContent=authMode==='signup'?'A criação de contas ainda não está conectada. Nenhum dado foi enviado ou armazenado.':'A autenticação ainda não está conectada. Nenhum dado foi enviado ou armazenado.';});
 const legal={
 terms:['Termos de Uso',[
 ['Sobre o serviço','O Taskly é um projeto de organização pessoal atualmente em desenvolvimento. Esta versão é uma prévia de interface e não oferece ainda todos os recursos do produto.'],
