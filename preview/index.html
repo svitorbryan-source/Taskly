@@ -641,6 +641,34 @@ main{align-items:center;justify-items:center;min-height:0}
  .intro-mark.intro-avatar img,.login-card .field-icon,.login-card .field input{transition:none!important}
 }
 
+
+/* Performance pass: keep motion compositor-friendly and reduce paint-heavy effects. */
+html{scroll-behavior:auto}
+body:before,body:after{filter:none;opacity:.12;animation:none}
+.logo-orbit:before,.logo-orbit:after{animation:none}
+.logo-core,.logo-core:after,.logo-core svg{animation:none;filter:none}
+.photo-strip img{transform:none;filter:grayscale(1) brightness(.72)}
+.login-card,.legal-card,.primary,.field input{backdrop-filter:none;-webkit-backdrop-filter:none}
+.login-card{background:linear-gradient(145deg,#202024f2,#101012f5)}
+.legal-card{background:linear-gradient(135deg,#1c1c20,#111113)}
+.primary:before{display:none}
+.intro-mark.intro-avatar img,.login-avatar img{transform:none}
+.intro-mark.intro-avatar:hover img{transform:scale(1.025)}
+.info-card:hover{transform:none}
+.field input.is-typing{animation:none}
+.login-card.mode-transition{animation:none}
+.login-card.auth-action,.primary.auth-action{animation:none}
+.primary.auth-action:after{display:none}
+button,.auth-mode,.nav-item,.links button,.back{transition:background .16s,color .16s,border-color .16s}
+button:active,.auth-mode:active{transform:scale(.985)}
+@media(max-width:700px){
+ body:before,body:after{display:none}
+ .login-card{box-shadow:0 18px 48px #0009,inset 0 1px #ffffff18}
+ .photo-strip{box-shadow:0 10px 28px #0006}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -704,12 +732,12 @@ let currentSection='intro',transitionLock=false;
 function show(id){if(id===currentSection||transitionLock)return;transitionLock=true;const previous=$(currentSection);previous.classList.add('state-leave');setTimeout(()=>{sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');document.body.classList.toggle('intro-background',id==='intro');document.body.classList.toggle('page-background',['about','legal'].includes(id));const next=$(id);next.classList.remove('state-leave');next.classList.add('state-enter');next.addEventListener('animationend',()=>next.classList.remove('state-enter'),{once:true});const legalPage=document.querySelector('#legal-title').textContent.toLowerCase().includes('termos')?'terms':'privacy';document.querySelectorAll('.nav-item').forEach(item=>{const active=(id==='about'&&item.dataset.page==='about')||(id==='legal'&&item.dataset.page===legalPage);item.toggleAttribute('aria-current',active);});currentSection=id;window.scrollTo({top:0,behavior:'smooth'});transitionLock=false;},160);}
 $('continue').addEventListener('click',()=>show('login'));
 $('about-continue').addEventListener('click',()=>show('login'));
-document.querySelectorAll('.field input').forEach(input=>input.addEventListener('input',()=>{input.classList.remove('is-typing');void input.offsetWidth;input.classList.add('is-typing');}));
+
 let authMode='login';
-function setAuthMode(mode){authMode=mode;const signup=mode==='signup';const card=document.querySelector('.login-card');card.classList.remove('mode-transition');void card.offsetWidth;card.classList.add('mode-transition');$('mode-login').classList.toggle('is-active',!signup);$('mode-signup').classList.toggle('is-active',signup);$('mode-login').setAttribute('aria-selected',String(!signup));$('mode-signup').setAttribute('aria-selected',String(signup));$('confirm-wrap').classList.toggle('hidden',!signup);$('password').autocomplete=signup?'new-password':'current-password';$('auth-submit').innerHTML=(signup?'Criar conta':'Entrar')+' <span aria-hidden="true">→</span>';$('form-note').textContent='';}
+function setAuthMode(mode){authMode=mode;const signup=mode==='signup';const card=document.querySelector('.login-card');card.classList.add('mode-transition');$('mode-login').classList.toggle('is-active',!signup);$('mode-signup').classList.toggle('is-active',signup);$('mode-login').setAttribute('aria-selected',String(!signup));$('mode-signup').setAttribute('aria-selected',String(signup));$('confirm-wrap').classList.toggle('hidden',!signup);$('password').autocomplete=signup?'new-password':'current-password';$('auth-submit').innerHTML=(signup?'Criar conta':'Entrar')+' <span aria-hidden="true">→</span>';$('form-note').textContent='';}
 $('mode-login').addEventListener('click',()=>setAuthMode('login'));
 $('mode-signup').addEventListener('click',()=>setAuthMode('signup'));
-$('login-form').addEventListener('submit',e=>{e.preventDefault();const card=document.querySelector('.login-card'),submit=$('auth-submit');card.classList.remove('auth-action');submit.classList.remove('auth-action');void card.offsetWidth;card.classList.add('auth-action');submit.classList.add('auth-action');const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}if(authMode==='signup'&&$('confirm-password').value!==p){$('form-note').textContent='As senhas não coincidem.';$('confirm-password').focus();return;}$('form-note').textContent=authMode==='signup'?'A criação de contas ainda não está conectada. Nenhum dado foi enviado ou armazenado.':'A autenticação ainda não está conectada. Nenhum dado foi enviado ou armazenado.';});
+$('login-form').addEventListener('submit',e=>{e.preventDefault();const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}if(authMode==='signup'&&$('confirm-password').value!==p){$('form-note').textContent='As senhas não coincidem.';$('confirm-password').focus();return;}$('form-note').textContent=authMode==='signup'?'A criação de contas ainda não está conectada. Nenhum dado foi enviado ou armazenado.':'A autenticação ainda não está conectada. Nenhum dado foi enviado ou armazenado.';});
 const legal={
 terms:['Termos de Uso',[
 ['Sobre o serviço','O Taskly é um projeto de organização pessoal atualmente em desenvolvimento. Esta versão é uma prévia de interface e não oferece ainda todos os recursos do produto.'],
@@ -728,7 +756,7 @@ privacy:['Política de Privacidade',[
 ]]};
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];const pagePhoto=document.createElement('div');pagePhoto.className='legal-heading-mark';pagePhoto.setAttribute('aria-hidden','true');pagePhoto.innerHTML='<svg viewBox="0 0 24 24" fill="none"><path d="M7 3.8h7l4 4V20H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 4v4h4M9 12h6m-6 4h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';$('legal-body').replaceChildren(pagePhoto,...item[1].map(([h,t],i)=>{const block=document.createElement('article'),title=document.createElement('h3'),body=document.createElement('p');block.className='legal-card';block.style.animationDelay=(i*.07)+'s';title.textContent=h;body.textContent=t;body.className='reveal-copy';block.append(title,body);return block;}));show('legal');}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('login')));
-document.addEventListener('click',e=>{const button=e.target.closest('button');if(!button||button.disabled)return;button.classList.remove('tap-feedback');void button.offsetWidth;button.classList.add('tap-feedback');button.addEventListener('animationend',()=>button.classList.remove('tap-feedback'),{once:true});});
+
 
 // Animação de entrada por caractere, mantendo o texto acessível e sem duplicá-lo.
 function animateLetters(element){
