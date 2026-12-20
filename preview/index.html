@@ -137,6 +137,18 @@ body.intro-background .shell,body.login-background .shell{position:relative;z-in
 @keyframes buttonBurst{0%{transform:scale(.1);opacity:0}35%{opacity:.9}100%{transform:scale(1.8);opacity:0}}
 @media(prefers-reduced-motion:reduce){.login-card.mode-transition,.login-card.auth-action,.primary.auth-action{animation:none!important}.primary.auth-action:after{display:none}}
 
+
+/* Gizmo mascot: playful floating jump on the intro */
+.gizmo-stage{height:190px;width:min(100%,270px);margin:0 auto 0;position:relative;display:grid;place-items:center;isolation:isolate}
+.gizmo-mascot{position:relative;z-index:1;width:220px;height:202px;overflow:visible;filter:drop-shadow(0 14px 18px #0008);transform-origin:50% 90%;animation:gizmoHop 1.85s cubic-bezier(.38,.02,.62,.98) infinite}
+.gizmo-shadow{position:absolute;z-index:0;bottom:9px;width:96px;height:14px;border-radius:50%;background:#0009;filter:blur(8px);animation:gizmoShadow 1.85s ease-in-out infinite}
+.gizmo-name{margin:-2px 0 25px;text-align:center;font-size:13px;font-weight:750;letter-spacing:.22em;text-transform:uppercase;color:#f1e6d7;text-shadow:0 2px 15px #000a;animation:gizmoName 1.85s ease-in-out infinite}
+@keyframes gizmoHop{0%,100%{transform:translateY(7px) rotate(-2deg)}18%{transform:translateY(0) rotate(1deg)}42%{transform:translateY(-28px) rotate(0) scale(1.025)}56%{transform:translateY(-31px) rotate(-1deg) scale(1.025)}76%{transform:translateY(-5px) rotate(2deg) scale(.99)}88%{transform:translateY(5px) rotate(-1deg)}}
+@keyframes gizmoShadow{0%,100%{transform:scale(1);opacity:.55}42%,56%{transform:scale(.62);opacity:.28}76%{transform:scale(1.08);opacity:.65}}
+@keyframes gizmoName{0%,100%{opacity:.84;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+@media(max-width:560px){.gizmo-stage{height:172px}.gizmo-mascot{width:198px;height:184px}.gizmo-name{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){.gizmo-mascot,.gizmo-shadow,.gizmo-name{animation:none!important}.gizmo-mascot{transform:none}}
+
 </style>
 </head>
 <body class="intro-background">
@@ -144,7 +156,41 @@ body.intro-background .shell,body.login-background .shell{position:relative;z-in
 <header class="topbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TASKLY</div><div class="top-note">Organização pessoal</div></header>
 <main>
 <section id="intro" class="panel intro">
-<div class="logo-orbit" aria-hidden="true"><div class="logo-core"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 1 1-4.7-7.3" stroke="#929299" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+<div class="gizmo-stage" aria-label="Mascote Gizmo">
+<svg class="gizmo-mascot" viewBox="0 0 240 220" role="img" aria-label="Gizmo, um pequeno mogwai de olhos grandes e orelhas abertas">
+<defs>
+ <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c99b69"/><stop offset=".55" stop-color="#98643f"/><stop offset="1" stop-color="#65432f"/></linearGradient>
+ <linearGradient id="innerEar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6a5a0"/><stop offset="1" stop-color="#a95f66"/></linearGradient>
+ <radialGradient id="face" cx=".48" cy=".36" r=".72"><stop stop-color="#f3dfbd"/><stop offset="1" stop-color="#cda77d"/></radialGradient>
+ <radialGradient id="eye"><stop stop-color="#fff"/><stop offset=".72" stop-color="#e8e8e8"/><stop offset="1" stop-color="#a9a9a9"/></radialGradient>
+</defs>
+<!-- ears -->
+<path d="M75 91C38 80 12 47 14 20c2-20 25-15 43-2 24 18 39 39 43 63Z" fill="url(#fur)" stroke="#6d4933" stroke-width="4"/>
+<path d="M75 78C48 65 30 43 31 25c1-9 14-3 25 6 17 13 27 28 31 43Z" fill="url(#innerEar)"/>
+<path d="M165 91c37-11 63-44 61-71-2-20-25-15-43-2-24 18-39 39-43 63Z" fill="url(#fur)" stroke="#6d4933" stroke-width="4"/>
+<path d="M165 78c27-13 45-35 44-53-1-9-14-3-25 6-17 13-27 28-31 43Z" fill="url(#innerEar)"/>
+<!-- body and head -->
+<ellipse cx="120" cy="157" rx="65" ry="49" fill="url(#fur)" stroke="#6d4933" stroke-width="4"/>
+<path d="M66 105c4-42 25-69 54-72 29 3 50 30 54 72 5 42-17 76-54 79-37-3-59-37-54-79Z" fill="url(#fur)" stroke="#6d4933" stroke-width="4"/>
+<path d="M79 116c5-29 20-46 41-48 21 2 36 19 41 48 5 28-12 53-41 56-29-3-46-28-41-56Z" fill="url(#face)"/>
+<!-- brow tufts -->
+<path d="m95 58 8-17 10 14 8-19 10 20 10-13 6 20" fill="#b98251" stroke="#805638" stroke-width="3" stroke-linejoin="round"/>
+<!-- eyes -->
+<ellipse cx="96" cy="112" rx="17" ry="20" fill="url(#eye)" stroke="#815c43" stroke-width="3"/>
+<ellipse cx="144" cy="112" rx="17" ry="20" fill="url(#eye)" stroke="#815c43" stroke-width="3"/>
+<ellipse cx="98" cy="114" rx="8" ry="12" fill="#283b35"/><ellipse cx="142" cy="114" rx="8" ry="12" fill="#283b35"/>
+<ellipse cx="100" cy="109" rx="3.5" ry="5" fill="#fff"/><ellipse cx="144" cy="109" rx="3.5" ry="5" fill="#fff"/>
+<!-- muzzle -->
+<ellipse cx="120" cy="143" rx="23" ry="16" fill="#ead8bb"/>
+<path d="M113 137q7-7 14 0-2 7-7 7t-7-7Z" fill="#49332e"/>
+<path d="M120 144v8m0 0q-8 8-15 1m15-1q8 8 15 1" fill="none" stroke="#65483b" stroke-width="2.5" stroke-linecap="round"/>
+<!-- little paws -->
+<path d="M71 161q-18 7-15 22 3 11 18 7l17-12m60-17q18 7 15 22-3 11-18 7l-17-12" fill="#b88455" stroke="#6d4933" stroke-width="4" stroke-linecap="round"/>
+<path d="M92 183q28 12 56 0" fill="none" stroke="#e5c69d" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div class="gizmo-shadow"></div>
+</div>
+<div class="gizmo-name">Gizmo</div>
 <h1>Taskly</h1><p class="sub">Organização pessoal.</p>
 <div class="actions"><button class="primary" id="continue">Continuar <span aria-hidden="true">→</span></button></div>
 </section>
