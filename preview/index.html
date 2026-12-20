@@ -22,16 +22,16 @@
 .reveal{animation:wordIn .65s both}
 @keyframes drawBrand{to{stroke-dashoffset:0}}@keyframes glassEnter{from{opacity:0;transform:translateY(15px) scale(.975);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}@keyframes tabSelect{0%{transform:scale(.96);filter:brightness(.85)}65%{transform:scale(1.025);filter:brightness(1.12)}100%{transform:scale(1);filter:brightness(1)}}@keyframes authFormSwap{0%{opacity:.55;transform:translateY(7px);filter:blur(3px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes screenIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}@keyframes markAppear{0%{opacity:0;transform:scale(.78) translateY(12px);filter:blur(7px)}65%{opacity:1;transform:scale(1.045) translateY(-2px);filter:blur(0)}100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}@keyframes wordIn{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes cardReveal{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes tapPop{0%{transform:scale(.96)}70%{transform:scale(1.025)}100%{transform:scale(1)}}@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
 
-/* Fundos fotográficos por área */
+/* Fundos abstratos somente com as cores definidas */
 .screen{position:relative;isolation:isolate;overflow:hidden}
 .screen::before,.screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
-.screen::before{background-size:cover;background-position:center;background-repeat:no-repeat;transform:scale(1.025)}
-.screen::after{background:linear-gradient(180deg,#050609a8 0%,#08090dc9 52%,#050609e8 100%),linear-gradient(90deg,#05060988,#05060922 50%,#05060988)}
+.screen::before{background-size:cover;background-position:center;background-repeat:no-repeat}
+.screen::after{pointer-events:none}
 .screen>*{position:relative;z-index:1}
-#intro::before,#auth::before{background-image:url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85");filter:grayscale(1) saturate(.2) brightness(.58) contrast(1.08)}
-#intro::after,#auth::after{background:linear-gradient(180deg,#07080bd1 0%,#090a0ed9 48%,#050609f2 100%),linear-gradient(90deg,#08090dcc,#08090d35 50%,#08090dcc)}
-#terms::before,#privacy::before,#about::before{background-image:url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2200&q=85");filter:saturate(.9) brightness(.48) hue-rotate(5deg)}
-#terms::after,#privacy::after,#about::after{background:linear-gradient(135deg,#03050be8 0%,#06142bc9 42%,#071b35c9 72%,#03050bf0 100%),linear-gradient(180deg,#02040a55,#02040acc)}
+#intro::before,#auth::before{background:linear-gradient(145deg,#050505 0%,#171717 46%,#080808 100%)}
+#intro::after,#auth::after{background:radial-gradient(ellipse at 50% 35%,#ffffff0b 0%,transparent 58%),linear-gradient(180deg,#00000024,#00000060)}
+#terms::before,#privacy::before,#about::before{background:linear-gradient(135deg,#030407 0%,#071426 48%,#0b2d55 100%)}
+#terms::after,#privacy::after,#about::after{background:linear-gradient(145deg,#00000045 0%,#02071320 48%,#02040a66 100%)}
 @media(max-width:600px){#intro::before,#auth::before{background-position:54% center}#terms::before,#privacy::before,#about::before{background-position:58% center}}
 
 @media(max-width:600px){.glass{padding:24px 20px;border-radius:23px}.intro-mark{width:102px;height:102px}.intro-name{font-size:28px}.glass-grid{grid-template-columns:1fr}.info-card{padding:18px}.page-screen{padding:18px 14px 35px}.page-heading{margin-top:26px}.page-top{margin-bottom:12px}.dash-card{padding:19px}.dash-head{margin-bottom:22px}}
