@@ -340,6 +340,16 @@
  <div class="app-page-head"><div><span class="studio-eyebrow">NOVO WORKSPACE</span><h1>Criar aplicativo</h1><p>Defina a base do seu próximo projeto.</p></div></div>
  <form class="app-form-card" id="new-app-form"><label>Nome do aplicativo<input id="new-app-name" required maxlength="48" placeholder="Ex.: Finora"></label><label>Descrição<textarea id="new-app-description" required maxlength="500" placeholder="O que seu aplicativo deve fazer?"></textarea></label><label>Tipo de projeto<select id="new-app-type"><option>Aplicativo web</option><option>Site</option><option>Dashboard</option><option>Aplicativo mobile</option><option>API / Backend</option></select></label><div class="form-actions"><button type="button" class="secondary-action" data-open="dashboard">Cancelar</button><button class="studio-create-button" type="submit">Criar projeto <span>→</span></button></div></form>
 </div></section>
+<section class="screen studio-screen app-page" id="complete"><div class="app-page-wrap narrow completion-wrap">
+ <div class="completion-card">
+  <div class="completion-orbit" aria-hidden="true"><div class="completion-check">✓</div></div>
+  <span class="studio-eyebrow">ETAPA CONCLUÍDA</span>
+  <h1>Projeto criado!</h1>
+  <p id="completion-description">Sua ideia agora tem um espaço próprio no Mylo. Você já pode seguir para a próxima etapa.</p>
+  <div class="completion-summary"><span>PROJETO</span><strong id="completion-project-name">Novo projeto</strong><small id="completion-project-type">Aplicativo web</small></div>
+  <div class="completion-actions"><button type="button" class="secondary-action" id="completion-back">Voltar aos projetos</button><button type="button" class="studio-create-button" id="completion-continue">Continuar <span>→</span></button></div>
+ </div>
+</div></section>
 <section class="screen studio-screen app-page" id="build"><div class="app-page-wrap">
  <div class="app-page-head"><div><span class="studio-eyebrow">ENTREGA / PIPELINE</span><h1>Build e publicação</h1><p>Acompanhe a preparação e a publicação dos seus aplicativos.</p></div><span class="app-status pending">Sem builds</span></div>
  <div class="build-overview"><div><span class="studio-eyebrow">ÚLTIMA EXECUÇÃO</span><b>Nenhuma execução registrada</b><p>Selecione um projeto para preparar sua primeira compilação.</p></div><button class="studio-create-button" data-integration="Build">Iniciar build <span>→</span></button></div>
@@ -375,7 +385,21 @@ $('intro').addEventListener('click',e=>{e.preventDefault();openIntro()});$('intr
 $('auth-form').addEventListener('submit',e=>{e.preventDefault();const user=$('username').value.trim(),pass=$('password').value,confirm=$('confirm-password').value;const error=$('auth-error');error.textContent='';if(!user||!pass){error.textContent='Preencha usuário e senha.';return}if(pass.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return}if(authMode==='register'&&pass!==confirm){error.textContent='As senhas não coincidem.';return}if(authMode==='register'){toast('Conta de demonstração criada.');}else{toast('Sessão de demonstração iniciada.')}enter(user);});
 document.querySelectorAll('#logout,#logout-top').forEach(button=>button.addEventListener('click',()=>{currentUser=null;$('auth-form').reset();setMode('login');show('auth')}));
 
-function openStudioPage(id){if(!document.getElementById(id))return;show(id);document.querySelectorAll('[data-open]').forEach(b=>{const active=b.dataset.open===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings')$('settings-name').value=currentUser||'';}
+const studioFlow=['dashboard','projects','editor','git','library','create','build','preview','settings'];
+function addPageNavigation(){
+ document.querySelectorAll('.app-page-wrap').forEach(wrap=>{
+  if(wrap.querySelector('.page-navigation'))return;
+  const pageId=wrap.closest('.app-page')?.id;
+  if(!pageId)return;
+  const index=studioFlow.indexOf(pageId);
+  const nav=document.createElement('div');nav.className='page-navigation';
+  const back=document.createElement('button');back.type='button';back.className='secondary-action';back.textContent='← Voltar';back.disabled=index<=0;back.addEventListener('click',()=>openStudioPage(studioFlow[Math.max(0,index-1)]));
+  const next=document.createElement('button');next.type='button';next.className='studio-create-button';next.innerHTML='Continuar <span>→</span>';next.disabled=index<0||index===studioFlow.length-1;next.addEventListener('click',()=>openStudioPage(studioFlow[Math.min(studioFlow.length-1,index+1)]));
+  nav.append(back,next);wrap.append(nav);
+ });
+}
+function openStudioPage(id){if(!document.getElementById(id))return;show(id);document.querySelectorAll('[data-open]').forEach(b=>{const active=b.dataset.open===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings')$('settings-name').value=currentUser||'';closeStudioMenu?.();}
+addPageNavigation();
 document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openStudioPage(button.dataset.open)));
 const menuToggle=$('studio-menu-toggle'),menuPanel=$('studio-menu');
 function closeStudioMenu(){if(!menuToggle||!menuPanel)return;menuPanel.hidden=true;menuToggle.setAttribute('aria-expanded','false');}
@@ -387,13 +411,42 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStudioMenu();})
 document.querySelectorAll('[data-integration]').forEach(button=>button.addEventListener('click',()=>toast(button.dataset.integration+' ainda precisa de integração com o serviço.')));
 function renderProjectPage(){const list=$('projects-page-list');if(!list)return;list.replaceChildren();const q=($('project-search')?.value||'').toLowerCase();const filtered=projects.filter(p=>(p.name+' '+p.description).toLowerCase().includes(q));$('project-total').textContent=filtered.length+' projeto'+(filtered.length===1?'':'s');if(!filtered.length){const empty=document.createElement('div');empty.className='app-empty';empty.innerHTML='<b>'+(projects.length?'Nenhum resultado encontrado':'Seu workspace está pronto')+'</b><span>'+(projects.length?'Tente outra busca.':'Crie um projeto para começar a organizar seu trabalho.')+'</span><button class="secondary-action" data-open="create">Criar projeto</button>';list.append(empty);empty.querySelector('[data-open]').addEventListener('click',()=>openStudioPage('create'));return;}filtered.forEach(p=>{const card=document.createElement('article');card.className='app-project';const title=document.createElement('b');title.textContent=p.name;const desc=document.createElement('p');desc.textContent=p.description;const tag=document.createElement('span');tag.className='app-status pending';tag.textContent='Sessão atual';card.append(tag,title,desc);list.append(card)});}
 $('project-search')?.addEventListener('input',renderProjectPage);
-$('new-app-form')?.addEventListener('submit',e=>{e.preventDefault();const name=$('new-app-name').value.trim(),description=$('new-app-description').value.trim(),type=$('new-app-type').value;if(!name||!description)return;projects.unshift({name,description,type});$('new-app-form').reset();renderProjects();toast('Projeto criado nesta sessão.');openStudioPage('projects');});
+$('new-app-form')?.addEventListener('submit',e=>{e.preventDefault();const name=$('new-app-name').value.trim(),description=$('new-app-description').value.trim(),type=$('new-app-type').value;if(!name||!description)return;projects.unshift({name,description,type});$('completion-project-name').textContent=name;$('completion-project-type').textContent=type;$('completion-description').textContent='O projeto foi adicionado ao seu workspace. Agora você pode avançar para a próxima etapa e começar a trabalhar nele.';$('new-app-form').reset();renderProjects();openStudioPage('complete');});
+$('completion-back')?.addEventListener('click',()=>openStudioPage('projects'));
+$('completion-continue')?.addEventListener('click',()=>openStudioPage('editor'));
 $('save-settings')?.addEventListener('click',()=>{const name=$('settings-name').value.trim();if(name){currentUser=name;$('studio-user-name').textContent=name;$('studio-avatar').textContent=name[0].toUpperCase();$('user-greeting').textContent='Olá, '+name+'. Seu próximo aplicativo começa com uma ideia.';}toast('Preferências atualizadas nesta sessão.');});
 
 function renderProjects(){const list=$('dash-list');list.replaceChildren();if(!projects.length){const empty=document.createElement('div');empty.className='empty-projects';empty.innerHTML='<div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5zM14 4v5h5M8 14h8m-8 3h6"/></svg></div><strong>Nenhum projeto por enquanto</strong><span>As suas criações vão aparecer aqui.</span>';list.append(empty);return}projects.forEach(p=>{const item=document.createElement('article');item.className='studio-project-card';const top=document.createElement('div');top.className='project-card-top';const icon=document.createElement('span');icon.className='project-file-icon';icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>';const kind=document.createElement('span');kind.className='project-kind';kind.textContent='PROJETO';top.append(icon,kind);const title=document.createElement('strong');title.textContent=p.name;const description=document.createElement('p');description.textContent=p.description;item.append(top,title,description);list.append(item)})}
 $('project-idea').addEventListener('input',()=>{$('idea-count').textContent=$('project-idea').value.length+' / 600'});
 $('project-form').addEventListener('submit',e=>{e.preventDefault();const description=$('project-idea').value.trim();if(!description)return;const name=description.split(/[.!?\n]/)[0].slice(0,52)||'Novo projeto';projects.unshift({name,description});$('project-idea').value='';$('idea-count').textContent='0 / 600';renderProjects();toast('Projeto adicionado nesta sessão.');});
 </script>
+
+<style>
+/* Navegação entre etapas e tela de conclusão */
+.page-navigation{display:flex;justify-content:space-between;gap:12px;margin:28px 0 10px;padding-top:18px;border-top:1px solid #ffffff12}
+.page-navigation button{min-width:112px;justify-content:center}
+.page-navigation .secondary-action{padding:10px 15px}
+.page-navigation .studio-create-button{padding:10px 16px}
+.completion-wrap{min-height:calc(100svh - 68px);display:flex;align-items:center;justify-content:center}
+.completion-card{width:100%;padding:clamp(25px,5vw,44px);border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#1a2027,#101318 70%);box-shadow:0 28px 90px #0007,inset 0 1px #ffffff12;text-align:center;overflow:hidden;position:relative;animation:completionEnter .65s cubic-bezier(.2,.75,.25,1) both}
+.completion-card:before{content:"";position:absolute;width:310px;height:310px;left:50%;top:-220px;transform:translateX(-50%);border-radius:50%;background:#398fff25;filter:blur(55px);pointer-events:none}
+.completion-orbit{width:86px;height:86px;margin:0 auto 24px;display:grid;place-items:center;border:1px solid #72d6a455;border-radius:50%;background:radial-gradient(circle,#4cbb8428,#4cbb8408 68%);box-shadow:0 0 50px #4cbb8420;animation:completionPulse 2.4s ease-in-out infinite}
+.completion-check{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#7ce0a8,#3caa79);color:#082518;font-size:32px;font-weight:800;box-shadow:0 8px 28px #3caa7944;animation:checkPop .65s .12s cubic-bezier(.2,.8,.2,1) both}
+.completion-card>.studio-eyebrow{color:#83d7a7}
+.completion-card h1{margin:12px 0 9px;font-size:clamp(27px,5vw,36px);letter-spacing:-1.3px}
+.completion-card>p{max-width:430px;margin:0 auto;color:#a1a8b2;font-size:11px;line-height:1.8}
+.completion-summary{display:grid;gap:7px;margin:26px auto 22px;padding:16px;border:1px solid #ffffff14;border-radius:13px;background:#ffffff07;text-align:left}
+.completion-summary span{font-size:8px;letter-spacing:.16em;color:#7e8996;font-weight:700}
+.completion-summary strong{font-size:14px;overflow-wrap:anywhere}
+.completion-summary small{font-size:10px;color:#8e98a4}
+.completion-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.completion-actions button{min-height:42px}
+@keyframes completionEnter{from{opacity:0;transform:translateY(16px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes checkPop{0%{opacity:0;transform:scale(.45) rotate(-18deg)}70%{opacity:1;transform:scale(1.12) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes completionPulse{0%,100%{box-shadow:0 0 25px #4cbb8414}50%{box-shadow:0 0 55px #4cbb8433}}
+@media(max-width:600px){.page-navigation{margin-top:22px}.page-navigation button{min-width:0;flex:1}.completion-wrap{min-height:calc(100svh - 58px)}.completion-card{padding:28px 20px}.completion-actions{flex-direction:column}.completion-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){.completion-card,.completion-check,.completion-orbit{animation:none!important}}
+</style>
 </body></html>
 <style>
 /* Navegação compacta por menu */
