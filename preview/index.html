@@ -3,73 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f8fb">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Taskly — organize sua rotina, acompanhe tarefas e mantenha tudo em ordem.">
 <title>Taskly — Organização pessoal</title>
 <style>
-:root{color-scheme:light;--ink:#20202a;--muted:#777784;--purple:#7357d9;--purple-soft:#ede9fc;--canvas:#f8f8fb;--line:#e9e8ef}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}.shell{min-height:100vh;display:flex;flex-direction:column;padding:30px clamp(22px,5vw,64px);max-width:1440px;margin:auto}
-.brand{font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--purple)}
-main{flex:1;display:grid;place-items:center;padding:42px 0}.panel{width:min(100%,430px);text-align:center}
-.mark{width:88px;height:88px;margin:0 auto 26px;border-radius:27px;background:var(--purple-soft);display:grid;place-items:center;color:var(--purple)}
-.mark svg{width:45px;height:45px}.intro .mark{width:112px;height:112px;border-radius:34px}.intro .mark svg{width:58px;height:58px}
-h1{font-size:clamp(29px,5vw,36px);letter-spacing:-.045em;line-height:1.15;margin:0 0 12px;font-weight:750}
-.sub{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
-.primary{border:0;background:var(--purple);color:white;border-radius:15px;height:54px;padding:0 24px;font-weight:650;width:100%;box-shadow:0 5px 14px #7357d922;transition:transform .15s,filter .15s}
-.primary:hover{filter:brightness(1.05);transform:translateY(-1px)}.intro .primary{margin-top:42px}
-.google{margin-top:36px;width:100%;height:56px;border:1px solid var(--line);background:white;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--ink);font-weight:650;transition:border-color .15s,background .15s}
-.google:hover{border-color:#c9c2e9;background:#fdfcff}.g{font-size:21px;font-weight:800;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);color:transparent;background-clip:text}
-.last{display:inline-flex;margin-top:12px;border-radius:50px;background:var(--purple-soft);color:var(--purple);font-size:11px;padding:7px 13px}
-footer{padding:20px 0 4px;text-align:center;color:var(--muted);font-size:12px}
-.links{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.links button,.about-link{border:0;background:none;color:var(--purple);font-size:12px;padding:5px}
-.dot{color:#aaa}.about-link{display:inline-flex;align-items:center;gap:6px;color:var(--muted);margin-top:13px}
-.page{width:min(100%,680px);margin:0 auto;text-align:left}.back{border:0;background:transparent;color:var(--muted);padding:8px 0 22px;font-size:14px}.page h2{font-size:25px;letter-spacing:-.03em;margin:0 0 20px}.page p{color:#626270;line-height:1.8;font-size:14px}.page .meta{font-size:12px;color:var(--muted);margin-top:25px}
-.hidden{display:none!important}
-@media(max-width:520px){.shell{padding:24px 22px 18px}main{padding:25px 0}.intro .primary{margin-top:34px}.google{margin-top:30px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+:root{color-scheme:dark;--bg:#0b0b0c;--surface:#141416;--surface-2:#1b1b1e;--ink:#f4f4f5;--muted:#96969d;--soft:#c8c8ce;--line:#29292e;--white:#fff;--shadow:0 24px 80px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#202024 0%,#111113 38%,var(--bg) 75%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:flex;flex-direction:column;padding:28px clamp(20px,5vw,64px);max-width:1480px;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.2em}.brand-mark{width:29px;height:29px;border:1px solid #555;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#29292d,#111)}.brand-mark svg{width:16px;height:16px}.top-note{font-size:12px;color:#777}
+main{flex:1;display:grid;place-items:center;padding:42px 0}.panel{width:min(100%,440px);text-align:center;animation:rise .65s cubic-bezier(.2,.8,.2,1) both}.hidden{display:none!important}
+.logo-orbit{width:112px;height:112px;margin:0 auto 30px;position:relative;display:grid;place-items:center}.logo-orbit:before,.logo-orbit:after{content:"";position:absolute;inset:0;border:1px solid #505056;border-radius:32px;transform:rotate(12deg);animation:orbit 9s linear infinite}.logo-orbit:after{inset:9px;border-color:#35353a;border-radius:27px;transform:rotate(-12deg);animation-direction:reverse}.logo-core{width:82px;height:82px;border-radius:25px;background:linear-gradient(145deg,#303034,#151517);border:1px solid #48484e;display:grid;place-items:center;box-shadow:0 14px 45px #0009;position:relative;z-index:1;animation:float 3.8s ease-in-out infinite}.logo-core svg{width:43px;height:43px}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#888;margin:0 0 14px}h1{font-size:clamp(36px,7vw,52px);letter-spacing:-.065em;line-height:1.03;margin:0 0 15px;font-weight:760}.sub{margin:0 auto;color:var(--muted);font-size:15px;line-height:1.75;max-width:340px}.intro .sub{max-width:310px}.actions{margin-top:38px}.primary{height:54px;width:100%;border:1px solid #f1f1f1;border-radius:14px;background:#f2f2f3;color:#111;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 8px 30px #fff1}.primary:hover{transform:translateY(-2px);background:#fff;box-shadow:0 12px 36px #fff2}.primary:active{transform:scale(.985)}
+.login-panel{text-align:left}.login-panel .logo-small{width:52px;height:52px;border:1px solid #3b3b40;background:linear-gradient(145deg,#29292d,#151517);border-radius:16px;display:grid;place-items:center;margin:0 0 28px}.logo-small svg{width:27px}.login-panel h1{font-size:35px}.login-panel .sub{margin:0 0 30px;max-width:none;text-align:left}.field{display:block;margin:0 0 18px}.field span{display:block;font-size:12px;color:#c2c2c8;margin:0 0 9px}.field input{width:100%;height:52px;padding:0 15px;border:1px solid #343439;border-radius:12px;background:#151517;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}.field input::placeholder{color:#626269}.field input:focus{border-color:#aaa;box-shadow:0 0 0 3px #fff1}.login-panel .primary{margin-top:8px}.form-note{min-height:20px;margin:13px 0 0;color:#a5a5ac;font-size:12px;line-height:1.5;text-align:center}.fineprint{margin:20px 0 0;color:#73737b;font-size:11px;line-height:1.6;text-align:center}
+footer{padding:18px 0 4px;text-align:center;color:#777;font-size:12px}.links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.links button,.about-link{border:0;background:none;color:#a5a5ac;font-size:12px;padding:6px;transition:color .2s}.links button:hover,.about-link:hover{color:#fff}.dot{color:#555}.about-link{margin-top:9px;display:inline-flex;align-items:center;gap:7px}
+.page{width:min(100%,760px);margin:0 auto;text-align:left;animation:rise .45s ease both}.back{border:0;background:transparent;color:#aaa;padding:8px 0 26px;font-size:13px}.back:hover{color:white}.page h2{font-size:clamp(28px,5vw,38px);letter-spacing:-.05em;margin:0 0 12px}.page h3{font-size:15px;margin:27px 0 8px;color:#eee}.page p{color:#a5a5ac;line-height:1.85;font-size:14px;margin:9px 0}.page .lead{font-size:15px;color:#c6c6cb;max-width:650px}.page .meta{font-size:11px;color:#73737b;margin-top:28px}.about-hero{padding:18px 0 30px;border-bottom:1px solid var(--line)}.about-hero .logo-small{margin-bottom:20px}.about-hero h2{margin-bottom:8px}.about-hero .sub{margin:0;max-width:none;text-align:left}.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}.info-card{padding:18px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#19191c,#111113)}.info-card .num{font-size:11px;letter-spacing:.12em;color:#777}.info-card h3{margin:10px 0 7px}.info-card p{font-size:12px;line-height:1.7;margin:0}.steps{display:grid;gap:14px;margin-top:17px}.step{display:grid;grid-template-columns:34px 1fr;gap:13px;align-items:start}.step-num{width:32px;height:32px;border:1px solid #45454b;border-radius:10px;display:grid;place-items:center;color:#ddd;font-size:12px}.step h3{margin:1px 0 5px}.step p{margin:0;font-size:13px}.page-cta{margin-top:30px;width:auto;padding:0 24px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes orbit{to{transform:rotate(372deg)}}@media(max-width:560px){.shell{padding:22px 20px 15px}.top-note{display:none}main{padding:28px 0}.section-grid{grid-template-columns:1fr}.login-panel{max-width:400px}.intro .logo-orbit{margin-bottom:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header><div class="brand">TASKLY</div></header>
+<header class="topbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TASKLY</div><div class="top-note">Organização pessoal</div></header>
 <main>
 <section id="intro" class="panel intro">
-<div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 1 1-4.7-7.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-<h1>Taskly</h1><p class="sub">Suas tarefas, organizadas em um só lugar.</p>
-<button class="primary" id="continue">Continuar</button>
+<div class="logo-orbit" aria-hidden="true"><div class="logo-core"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 1 1-4.7-7.3" stroke="#929299" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+<p class="eyebrow">Seu espaço. Sua rotina.</p><h1>Bem-vindo ao<br>Taskly.</h1><p class="sub">Um lugar simples para organizar o que precisa ser feito e acompanhar seu progresso, no seu ritmo.</p>
+<div class="actions"><button class="primary" id="continue">Começar agora <span aria-hidden="true">↗</span></button></div>
 </section>
-<section id="login" class="panel hidden">
-<div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 1 1-4.7-7.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-<h1>Entrar no Taskly</h1><p class="sub">Acesse sua conta para continuar.</p>
-<button class="google" id="google"><span class="g">G</span><span>Continuar com Google</span></button>
-<div id="last" class="last hidden">Último método usado</div>
+<section id="login" class="panel login-panel hidden">
+<div class="logo-small" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="eyebrow">Acesso à sua conta</p><h1>Entre na sua<br>conta.</h1><p class="sub">Informe seus dados para continuar no Taskly.</p>
+<form id="login-form" novalidate>
+<label class="field"><span>Usuário</span><input id="username" name="username" autocomplete="username" placeholder="Seu nome de usuário" required minlength="3" maxlength="32"></label>
+<label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required minlength="8"></label>
+<button class="primary" type="submit">Continuar <span aria-hidden="true">→</span></button>
+<p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+</form>
+<p class="fineprint">Ao continuar, você declara que leu os Termos de Uso e a Política de Privacidade.</p>
 </section>
 <section id="legal" class="page hidden"><button class="back" data-back>← Voltar</button><h2 id="legal-title"></h2><div id="legal-body"></div></section>
-<section id="about" class="page hidden"><button class="back" data-back>← Voltar</button><div style="text-align:center;padding:22px 0 10px"><div class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 1 1-4.7-7.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h2>Taskly</h2><p class="sub">Versão 1.0.0</p><p class="sub" style="margin-top:20px">Aplicativo de organização pessoal para criar, acompanhar e concluir tarefas.</p></div></section>
+<section id="about" class="page hidden">
+<button class="back" data-back>← Voltar</button>
+<div class="about-hero"><div class="logo-small"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="eyebrow">Conheça o produto</p><h2>Sobre o Taskly</h2><p class="lead">O Taskly é um espaço de organização pessoal feito para reunir tarefas, prioridades e acompanhamento da rotina em uma experiência clara e objetiva.</p></div>
+<h3>Como funciona</h3><div class="steps">
+<div class="step"><span class="step-num">01</span><div><h3>Crie sua conta</h3><p>Entre com seu usuário e senha para acessar seu espaço pessoal. Seus dados de acesso devem ser protegidos e não compartilhados.</p></div></div>
+<div class="step"><span class="step-num">02</span><div><h3>Organize suas tarefas</h3><p>Registre o que precisa fazer, defina títulos, detalhes, prazos e prioridades de acordo com sua rotina.</p></div></div>
+<div class="step"><span class="step-num">03</span><div><h3>Acompanhe o andamento</h3><p>Consulte suas tarefas, atualize o que estiver em andamento e marque como concluído quando finalizar.</p></div></div>
+<div class="step"><span class="step-num">04</span><div><h3>Mantenha sua rotina em dia</h3><p>Volte ao Taskly para revisar suas atividades e ajustar suas prioridades sempre que necessário.</p></div></div>
+</div>
+<h3>O que você encontrará</h3><div class="section-grid">
+<article class="info-card"><span class="num">01 / ORGANIZAÇÃO</span><h3>Lista de tarefas</h3><p>Um espaço para registrar atividades e manter tudo reunido.</p></article>
+<article class="info-card"><span class="num">02 / PLANEJAMENTO</span><h3>Prioridades e prazos</h3><p>Identifique o que merece atenção e quando precisa ser feito.</p></article>
+<article class="info-card"><span class="num">03 / ACOMPANHAMENTO</span><h3>Progresso</h3><p>Visualize o que está pendente, em andamento ou concluído.</p></article>
+<article class="info-card"><span class="num">04 / EXPERIÊNCIA</span><h3>Visual limpo</h3><p>Interface escura, objetiva e adaptada a celulares e computadores.</p></article>
+</div>
+<h3>Sobre o projeto</h3><p>O Taskly está em desenvolvimento. Esta página apresenta a proposta e a experiência inicial do produto. As funcionalidades descritas serão disponibilizadas conforme forem implementadas e validadas.</p><p>O Taskly é um projeto independente de organização pessoal. Não há vínculo com serviços de terceiros mencionado nesta página.</p>
+<p class="meta">Taskly · Versão de prévia 1.1.0 · Interface em desenvolvimento</p>
+<button class="primary page-cta" id="about-continue">Ir para o acesso →</button>
+</section>
 </main>
-<footer id="footer" class="hidden"><div class="links"><button data-page="terms">Termos de Uso</button><span class="dot">•</span><button data-page="privacy">Privacidade</button></div><button class="about-link" data-page="about">ⓘ Sobre o aplicativo</button></footer>
+<footer id="footer" class="hidden"><div class="links"><button data-page="terms">Termos de Uso</button><span class="dot">•</span><button data-page="privacy">Política de Privacidade</button></div><button class="about-link" data-page="about">ⓘ Sobre o Taskly</button></footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);const sections=['intro','login','legal','about'];
-function show(id){sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',id!=='login')}
+function show(id){sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));window.scrollTo({top:0,behavior:'smooth'});}
 $('continue').addEventListener('click',()=>show('login'));
-$('google').addEventListener('click',()=>{$('last').classList.remove('hidden');localStorage.setItem('taskly-last-method','google');});
-if(localStorage.getItem('taskly-last-method')==='google')$('last').classList.remove('hidden');
+$('about-continue').addEventListener('click',()=>show('login'));
+$('login-form').addEventListener('submit',e=>{e.preventDefault();const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}$('form-note').textContent='A interface está pronta, mas a autenticação ainda não foi conectada. Nenhum dado foi enviado ou armazenado.';});
 const legal={
 terms:['Termos de Uso',[
-['Uso do aplicativo','O Taskly é um aplicativo de organização pessoal. Ao utilizar o aplicativo, você concorda em usá-lo de forma lícita e responsável.'],
-['Conta','O acesso está previsto por autenticação com Google. Você é responsável por manter a segurança da sua conta Google.'],
-['Disponibilidade','O aplicativo é fornecido como está. Recursos e condições podem ser atualizados em versões futuras.'],
-['Contato','Informações de contato e suporte serão disponibilizadas nesta página antes da publicação pública.']
+['Sobre o serviço','O Taskly é um projeto de organização pessoal atualmente em desenvolvimento. Esta versão é uma prévia de interface e não oferece ainda todos os recursos do produto.'],
+['Uso responsável','O usuário deve fornecer informações verdadeiras quando houver cadastro e utilizar o serviço de forma lícita. Não tente acessar contas, dados ou áreas sem autorização.'],
+['Conta e segurança','Quando o cadastro estiver disponível, o usuário será responsável por manter a confidencialidade de suas credenciais. A equipe do projeto nunca deverá solicitar sua senha por mensagens.'],
+['Disponibilidade e alterações','Recursos, telas e condições poderão mudar durante o desenvolvimento. A prévia pode apresentar funcionalidades incompletas ou indisponíveis.'],
+['Contato','Os canais oficiais de suporte e contato serão informados antes do lançamento público.']
 ]],
 privacy:['Política de Privacidade',[
-['Dados','A integração de autenticação poderá receber identificador da conta, nome e endereço de e-mail fornecidos pelo Google.'],
-['Uso','Os dados serão utilizados para autenticar o usuário e fornecer as funcionalidades do Taskly.'],
-['Segurança','Serão adotadas medidas técnicas razoáveis para proteger as informações. Nenhum sistema oferece segurança absoluta.'],
-['Direitos','Os canais para solicitações de acesso, correção ou exclusão de dados serão publicados antes do lançamento.'],
-['Nota','Esta é uma política provisória e deverá refletir os serviços efetivamente integrados antes da distribuição pública.']
+['Situação desta prévia','Esta página é uma demonstração da interface. O formulário de acesso não envia, valida em servidor nem armazena usuário ou senha. Não insira credenciais reais nesta prévia.'],
+['Dados pessoais','Quando os serviços de conta forem implementados, esta política será atualizada para identificar quais dados serão coletados, a finalidade, a base legal e o período de retenção.'],
+['Compartilhamento','Qualquer integração com fornecedores ou serviços externos será descrita nesta política antes da disponibilização do recurso correspondente.'],
+['Segurança','A versão final deverá adotar controles técnicos e organizacionais adequados para proteger dados pessoais e credenciais.'],
+['Direitos e contato','Os meios para exercer os direitos previstos na legislação aplicável e entrar em contato serão publicados antes do lançamento.'],
+['Atualizações','Este documento é provisório e será revisado para corresponder ao funcionamento real do Taskly.']
 ]]};
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];$('legal-body').innerHTML=item[1].map(([h,t])=>'<p><strong>'+h+'</strong><br>'+t+'</p>').join('');show('legal');}));
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];$('legal-body').replaceChildren(...item[1].map(([h,t])=>{const block=document.createElement('section'),title=document.createElement('h3'),body=document.createElement('p');title.textContent=h;body.textContent=t;block.append(title,body);return block;}));show('legal');}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('login')));
 </script>
 </body></html>
