@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* Estúdio Talsky — refinamento visual */
+
 :root{color-scheme:dark;--bg:#09090c;--panel:#111116;--panel2:#17171e;--line:#292932;--text:#f4f3f8;--muted:#92919e;--soft:#c8c6d0;--accent:#b8a4ff;--accent2:#8d70ed;--green:#8fd8b1;--shadow:0 24px 80px #0008}
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 50% -18%,#282139 0,transparent 44%),radial-gradient(ellipse at 95% 90%,#171326 0,transparent 35%),var(--bg)}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:2px solid #b8a4ff;outline-offset:3px}.app{min-height:100vh;max-width:1600px;margin:auto;display:grid;grid-template-columns:248px minmax(0,1fr)}
 .sidebar{position:sticky;top:0;height:100vh;padding:25px 16px 18px;border-right:1px solid #ffffff0d;background:#0b0b0f99;backdrop-filter:blur(22px);display:flex;flex-direction:column;z-index:5}
@@ -77,6 +79,48 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
 @media(max-width:650px){.assist-orb{right:15px;bottom:calc(82px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:22px}.assist-orb .mascot{width:47px;height:47px}.orb-label{right:69px}.assist-panel{right:12px;bottom:calc(154px + env(safe-area-inset-bottom));width:calc(100vw - 24px);height:min(520px,calc(100dvh - 185px))}}
 @media(prefers-reduced-motion:reduce){.assist-orb,.assist-orb:before,.assist-orb .mascot,.assist-panel-head .mini-mascot{animation:none!important}}
 
+
+/* Navegação e microinterações */
+.nav button{position:relative;overflow:hidden;transition:background .28s ease,border-color .28s ease,color .28s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
+.nav button:active{transform:scale(.975)}
+.nav button.active:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:0 3px 3px 0;background:#bca8ff;box-shadow:0 0 12px #bca8ff88;animation:navMark .32s ease both}
+.nav button span{transition:transform .25s ease}
+.nav button:hover span{transform:translateX(2px)}
+.page-head h1{animation:titleArrive .72s cubic-bezier(.2,.75,.25,1) both;will-change:transform,opacity}
+.page-head h1::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 5px 9px;border-radius:50%;background:#b9a5ff;box-shadow:0 0 15px #b9a5ff;animation:titleDot 2.8s ease-in-out infinite}
+.page-head p,.eyebrow{animation:softReveal .7s .1s both}
+.create-card,.projects-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.create-card:hover,.projects-card:hover{border-color:#b8a4ff25;box-shadow:0 22px 68px #0005}
+.suggestion,.project-item,.create-btn{transition:all .24s cubic-bezier(.2,.8,.2,1)}
+.suggestion:active,.project-item:active,.create-btn:active{transform:scale(.98)}
+.prompt-box textarea{transition:background .25s}
+.conversation{scroll-margin:24px}
+.conversation-head,.messages,.reply-row{animation:softReveal .3s ease both}
+.toast{backdrop-filter:blur(18px)}
+/* Talsky tem identidade própria: cristal orbital, sem rosto ou corpo de mascote */
+.talsky-wrap{isolation:isolate;overflow:visible}
+.talsky-wrap .talsky-orbit{position:absolute;left:50%;top:50%;border:1px solid #bba8ff75;border-radius:50%;transform:translate(-50%,-50%) rotate(-25deg);pointer-events:none}
+.talsky-wrap .orbit-one{width:76px;height:31px;animation:talskyOrbit 8s linear infinite}
+.talsky-wrap .orbit-two{width:62px;height:25px;border-color:#8dd9e866;transform:translate(-50%,-50%) rotate(58deg);animation:talskyOrbitReverse 10s linear infinite}
+.talsky-crystal{position:relative;width:48px;height:48px;display:grid;place-items:center;transform:rotate(45deg);border:1px solid #e4dcffb8;border-radius:13px 18px 13px 18px;background:linear-gradient(145deg,#f0eaff 0%,#bba9f6 25%,#7663b6 65%,#39304f 100%);box-shadow:inset 3px 3px 9px #fff9,inset -5px -6px 12px #302747a8,0 8px 24px #9b80ee55;animation:crystalFloat 4.8s ease-in-out infinite}
+.talsky-crystal:before{content:"";position:absolute;inset:7px;border:1px solid #ffffff88;border-radius:7px 10px 7px 10px}
+.talsky-crystal span{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 7px 3px #fff9,0 0 18px 7px #c9b8ff;transform:rotate(-45deg)}
+.talsky-crystal i{position:absolute;width:24px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:rotate(-45deg);opacity:.8}
+.talsky-spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#dffaff;box-shadow:0 0 10px 3px #a8e6ff99}
+.talsky-wrap .spark-one{top:12px;right:9px;animation:sparkBlink 2.4s ease-in-out infinite}
+.talsky-wrap .spark-two{bottom:12px;left:7px;width:3px;height:3px;animation:sparkBlink 3s .7s ease-in-out infinite}
+.assistant-copy h2{letter-spacing:-.55px}
+@keyframes navMark{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:scaleY(1)}}
+@keyframes titleArrive{from{opacity:0;transform:translateY(12px);letter-spacing:-.7px}to{opacity:1;transform:translateY(0);letter-spacing:-1.3px}}
+@keyframes titleDot{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes softReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes talskyOrbit{from{transform:translate(-50%,-50%) rotate(-25deg)}to{transform:translate(-50%,-50%) rotate(335deg)}}
+@keyframes talskyOrbitReverse{from{transform:translate(-50%,-50%) rotate(58deg)}to{transform:translate(-50%,-50%) rotate(-302deg)}}
+@keyframes crystalFloat{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(-5px) rotate(52deg)}}
+@keyframes sparkBlink{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+@media(max-width:650px){.talsky-wrap .orbit-one{width:67px}.talsky-wrap .orbit-two{width:55px}.talsky-crystal{width:43px;height:43px}.page-head h1::after{width:4px;height:4px}}
+@media(prefers-reduced-motion:reduce){.nav button.active:before,.page-head h1,.page-head h1::after,.page-head p,.eyebrow,.talsky-wrap *{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -98,10 +142,10 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
     <div class="workspace">
       <section class="create-card" id="create-panel">
         <div class="assistant-head">
-          <div class="mascot-wrap" aria-label="Mascote Web animado">
-            <div class="mascot-halo"></div><div class="mascot"><div class="mascot-glint"></div><div class="mascot-face"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div></div><div class="mascot-shadow"></div>
+          <div class="mascot-wrap talsky-wrap" aria-label="Assistente Talsky">
+            <div class="talsky-orbit orbit-one"></div><div class="talsky-orbit orbit-two"></div><div class="talsky-crystal"><span></span><i></i></div><div class="talsky-spark spark-one"></div><div class="talsky-spark spark-two"></div>
           </div>
-          <div class="assistant-copy"><div class="online"><i></i> Disponível</div><h2>Olá, eu sou a Web.</h2><p>Posso ajudar a tirar sua ideia do papel. Me conte como imagina seu aplicativo.</p></div>
+          <div class="assistant-copy"><div class="online"><i></i> Disponível</div><h2>Eu sou o Talsky.</h2><p>Seu espaço de criação. Organize a ideia, defina as funções e construa seu próximo aplicativo.</p></div>
         </div>
         <form id="create-form">
           <label class="prompt-label" for="idea">Descreva seu aplicativo <span id="char-count">0 / 1200</span></label>
@@ -115,7 +159,7 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
       </aside>
     </div>
     <section class="conversation" id="conversation" aria-live="polite">
-      <div class="conversation-head"><div class="conversation-name"><span class="mini-mascot"></span><span id="conversation-title">Conversa do projeto</span></div><button type="button" id="close-conversation">Fechar</button></div>
+      <div class="conversation-head"><div class="conversation-name"><span class="mini-mascot"></span><span id="conversation-title">Projeto em desenvolvimento</span></div><button type="button" id="close-conversation">Fechar</button></div>
       <div class="messages" id="messages"></div>
       <form class="reply-row" id="reply-form"><input id="reply-input" maxlength="800" placeholder="Escreva uma mensagem sobre o projeto..." autocomplete="off"><button type="submit" aria-label="Enviar mensagem">↑</button></form>
     </section>
