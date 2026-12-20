@@ -136,38 +136,17 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
 @media(max-width:650px){.project-search{margin-bottom:11px}}
 
 
-/* Mascote Web: pequena criatura amigável */
-.web-creature{position:relative;display:block;width:49px;height:46px;border-radius:46% 46% 43% 43%;background:radial-gradient(ellipse at 32% 18%,#fff 0,#f4eaff 13%,#d6c4ff 39%,#9d83d6 72%,#655080 100%);border:1px solid #f4eaffb8;box-shadow:inset 3px 4px 9px #fff9,inset -5px -7px 12px #55416e88,0 7px 16px #21182f99;animation:webCreatureBob 3.8s ease-in-out infinite;z-index:1}
-.web-creature:before{content:"";position:absolute;left:9px;top:5px;width:17px;height:6px;border-radius:50%;background:#fff9;filter:blur(2px);transform:rotate(-25deg)}
-.creature-ear{position:absolute;top:-8px;width:17px;height:20px;border:1px solid #e9ddff;background:linear-gradient(145deg,#f4eaff,#b69ce9 75%);border-radius:80% 80% 35% 35%;z-index:-1;box-shadow:inset 2px 2px 4px #fff9}
-.creature-ear:after{content:"";position:absolute;inset:5px 4px 4px;border-radius:80% 80% 35% 35%;background:#d99fca88}
-.creature-ear.left{left:4px;transform:rotate(-22deg)}.creature-ear.right{right:4px;transform:rotate(22deg)}
-.creature-face{position:absolute;inset:0;display:block}
-.creature-eye{position:absolute;top:19px;left:13px;width:5px;height:7px;border-radius:50%;background:#30243e;box-shadow:0 0 3px #fff8;animation:creatureBlink 5.5s infinite}
-.creature-eye:nth-child(2){left:auto;right:13px}
-.creature-cheek{position:absolute;top:27px;width:7px;height:4px;border-radius:50%;background:#e99ecb99;filter:blur(.4px)}
-.creature-cheek.left{left:6px}.creature-cheek.right{right:6px}
-.creature-mouth{position:absolute;top:27px;left:calc(50% - 3px);width:6px;height:4px;border-bottom:1.5px solid #493451;border-radius:0 0 8px 8px}
-.creature-glint{position:absolute;right:8px;top:9px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #fff}
-.web-empty-mascot{position:relative;width:72px;height:68px;margin:0 auto 13px;display:grid;place-items:center;filter:drop-shadow(0 8px 13px #0006)}
-.web-empty-mascot .web-face{position:relative;width:51px;height:48px;border-radius:46% 46% 43% 43%;background:radial-gradient(ellipse at 30% 18%,#fff,#e8dcff 20%,#b9a0ed 62%,#8066ad);border:1px solid #f5edff99;box-shadow:inset 3px 4px 9px #fff9,inset -5px -6px 12px #51406c88;z-index:1}
-.web-empty-mascot .web-ear{position:absolute;top:3px;width:18px;height:25px;border-radius:80% 80% 35% 35%;background:linear-gradient(145deg,#f6edff,#b99fe9);border:1px solid #f5eaff;z-index:0}
-.web-empty-mascot .web-ear:after{content:"";position:absolute;inset:6px 4px 5px;border-radius:80% 80% 35% 35%;background:#d995c788}
-.web-empty-mascot .web-ear.left{left:12px;transform:rotate(-23deg)}.web-empty-mascot .web-ear.right{right:12px;transform:rotate(23deg)}
-.web-empty-mascot .web-eye{position:absolute;top:19px;left:13px;width:5px;height:7px;border-radius:50%;background:#30243e;animation:creatureBlink 5.5s infinite}
-.web-empty-mascot .web-eye:nth-child(2){left:auto;right:13px}
-.web-empty-mascot .web-cheek{position:absolute;top:28px;width:8px;height:5px;border-radius:50%;background:#e99ecb99}
-.web-empty-mascot .web-cheek.left{left:5px}.web-empty-mascot .web-cheek.right{right:5px}
-.web-empty-mascot .web-smile{position:absolute;top:27px;left:calc(50% - 3px);width:6px;height:4px;border-bottom:1.5px solid #493451;border-radius:0 0 8px 8px}
-.web-sparkle{position:absolute;width:5px;height:5px;border-radius:50%;background:#e8dfff;box-shadow:0 0 9px 2px #c7aaff;animation:sparkBlink 2.5s infinite}
-.web-sparkle.one{right:1px;top:14px}.web-sparkle.two{left:2px;bottom:13px;animation-delay:.8s}
-.project-empty-filter{padding:18px 10px;text-align:center;color:#aaa5b6;font-size:10px;line-height:1.5;border:1px dashed #ffffff18;border-radius:12px}
-.project-empty-filter .web-empty-mascot.small{transform:scale(.76);margin:-3px auto 1px}
-.project-empty-filter strong{display:block;color:#e5dfff;font-size:11px;margin-top:2px}
-.project-empty-filter p{margin:5px auto 0;max-width:190px;color:#85818f}
-@keyframes webCreatureBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
-@keyframes creatureBlink{0%,46%,49%,100%{transform:scaleY(1)}47%,48%{transform:scaleY(.12)}}
-@media(prefers-reduced-motion:reduce){.web-creature,.web-empty-mascot *{animation:none!important}}
+
+/* Estados vazios: mascote atual pequeno, alinhado ao aviso */
+.empty-projects{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;padding:17px 14px}
+.empty-projects .web-avatar-empty{width:38px;height:38px}
+.empty-projects-copy{min-width:0}
+.empty-projects-copy strong{display:block}
+.empty-projects-copy p{margin:5px 0 0;max-width:220px}
+.project-empty-filter{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 12px;text-align:left;color:#aaa5b6;font-size:10px;line-height:1.5;border:1px dashed #ffffff18;border-radius:12px}
+.web-avatar-empty-small{width:29px;height:29px}
+.project-empty-filter strong{display:block;color:#e5dfff;font-size:11px;margin:0}
+.project-empty-filter p{margin:3px 0 0;color:#85818f}
 
 /* Mascote Web: imagem enviada, recorte circular e presença contextual */
 .web-avatar{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;border-radius:50%;background:#08080b;border:1px solid #d9ceff55;box-shadow:0 3px 12px #0007,inset 0 1px 4px #fff2}
@@ -224,7 +203,7 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
       <aside class="projects-card">
         <div class="card-title"><h3>Projetos recentes</h3><span class="count" id="project-count">0</span></div>
         <label class="project-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="project-search" type="search" placeholder="Buscar projeto..." autocomplete="off" aria-label="Buscar projetos"></label>
-        <div class="project-list" id="project-list"><div class="empty-projects"><div class="web-empty-mascot" aria-hidden="true"><span class="web-ear left"></span><span class="web-ear right"></span><span class="web-face"><i class="web-eye"></i><i class="web-eye"></i><b class="web-cheek left"></b><b class="web-cheek right"></b><span class="web-smile"></span></span><i class="web-sparkle one"></i><i class="web-sparkle two"></i></div><strong>Nenhum projeto ainda</strong><p>Quando você começar uma ideia, ela aparecerá aqui. A Web fica por perto se precisar.</p></div></div>
+        <div class="project-list" id="project-list"><div class="empty-projects"><span class="web-avatar web-avatar-empty" aria-hidden="true"><img src="/assets/d1823d5d9471697ee36e9f06e79a4253.jpg" alt=""></span><div class="empty-projects-copy"><strong>Nenhum projeto ainda</strong><p>Quando você começar uma ideia, ela aparecerá aqui. A Web fica por perto se precisar.</p></div></div></div>
       </aside>
     </div>
     <section class="conversation" id="conversation" aria-live="polite">
@@ -257,9 +236,9 @@ function safeText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;
 function renderProjects(){
   $('project-count').textContent=projects.length;
   const query=($('project-search')?.value||'').trim().toLocaleLowerCase('pt-BR');
-  if(!projects.length){$('project-list').innerHTML='<div class="empty-projects"><div class="web-empty-mascot" aria-hidden="true"><span class="web-ear left"></span><span class="web-ear right"></span><span class="web-face"><i class="web-eye"></i><i class="web-eye"></i><b class="web-cheek left"></b><b class="web-cheek right"></b><span class="web-smile"></span></span><i class="web-sparkle one"></i><i class="web-sparkle two"></i></div><strong>Nenhum projeto ainda</strong><p>Quando você começar uma ideia, ela aparecerá aqui. A Web fica por perto se precisar.</p></div>';return;}
+  if(!projects.length){$('project-list').innerHTML='<div class="empty-projects"><span class="web-avatar web-avatar-empty" aria-hidden="true"><img src="/assets/d1823d5d9471697ee36e9f06e79a4253.jpg" alt=""></span><div class="empty-projects-copy"><strong>Nenhum projeto ainda</strong><p>Quando você começar uma ideia, ela aparecerá aqui. A Web fica por perto se precisar.</p></div></div>';return;}
   const filtered=projects.filter(p=>(p.name+' '+p.description).toLocaleLowerCase('pt-BR').includes(query));
-  if(!filtered.length){$('project-list').innerHTML='<div class="project-empty-filter"><div class="web-empty-mascot small" aria-hidden="true"><span class="web-ear left"></span><span class="web-ear right"></span><span class="web-face"><i class="web-eye"></i><i class="web-eye"></i><b class="web-cheek left"></b><b class="web-cheek right"></b><span class="web-smile"></span></span></div><strong>Nada por aqui!</strong><p>Tente outro nome ou palavra-chave.</p></div>';return;}
+  if(!filtered.length){$('project-list').innerHTML='<div class="project-empty-filter"><span class="web-avatar web-avatar-empty-small" aria-hidden="true"><img src="/assets/d1823d5d9471697ee36e9f06e79a4253.jpg" alt=""></span><div><strong>Nada por aqui!</strong><p>Tente outro nome ou palavra-chave.</p></div></div>';return;}
   $('project-list').innerHTML=filtered.slice(0,12).map(p=>'<button class="project-item '+(activeProject===p.id?'selected':'')+'" data-project="'+safeText(p.id)+'"><span class="project-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6m-6 4h6m-6 4h3"/></svg></span><span class="project-details"><strong>'+safeText(p.name)+'</strong><span>Rascunho local · '+new Date(p.createdAt).toLocaleDateString('pt-BR')+'</span></span><span class="project-arrow">›</span></button>').join('');
   document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.project)));
 }
