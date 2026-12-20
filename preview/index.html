@@ -591,6 +591,56 @@ button:active,.auth-mode:active{transform:scale(.965)}
  .letter-reveal span{opacity:1;transform:none;filter:none;animation:none!important}
 }
 
+
+/* Refinamento final da intro e do acesso */
+main{align-items:center;justify-items:center;min-height:0}
+.intro{position:relative;isolation:isolate;padding:18px 12px 26px}
+.intro:before{content:"";position:absolute;z-index:-1;width:min(82vw,390px);aspect-ratio:1;border-radius:50%;left:50%;top:4%;transform:translateX(-50%);background:radial-gradient(circle,#ffffff0d 0%,#ffffff05 42%,transparent 72%);filter:blur(10px);pointer-events:none}
+.intro-mark.intro-avatar{width:104px;height:104px;margin:0 auto 30px;border-color:#ffffff52;box-shadow:0 20px 58px #000b,0 0 0 7px #ffffff06,0 0 48px #ffffff12,inset 0 1px #ffffff30}
+.intro-mark.intro-avatar img{transform:scale(1.08);transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s}
+.intro-mark.intro-avatar:hover img{transform:scale(1.13);filter:brightness(1.08)}
+.intro h1{font-size:clamp(50px,9vw,64px);line-height:1;letter-spacing:-.085em;margin-bottom:12px;text-shadow:0 8px 34px #0008}
+.intro .sub{font-size:13px;line-height:1.7;color:#a0a0a8}
+.intro .actions{width:min(100%,300px);margin:34px auto 0}
+.intro .primary{height:56px;border-radius:17px;font-size:13px;letter-spacing:.01em;box-shadow:0 12px 34px #fff1,inset 0 1px #fff}
+.login-panel{width:min(100%,440px);align-self:center;justify-self:center;margin:auto}
+.login-card{padding:clamp(24px,5vw,34px);border-radius:25px;background:linear-gradient(150deg,#202024ed,#101012f2 72%);border-color:#ffffff32;box-shadow:0 34px 100px #000b,0 1px 0 #ffffff20 inset,0 -1px 0 #ffffff08 inset}
+.login-identity{margin-bottom:22px}
+.login-avatar{width:82px;height:82px;border-radius:50%;border-color:#ffffff45;box-shadow:0 14px 38px #0009,0 0 0 6px #ffffff06,inset 0 1px #ffffff20}
+.login-avatar img{transform:scale(1.08)}
+.login-site-name{font-size:21px;letter-spacing:-.06em}
+.auth-switch{margin-bottom:22px}
+.auth-mode{min-height:42px}
+.login-card .field{position:relative;margin-bottom:16px}
+.login-card .field .field-label{display:block;margin:0 0 8px 2px;font-size:11px;color:#c9c9d0;font-weight:650}
+.login-card .field-icon{position:absolute;left:15px;top:34px;width:17px;height:17px;color:#85858e;pointer-events:none;transition:color .22s,transform .22s}
+.login-card .field-icon svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.login-card .field:focus-within .field-icon{color:#f1f1f4;transform:scale(1.08)}
+.login-card .field input{height:53px;padding:0 15px 0 43px;border-radius:14px;background:#ffffff0b;border-color:#ffffff25;font-size:13px;transition:border-color .25s,background .25s,box-shadow .25s,transform .25s}
+.login-card .field input:hover{border-color:#ffffff45;background:#ffffff10}
+.login-card .field input:focus{border-color:#ffffffa0;background:#ffffff14;box-shadow:0 0 0 4px #ffffff0d,0 8px 24px #0003;transform:translateY(-1px)}
+.login-card .primary{height:54px;border-radius:15px;margin-top:7px;font-weight:750;letter-spacing:.01em}
+.login-card .primary:hover{box-shadow:0 12px 36px #ffffff20,inset 0 1px #fff}
+.login-card .fineprint{max-width:310px;margin:17px auto 0;line-height:1.65}
+.login-card .form-note{padding-inline:5px}
+@media(min-width:700px){
+ .intro{padding-block:26px 34px}
+ .intro-mark.intro-avatar{width:112px;height:112px;margin-bottom:32px}
+ .login-panel{width:min(100%,450px)}
+}
+@media(max-width:560px){
+ main{padding:22px 0}
+ .intro{padding-inline:8px}
+ .intro-mark.intro-avatar{width:96px;height:96px;margin-bottom:26px}
+ .intro .actions{margin-top:29px;width:min(100%,280px)}
+ .login-panel{width:min(100%,430px);padding:0 2px 12px}
+ .login-card{padding:23px 19px;border-radius:22px}
+ .login-avatar{width:76px;height:76px}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-mark.intro-avatar img,.login-card .field-icon,.login-card .field input{transition:none!important}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -611,8 +661,8 @@ button:active,.auth-mode:active{transform:scale(.965)}
 <div class="login-card">
 <div class="auth-switch" role="tablist" aria-label="Tipo de acesso"><button type="button" class="auth-mode is-active" id="mode-login" role="tab" aria-selected="true">Entrar</button><button type="button" class="auth-mode" id="mode-signup" role="tab" aria-selected="false">Criar conta</button></div>
 <form id="login-form" novalidate>
-<label class="field"><span>Usuário</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário" required minlength="3" maxlength="32"></label>
-<label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="8"></label>
+<label class="field"><span class="field-label">Usuário</span><span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.4 3.1-5.1 7-5.1s6.2 1.7 7 5.1"/></svg></span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário" required minlength="3" maxlength="32"></label>
+<label class="field"><span class="field-label">Senha</span><span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="8"></label>
 <label class="field confirm-field hidden" id="confirm-wrap"><span>Confirmar senha</span><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Repita sua senha" minlength="8"></label>
 <button class="primary" id="auth-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
 <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
