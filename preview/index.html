@@ -529,6 +529,71 @@ body.cat-awake .web-avatar:before,body.cat-awake .projects-sad-mascot:before{ani
 @media(max-width:650px){.talsky-wrap{width:76px!important;height:76px!important;flex-basis:76px!important}.talsky-wrap .free-mascot{transform:scale(.82)}#assist-orb{right:12px!important;bottom:82px!important}}
 @media(prefers-reduced-motion:reduce){.talsky-wrap .free-mascot,.free-wing,.free-shadow,.free-eye{animation:none!important}}
 
+
+/* Talsky companion v2 — personagem livre, sem avatar antigo */
+.free-avatar{position:relative!important;display:inline-flex!important;flex:0 0 auto;align-items:center;justify-content:center;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;isolation:isolate}
+.free-avatar .fa-body{position:absolute;left:50%;top:45%;width:54px;height:58px;transform:translate(-50%,-50%);display:block;border-radius:47% 53% 48% 52% / 42% 45% 55% 58%;background:radial-gradient(ellipse at 30% 15%,#fff 0 4%,#f1eaff 10%,#d7c6ff 24%,#ad91f4 49%,#8062cb 76%,#4b397c 100%);border:1px solid #eee5ffb0;box-shadow:inset 4px 5px 10px #fff9,inset -7px -9px 13px #42316e99,0 8px 14px #0005;animation:companion-hover 4s ease-in-out infinite;transform-origin:center}
+.free-avatar .fa-body:before{content:"";position:absolute;left:-7px;top:12px;width:18px;height:28px;border-radius:90% 10% 80% 20%;background:linear-gradient(145deg,#e9dfff,#9b7cde);transform:rotate(-24deg);z-index:-1;box-shadow:inset 2px 2px 4px #fff8}
+.free-avatar .fa-body:after{content:"";position:absolute;right:-7px;top:12px;width:18px;height:28px;border-radius:10% 90% 20% 80%;background:linear-gradient(215deg,#e9dfff,#9b7cde);transform:rotate(24deg);z-index:-1;box-shadow:inset -2px 2px 4px #fff8}
+.free-avatar .fa-belly{position:absolute;left:50%;bottom:5px;width:27px;height:21px;transform:translateX(-50%);border-radius:50% 50% 46% 46%;background:linear-gradient(145deg,#f8f2ffb8,#c8b3f6aa);box-shadow:inset 0 2px 5px #fff9}
+.free-avatar .fa-eye{position:absolute;top:24px;width:7px;height:10px;border-radius:50%;background:#29213f;box-shadow:inset 2px 2px 2px #fff8;z-index:3}
+.free-avatar .fa-eye-left{left:15px}.free-avatar .fa-eye-right{right:15px}
+.free-avatar .fa-eye b{position:absolute;top:1px;left:1px;width:2px;height:2px;border-radius:50%;background:white}
+.free-avatar .fa-mouth{position:absolute;left:50%;top:37px;width:8px;height:5px;transform:translateX(-50%);border-bottom:2px solid #513d79;border-radius:50%;z-index:3}
+.free-avatar .fa-blush{position:absolute;top:36px;width:9px;height:5px;border-radius:50%;background:#f3a8d1;filter:blur(2px);opacity:.8}
+.free-avatar .fa-blush-left{left:7px}.free-avatar .fa-blush-right{right:7px}
+.free-avatar .fa-fin{position:absolute;top:27px;width:20px;height:13px;border-radius:90% 10% 90% 10%;background:linear-gradient(135deg,#f0e8ff,#a78be8);z-index:-2;transform-origin:center;animation:companion-fin 1.8s ease-in-out infinite alternate}
+.free-avatar .fa-fin-left{left:-16px;transform:rotate(-26deg)}.free-avatar .fa-fin-right{right:-16px;transform:scaleX(-1) rotate(-26deg)}
+.free-avatar .fa-antenna{position:absolute;left:50%;top:-10px;width:2px;height:14px;background:linear-gradient(#f4eaff,#a88be9);transform:translateX(-50%);z-index:2}
+.free-avatar .fa-antenna b{position:absolute;left:50%;top:-5px;width:7px;height:7px;transform:translateX(-50%);border-radius:50%;background:#fff0bd;box-shadow:0 0 8px 3px #e7c8ff}
+.free-avatar .fa-glint{position:absolute;top:7px;left:15px;width:17px;height:6px;border-radius:50%;background:#fff9;filter:blur(3px);transform:rotate(-28deg)}
+.free-avatar .fa-freckle{position:absolute;top:42px;width:2px;height:2px;border-radius:50%;background:#fff9;z-index:3}
+.free-avatar .fa-freckle-left{left:20px}.free-avatar .fa-freckle-right{right:20px}
+.free-avatar .fa-shadow{position:absolute;left:50%;bottom:5px;width:33px;height:5px;transform:translateX(-50%);border-radius:50%;background:#0008;filter:blur(4px);animation:companion-shadow 4s ease-in-out infinite}
+.free-avatar .fa-spark{position:absolute;color:#e4d4ff;text-shadow:0 0 9px #c8aaff;animation:companion-spark 2.8s ease-in-out infinite}
+.free-avatar .fa-spark-one{right:2px;top:5px;font-size:12px}.free-avatar .fa-spark-two{left:2px;bottom:14px;font-size:20px;animation-delay:1s}
+.free-avatar--main{width:108px!important;height:112px!important;flex:0 0 108px!important}
+.free-avatar--main .fa-body{width:72px;height:78px}
+.free-avatar--main .fa-eye{top:32px;width:9px;height:13px}.free-avatar--main .fa-eye-left{left:20px}.free-avatar--main .fa-eye-right{right:20px}
+.free-avatar--main .fa-mouth{top:49px}.free-avatar--main .fa-blush{top:47px}.free-avatar--main .fa-belly{width:36px;height:28px}
+.free-avatar--main .fa-fin{top:36px;width:25px;height:17px}.free-avatar--main .fa-fin-left{left:-21px}.free-avatar--main .fa-fin-right{right:-21px}
+.free-avatar--orb{width:82px!important;height:88px!important}
+.free-avatar--orb .fa-body{width:66px;height:72px}
+.free-avatar--orb .fa-eye{top:29px;width:8px;height:12px}.free-avatar--orb .fa-eye-left{left:18px}.free-avatar--orb .fa-eye-right{right:18px}
+.free-avatar--orb .fa-mouth{top:45px}
+.free-avatar--header{width:46px!important;height:48px!important}.free-avatar--header .fa-body{width:37px;height:40px}
+.free-avatar--header .fa-eye{top:17px;width:5px;height:7px}.free-avatar--header .fa-eye-left{left:10px}.free-avatar--header .fa-eye-right{right:10px}.free-avatar--header .fa-mouth{top:26px}
+.free-avatar--chat,.free-avatar--message,.free-avatar--conversation,.free-avatar--toast,.free-avatar--empty{width:40px!important;height:42px!important}
+.free-avatar--chat .fa-body,.free-avatar--message .fa-body,.free-avatar--conversation .fa-body,.free-avatar--toast .fa-body,.free-avatar--empty .fa-body{width:32px;height:35px}
+.free-avatar--chat .fa-eye,.free-avatar--message .fa-eye,.free-avatar--conversation .fa-eye,.free-avatar--toast .fa-eye,.free-avatar--empty .fa-eye{top:15px;width:4px;height:6px}
+.free-avatar--chat .fa-eye-left,.free-avatar--message .fa-eye-left,.free-avatar--conversation .fa-eye-left,.free-avatar--toast .fa-eye-left,.free-avatar--empty .fa-eye-left{left:9px}
+.free-avatar--chat .fa-eye-right,.free-avatar--message .fa-eye-right,.free-avatar--conversation .fa-eye-right,.free-avatar--toast .fa-eye-right,.free-avatar--empty .fa-eye-right{right:9px}
+.free-avatar--chat .fa-mouth,.free-avatar--message .fa-mouth,.free-avatar--conversation .fa-mouth,.free-avatar--toast .fa-mouth,.free-avatar--empty .fa-mouth{top:23px;width:5px}
+.free-avatar--chat .fa-fin,.free-avatar--message .fa-fin,.free-avatar--conversation .fa-fin,.free-avatar--toast .fa-fin,.free-avatar--empty .fa-fin{width:12px;height:9px;top:18px}
+.free-avatar--chat .fa-fin-left,.free-avatar--message .fa-fin-left,.free-avatar--conversation .fa-fin-left,.free-avatar--toast .fa-fin-left,.free-avatar--empty .fa-fin-left{left:-9px}
+.free-avatar--chat .fa-fin-right,.free-avatar--message .fa-fin-right,.free-avatar--conversation .fa-fin-right,.free-avatar--toast .fa-fin-right,.free-avatar--empty .fa-fin-right{right:-9px}
+#assist-orb{width:90px!important;height:92px!important;min-width:90px!important;min-height:92px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#assist-orb:before,#assist-orb:after{display:none!important}
+#assist-orb .free-avatar--orb{width:86px!important;height:90px!important}
+#assist-orb .orb-dot{right:5px!important;top:4px!important;border-color:#0c0b12!important}
+#assist-orb:active .free-avatar .fa-body{transform:translate(-50%,-50%) scale(.92)!important}
+.web-avatar,.web-avatar:before,.web-avatar:after{display:none!important;background:none!important;background-image:none!important}
+.projects-sad-mascot{position:relative!important;width:96px!important;height:100px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.projects-sad-mascot:before{content:"";position:absolute;left:50%;top:43%;width:66px;height:72px;transform:translate(-50%,-50%);border:1px solid #eee5ffb0;border-radius:47% 53% 48% 52% / 42% 45% 55% 58%;background:radial-gradient(ellipse at 30% 15%,#fff 0 4%,#f1eaff 10%,#d7c6ff 24%,#ad91f4 49%,#8062cb 76%,#4b397c 100%);box-shadow:inset 4px 5px 10px #fff9,inset -7px -9px 13px #42316e99,0 8px 14px #0005;animation:companion-hover 4s ease-in-out infinite}
+.projects-sad-mascot:after{content:"•  •";position:absolute;left:0;right:0;top:36%;text-align:center;color:#29213f;font-size:16px;letter-spacing:10px}
+body.pet-awake .free-avatar .fa-body{animation:companion-wake .55s ease-out,companion-hover 3s .55s ease-in-out infinite}
+body.pet-awake .free-avatar .fa-antenna b{box-shadow:0 0 12px 5px #ffe7a8}
+body:not(.pet-awake) .free-avatar .fa-body{animation:companion-rest 5s ease-in-out infinite}
+.free-avatar:active .fa-body{filter:brightness(1.12);transform:translate(-50%,-50%) scale(.94)}
+@keyframes companion-hover{0%,100%{translate:0 0 rotate(-2deg)}50%{translate:0 -7px rotate(2deg)}}
+@keyframes companion-rest{0%,100%{translate:0 2px;scale:.98}50%{translate:0 5px;scale:1 .98}}
+@keyframes companion-wake{0%{scale:.75;rotate:-8deg}70%{scale:1.12;rotate:4deg}100%{scale:1;rotate:0}}
+@keyframes companion-fin{from{translate:0 1px;rotate:-5deg}to{translate:0 -5px;rotate:7deg}}
+@keyframes companion-shadow{0%,100%{scale:1;opacity:.55}50%{scale:.72;opacity:.25}}
+@keyframes companion-spark{0%,100%{opacity:.25;scale:.7;rotate:0}50%{opacity:1;scale:1.2;rotate:22deg}}
+@media(max-width:650px){.free-avatar--main{width:78px!important;height:84px!important;flex-basis:78px!important}.free-avatar--main .fa-body{width:61px;height:66px}#assist-orb{right:8px!important;bottom:78px!important}}
+@media(prefers-reduced-motion:reduce){.free-avatar *,.projects-sad-mascot:before{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -550,7 +615,7 @@ body.cat-awake .web-avatar:before,body.cat-awake .projects-sad-mascot:before{ani
     <div class="workspace">
       <section class="create-card" id="create-panel">
         <div class="assistant-head">
-          <div class="mascot-wrap talsky-wrap" aria-label="Mascote Talsky"><span class="free-mascot" aria-hidden="true"><i class="free-eye eye-left"></i><i class="free-eye eye-right"></i><i class="free-mouth"></i><i class="free-cheek cheek-left"></i><i class="free-cheek cheek-right"></i><i class="free-wing wing-left"></i><i class="free-wing wing-right"></i><i class="free-shine"></i></span><i class="free-shadow"></i></div>
+          <span class="free-avatar free-avatar--main" aria-hidden="true"><i class="fa-body"><i class="fa-belly"></i><i class="fa-eye fa-eye-left"><b></b></i><i class="fa-eye fa-eye-right"><b></b></i><i class="fa-mouth"></i><i class="fa-blush fa-blush-left"></i><i class="fa-blush fa-blush-right"></i><i class="fa-fin fa-fin-left"></i><i class="fa-fin fa-fin-right"></i><i class="fa-antenna"><b></b></i><i class="fa-glint"></i><i class="fa-freckle fa-freckle-left"></i><i class="fa-freckle fa-freckle-right"></i></i><i class="fa-shadow"></i><i class="fa-spark fa-spark-one">✦</i><i class="fa-spark fa-spark-two">·</i></span>
           <div class="assistant-copy"><div class="online"><i></i> Disponível</div><h2>Eu sou o Talsky.</h2><p>Seu espaço de criação. Organize a ideia, defina as funções e construa seu próximo aplicativo.</p></div>
         </div>
         <form id="create-form">
@@ -562,11 +627,11 @@ body.cat-awake .web-avatar:before,body.cat-awake .projects-sad-mascot:before{ani
       <aside class="projects-card">
         <div class="card-title"><h3>Projetos recentes</h3><span class="count" id="project-count">0</span></div>
         <label class="project-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="project-search" type="search" placeholder="Buscar projeto..." autocomplete="off" aria-label="Buscar projetos"></label>
-        <div class="project-list" id="project-list"><div class="empty-projects"><span class="web-avatar web-avatar-empty" aria-hidden="true"></span><div class="empty-projects-copy"><strong>Nenhum projeto ainda</strong><p>Quando você começar uma ideia, ela aparecerá aqui. A Web fica por perto se precisar.</p></div></div></div>
+        <div class="project-list" id="project-list"><div class="empty-projects"><span class="free-avatar free-avatar--empty" aria-hidden="true"><i class="fa-body"><i class="fa-belly"></i><i class="fa-eye fa-eye-left"><b></b></i><i class="fa-eye fa-eye-right"><b></b></i><i class="fa-mouth"></i><i class="fa-blush fa-blush-left"></i><i class="fa-blush fa-blush-right"></i><i class="fa-fin fa-fin-left"></i><i class="fa-fin fa-fin-right"></i><i class="fa-antenna"><b></b></i><i class="fa-glint"></i><i class="fa-freckle fa-freckle-left"></i><i class="fa-freckle fa-freckle-right"></i></i><i class="fa-shadow"></i><i class="fa-spark fa-spark-one">✦</i><i class="fa-spark fa-spark-two">·</i></span><div class="empty-projects-copy"><strong>Nenhum projeto ainda</strong><p>Quando você começar uma ideia, ela aparecerá aqui. A Web fica por perto se precisar.</p></div></div></div>
       </aside>
     </div>
     <section class="conversation" id="conversation" aria-live="polite">
-      <div class="conversation-head"><div class="conversation-name"><span class="web-avatar web-avatar-conversation" aria-hidden="true"></span><span id="conversation-title">Projeto em desenvolvimento</span></div><button type="button" id="close-conversation">Fechar</button></div>
+      <div class="conversation-head"><div class="conversation-name"><span class="free-avatar free-avatar--conversation" aria-hidden="true"><i class="fa-body"><i class="fa-belly"></i><i class="fa-eye fa-eye-left"><b></b></i><i class="fa-eye fa-eye-right"><b></b></i><i class="fa-mouth"></i><i class="fa-blush fa-blush-left"></i><i class="fa-blush fa-blush-right"></i><i class="fa-fin fa-fin-left"></i><i class="fa-fin fa-fin-right"></i><i class="fa-antenna"><b></b></i><i class="fa-glint"></i><i class="fa-freckle fa-freckle-left"></i><i class="fa-freckle fa-freckle-right"></i></i><i class="fa-shadow"></i><i class="fa-spark fa-spark-one">✦</i><i class="fa-spark fa-spark-two">·</i></span><span id="conversation-title">Projeto em desenvolvimento</span></div><button type="button" id="close-conversation">Fechar</button></div>
       <div class="messages" id="messages"></div>
       <form class="reply-row" id="reply-form"><input id="reply-input" maxlength="800" placeholder="Escreva uma mensagem sobre o projeto..." autocomplete="off"><button type="submit" aria-label="Enviar mensagem">↑</button></form>
     </section>
@@ -582,11 +647,11 @@ body.cat-awake .web-avatar:before,body.cat-awake .projects-sad-mascot:before{ani
 </main>
 </div>
 
-<button class="assist-orb" id="assist-orb" type="button" aria-label="Abrir assistente" title="Arraste para mover ou toque para conversar"><span class="orb-label">Web</span><span class="web-avatar web-avatar-orb" aria-hidden="true"></span><i class="orb-dot"></i>
+<button class="assist-orb" id="assist-orb" type="button" aria-label="Abrir assistente" title="Arraste para mover ou toque para conversar"><span class="orb-label">Web</span><span class="free-avatar free-avatar--orb" aria-hidden="true"><i class="fa-body"><i class="fa-belly"></i><i class="fa-eye fa-eye-left"><b></b></i><i class="fa-eye fa-eye-right"><b></b></i><i class="fa-mouth"></i><i class="fa-blush fa-blush-left"></i><i class="fa-blush fa-blush-right"></i><i class="fa-fin fa-fin-left"></i><i class="fa-fin fa-fin-right"></i><i class="fa-antenna"><b></b></i><i class="fa-glint"></i><i class="fa-freckle fa-freckle-left"></i><i class="fa-freckle fa-freckle-right"></i></i><i class="fa-shadow"></i><i class="fa-spark fa-spark-one">✦</i><i class="fa-spark fa-spark-two">·</i></span><i class="orb-dot"></i>
 </button>
 <section class="assist-panel" id="assist-panel" aria-label="Conversa com a assistente" aria-hidden="true">
- <header class="assist-panel-head"><span class="web-avatar web-avatar-header" aria-hidden="true"></span><div class="assist-panel-title"><strong>Assistente Web</strong><span>Conversa independente</span></div><button type="button" id="assist-close" aria-label="Fechar conversa">×</button></header>
- <div class="assist-chat-messages" id="assist-chat-messages"><div class="assist-bot-row"><span class="web-avatar web-avatar-chat" aria-hidden="true"></span><div class="assist-msg bot">Oi! Eu sou a Web. Posso acompanhar você enquanto navega pelo Talsky. Arraste meu ícone para qualquer canto ou toque para abrir esta conversa.</div></div></div>
+ <header class="assist-panel-head"><span class="free-avatar free-avatar--header" aria-hidden="true"><i class="fa-body"><i class="fa-belly"></i><i class="fa-eye fa-eye-left"><b></b></i><i class="fa-eye fa-eye-right"><b></b></i><i class="fa-mouth"></i><i class="fa-blush fa-blush-left"></i><i class="fa-blush fa-blush-right"></i><i class="fa-fin fa-fin-left"></i><i class="fa-fin fa-fin-right"></i><i class="fa-antenna"><b></b></i><i class="fa-glint"></i><i class="fa-freckle fa-freckle-left"></i><i class="fa-freckle fa-freckle-right"></i></i><i class="fa-shadow"></i><i class="fa-spark fa-spark-one">✦</i><i class="fa-spark fa-spark-two">·</i></span><div class="assist-panel-title"><strong>Assistente Web</strong><span>Conversa independente</span></div><button type="button" id="assist-close" aria-label="Fechar conversa">×</button></header>
+ <div class="assist-chat-messages" id="assist-chat-messages"><div class="assist-bot-row"><span class="free-avatar free-avatar--chat" aria-hidden="true"><i class="fa-body"><i class="fa-belly"></i><i class="fa-eye fa-eye-left"><b></b></i><i class="fa-eye fa-eye-right"><b></b></i><i class="fa-mouth"></i><i class="fa-blush fa-blush-left"></i><i class="fa-blush fa-blush-right"></i><i class="fa-fin fa-fin-left"></i><i class="fa-fin fa-fin-right"></i><i class="fa-antenna"><b></b></i><i class="fa-glint"></i><i class="fa-freckle fa-freckle-left"></i><i class="fa-freckle fa-freckle-right"></i></i><i class="fa-shadow"></i><i class="fa-spark fa-spark-one">✦</i><i class="fa-spark fa-spark-two">·</i></span><div class="assist-msg bot">Oi! Eu sou a Web. Posso acompanhar você enquanto navega pelo Talsky. Arraste meu ícone para qualquer canto ou toque para abrir esta conversa.</div></div></div>
  <form class="assist-composer" id="assist-form"><textarea id="assist-input" rows="1" maxlength="1200" placeholder="Escreva sua mensagem..." aria-label="Mensagem"></textarea><button type="submit" aria-label="Enviar">↑</button></form>
  <div class="assist-note">Arraste o Nubi para mudar sua posição na tela.</div>
 </section>
@@ -598,7 +663,7 @@ const STORAGE_KEY='talsky.projects.v1';
 let projects=loadProjects(),activeProject=null,toastTimer;
 function loadProjects(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(data)?data:[]}catch{return[]}}
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(projects));$('topbar-status');}catch{notify('Não foi possível salvar neste dispositivo.');}}
-function notify(message){const el=$('toast');el.replaceChildren();const avatar=document.createElement('span');avatar.className='web-avatar web-avatar-toast';const label=document.createElement('span');label.className='toast-text';label.textContent=String(message);el.append(avatar,label);el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
+function notify(message){const el=$('toast');el.replaceChildren();const avatar=document.createElement('span');avatar.className='free-avatar free-avatar--toast';const label=document.createElement('span');label.className='toast-text';label.textContent=String(message);el.append(avatar,label);el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 function safeText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderProjects(){
   $('project-count').textContent=projects.length;
@@ -609,7 +674,7 @@ function renderProjects(){
   $('project-list').innerHTML=filtered.slice(0,12).map(p=>'<button class="project-item '+(activeProject===p.id?'selected':'')+'" data-project="'+safeText(p.id)+'"><span class="project-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6m-6 4h6m-6 4h3"/></svg></span><span class="project-details"><strong>'+safeText(p.name)+'</strong><span>Rascunho local · '+new Date(p.createdAt).toLocaleDateString('pt-BR')+'</span></span><span class="project-arrow">›</span></button>').join('');
   document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.project)));
 }
-function addMessage(kind,text){let node;if(kind==='assistant'){node=document.createElement('div');node.className='message-row';const avatar=document.createElement('span');avatar.className='web-avatar web-avatar-message';const bubble=document.createElement('div');bubble.className='message assistant';bubble.textContent=text;node.append(avatar,bubble);}else{node=document.createElement('div');node.className='message user';node.textContent=text;}$('messages').append(node);$('messages').scrollTop=$('messages').scrollHeight}
+function addMessage(kind,text){let node;if(kind==='assistant'){node=document.createElement('div');node.className='message-row';const avatar=document.createElement('span');avatar.className='free-avatar free-avatar--message';const bubble=document.createElement('div');bubble.className='message assistant';bubble.textContent=text;node.append(avatar,bubble);}else{node=document.createElement('div');node.className='message user';node.textContent=text;}$('messages').append(node);$('messages').scrollTop=$('messages').scrollHeight}
 function openProject(id){const project=projects.find(p=>p.id===id);if(!project)return;activeProject=id;$('conversation').classList.add('visible');$('conversation-title').textContent=project.name;$('messages').replaceChildren();addMessage('assistant','Este é o espaço de conversa do projeto. Você pode registrar decisões, ajustar a ideia e manter os detalhes organizados aqui.');addMessage('user',project.description);(project.messages||[]).forEach(m=>addMessage(m.role,m.text));renderProjects();$('conversation').scrollIntoView({behavior:'smooth',block:'nearest'});}
 $('idea').addEventListener('input',()=>{$('char-count').textContent=$('idea').value.length+' / 1200'});
 $('project-search').addEventListener('input',renderProjects);
@@ -650,17 +715,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAssist();});
 
 
 /* O pet descansa quando está sem interação e desperta ao ser tocado. */
-const petNodes=()=>document.querySelectorAll('.web-avatar,.projects-sad-mascot');
+const petNodes=()=>document.querySelectorAll('.free-avatar,.projects-sad-mascot');
 let petSleepTimer=null;
 function wakePet(){
- document.body.classList.add('cat-awake');
+ document.body.classList.add('pet-awake');
  petNodes().forEach(node=>{node.setAttribute('aria-label','Nubi acordado');});
  clearTimeout(petSleepTimer);
- petSleepTimer=setTimeout(()=>{document.body.classList.remove('cat-awake');petNodes().forEach(node=>node.setAttribute('aria-label','Nubi em repouso'));},18000);
+ petSleepTimer=setTimeout(()=>{document.body.classList.remove('pet-awake');petNodes().forEach(node=>node.setAttribute('aria-label','Nubi em repouso'));},18000);
 }
 function sleepPet(){clearTimeout(petSleepTimer);document.body.classList.remove('cat-awake');}
 document.addEventListener('pointerdown',e=>{
- if(e.target.closest('.web-avatar,.projects-sad-mascot,#assist-orb,.assist-panel'))wakePet();
+ if(e.target.closest('.free-avatar,.projects-sad-mascot,#assist-orb,.assist-panel'))wakePet();
 },{passive:true});
 document.addEventListener('keydown',e=>{if(e.key!=='Tab'&&e.key!=='Shift')wakePet();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sleepPet();else wakePet();});
