@@ -574,6 +574,18 @@ body:not(.pet-awake) .free-avatar .fa-body{animation:companion-rest 5s ease-in-o
 .project-empty-mascot:before,.project-empty-mascot:after,.projects-sad-mascot:before,.projects-sad-mascot:after,.free-avatar--empty:before,.free-avatar--empty:after{content:none!important;display:none!important}
 .project-empty-mascot img,.projects-sad-mascot img,.free-avatar--empty img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 14px #9878ed55)}
 @media(max-width:650px){.project-empty-mascot,.projects-sad-mascot,.free-avatar--empty{width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;flex-basis:88px!important}}
+
+/* Refinos dos emojis e reação do personagem principal */
+.discord-emoji--toast{width:30px;height:30px}
+.project-empty-mascot,.projects-sad-mascot,.free-avatar--empty{width:86px!important;height:86px!important;min-width:86px!important;min-height:86px!important;flex-basis:86px!important}
+.free-avatar--main{width:94px!important;height:94px!important;min-width:94px!important;min-height:94px!important;cursor:pointer;overflow:visible!important}
+.free-avatar--main .pet-emoji-img{display:block;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 8px 14px #9b80ee55);transform-origin:58% 78%;animation:pet-idle 3.8s ease-in-out infinite}
+body.pet-awake .free-avatar--main .pet-emoji-img{animation:pet-wave .95s ease-in-out 2}
+@keyframes pet-idle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes pet-wave{0%,100%{transform:rotate(0) scale(1)}18%{transform:rotate(-18deg) scale(1.05)}36%{transform:rotate(18deg) scale(1.05)}54%{transform:rotate(-15deg) scale(1.04)}72%{transform:rotate(12deg) scale(1.03)}88%{transform:rotate(-5deg)}}
+@media(max-width:650px){.free-avatar--main{width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important}.free-avatar--main .pet-emoji-img{width:74px;height:74px}.project-empty-mascot,.projects-sad-mascot,.free-avatar--empty{width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important;flex-basis:78px!important}}
+@media(prefers-reduced-motion:reduce){.free-avatar--main .pet-emoji-img{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -595,7 +607,7 @@ body:not(.pet-awake) .free-avatar .fa-body{animation:companion-rest 5s ease-in-o
     <div class="workspace">
       <section class="create-card" id="create-panel">
         <div class="assistant-head">
-          <span class="free-avatar free-avatar--main" aria-hidden="true"><i class="fa-body"><i class="fa-belly"></i><i class="fa-eye fa-eye-left"><b></b></i><i class="fa-eye fa-eye-right"><b></b></i><i class="fa-mouth"></i><i class="fa-blush fa-blush-left"></i><i class="fa-blush fa-blush-right"></i><i class="fa-fin fa-fin-left"></i><i class="fa-fin fa-fin-right"></i><i class="fa-antenna"><b></b></i><i class="fa-glint"></i><i class="fa-freckle fa-freckle-left"></i><i class="fa-freckle fa-freckle-right"></i></i><i class="fa-shadow"></i><i class="fa-spark fa-spark-one">✦</i><i class="fa-spark fa-spark-two">·</i></span>
+          <span class="free-avatar free-avatar--main" role="img" aria-label="Personagem Talsky"><img class="pet-emoji-img" src="https://cdn.discordapp.com/emojis/721227424599113729.gif?size=128&quality=lossless" data-webp="https://cdn.discordapp.com/emojis/721227424599113729.webp?size=128&quality=lossless" alt="Personagem Talsky" loading="eager" decoding="async" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src=this.dataset.webp}else{this.hidden=true}"></span>
           <div class="assistant-copy"><div class="online"><i></i> Disponível</div><h2>Eu sou o Talsky.</h2><p>Seu espaço de criação. Organize a ideia, defina as funções e construa seu próximo aplicativo.</p></div>
         </div>
         <form id="create-form">
@@ -665,7 +677,7 @@ function renderAllProjects(){
   const query=($('all-project-search').value||'').trim().toLocaleLowerCase('pt-BR');
   const filtered=projects.filter(p=>(p.name+' '+p.description).toLocaleLowerCase('pt-BR').includes(query));
   if(!projects.length){
-    $('projects-page-list').innerHTML='<div class="projects-empty"><span class="projects-sad-mascot" role="img" aria-label="Assistente Talsky"><img src="https://cdn.discordapp.com/emojis/1573089982954995822.gif?size=128&quality=lossless" data-webp="https://cdn.discordapp.com/emojis/1573089982954995822.webp?size=128&quality=lossless" alt="Assistente Talsky" loading="eager" decoding="async" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src=this.dataset.webp}else{this.hidden=true}"></span><h2>Você ainda não tem projetos</h2><p>Quando criar seu primeiro aplicativo, ele vai aparecer aqui. Suas ideias ficam organizadas neste espaço.</p><button class="create-btn" id="empty-create-project" type="button">Criar primeiro projeto <span aria-hidden="true">→</span></button></div>';
+    $('projects-page-list').innerHTML='<div class="projects-empty"><span class="projects-sad-mascot" role="img" aria-label="Nenhum projeto"><img src="https://cdn.discordapp.com/emojis/725411053629866014.gif?size=128&quality=lossless" data-webp="https://cdn.discordapp.com/emojis/725411053629866014.webp?size=128&quality=lossless" alt="Nenhum projeto" loading="eager" decoding="async" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src=this.dataset.webp}else{this.hidden=true}"></span><h2>Você ainda não tem projetos</h2><p>Quando criar seu primeiro aplicativo, ele vai aparecer aqui. Suas ideias ficam organizadas neste espaço.</p><button class="create-btn" id="empty-create-project" type="button">Criar primeiro projeto <span aria-hidden="true">→</span></button></div>';
     $('empty-create-project').addEventListener('click',showCreatePage);return;
   }
   if(!filtered.length){$('projects-page-list').innerHTML='<div class="projects-empty"><h2>Nenhum projeto encontrado</h2><p>Tente buscar por outro nome ou palavra-chave.</p></div>';return;}
