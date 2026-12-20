@@ -456,6 +456,18 @@ body.cat-awake .web-avatar:before,body.cat-awake .projects-sad-mascot:before{bac
 .web-avatar:before,.projects-sad-mascot:before{background-size:contain!important;background-position:center!important}
 .web-avatar-orb:before{filter:drop-shadow(0 3px 5px #0008) saturate(1.12)!important}
 @media(prefers-reduced-motion:reduce){.web-avatar:before,.projects-sad-mascot:before{animation:none!important}}
+
+/* Talsky pet polish — toque, presença e adaptação mobile */
+.web-avatar,.projects-sad-mascot{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.web-avatar:focus-visible,.projects-sad-mascot:focus-visible{outline:2px solid #c7b4ff;outline-offset:5px;border-radius:12px}
+.web-avatar:before,.projects-sad-mascot:before{will-change:transform,filter}
+.assistant-head .mascot-wrap{border-radius:24px;transition:transform .25s ease,filter .25s ease}
+.assistant-head .mascot-wrap:active{transform:scale(.96)}
+body.cat-awake .assistant-head .mascot-wrap{filter:drop-shadow(0 0 13px #b69aff35)}
+body.cat-awake .mascot-halo{animation:halo 2.1s ease-in-out infinite}
+#assist-orb:active .web-avatar:before{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.assistant-head .mascot-wrap{transition:none}}
+
 </style>
 </head>
 <body>
