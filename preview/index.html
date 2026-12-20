@@ -771,6 +771,12 @@ button:focus-visible,textarea:focus-visible,.project-item:focus-visible{outline-
 .assist-msg.system{align-self:center;max-width:100%;padding:6px 9px;background:transparent;border:0;color:#888;font-size:9px;text-align:center}
 @media(max-width:650px){#assist-orb .orb-label{right:65px!important;padding:7px 10px!important}.assist-panel{width:calc(100vw - 24px)!important}}
 
+
+/* Garantir abertura do chat Web em toque e clique */
+#assist-orb{cursor:pointer!important;touch-action:manipulation!important;pointer-events:auto!important}
+#assist-orb .orb-label{pointer-events:none!important}
+#assist-panel.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+
 </style>
 </head>
 <body>
@@ -882,7 +888,8 @@ function closeAssist(){assistPanel.classList.remove('open');orb.classList.remove
 orb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAssist();}});
 orb.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;const r=orb.getBoundingClientRect();dragState={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};dragMoved=false;orb.setPointerCapture(e.pointerId);});
 orb.addEventListener('pointermove',e=>{if(!dragState||dragState.id!==e.pointerId)return;const dx=e.clientX-dragState.x,dy=e.clientY-dragState.y;if(Math.abs(dx)+Math.abs(dy)>7)dragMoved=true;if(!dragMoved)return;const left=Math.max(8,Math.min(innerWidth-orb.offsetWidth-8,dragState.left+dx));const top=Math.max(8,Math.min(innerHeight-orb.offsetHeight-8,dragState.top+dy));orb.style.left=left+'px';orb.style.top=top+'px';orb.style.right='auto';orb.style.bottom='auto';});
-orb.addEventListener('pointerup',e=>{if(!dragState||dragState.id!==e.pointerId)return;const moved=dragMoved;dragState=null;if(!moved)openAssist();});
+orb.addEventListener('pointerup',e=>{if(!dragState||dragState.id!==e.pointerId)return;dragState=null;});
+orb.addEventListener('click',openAssist);
 orb.addEventListener('pointercancel',()=>{dragState=null;});
 window.addEventListener('resize',()=>{if(orb.style.left){const r=orb.getBoundingClientRect();orb.style.left=Math.max(8,Math.min(innerWidth-orb.offsetWidth-8,r.left))+'px';orb.style.top=Math.max(8,Math.min(innerHeight-orb.offsetHeight-8,r.top))+'px';}});
 $('assist-close').addEventListener('click',closeAssist);
