@@ -101,9 +101,9 @@ body:after{width:300px;height:300px;background:#45454c;right:-120px;bottom:8%;an
 
 
 /* Login: photographic background, simplified account switch and tactile feedback */
-body.login-background:before{content:"";inset:0;width:100vw;height:100vh;border-radius:0;filter:brightness(.58) contrast(1.04);opacity:.78;background:linear-gradient(90deg,#080809b8,#08080968 55%,#080809a8),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;animation:loginBgIn .8s ease both}
+body.login-background:before{content:"";inset:0;width:100vw;height:100vh;border-radius:0;filter:brightness(.58) contrast(1.04);opacity:.78;background:linear-gradient(90deg,#080809b8,#08080968 55%,#080809a8),none center/cover no-repeat;animation:loginBgIn .8s ease both}
 body.login-background:after{opacity:.08}
-body.intro-background:before{content:"";inset:0;width:100vw;height:100vh;border-radius:0;filter:brightness(.62) contrast(1.06);opacity:.82;background:linear-gradient(90deg,#080809a8,#08080945 52%,#080809a8),url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;animation:loginBgIn 1s ease both}
+body.intro-background:before{content:"";inset:0;width:100vw;height:100vh;border-radius:0;filter:brightness(.62) contrast(1.06);opacity:.82;background:linear-gradient(90deg,#080809a8,#08080945 52%,#080809a8),none center/cover no-repeat;animation:loginBgIn 1s ease both}
 body.intro-background:after{opacity:.06}
 .login-card .login-head{margin-bottom:26px}
 .login-card .login-head h1{font-size:29px}
@@ -164,9 +164,9 @@ body.intro-background .shell,body.login-background .shell{position:relative;z-in
 .page-photo.terms img{object-position:center 48%}
 .page-photo.privacy img{object-position:center 55%}
 .legal-card{background:linear-gradient(145deg,#111114d9,#09090bcf);border-color:#ffffff32}
-body.intro-background:before{background:linear-gradient(90deg,#08080980,#08080928 52%,#08080988),url("https://i.pinimg.com/originals/a7/65/7e/a7657ed8698b45b5d31611cc3be52ffe.png") center/cover no-repeat;filter:brightness(.78) contrast(1.04);opacity:.72}
+body.intro-background:before{background:linear-gradient(90deg,#08080980,#08080928 52%,#08080988),none center/cover no-repeat;filter:brightness(.78) contrast(1.04);opacity:.72}
 body.login-background:before{filter:brightness(.68) contrast(1.03);opacity:.82}
-body.page-background:before{content:"";position:fixed;z-index:-1;inset:0;border-radius:0;width:100vw;height:100vh;filter:brightness(.35) saturate(.8);opacity:.62;background:linear-gradient(90deg,#080809d9,#080809a8),url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=88") center/cover no-repeat}
+body.page-background:before{content:"";position:fixed;z-index:-1;inset:0;border-radius:0;width:100vw;height:100vh;filter:brightness(.35) saturate(.8);opacity:.62;background:linear-gradient(90deg,#080809d9,#080809a8),none center/cover no-repeat}
 body.page-background:after{opacity:.05}
 main{perspective:1200px}
 .panel,.page{transform-origin:50% 50%;backface-visibility:hidden}
@@ -191,8 +191,8 @@ main{perspective:1200px}
 @keyframes jollyGreeting{0%,100%{transform:translateY(5px) rotate(-1deg) scale(1)}35%{transform:translateY(-13px) rotate(1deg) scale(1.025)}62%{transform:translateY(-8px) rotate(-1deg) scale(1.02)}82%{transform:translateY(2px) rotate(1deg) scale(1)}}
 @keyframes armLeft{0%,100%{transform:rotate(24deg)}35%,60%{transform:rotate(5deg)}78%{transform:rotate(32deg)}}
 @keyframes armRight{0%,100%{transform:rotate(-24deg)}35%,60%{transform:rotate(-52deg)}78%{transform:rotate(-12deg)}}
-body.terms-background:before{background:linear-gradient(90deg,#080809d9,#080809a8),url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=2000&q=88") center/cover no-repeat}
-body.privacy-background:before{background:linear-gradient(90deg,#080809dc,#080809a8),url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2000&q=88") center/cover no-repeat}
+body.terms-background:before{background:linear-gradient(90deg,#080809d9,#080809a8),none center/cover no-repeat}
+body.privacy-background:before{background:linear-gradient(90deg,#080809dc,#080809a8),none center/cover no-repeat}
 @media(prefers-reduced-motion:reduce){.jolly-mascot,.jolly-arm{animation:none!important}.arm-left{transform:rotate(24deg)}.arm-right{transform:rotate(-24deg)}}
 
 
