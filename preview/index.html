@@ -496,6 +496,39 @@ body.cat-awake .web-avatar:before,body.cat-awake .projects-sad-mascot:before{ani
 @keyframes nubi-wake{0%{transform:scale(.78) translateY(8px)}65%{transform:scale(1.09) translateY(-4px)}100%{transform:scale(1) translateY(0)}}
 @media(prefers-reduced-motion:reduce){.web-avatar:before,.projects-sad-mascot:before{animation:none!important}}
 
+
+/* Mascote livre Talsky — sem cápsula, moldura ou bolha */
+.talsky-wrap{width:104px!important;height:104px!important;flex:0 0 104px!important;position:relative!important;display:grid!important;place-items:center!important;perspective:500px}
+.talsky-wrap .free-mascot{position:relative;display:block;width:74px;height:78px;border-radius:48% 52% 46% 54% / 43% 45% 55% 57%;background:radial-gradient(ellipse at 31% 19%,#fff 0 5%,#e8e0ff 14%,#c2aaff 34%,#9274e2 68%,#55417f 100%);box-shadow:inset 5px 7px 12px #fff9,inset -8px -11px 18px #3a2c60a8,0 12px 20px #0006;transform:translateZ(10px);animation:free-drift 4s ease-in-out infinite}
+.talsky-wrap .free-mascot:before,.talsky-wrap .free-mascot:after{content:"";position:absolute;z-index:-1;top:27px;width:25px;height:34px;border-radius:80% 20% 75% 25%;background:linear-gradient(145deg,#e4d9ff,#8e73d4 75%);box-shadow:inset 2px 2px 5px #fff8}
+.talsky-wrap .free-mascot:before{left:-13px;transform:rotate(-27deg)}
+.talsky-wrap .free-mascot:after{right:-13px;transform:scaleX(-1) rotate(-27deg)}
+.free-eye{position:absolute;top:34px;width:8px;height:12px;border-radius:50%;background:#28213d;box-shadow:inset 2px 2px 2px #fff9;z-index:2;animation:free-blink 5s infinite}
+.free-eye.eye-left{left:23px}.free-eye.eye-right{right:23px}
+.free-mouth{position:absolute;left:calc(50% - 4px);top:51px;width:8px;height:5px;border-bottom:2px solid #44345f;border-radius:50%;z-index:2}
+.free-cheek{position:absolute;top:51px;width:10px;height:6px;border-radius:50%;background:#f2a9d2;filter:blur(2px);opacity:.8}
+.free-cheek.cheek-left{left:12px}.free-cheek.cheek-right{right:12px}
+.free-shine{position:absolute;top:12px;left:19px;width:21px;height:8px;border-radius:50%;background:#fff9;filter:blur(3px);transform:rotate(-30deg)}
+.free-wing{position:absolute;top:42px;width:23px;height:16px;border-radius:90% 10% 90% 10%;background:linear-gradient(145deg,#e5d9ff,#a38be8);z-index:-1;animation:free-wing 1.8s ease-in-out infinite alternate}
+.free-wing.wing-left{left:-22px;transform-origin:right center;transform:rotate(-22deg)}
+.free-wing.wing-right{right:-22px;transform-origin:left center;transform:scaleX(-1) rotate(-22deg)}
+.free-shadow{position:absolute;bottom:4px;width:48px;height:7px;border-radius:50%;background:#0007;filter:blur(6px);animation:free-shadow 4s ease-in-out infinite}
+#assist-orb{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;overflow:visible!important;border-radius:0!important}
+#assist-orb:before,#assist-orb:after{display:none!important}
+#assist-orb .web-avatar-orb{width:76px!important;height:82px!important;min-width:76px!important;min-height:82px!important;max-width:76px!important;max-height:82px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#assist-orb .web-avatar-orb:before{width:74px!important;height:78px!important;inset:0!important;border-radius:48% 52% 46% 54% / 43% 45% 55% 57%!important;background:radial-gradient(ellipse at 31% 19%,#fff 0 5%,#e8e0ff 14%,#c2aaff 34%,#9274e2 68%,#55417f 100%)!important;clip-path:none!important}
+#assist-orb .orb-label{display:none!important}
+.web-avatar,.projects-sad-mascot{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.web-avatar:before,.projects-sad-mascot:before{background-image:none!important;background:radial-gradient(ellipse at 31% 19%,#fff 0 5%,#e8e0ff 14%,#c2aaff 34%,#9274e2 68%,#55417f 100%)!important;border:0!important;border-radius:48% 52% 46% 54% / 43% 45% 55% 57%!important;clip-path:none!important;box-shadow:inset 3px 4px 8px #fff9,inset -5px -7px 12px #3a2c60a8,0 6px 10px #0005!important}
+.web-avatar:after,.projects-sad-mascot:after{content:"";position:absolute;inset:35% 25%;background:radial-gradient(ellipse at 20% 50%,#28213d 0 5%,transparent 7%),radial-gradient(ellipse at 80% 50%,#28213d 0 5%,transparent 7%);pointer-events:none}
+#assist-orb .web-avatar-orb:after{display:none!important}
+@keyframes free-drift{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes free-wing{from{translate:0 0}to{translate:0 -4px}}
+@keyframes free-shadow{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(.76);opacity:.3}}
+@keyframes free-blink{0%,46%,49%,100%{transform:scaleY(1)}47%,48%{transform:scaleY(.12)}}
+@media(max-width:650px){.talsky-wrap{width:76px!important;height:76px!important;flex-basis:76px!important}.talsky-wrap .free-mascot{transform:scale(.82)}#assist-orb{right:12px!important;bottom:82px!important}}
+@media(prefers-reduced-motion:reduce){.talsky-wrap .free-mascot,.free-wing,.free-shadow,.free-eye{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -517,9 +550,7 @@ body.cat-awake .web-avatar:before,body.cat-awake .projects-sad-mascot:before{ani
     <div class="workspace">
       <section class="create-card" id="create-panel">
         <div class="assistant-head">
-          <div class="mascot-wrap talsky-wrap" aria-label="Assistente Talsky">
-            <div class="talsky-orbit orbit-one"></div><div class="talsky-orbit orbit-two"></div><div class="talsky-crystal"><span></span><i></i></div><div class="talsky-spark spark-one"></div><div class="talsky-spark spark-two"></div>
-          </div>
+          <div class="mascot-wrap talsky-wrap" aria-label="Mascote Talsky"><span class="free-mascot" aria-hidden="true"><i class="free-eye eye-left"></i><i class="free-eye eye-right"></i><i class="free-mouth"></i><i class="free-cheek cheek-left"></i><i class="free-cheek cheek-right"></i><i class="free-wing wing-left"></i><i class="free-wing wing-right"></i><i class="free-shine"></i></span><i class="free-shadow"></i></div>
           <div class="assistant-copy"><div class="online"><i></i> Disponível</div><h2>Eu sou o Talsky.</h2><p>Seu espaço de criação. Organize a ideia, defina as funções e construa seu próximo aplicativo.</p></div>
         </div>
         <form id="create-form">
