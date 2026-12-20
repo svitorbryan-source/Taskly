@@ -99,6 +99,25 @@ body:after{width:300px;height:300px;background:#45454c;right:-120px;bottom:8%;an
 @media(max-width:560px){.intro{transform:translateY(18px)}.intro .photo-strip{height:155px}.login-panel{transform:translateY(10px)}.photo-strip{height:125px}}
 @media(prefers-reduced-motion:reduce){.photo-strip img{transform:none}}
 
+
+/* Login: photographic background, simplified account switch and tactile feedback */
+body.login-background:before{content:"";inset:0;width:100vw;height:100vh;border-radius:0;filter:grayscale(1) brightness(.32) contrast(1.08);opacity:.34;background:linear-gradient(90deg,#080809e8,#080809a8 55%,#080809d9),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;animation:loginBgIn .8s ease both}
+body.login-background:after{opacity:.18}
+.login-card .login-head{margin-bottom:26px}
+.login-card .login-head h1{font-size:29px}
+.login-card{background:linear-gradient(145deg,#111114d9,#09090bcf);border-color:#ffffff35}
+.auth-toggle{display:block;margin:18px auto 0;padding:8px 10px;border:0;background:transparent;color:#92929a;font-size:12px;transition:color .2s,transform .2s}
+.auth-toggle span{color:#f0f0f2;text-decoration:underline;text-underline-offset:4px}
+.auth-toggle:hover{color:#fff;transform:translateY(-1px)}
+#confirm-wrap{display:none}
+.login-panel.is-signup #confirm-wrap{display:block}
+button{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button.tap-feedback{animation:buttonTap .38s cubic-bezier(.2,.8,.2,1)}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes loginBgIn{from{opacity:0;transform:scale(1.035)}to{opacity:.34;transform:scale(1)}}
+@keyframes buttonTap{0%{transform:scale(1)}35%{transform:scale(.965)}70%{transform:scale(1.018)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){body.login-background:before{animation:none}button.tap-feedback{animation:none}}
+
 </style>
 </head>
 <body>
@@ -113,12 +132,10 @@ body:after{width:300px;height:300px;background:#45454c;right:-120px;bottom:8%;an
 </section>
 <section id="login" class="panel login-panel hidden">
 <div class="login-card">
-<div class="photo-strip" aria-label="Fotografia de um ambiente de trabalho"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Ambiente de trabalho minimalista" loading="lazy"><span class="photo-caption">TASKLY · PERSONAL SPACE</span></div>
 <div class="login-head">
 <div class="logo-small" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div><p class="eyebrow">TASKLY ACCOUNT</p><h1 id="auth-title">Acessar conta</h1></div>
+<div><h1 id="auth-title">Acessar conta</h1></div>
 </div>
-<div class="auth-switch" role="tablist" aria-label="Tipo de acesso"><button type="button" id="signin-tab" role="tab" aria-selected="true">Acessar</button><button type="button" id="signup-tab" role="tab" aria-selected="false">Criar conta</button></div>
 <form id="login-form" novalidate>
 <label class="field"><span>Usuário</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário" required minlength="3" maxlength="32"></label>
 <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="8"></label>
@@ -126,9 +143,9 @@ body:after{width:300px;height:300px;background:#45454c;right:-120px;bottom:8%;an
 <button class="primary" id="auth-submit" type="submit">Acessar conta <span aria-hidden="true">→</span></button>
 <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
 </form>
-<p class="fineprint">Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.</p>
+<p class="fineprint">Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.</p><button type="button" id="auth-toggle" class="auth-toggle">Não tem uma conta? <span>Criar conta</span></button>
 </div>
-<div class="login-bottom"><span class="status-dot"></span> Acesso pessoal</div>
+
 </section>
 <section id="legal" class="page hidden"><button class="back" data-back>← Voltar</button><h2 id="legal-title"></h2><div id="legal-body"></div></section>
 <section id="about" class="page hidden">
@@ -155,13 +172,13 @@ body:after{width:300px;height:300px;background:#45454c;right:-120px;bottom:8%;an
 </div>
 <script>
 const $=id=>document.getElementById(id);const sections=['intro','login','legal','about'];
-function show(id){sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));window.scrollTo({top:0,behavior:'smooth'});}
+function show(id){sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');window.scrollTo({top:0,behavior:'smooth'});}
 $('continue').addEventListener('click',()=>show('login'));
 $('about-continue').addEventListener('click',()=>show('login'));
 document.querySelectorAll('.field input').forEach(input=>input.addEventListener('input',()=>{input.classList.remove('is-typing');void input.offsetWidth;input.classList.add('is-typing');}));
 let authMode='signin';
-function setAuthMode(mode){authMode=mode;const signup=mode==='signup';$('login').classList.toggle('is-signup',signup);$('signin-tab').setAttribute('aria-selected',String(!signup));$('signup-tab').setAttribute('aria-selected',String(signup));$('auth-title').textContent=signup?'Criar conta':'Acessar conta';$('auth-submit').innerHTML=(signup?'Criar minha conta':'Acessar conta')+' <span aria-hidden="true">→</span>';$('password').setAttribute('autocomplete',signup?'new-password':'current-password');$('confirm-password').required=signup;$('form-note').textContent='';}
-$('signin-tab').addEventListener('click',()=>setAuthMode('signin'));$('signup-tab').addEventListener('click',()=>setAuthMode('signup'));
+function setAuthMode(mode){authMode=mode;const signup=mode==='signup';$('login').classList.toggle('is-signup',signup);$('auth-title').textContent=signup?'Criar conta':'Acessar conta';$('auth-submit').innerHTML=(signup?'Criar minha conta':'Acessar conta')+' <span aria-hidden="true">→</span>';$('auth-toggle').innerHTML=signup?'Já tem uma conta? <span>Acessar</span>':'Não tem uma conta? <span>Criar conta</span>';$('password').setAttribute('autocomplete',signup?'new-password':'current-password');$('confirm-password').required=signup;$('form-note').textContent='';}
+$('auth-toggle').addEventListener('click',()=>setAuthMode(authMode==='signin'?'signup':'signin'));
 $('login-form').addEventListener('submit',e=>{e.preventDefault();const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}if(authMode==='signup'&&p!==$('confirm-password').value){$('form-note').textContent='As senhas não coincidem.';$('confirm-password').focus();return;}$('form-note').textContent=authMode==='signup'?'Cadastro visual pronto. A criação de contas ainda não está conectada; nenhum dado foi enviado ou armazenado.':'Acesso visual pronto. A autenticação ainda não está conectada; nenhum dado foi enviado ou armazenado.';});
 const legal={
 terms:['Termos de Uso',[
@@ -181,5 +198,6 @@ privacy:['Política de Privacidade',[
 ]]};
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];$('legal-body').replaceChildren(...item[1].map(([h,t],i)=>{const block=document.createElement('article'),title=document.createElement('h3'),body=document.createElement('p');block.className='legal-card';block.style.animationDelay=(i*.07)+'s';title.textContent=h;body.textContent=t;body.className='reveal-copy';block.append(title,body);return block;}));show('legal');}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('login')));
+document.addEventListener('click',e=>{const button=e.target.closest('button');if(!button||button.disabled)return;button.classList.remove('tap-feedback');void button.offsetWidth;button.classList.add('tap-feedback');button.addEventListener('animationend',()=>button.classList.remove('tap-feedback'),{once:true});});
 </script>
 </body></html>
