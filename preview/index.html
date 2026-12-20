@@ -586,6 +586,112 @@ body.pet-awake .free-avatar--main .pet-emoji-img{animation:pet-wave .95s ease-in
 @media(max-width:650px){.free-avatar--main{width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important}.free-avatar--main .pet-emoji-img{width:74px;height:74px}.project-empty-mascot,.projects-sad-mascot,.free-avatar--empty{width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important;flex-basis:78px!important}}
 @media(prefers-reduced-motion:reduce){.free-avatar--main .pet-emoji-img{animation:none!important}}
 
+
+/* Talsky Ref — identidade monocromática */
+:root{
+ color-scheme:dark;
+ --bg:#080808;--panel:#111111;--panel2:#191919;--line:#303030;
+ --text:#f5f5f5;--muted:#999999;--soft:#c9c9c9;
+ --accent:#dedede;--accent2:#a8a8a8;--green:#bcbcbc;
+ --shadow:0 24px 80px #000a;
+}
+html,body{background:#080808!important;color:#f5f5f5}
+body{
+ background:radial-gradient(ellipse at 50% -25%,#1b1b1b 0,transparent 48%),#080808!important;
+}
+button:focus-visible,textarea:focus-visible,.project-item:focus-visible{outline-color:#d5d5d5!important}
+.sidebar{background:#0b0b0bf2!important;border-color:#252525!important}
+.brand-icon,.profile-avatar{
+ background:linear-gradient(145deg,#dedede,#777)!important;color:#111!important;
+ box-shadow:none!important;
+}
+.nav button.active{
+ background:#202020!important;border-color:#383838!important;color:#fff!important;
+}
+.nav button.active svg,.nav button:hover{color:#fff!important}
+.nav button.active:before{background:#eee!important;box-shadow:none!important}
+.eyebrow,.page-head .eyebrow{color:#a8a8a8!important}
+.create-card,.projects-card,.conversation{
+ background:linear-gradient(145deg,#171717,#101010)!important;
+ border-color:#292929!important;box-shadow:0 18px 60px #0006!important;
+}
+.create-card:hover,.projects-card:hover{border-color:#454545!important}
+.prompt-box,.project-search,.reply-row input,.assist-composer textarea{
+ background:#0b0b0b!important;border-color:#383838!important;
+}
+.prompt-box:focus-within,.project-search:focus-within{border-color:#aaa!important;box-shadow:0 0 0 3px #ffffff12!important}
+.prompt-box textarea,.project-search input,.reply-row input,.assist-composer textarea{color:#f5f5f5!important}
+.create-btn,.assist-composer button,.reply-row button{
+ background:linear-gradient(145deg,#f0f0f0,#bdbdbd)!important;
+ border:1px solid #f5f5f5!important;color:#111!important;
+ box-shadow:none!important;
+}
+.create-btn:hover{filter:brightness(1.08)}
+.suggestion{background:#171717!important;border-color:#303030!important;color:#bdbdbd!important}
+.suggestion:hover{background:#252525!important;border-color:#666!important;color:#fff!important}
+.project-item,.projects-page-list .project-item{background:#171717!important;border-color:#292929!important}
+.project-item:hover,.project-item.selected,.projects-page-list .project-item:hover{
+ background:#222!important;border-color:#555!important;
+}
+.project-icon,.count,.empty-icon{background:#242424!important;color:#ddd!important}
+.project-details span:before,.status i,.online i{background:#aaa!important;box-shadow:none!important}
+.assistant-copy .online,.status{color:#aaa!important}
+.message.user,.assist-msg.me{
+ background:#292929!important;border-color:#414141!important;color:#f0f0f0!important;
+}
+.message.assistant,.assist-msg.bot{
+ background:#191919!important;border-color:#303030!important;color:#ddd!important;
+}
+.assist-panel{
+ background:#111!important;border:1px solid #333!important;box-shadow:0 25px 90px #000c!important;
+}
+.assist-panel-head{background:#151515!important;border-color:#303030!important}
+.assist-panel-title span,.assist-note{color:#999!important}
+.assist-panel-head #assist-close{background:#222!important;border-color:#3a3a3a!important;color:#ddd!important}
+.toast{background:#202020!important;border-color:#444!important;color:#f2f2f2!important}
+.projects-empty{
+ background:linear-gradient(145deg,#171717,#101010)!important;border-color:#303030!important;
+}
+.projects-empty h2{color:#f2f2f2!important}
+.projects-empty p,.project-details span,.prompt-hint{color:#999!important}
+.project-empty-state{background:#151515!important;border-color:#333!important}
+#assist-orb{
+ width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;
+ right:22px!important;bottom:24px!important;border-radius:18px!important;
+ background:linear-gradient(145deg,#eeeeee,#888)!important;
+ border:1px solid #eee!important;box-shadow:0 8px 28px #000b!important;
+ display:grid!important;place-items:center!important;
+}
+#assist-orb:before{content:"T"!important;position:absolute;inset:0!important;
+ display:grid!important;place-items:center!important;border:0!important;border-radius:inherit!important;
+ background:none!important;color:#111!important;font:800 23px Manrope,sans-serif!important;
+ animation:none!important;filter:none!important;
+}
+#assist-orb:after{display:none!important}
+#assist-orb .orb-dot{background:#bdbdbd!important;border-color:#333!important;box-shadow:none!important}
+.orb-label{display:none!important}
+/* Remover completamente mascotes, emojis e elementos decorativos antigos */
+.free-avatar,.discord-emoji,.web-avatar,.projects-sad-mascot,.project-empty-mascot,
+.mascot-wrap,.mascot,.mascot-halo,.mascot-shadow,.assistant-core,.core-orbit,
+.core-star,.core-halo,.core-glass,.talsky-crystal,.talsky-spark,.talsky-orbit,
+.mini-mascot,.assistant-core-small,.assistant-core-chat{display:none!important}
+.assistant-head{gap:0!important}
+.assistant-copy{padding-left:0!important}
+.empty-projects{justify-content:flex-start!important;text-align:left!important}
+.empty-projects .empty-icon{display:grid!important}
+.assist-panel .assist-bot-row{gap:0!important}
+.assist-panel .assist-msg.bot{border-radius:5px 14px 14px 14px!important}
+#project-list>.project-empty-state{gap:0!important}
+.projects-sad-mascot{display:none!important}
+.projects-empty{min-height:280px!important}
+@media(max-width:650px){
+ #assist-orb{right:15px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important}
+ .projects-empty{min-height:250px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #assist-orb,.page-head h1::after,.nav button.active:before{animation:none!important}
+}
+
 </style>
 </head>
 <body>
