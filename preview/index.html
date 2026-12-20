@@ -45,6 +45,20 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
 @media(max-width:650px){.app{display:block}.sidebar{position:fixed;inset:auto 0 0;height:66px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid #ffffff12;background:#101015ed;backdrop-filter:blur(25px)}.brand,.nav-label,.side-bottom{display:none}.nav{height:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.nav button{height:49px;justify-content:center;flex-direction:column;gap:3px;padding:4px;font-size:9px}.nav button svg{width:17px;height:17px}.nav button:nth-child(n+4){display:none}main{padding:0 15px calc(95px + env(safe-area-inset-bottom))}.topbar{height:60px}.content{padding-top:27px}.page-head{margin-bottom:20px}.page-head h1{font-size:27px}.page-head p{font-size:12px}.workspace{gap:12px}.create-card{padding:17px;border-radius:18px}.assistant-head{gap:12px;margin-bottom:17px}.mascot-wrap{width:67px;height:67px;flex-basis:67px}.mascot{width:57px;height:57px;border-radius:19px}.assistant-copy h2{font-size:15px}.assistant-copy p{font-size:11px}.prompt-box textarea{min-height:135px;padding:14px;font-size:12px}.prompt-hint{max-width:115px;line-height:1.4}.create-btn{padding:10px 11px}.projects-card{padding:16px;border-radius:18px}.project-list{grid-template-columns:1fr 1fr}.project-item{padding:9px;gap:8px}.project-icon{width:31px;height:31px;flex-basis:31px}.project-details strong{font-size:10px}.project-details span{font-size:8px}.empty-projects{padding:18px 8px}.status{font-size:10px}}
 @media(max-width:390px){.project-list{grid-template-columns:1fr}.assistant-copy p{max-width:215px}.mascot-wrap{width:58px;height:58px;flex-basis:58px}.mascot{width:52px;height:52px}.page-head h1{font-size:25px}.create-card{padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Assistente flutuante e arrastável */
+.assist-orb{position:fixed;right:24px;bottom:26px;z-index:40;width:66px;height:66px;border:1px solid #d7caff99;border-radius:23px;background:radial-gradient(circle at 30% 18%,#fff 0,#cfc3f7 13%,#8875bd 52%,#342c4b 100%);box-shadow:0 12px 35px #0009,0 0 0 7px #b49af51a,inset 0 2px 8px #fff9;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;transition:box-shadow .2s;animation:orbFloat 4s ease-in-out infinite}
+.assist-orb:active{cursor:grabbing}.assist-orb:hover{box-shadow:0 15px 40px #000b,0 0 0 9px #b49af525,inset 0 2px 8px #fff9}.assist-orb .mascot{width:48px;height:48px;border-radius:17px;animation:mascotFloat 4.4s ease-in-out infinite}.assist-orb .mascot-face{gap:8px}.assist-orb .eye{width:5px;height:8px}.assist-orb .mouth{top:31px;width:7px}.assist-orb .mascot-glint{width:6px;height:6px;top:8px;right:10px}
+.assist-orb .orb-dot{position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:#8bd9ae;border:3px solid #111018}
+.assist-panel{position:fixed;right:24px;bottom:104px;z-index:39;width:min(370px,calc(100vw - 28px));height:min(540px,calc(100dvh - 130px));display:none;flex-direction:column;border:1px solid #ffffff20;border-radius:22px;background:#121118f5;backdrop-filter:blur(24px);box-shadow:0 25px 90px #000b;overflow:hidden;transform-origin:bottom right}
+.assist-panel.open{display:flex;animation:assistIn .22s ease-out both}.assist-panel-head{display:flex;align-items:center;gap:11px;padding:15px;border-bottom:1px solid #ffffff12}.assist-panel-head .mini-mascot{width:36px;height:36px;border-radius:13px;flex:0 0 36px}.assist-panel-title{min-width:0;flex:1}.assist-panel-title strong{display:block;font:700 12px Manrope}.assist-panel-title span{display:block;margin-top:4px;color:#8bd9ae;font-size:10px}.assist-panel-head button{width:30px;height:30px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff08;color:#bcb8c8}
+.assist-chat-messages{flex:1;display:flex;flex-direction:column;gap:11px;overflow:auto;padding:15px}.assist-msg{max-width:88%;padding:11px 12px;border-radius:14px;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.assist-msg.bot{align-self:flex-start;background:#ffffff0a;border:1px solid #ffffff10;color:#d7d3e0;border-top-left-radius:5px}.assist-msg.me{align-self:flex-end;background:#a48be91c;border:1px solid #a48be938;color:#eee7ff;border-top-right-radius:5px}
+.assist-composer{display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid #ffffff12}.assist-composer textarea{flex:1;min-width:0;max-height:100px;min-height:42px;resize:none;border:1px solid #ffffff16;border-radius:13px;background:#0b0b10;padding:12px;color:#f4f1fb;font-size:11px;line-height:1.5;outline:none}.assist-composer textarea:focus{border-color:#a48be9}.assist-composer button{width:42px;height:42px;border:0;border-radius:13px;background:linear-gradient(135deg,#d1c5ff,#a48be9);color:#1a1626;font-size:18px;font-weight:700}
+.assist-note{padding:0 14px 11px;color:#716e7c;font-size:9px;text-align:center}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes assistIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.assist-orb{right:16px;bottom:86px;width:59px;height:59px;border-radius:20px}.assist-orb .mascot{width:43px;height:43px}.assist-panel{right:12px;bottom:155px;width:calc(100vw - 24px);height:min(520px,calc(100dvh - 185px))}}
+@media(prefers-reduced-motion:reduce){.assist-orb{animation:none}}
+
 </style>
 </head>
 <body>
@@ -90,6 +104,17 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
   </div>
 </main>
 </div>
+
+<button class="assist-orb" id="assist-orb" type="button" aria-label="Abrir assistente" title="Arraste para mover ou toque para conversar">
+ <span class="mascot"><span class="mascot-glint"></span><span class="mascot-face"><i class="eye"></i><i class="eye"></i><i class="mouth"></i></span></span><i class="orb-dot"></i>
+</button>
+<section class="assist-panel" id="assist-panel" aria-label="Conversa com a assistente" aria-hidden="true">
+ <header class="assist-panel-head"><span class="mini-mascot"></span><div class="assist-panel-title"><strong>Assistente Talsky</strong><span>Seu espaço de conversa</span></div><button type="button" id="assist-close" aria-label="Fechar conversa">×</button></header>
+ <div class="assist-chat-messages" id="assist-chat-messages"><div class="assist-msg bot">Oi! Pode conversar comigo por aqui enquanto navega pelo Talsky. Esta conversa fica separada dos chats dos seus projetos.</div></div>
+ <form class="assist-composer" id="assist-form"><textarea id="assist-input" rows="1" maxlength="1200" placeholder="Escreva sua mensagem..." aria-label="Mensagem"></textarea><button type="submit" aria-label="Enviar">↑</button></form>
+ <div class="assist-note">Arraste o mascote para mudar sua posição na tela.</div>
+</section>
+
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -113,6 +138,20 @@ $('create-form').addEventListener('submit',event=>{event.preventDefault();const 
 $('reply-form').addEventListener('submit',event=>{event.preventDefault();const text=$('reply-input').value.trim();if(!text||!activeProject)return;const project=projects.find(p=>p.id===activeProject);if(!project)return;project.messages=project.messages||[];project.messages.push({role:'user',text});persist();addMessage('user',text);$('reply-input').value='';notify('Mensagem adicionada ao projeto.');});
 $('close-conversation').addEventListener('click',()=>{$('conversation').classList.remove('visible');activeProject=null;renderProjects()});
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===button));const view=button.dataset.view;$('crumb-current').textContent=view==='projects'?'Meus projetos':view==='assistant'?'Assistente':'Criar aplicativo';if(view==='projects'){$('project-list').scrollIntoView({behavior:'smooth',block:'center'});notify(projects.length?projects.length+' projeto(s) salvo(s).':'Você ainda não criou projetos.');}else if(view==='assistant'){$('create-panel').scrollIntoView({behavior:'smooth',block:'center'});$('idea').focus({preventScroll:true});}else{window.scrollTo({top:0,behavior:'smooth'});$('idea').focus({preventScroll:true});}}));
+
+/* Chat independente da assistente; o mascote pode ser reposicionado por toque ou mouse. */
+const orb=$('assist-orb'),assistPanel=$('assist-panel');
+let dragState=null,dragMoved=false;
+function openAssist(){assistPanel.classList.add('open');assistPanel.setAttribute('aria-hidden','false');$('assist-input').focus({preventScroll:true});}
+function closeAssist(){assistPanel.classList.remove('open');assistPanel.setAttribute('aria-hidden','true');}
+orb.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;const r=orb.getBoundingClientRect();dragState={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};dragMoved=false;orb.setPointerCapture(e.pointerId);});
+orb.addEventListener('pointermove',e=>{if(!dragState||dragState.id!==e.pointerId)return;const dx=e.clientX-dragState.x,dy=e.clientY-dragState.y;if(Math.abs(dx)+Math.abs(dy)>7)dragMoved=true;if(!dragMoved)return;const left=Math.max(8,Math.min(innerWidth-orb.offsetWidth-8,dragState.left+dx));const top=Math.max(8,Math.min(innerHeight-orb.offsetHeight-8,dragState.top+dy));orb.style.left=left+'px';orb.style.top=top+'px';orb.style.right='auto';orb.style.bottom='auto';});
+orb.addEventListener('pointerup',e=>{if(!dragState||dragState.id!==e.pointerId)return;const moved=dragMoved;dragState=null;if(!moved)openAssist();});
+orb.addEventListener('pointercancel',()=>{dragState=null;});
+$('assist-close').addEventListener('click',closeAssist);
+$('assist-form').addEventListener('submit',e=>{e.preventDefault();const value=$('assist-input').value.trim();if(!value)return;const node=document.createElement('div');node.className='assist-msg me';node.textContent=value;$('assist-chat-messages').append(node);$('assist-chat-messages').scrollTop=$('assist-chat-messages').scrollHeight;$('assist-input').value='';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAssist();});
+
 renderProjects();
 </script>
 </body>
