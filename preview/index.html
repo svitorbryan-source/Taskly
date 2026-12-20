@@ -481,6 +481,83 @@ button:focus-visible,input:focus-visible{outline:2px solid #d4d4d8;outline-offse
 @media(max-width:560px){.intro-mark.intro-avatar{width:94px;height:94px}.login-avatar{width:88px;height:88px}}
 @media(prefers-reduced-motion:reduce){.auth-mode,.confirm-field,.login-card.mode-transition{animation:none!important;transition:none!important}}
 
+
+/* Refinamento visual do avatar e do painel de autenticação */
+.intro-mark.intro-avatar,.login-avatar{
+ position:relative;isolation:isolate;overflow:hidden;border-radius:50%;
+ background:radial-gradient(circle at 35% 25%,#303036,#080809 72%);
+ border:1px solid #ffffff55;
+ box-shadow:0 0 0 5px #ffffff08,0 18px 55px #000b,0 0 38px #ffffff18,inset 0 1px 1px #ffffff30;
+}
+.intro-mark.intro-avatar:before,.login-avatar:before{
+ content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:2;pointer-events:none;
+ background:conic-gradient(from 10deg,transparent 0 22%,#ffffff45 34%,transparent 48% 72%,#ffffff24 85%,transparent);
+ opacity:.48;animation:avatarHalo 8s linear infinite;
+}
+.intro-mark.intro-avatar img,.login-avatar img{
+ width:100%;height:100%;max-width:none;display:block;object-fit:cover;
+ border-radius:50%;transform:scale(1.55);object-position:center 52%;
+ filter:contrast(1.08) brightness(1.04);image-rendering:auto;
+}
+.intro-mark.intro-avatar{width:112px;height:112px;margin:0 auto 27px;animation:avatarEnter .9s cubic-bezier(.16,1,.3,1) both,avatarFloat 5s ease-in-out 1s infinite}
+.login-avatar{width:104px;height:104px;animation:avatarEnter .8s cubic-bezier(.16,1,.3,1) both}
+.login-identity{gap:11px;margin-bottom:25px}
+.login-site-name{font-family:"Manrope",Inter,ui-sans-serif,system-ui,sans-serif;font-size:21px;letter-spacing:-.06em;font-weight:800}
+.login-card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,rgba(35,35,40,.88),rgba(13,13,16,.94));
+ border:1px solid #ffffff2c;
+ box-shadow:0 32px 90px #0009,0 1px 0 #ffffff18 inset,0 -1px 0 #ffffff08 inset;
+ transform-origin:50% 20%;
+}
+.login-card:before{
+ content:"";position:absolute;inset:0 12% auto;height:1px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#ffffff70,transparent);
+}
+.auth-switch{
+ position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;
+ padding:4px;border-radius:14px;border:1px solid #ffffff24;
+ background:rgba(0,0,0,.28);box-shadow:inset 0 2px 8px #0005;
+}
+.auth-mode{
+ position:relative;z-index:1;min-height:43px;border-radius:10px;
+ color:#a6a6af;background:transparent;border:1px solid transparent;
+ font:700 12px "Manrope",Inter,system-ui,sans-serif;letter-spacing:.01em;
+ transition:color .28s ease,background .28s ease,transform .38s cubic-bezier(.2,1.5,.35,1),box-shadow .28s ease;
+}
+.auth-mode.is-active{
+ color:#111;background:linear-gradient(180deg,#fff,#d8d8de);
+ box-shadow:0 5px 18px #0006,inset 0 1px #fff;
+}
+.auth-mode:active{transform:scale(.95,.91)}
+.login-card .field{animation:fieldSlide .55s cubic-bezier(.16,1,.3,1) both}
+.login-card .field:nth-of-type(1){animation-delay:.08s}
+.login-card .field:nth-of-type(2){animation-delay:.15s}
+.login-card .field:nth-of-type(3){animation-delay:.22s}
+.login-card #auth-submit{animation:buttonArrive .65s cubic-bezier(.16,1,.3,1) .2s both;position:relative;overflow:hidden}
+.login-card #auth-submit:after{
+ content:"";position:absolute;inset:-40% auto -40% -45%;width:35%;
+ transform:skewX(-18deg);background:linear-gradient(90deg,transparent,#ffffff8c,transparent);
+ opacity:0;pointer-events:none;
+}
+.login-card #auth-submit:hover:after{opacity:1;animation:buttonSheen .8s ease}
+.login-card.mode-transition{animation:panelMorph .58s cubic-bezier(.16,1,.3,1) both}
+.login-card.auth-action{animation:panelPress .52s cubic-bezier(.2,1.5,.35,1) both}
+.auth-mode:focus-visible,.login-card button:focus-visible,.login-card input:focus-visible{outline:2px solid #ffffffa6;outline-offset:3px}
+@keyframes avatarHalo{to{transform:rotate(360deg)}}
+@keyframes avatarEnter{0%{opacity:0;transform:translateY(16px) scale(.72);filter:blur(8px)}70%{opacity:1;transform:translateY(-3px) scale(1.04);filter:blur(0)}100%{transform:translateY(0) scale(1)}}
+@keyframes avatarFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes fieldSlide{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes buttonArrive{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes buttonSheen{0%{left:-45%}100%{left:130%}}
+@keyframes panelMorph{0%{opacity:.7;transform:translateY(8px) scale(.975);filter:blur(5px)}55%{opacity:1;transform:translateY(-2px) scale(1.008);filter:blur(0)}100%{transform:translateY(0) scale(1)}}
+@keyframes panelPress{0%{transform:scale(1)}38%{transform:scale(1.012,.985)}72%{transform:scale(.997,1.004)}100%{transform:scale(1)}}
+@media(max-width:560px){.intro-mark.intro-avatar{width:100px;height:100px}.login-avatar{width:96px;height:96px}}
+@media(prefers-reduced-motion:reduce){
+ .intro-mark.intro-avatar,.login-avatar,.login-card .field,.login-card #auth-submit{animation:none!important}
+ .auth-mode,.login-card{transition:none!important}
+}
+
 </style>
 </head>
 <body class="intro-background">
