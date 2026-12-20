@@ -340,6 +340,63 @@ footer{color:#85858d}
 @keyframes subtleShine{0%,70%,100%{transform:translateX(-60%)}85%{transform:translateX(60%)}}
 @media(max-width:560px){.intro{padding:12px 0;transform:none}.intro:before{width:68px;height:68px;margin-bottom:24px}.intro:after{top:34px;font-size:40px}.intro h1{font-size:58px}.intro .actions{width:100%;max-width:320px}.login-card{padding:24px 21px;border-radius:22px}.section-grid{grid-template-columns:1fr}.info-card{min-height:unset}}
 @media(prefers-reduced-motion:reduce){.about-divider:before{animation:none}.legal-card,.info-card,.step{transition:none}}
+
+/* Clean all seasonal decoration and standardize the icon system */
+:root{--line:#303036;--muted:#9b9ba3}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 24%,#242428 0%,#121214 43%,#09090b 82%)!important}
+body:before,body:after{background:none!important;content:none!important;animation:none!important}
+.topbar:before,.topbar:after{display:none!important}
+.holiday-banner,.legal-banner,.mascot-stage,.taskly-mascot,.mascot-name,.gizmo-stage,.jolly-stage{display:none!important}
+.intro:before,.intro:after{content:none!important;display:none!important}
+.intro-mark{width:82px;height:82px;margin:0 auto 27px;display:grid;place-items:center;border:1px solid #ffffff27;border-radius:25px;background:linear-gradient(145deg,#29292e,#141416);color:#f2f2f4;box-shadow:inset 0 1px #ffffff20,0 18px 48px #0008;animation:markArrive .75s cubic-bezier(.16,1,.3,1) both}
+.intro-mark svg{width:48px;height:48px;filter:drop-shadow(0 3px 10px #fff2)}
+.intro .logo-orbit{display:none}
+.intro h1{animation:headingArrive .7s .08s both}
+.intro .sub{animation:headingArrive .7s .16s both}
+.intro .actions{animation:headingArrive .7s .24s both}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:12px}
+.primary span{font-size:17px;transition:transform .2s}
+.primary:hover span{transform:translateX(4px)}
+.login-card,.legal-card,.info-card,.step{border:1px solid #ffffff20;background:linear-gradient(145deg,#222226e8,#131316f2);box-shadow:inset 0 1px #ffffff12,0 18px 45px #0005;backdrop-filter:blur(24px) saturate(125%);-webkit-backdrop-filter:blur(24px) saturate(125%)}
+.login-card{border-radius:24px}
+.legal-card,.info-card,.step{border-radius:18px;transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,background .24s,box-shadow .24s}
+.legal-card:before,.info-card:before,.step:before{content:none}
+.legal-card:after,.info-card:after,.step:after{left:20px;right:20px;background:linear-gradient(90deg,transparent,#ffffff22,transparent)}
+.legal-card:hover,.info-card:hover,.step:hover{transform:translateY(-3px);border-color:#ffffff3b;background:linear-gradient(145deg,#29292e,#17171a);box-shadow:inset 0 1px #ffffff18,0 22px 48px #0007}
+.section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.info-card{min-height:150px;padding:21px}
+.info-card .num{display:inline-flex;align-items:center;gap:8px;color:#92929b;font-size:10px;letter-spacing:.13em}
+.info-card h3{font-size:15px;margin:13px 0 8px}
+.info-card p,.legal-card p,.step p{font-size:13px;line-height:1.75;color:#aaaab2}
+.steps{gap:12px}
+.step{grid-template-columns:40px minmax(0,1fr);padding:19px;gap:14px}
+.step-num{width:36px;height:36px;border-radius:12px;background:#ffffff09;border-color:#ffffff25;color:#eee}
+.legal-card{padding:21px;margin:12px 0}
+.legal-heading-mark{width:48px;height:48px;margin:0 0 18px;border-radius:15px;display:grid;place-items:center;border:1px solid #ffffff25;background:linear-gradient(145deg,#29292e,#141416);color:#e9e9ec;box-shadow:inset 0 1px #ffffff20}
+.legal-heading-mark svg{width:24px;height:24px}
+.about-divider{height:1px!important;border:0!important;border-radius:0!important;margin:0 0 26px!important;background:linear-gradient(90deg,transparent,#ffffff32,transparent)!important}
+.about-divider:before,.about-divider:after{display:none!important}
+.back{display:inline-flex;align-items:center;gap:9px;color:#bcbcc3;border:1px solid #ffffff18;border-radius:12px;padding:9px 13px;margin:0 0 20px;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.back:hover{background:#ffffff0b;border-color:#ffffff35;color:#fff;transform:translateX(-2px)}
+.footer-nav{width:min(100%,420px);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;border:1px solid #ffffff1b;border-radius:18px;background:linear-gradient(145deg,#ffffff0d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 12px 32px #0004;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.nav-item{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;border-radius:12px;background:transparent;color:#92929b;font-size:10px;font-weight:600;letter-spacing:.015em;transition:color .2s,background .2s,border-color .2s,transform .2s}
+.nav-item svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav-item:hover,.nav-item:focus-visible{color:#fff;background:#ffffff0c;border-color:#ffffff18;transform:translateY(-1px)}
+.nav-item[aria-current="page"]{color:#fff;background:#ffffff12;border-color:#ffffff25}
+footer{padding:24px 0 4px}
+.links{display:none}
+.about-link{display:none}
+button:focus-visible,input:focus-visible{outline:2px solid #d4d4d8;outline-offset:3px}
+.state-leave{animation:navOut .16s ease both!important}
+.state-enter{animation:navIn .42s cubic-bezier(.16,1,.3,1) both!important}
+.panel,.page{will-change:transform,opacity}
+@keyframes markArrive{from{opacity:0;transform:translateY(12px) scale(.88) rotate(-5deg);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:blur(0)}}
+@keyframes headingArrive{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes navOut{to{opacity:0;transform:translateY(7px) scale(.99);filter:blur(3px)}}
+@keyframes navIn{from{opacity:0;transform:translateY(13px) scale(.99);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(max-width:560px){.section-grid{grid-template-columns:1fr}.info-card{min-height:unset}.footer-nav{max-width:360px}.nav-item{min-height:54px}}
+@media(prefers-reduced-motion:reduce){.intro-mark,.intro h1,.intro .sub,.intro .actions,.state-enter,.state-leave{animation:none!important}.legal-card,.info-card,.step,.nav-item,.back{transition:none!important}}
 </style>
 </head>
 <body class="intro-background">
@@ -347,7 +404,7 @@ footer{color:#85858d}
 <header class="topbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TASKLY</div><div class="top-note">Organização pessoal</div></header>
 <main>
 <section id="intro" class="panel intro">
-
+<div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="5" y="5" width="38" height="38" rx="12" stroke="currentColor" stroke-width="1.5"/><path d="m15 24 6 6 13-14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 14h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></svg></div>
 <h1>Taskly</h1><p class="sub">Organização pessoal.</p>
 <div class="actions"><button class="primary" id="continue">Começar <span aria-hidden="true">→</span></button></div>
 </section>
@@ -368,7 +425,7 @@ footer{color:#85858d}
 </div>
 
 </section>
-<section id="legal" class="page hidden"><button class="back" data-back>← Voltar</button><h2 id="legal-title"></h2><div id="legal-body"></div></section>
+<section id="legal" class="page hidden"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7M8 12h12"/></svg><span>Voltar</span></button><h2 id="legal-title"></h2><div id="legal-body"></div></section>
 <section id="about" class="page hidden">
 <button class="back" data-back>← Voltar</button>
 <div class="about-hero"><div class="about-divider" aria-hidden="true"></div><div class="logo-small"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="eyebrow">Conheça o produto</p><h2>Sobre o Taskly</h2><p class="lead">O Taskly é um espaço de organização pessoal feito para reunir tarefas, prioridades e acompanhamento da rotina em uma experiência clara e objetiva.</p></div>
@@ -389,12 +446,18 @@ footer{color:#85858d}
 <button class="primary page-cta" id="about-continue">Ir para o acesso →</button>
 </section>
 </main>
-<footer id="footer" class="hidden"><div class="links"><button data-page="terms">Termos de Uso</button><span class="dot">•</span><button data-page="privacy">Política de Privacidade</button></div><button class="about-link" data-page="about">ⓘ Sobre o Taskly</button></footer>
+<footer id="footer" class="hidden">
+<nav class="footer-nav" aria-label="Navegação do Taskly">
+<button class="nav-item" data-page="about" aria-label="Sobre o Taskly"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg><span>Sobre</span></button>
+<button class="nav-item" data-page="terms" aria-label="Termos de Uso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8h7l4 4V20H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M14 4v4h4M9 12h6m-6 4h6"/></svg><span>Termos</span></button>
+<button class="nav-item" data-page="privacy" aria-label="Política de Privacidade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacidade</span></button>
+</nav>
+</footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);const sections=['intro','login','legal','about'];
 let currentSection='intro',transitionLock=false;
-function show(id){if(id===currentSection||transitionLock)return;transitionLock=true;const previous=$(currentSection);previous.classList.add('state-leave');setTimeout(()=>{sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');document.body.classList.toggle('intro-background',id==='intro');document.body.classList.toggle('page-background',['about','legal'].includes(id));const next=$(id);next.classList.remove('state-leave');next.classList.add('state-enter');next.addEventListener('animationend',()=>next.classList.remove('state-enter'),{once:true});currentSection=id;window.scrollTo({top:0,behavior:'smooth'});transitionLock=false;},180);}
+function show(id){if(id===currentSection||transitionLock)return;transitionLock=true;const previous=$(currentSection);previous.classList.add('state-leave');setTimeout(()=>{sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');document.body.classList.toggle('intro-background',id==='intro');document.body.classList.toggle('page-background',['about','legal'].includes(id));const next=$(id);next.classList.remove('state-leave');next.classList.add('state-enter');next.addEventListener('animationend',()=>next.classList.remove('state-enter'),{once:true});document.querySelectorAll('.nav-item').forEach(item=>{const active=(id==='about'&&item.dataset.page==='about')||(id==='legal'&&item.dataset.page===document.querySelector('#legal-title').textContent.toLowerCase().includes('termos')?'terms':'privacy');item.toggleAttribute('aria-current',active);});currentSection=id;window.scrollTo({top:0,behavior:'smooth'});transitionLock=false;},160);}
 $('continue').addEventListener('click',()=>show('login'));
 $('about-continue').addEventListener('click',()=>show('login'));
 document.querySelectorAll('.field input').forEach(input=>input.addEventListener('input',()=>{input.classList.remove('is-typing');void input.offsetWidth;input.classList.add('is-typing');}));
@@ -418,7 +481,7 @@ privacy:['Política de Privacidade',[
 ['Direitos e contato','Os meios para exercer os direitos previstos na legislação aplicável e entrar em contato serão publicados antes do lançamento.'],
 ['Atualizações','Este documento é provisório e será revisado para corresponder ao funcionamento real do Taskly.']
 ]]};
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];const pagePhoto=document.createElement('div');pagePhoto.className='about-divider legal-divider';pagePhoto.setAttribute('aria-hidden','true');$('legal-body').replaceChildren(pagePhoto,...item[1].map(([h,t],i)=>{const block=document.createElement('article'),title=document.createElement('h3'),body=document.createElement('p');block.className='legal-card';block.style.animationDelay=(i*.07)+'s';title.textContent=h;body.textContent=t;body.className='reveal-copy';block.append(title,body);return block;}));show('legal');}));
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];const pagePhoto=document.createElement('div');pagePhoto.className='legal-heading-mark';pagePhoto.setAttribute('aria-hidden','true');pagePhoto.innerHTML='<svg viewBox="0 0 24 24" fill="none"><path d="M7 3.8h7l4 4V20H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 4v4h4M9 12h6m-6 4h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';$('legal-body').replaceChildren(pagePhoto,...item[1].map(([h,t],i)=>{const block=document.createElement('article'),title=document.createElement('h3'),body=document.createElement('p');block.className='legal-card';block.style.animationDelay=(i*.07)+'s';title.textContent=h;body.textContent=t;body.className='reveal-copy';block.append(title,body);return block;}));show('legal');}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('login')));
 document.addEventListener('click',e=>{const button=e.target.closest('button');if(!button||button.disabled)return;button.classList.remove('tap-feedback');void button.offsetWidth;button.classList.add('tap-feedback');button.addEventListener('animationend',()=>button.classList.remove('tap-feedback'),{once:true});});
 </script>
