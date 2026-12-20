@@ -276,7 +276,7 @@
    <div class="studio-sidebar-bottom"><div class="studio-user"><div class="user-avatar" id="studio-avatar">M</div><div class="user-meta"><strong id="studio-user-name">Meu espaço</strong><span>Workspace pessoal</span></div><div class="profile-actions"><button class="studio-more" id="profile-menu-toggle" type="button" aria-label="Opções do perfil" aria-expanded="false" aria-controls="profile-menu">···</button><div class="profile-menu" id="profile-menu" hidden><button type="button" id="profile-logout">Sair</button><button type="button" class="danger-action" id="delete-account">Excluir conta</button></div></div></div></div>
   </aside>
   <div class="studio-main">
-   <header class="studio-topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Estúdio</strong></div><div class="topbar-right"><span class="status-dot"></span><span>Ambiente pessoal</span><button class="logout studio-logout" id="logout-top">Sair</button></div><div class="studio-menu-wrap"><button class="studio-menu-toggle" id="studio-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="studio-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><div class="studio-menu-panel" id="studio-menu" hidden><div class="studio-menu-heading">NAVEGAÇÃO</div>
+   <header class="studio-topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Estúdio</strong></div><div class="topbar-right"><span class="status-dot"></span><span>Ambiente pessoal</span></div><div class="studio-menu-wrap"><button class="studio-menu-toggle" id="studio-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="studio-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><div class="studio-menu-panel" id="studio-menu" hidden><div class="studio-menu-heading">NAVEGAÇÃO</div>
  <button class="studio-nav active" type="button" data-open="dashboard"><span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span> Estúdio</button>
  <button class="studio-nav" type="button" data-open="projects"><span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span> Projetos</button>
  <button class="studio-nav" type="button" data-open="editor"><span class="nav-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span> Editor de código</button>
@@ -286,7 +286,7 @@
  <button class="studio-nav" type="button" data-open="create"><span class="nav-symbol">＋</span> Criar aplicativo</button>
  <button class="studio-nav" type="button" data-open="build"><span class="nav-symbol">◷</span> Build e publicação</button>
  <button class="studio-nav" type="button" data-open="preview"><span class="nav-symbol">▣</span> Pré-visualização</button>
- <button class="studio-nav" type="button" data-open="settings"><span class="nav-symbol">⚙</span> Configurações</button>
+ <button class="studio-nav" type="button" data-open="settings"><span class="nav-symbol">⚙</span> Configurações</button><div class="studio-menu-divider"></div><button class="studio-menu-logout" type="button" id="menu-logout"><span>↪</span> Sair da conta</button>
 </div></div></header>
    <nav class="studio-mobile-nav" aria-label="Navegação do estúdio">
     <button class="active" type="button" data-open="dashboard"><span class="mobile-nav-icon">⌂</span><span>Estúdio</span></button>
@@ -361,8 +361,9 @@
 </div></section>
 <section class="screen studio-screen app-page" id="settings"><div class="app-page-wrap narrow">
  <div class="app-page-head"><div><span class="studio-eyebrow">PREFERÊNCIAS</span><h1>Configurações</h1><p>Gerencie as preferências do seu workspace.</p></div></div>
- <div class="settings-group"><div class="settings-row"><div><b>Perfil</b><span>Nome exibido no workspace</span></div><input id="settings-name" placeholder="Seu nome"></div><div class="settings-row"><div><b>Aparência</b><span>Tema visual do Mylo</span></div><span class="settings-value">Escuro</span></div><div class="settings-row"><div><b>Movimento</b><span>Animações da interface</span></div><span class="settings-value">Padrão do dispositivo</span></div><div class="settings-row"><div><b>Conta</b><span>Método de acesso atual</span></div><span class="settings-value">Demonstração local</span></div></div>
- <button class="studio-create-button settings-save" id="save-settings">Salvar preferências</button>
+ <div class="settings-group settings-profile"><div class="settings-section-title"><b>Perfil</b><span>Atualize sua foto e seus dados.</span></div><div class="settings-profile-photo"><div class="user-avatar settings-avatar" id="settings-avatar">M</div><div><b>Foto de perfil</b><span>Escolha uma imagem do dispositivo.</span><label class="secondary-action upload-photo-label" for="settings-photo">Alterar foto</label><input id="settings-photo" type="file" accept="image/*" hidden></div></div><label class="settings-field"><span>Nome</span><input id="settings-name" placeholder="Seu nome"></label><label class="settings-field"><span>E-mail</span><input id="settings-email" type="email" placeholder="Seu e-mail"></label><label class="settings-field"><span>Nova senha</span><input id="settings-password" type="password" autocomplete="new-password" placeholder="Defina uma nova senha"></label><p class="settings-hint">E-mail e senha só poderão ser alterados quando a autenticação real estiver conectada.</p></div>
+<div class="settings-group settings-options"><div class="settings-row"><div><b>Aparência</b><span>Tema visual do Mylo</span></div><span class="settings-value">Escuro</span></div><div class="settings-row"><div><b>Movimento</b><span>Animações da interface</span></div><span class="settings-value">Padrão do dispositivo</span></div><div class="settings-row"><div><b>Conta</b><span>Método de acesso atual</span></div><span class="settings-value">Demonstração local</span></div></div>
+<div class="settings-danger-zone"><div><b>Gerenciar projetos</b><span>Selecione os projetos que deseja excluir.</span></div><button class="secondary-action" id="manage-project-deletion" type="button">Selecionar projetos</button><div class="project-selection" id="project-selection" hidden></div><div class="settings-account-danger"><div><b>Excluir conta</b><span>Remove a conta de demonstração e os projetos desta sessão.</span></div><button class="danger-action settings-delete-account" id="settings-delete-account" type="button">Excluir conta</button></div></div><button class="studio-create-button settings-save" id="save-settings">Salvar alterações</button>
 </div></section></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const screens=[...document.querySelectorAll('.screen')];let authMode='login',previousScreen='auth',currentUser=null,projects=[];
@@ -383,9 +384,9 @@ function enter(user){currentUser=user;markLastUsed('E-mail');$('user-greeting').
 function openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
 $('intro').addEventListener('click',e=>{e.preventDefault();openIntro()});$('intro').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openIntro()}});
 $('auth-form').addEventListener('submit',e=>{e.preventDefault();const user=$('username').value.trim(),pass=$('password').value,confirm=$('confirm-password').value;const error=$('auth-error');error.textContent='';if(!user||!pass){error.textContent='Preencha usuário e senha.';return}if(pass.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return}if(authMode==='register'&&pass!==confirm){error.textContent='As senhas não coincidem.';return}if(authMode==='register'){toast('Conta de demonstração criada.');}else{toast('Sessão de demonstração iniciada.')}enter(user);});
-function logoutSession(){currentUser=null;$('auth-form').reset();setMode('login');show('auth');}
-$('profile-logout')?.addEventListener('click',logoutSession);
-$('logout-top')?.addEventListener('click',logoutSession);
+function logoutSession(){if(!confirm('Deseja realmente sair da sua conta?'))return;currentUser=null;$('auth-form').reset();setMode('login');show('auth');toast('Você saiu da sua conta.');}
+$('profile-logout')?.addEventListener('click',()=>{closeProfileMenu();logoutSession()});
+$('menu-logout')?.addEventListener('click',()=>{closeStudioMenu();logoutSession()});
 const profileToggle=$('profile-menu-toggle'),profileMenu=$('profile-menu');
 function closeProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
 profileToggle?.addEventListener('click',()=>{const opening=profileMenu.hidden;profileMenu.hidden=!opening;profileToggle.setAttribute('aria-expanded',String(opening))});
@@ -405,7 +406,7 @@ function addPageNavigation(){
   nav.append(back,next);wrap.append(nav);
  });
 }
-function openStudioPage(id){if(!document.getElementById(id))return;show(id);document.querySelectorAll('[data-open]').forEach(b=>{const active=b.dataset.open===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings')$('settings-name').value=currentUser||'';closeStudioMenu?.();}
+function openStudioPage(id){if(!document.getElementById(id))return;show(id);document.querySelectorAll('[data-open]').forEach(b=>{const active=b.dataset.open===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings'){$('settings-name').value=currentUser||'';$('settings-email').value='';$('settings-password').value='';syncSettingsAvatar();}closeStudioMenu?.();}
 addPageNavigation();
 document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openStudioPage(button.dataset.open)));
 const menuToggle=$('studio-menu-toggle'),menuPanel=$('studio-menu');
@@ -425,7 +426,15 @@ $('project-search')?.addEventListener('input',renderProjectPage);
 $('new-app-form')?.addEventListener('submit',e=>{e.preventDefault();const name=$('new-app-name').value.trim(),description=$('new-app-description').value.trim(),type=$('new-app-type').value;if(!name||!description)return;projects.unshift({name,description,type});$('completion-project-name').textContent=name;$('completion-project-type').textContent=type;$('completion-description').textContent='O projeto foi adicionado ao seu workspace. Agora você pode avançar para a próxima etapa e começar a trabalhar nele.';$('new-app-form').reset();renderProjects();openStudioPage('complete');});
 $('completion-back')?.addEventListener('click',()=>openStudioPage('projects'));
 $('completion-continue')?.addEventListener('click',()=>openStudioPage('editor'));
-$('save-settings')?.addEventListener('click',()=>{const name=$('settings-name').value.trim();if(name){currentUser=name;$('studio-user-name').textContent=name;$('studio-avatar').textContent=name[0].toUpperCase();$('user-greeting').textContent='Olá, '+name+'. Seu próximo aplicativo começa com uma ideia.';}toast('Preferências atualizadas nesta sessão.');});
+let profilePhotoUrl='';
+function syncSettingsAvatar(){const a=$('settings-avatar'),b=$('studio-avatar');if(!a||!b)return;[a,b].forEach(el=>{el.textContent='';el.style.backgroundImage=profilePhotoUrl?'url("'+profilePhotoUrl+'")':'';el.style.backgroundSize='cover';el.style.backgroundPosition='center';if(!profilePhotoUrl)el.textContent=(currentUser||'M').trim()[0].toUpperCase();});}
+$('settings-photo')?.addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')||file.size>5*1024*1024){toast('Escolha uma imagem de até 5 MB.');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{profilePhotoUrl=String(reader.result);syncSettingsAvatar();};reader.readAsDataURL(file);});
+function renderProjectSelection(){const w=$('project-selection');w.replaceChildren();w.hidden=false;if(!projects.length){const p=document.createElement('p');p.textContent='Não há projetos para excluir.';w.append(p);return;}projects.forEach((p,i)=>{const l=document.createElement('label');l.className='project-select-row';const c=document.createElement('input');c.type='checkbox';c.value=String(i);const n=document.createElement('span');n.textContent=p.name;l.append(c,n);w.append(l);});const row=document.createElement('div');row.className='project-selection-actions';const cancel=document.createElement('button');cancel.className='secondary-action';cancel.type='button';cancel.textContent='Cancelar';cancel.onclick=()=>w.hidden=true;const del=document.createElement('button');del.className='danger-action';del.type='button';del.textContent='Excluir selecionados';del.onclick=()=>{const ids=[...w.querySelectorAll('input:checked')].map(x=>Number(x.value));if(!ids.length){toast('Selecione ao menos um projeto.');return;}if(!confirm('Excluir '+ids.length+' projeto(s) selecionado(s)? Esta ação não pode ser desfeita.'))return;projects=projects.filter((_,i)=>!ids.includes(i));renderProjects();renderProjectPage();renderProjectSelection();toast('Projetos selecionados excluídos desta sessão.');};row.append(cancel,del);w.append(row);}
+$('manage-project-deletion')?.addEventListener('click',renderProjectSelection);
+$('save-settings')?.addEventListener('click',()=>{const n=$('settings-name').value.trim();if(n){currentUser=n;$('studio-user-name').textContent=n;$('user-greeting').textContent='Olá, '+n+'. Seu próximo aplicativo começa com uma ideia.';}syncSettingsAvatar();toast($('settings-password').value?'Perfil atualizado. A senha será ativada com autenticação real.':'Alterações salvas nesta sessão.');});
+function deleteDemoAccount(){if(!confirm('Tem certeza de que deseja excluir esta conta e todos os projetos desta sessão? Esta ação não pode ser desfeita.'))return;projects=[];currentUser=null;profilePhotoUrl='';$('auth-form').reset();setMode('login');renderProjects();renderProjectPage();show('auth');toast('Conta de demonstração excluída.');}
+$('settings-delete-account')?.addEventListener('click',deleteDemoAccount);
+$('delete-account')?.addEventListener('click',()=>{closeProfileMenu();deleteDemoAccount();});
 
 function renderProjects(){const list=$('dash-list');list.replaceChildren();if(!projects.length){const empty=document.createElement('div');empty.className='empty-projects';empty.innerHTML='<div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5zM14 4v5h5M8 14h8m-8 3h6"/></svg></div><strong>Nenhum projeto por enquanto</strong><span>As suas criações vão aparecer aqui.</span>';list.append(empty);return}projects.forEach(p=>{const item=document.createElement('article');item.className='studio-project-card';const top=document.createElement('div');top.className='project-card-top';const icon=document.createElement('span');icon.className='project-file-icon';icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>';const kind=document.createElement('span');kind.className='project-kind';kind.textContent='PROJETO';top.append(icon,kind);const title=document.createElement('strong');title.textContent=p.name;const description=document.createElement('p');description.textContent=p.description;const remove=document.createElement('button');remove.type='button';remove.className='project-delete danger-action';remove.textContent='Excluir projeto';remove.addEventListener('click',()=>deleteProject(p));item.append(top,title,description,remove);list.append(item)})}
 $('project-idea').addEventListener('input',()=>{$('idea-count').textContent=$('project-idea').value.length+' / 600'});
@@ -486,6 +495,42 @@ $('project-form').addEventListener('submit',e=>{e.preventDefault();const descrip
 .profile-menu[hidden]{display:none}.profile-menu button{display:block;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:#cbd2dc;text-align:left;font:600 10px var(--font)}.profile-menu button:hover{background:#ffffff0c}.profile-menu .danger-action{color:#ff777f}
 .danger-action{border:1px solid #ef59634d!important;border-radius:8px;background:#d83c4818!important;color:#ff858b!important;font:600 9px var(--font);transition:background .2s,border-color .2s,transform .2s}.danger-action:hover{background:#d83c4830!important;border-color:#ff737b88!important;transform:translateY(-1px)}
 .project-delete{margin-top:12px;padding:8px 11px;align-self:flex-start}.studio-project-card,.app-project{display:flex;flex-direction:column;align-items:flex-start}
+</style>
+<style>
+.studio-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:0 clamp(16px,3vw,38px)}
+.studio-topbar .breadcrumb{white-space:nowrap;font-size:11px}
+.studio-topbar .topbar-right{grid-column:2;grid-row:1;gap:10px}
+.studio-menu-wrap{grid-column:3;grid-row:1;margin:0}
+.studio-menu-toggle{min-width:88px;justify-content:center}
+.studio-menu-panel{width:min(290px,calc(100vw - 28px));padding:10px}
+.studio-menu-divider{height:1px;margin:9px 5px;background:#ffffff14}
+.studio-menu-logout{display:flex;align-items:center;gap:10px;width:100%;padding:11px;border:0;border-radius:9px;background:transparent;color:#d6dce6;text-align:left;font:600 10px var(--font)}
+.studio-menu-logout:hover{background:#398fff16;color:#fff}.studio-menu-logout span{font-size:15px;color:#91bfff}
+.profile-menu{display:none!important}
+.settings-profile,.settings-options{padding:0 18px}
+.settings-section-title{display:grid;gap:5px;padding:18px 0;border-bottom:1px solid #ffffff10}
+.settings-section-title b,.settings-profile-photo b,.settings-danger-zone b{font-size:12px}
+.settings-section-title span,.settings-profile-photo span,.settings-danger-zone span{display:block;margin-top:5px;color:#8993a0;font-size:9px;line-height:1.6}
+.settings-profile-photo{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid #ffffff10}
+.settings-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:16px;font-size:17px}
+.upload-photo-label{display:inline-flex;margin-top:9px;cursor:pointer}
+.settings-field{display:grid;gap:7px;padding:13px 0;border-bottom:1px solid #ffffff0d}
+.settings-field>span{font-size:10px;color:#aab3bf;font-weight:600}
+.settings-field input{width:100%;padding:11px 12px;border:1px solid #ffffff19;border-radius:9px;background:#090b0f;color:#f4f6fa;font:11px var(--font);outline:none}
+.settings-field input:focus{border-color:#398fff88;box-shadow:0 0 0 3px #398fff16}
+.settings-hint{margin:12px 0 17px;color:#788391;font-size:9px;line-height:1.7}
+.settings-options{margin-top:14px}
+.settings-danger-zone{margin-top:14px;padding:18px;border:1px solid #ffffff17;border-radius:14px;background:linear-gradient(145deg,#ffffff0a,#ffffff04)}
+.settings-danger-zone>div:first-child{margin-bottom:13px}
+.project-selection{display:grid;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid #ffffff12}
+.project-selection[hidden]{display:none}
+.project-select-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid #ffffff12;border-radius:8px;background:#ffffff06;color:#dce3ec;font-size:10px}
+.project-select-row input{accent-color:#398fff}
+.project-selection-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:5px}
+.project-selection-actions button{padding:9px 11px}
+.settings-account-danger{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid #ffffff12}
+.settings-delete-account{padding:9px 12px;white-space:nowrap}
+@media(max-width:760px){.studio-topbar{grid-template-columns:minmax(0,1fr) auto auto;gap:7px;padding:0 12px}.studio-topbar .breadcrumb{font-size:9px}.studio-topbar .topbar-right{gap:6px;font-size:8px}.studio-menu-wrap{grid-column:3}.studio-menu-toggle{min-width:66px;padding:8px}.studio-menu-panel{right:-4px}.settings-account-danger{align-items:flex-start;flex-direction:column}.project-selection-actions button{flex:1}}
 </style>
 </body></html>
 <style>
