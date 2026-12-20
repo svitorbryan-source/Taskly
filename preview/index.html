@@ -275,6 +275,10 @@ footer{color:#c9b8dc}
 @keyframes iosConfirm{0%{transform:scale(1)}25%{transform:scale(.94)}52%{transform:scale(1.06);filter:brightness(1.35)}100%{transform:scale(1);filter:brightness(1)}}
 @media(max-width:560px){.mascot-stage{height:200px}.taskly-mascot{transform:scale(.92);transform-origin:50% 90%}.holiday-banner{height:66px}.legal-card,.info-card,.step{padding:17px;border-radius:17px}}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.taskly-mascot,.mascot-arm,.mascot-glow,.holiday-banner span{animation:none!important}.taskly-mascot{transform:none}}
+
+/* Hard-disable legacy remote photo backgrounds on every state */
+body.login-background:before,body.intro-background:before,body.page-background:before,body.terms-background:before,body.privacy-background:before{background:none!important;content:none!important}
+.about-photo,.page-photo,.photo-strip{display:none!important}
 </style>
 </head>
 <body class="intro-background">
