@@ -181,6 +181,20 @@ main{perspective:1200px}
 @media(max-width:560px){.jolly-stage{height:185px}.jolly-mascot{width:174px;height:174px}.about-photo,.page-photo{height:170px}.about-hero .about-photo{height:190px}}
 @media(prefers-reduced-motion:reduce){.jolly-mascot,.about-photo img,.page-photo img,.state-leave,.state-enter{animation:none!important;transition:none!important;transform:none!important;filter:none!important}}
 
+
+/* Jolly recortado visualmente e animação de saudação */
+.jolly-stage{isolation:isolate;overflow:visible}
+.jolly-mascot{border-radius:0;mix-blend-mode:screen;filter:drop-shadow(0 12px 24px #0009) contrast(1.04);animation:jollyGreeting 3.1s cubic-bezier(.45,.05,.55,.95) infinite}
+.jolly-arm{position:absolute;z-index:0;top:91px;width:35px;height:70px;border-radius:48% 48% 55% 55%;background:linear-gradient(105deg,#bcae9f 0%,#f4e9dc 28%,#e7d9ca 72%,#b6a696 100%);box-shadow:inset 3px 0 7px #fff7,inset -4px 0 8px #8d7d6e55,0 5px 12px #0003;transform-origin:50% 12%}
+.arm-left{left:calc(50% - 76px);transform:rotate(24deg);animation:armLeft 3.1s ease-in-out infinite}
+.arm-right{right:calc(50% - 76px);transform:rotate(-24deg);animation:armRight 3.1s ease-in-out infinite}
+@keyframes jollyGreeting{0%,100%{transform:translateY(5px) rotate(-1deg) scale(1)}35%{transform:translateY(-13px) rotate(1deg) scale(1.025)}62%{transform:translateY(-8px) rotate(-1deg) scale(1.02)}82%{transform:translateY(2px) rotate(1deg) scale(1)}}
+@keyframes armLeft{0%,100%{transform:rotate(24deg)}35%,60%{transform:rotate(5deg)}78%{transform:rotate(32deg)}}
+@keyframes armRight{0%,100%{transform:rotate(-24deg)}35%,60%{transform:rotate(-52deg)}78%{transform:rotate(-12deg)}}
+body.terms-background:before{background:linear-gradient(90deg,#080809d9,#080809a8),url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=2000&q=88") center/cover no-repeat}
+body.privacy-background:before{background:linear-gradient(90deg,#080809dc,#080809a8),url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2000&q=88") center/cover no-repeat}
+@media(prefers-reduced-motion:reduce){.jolly-mascot,.jolly-arm{animation:none!important}.arm-left{transform:rotate(24deg)}.arm-right{transform:rotate(-24deg)}}
+
 </style>
 </head>
 <body class="intro-background">
@@ -189,12 +203,13 @@ main{perspective:1200px}
 <main>
 <section id="intro" class="panel intro">
 <div class="gizmo-stage jolly-stage" aria-label="Mascote Jolly do Muse">
+<span class="jolly-arm arm-left" aria-hidden="true"></span><span class="jolly-arm arm-right" aria-hidden="true"></span>
 <img class="jolly-mascot" src="https://img.staticimg.com/news_flash/49639136-66a9-4f55-878e-ec7664457e26.jpeg" alt="Jolly, mascote felpudo creme do Muse, com olhos pretos e sorriso discreto" loading="eager">
 <div class="gizmo-shadow"></div>
 </div>
 <div class="gizmo-name">Jolly</div>
 <h1>Taskly</h1><p class="sub">Organização pessoal.</p>
-<div class="actions"><button class="primary" id="continue">Continuar <span aria-hidden="true">→</span></button></div>
+<div class="actions"><button class="primary" id="continue">Começar <span aria-hidden="true">→</span></button></div>
 </section>
 <section id="login" class="panel login-panel hidden">
 <div class="login-card">
@@ -206,7 +221,7 @@ main{perspective:1200px}
 <label class="field"><span>Usuário</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário" required minlength="3" maxlength="32"></label>
 <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="8"></label>
 <label class="field" id="confirm-wrap"><span>Confirmar senha</span><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Digite a senha novamente"></label>
-<button class="primary" id="auth-submit" type="submit">Acessar conta <span aria-hidden="true">→</span></button>
+<button class="primary" id="auth-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
 <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
 </form>
 <p class="fineprint">Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.</p><button type="button" id="auth-toggle" class="auth-toggle">Não tem uma conta? <span>Criar conta</span></button>
@@ -239,12 +254,12 @@ main{perspective:1200px}
 <script>
 const $=id=>document.getElementById(id);const sections=['intro','login','legal','about'];
 let currentSection='intro',transitionLock=false;
-function show(id){if(id===currentSection||transitionLock)return;transitionLock=true;const previous=$(currentSection);previous.classList.add('state-leave');setTimeout(()=>{sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');document.body.classList.toggle('intro-background',id==='intro');document.body.classList.toggle('page-background',['about','legal'].includes(id));const next=$(id);next.classList.remove('state-leave');next.classList.add('state-enter');next.addEventListener('animationend',()=>next.classList.remove('state-enter'),{once:true});currentSection=id;window.scrollTo({top:0,behavior:'smooth'});transitionLock=false;},180);}
+function show(id){if(id===currentSection||transitionLock)return;transitionLock=true;const previous=$(currentSection);previous.classList.add('state-leave');setTimeout(()=>{sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');document.body.classList.toggle('intro-background',id==='intro');document.body.classList.toggle('page-background',['about','legal'].includes(id));document.body.classList.toggle('terms-background',id==='legal'&&$('legal-title').textContent==='Termos de Uso');document.body.classList.toggle('privacy-background',id==='legal'&&$('legal-title').textContent==='Política de Privacidade');const next=$(id);next.classList.remove('state-leave');next.classList.add('state-enter');next.addEventListener('animationend',()=>next.classList.remove('state-enter'),{once:true});currentSection=id;window.scrollTo({top:0,behavior:'smooth'});transitionLock=false;},180);}
 $('continue').addEventListener('click',()=>show('login'));
 $('about-continue').addEventListener('click',()=>show('login'));
 document.querySelectorAll('.field input').forEach(input=>input.addEventListener('input',()=>{input.classList.remove('is-typing');void input.offsetWidth;input.classList.add('is-typing');}));
 let authMode='signin';
-function setAuthMode(mode){authMode=mode;const card=document.querySelector('.login-card');card.classList.remove('mode-transition');void card.offsetWidth;card.classList.add('mode-transition');const signup=mode==='signup';$('login').classList.toggle('is-signup',signup);$('auth-title').textContent=signup?'Criar conta':'Acessar conta';$('auth-submit').innerHTML=(signup?'Criar minha conta':'Acessar conta')+' <span aria-hidden="true">→</span>';$('auth-toggle').innerHTML=signup?'Já tem uma conta? <span>Acessar</span>':'Não tem uma conta? <span>Criar conta</span>';$('password').setAttribute('autocomplete',signup?'new-password':'current-password');$('confirm-password').required=signup;$('form-note').textContent='';}
+function setAuthMode(mode){authMode=mode;const card=document.querySelector('.login-card');card.classList.remove('mode-transition');void card.offsetWidth;card.classList.add('mode-transition');const signup=mode==='signup';$('login').classList.toggle('is-signup',signup);$('auth-title').textContent=signup?'Criar conta':'Acessar conta';$('auth-submit').innerHTML=(signup?'Criar conta':'Entrar')+' <span aria-hidden="true">→</span>';$('auth-toggle').innerHTML=signup?'Já tem uma conta? <span>Acessar</span>':'Não tem uma conta? <span>Criar conta</span>';$('password').setAttribute('autocomplete',signup?'new-password':'current-password');$('confirm-password').required=signup;$('form-note').textContent='';}
 $('auth-toggle').addEventListener('click',()=>setAuthMode(authMode==='signin'?'signup':'signin'));
 $('login-form').addEventListener('submit',e=>{e.preventDefault();const card=document.querySelector('.login-card'),submit=$('auth-submit');card.classList.remove('auth-action');submit.classList.remove('auth-action');void card.offsetWidth;card.classList.add('auth-action');submit.classList.add('auth-action');const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}if(authMode==='signup'&&p!==$('confirm-password').value){$('form-note').textContent='As senhas não coincidem.';$('confirm-password').focus();return;}$('form-note').textContent=authMode==='signup'?'Cadastro visual pronto. A criação de contas ainda não está conectada; nenhum dado foi enviado ou armazenado.':'Acesso visual pronto. A autenticação ainda não está conectada; nenhum dado foi enviado ou armazenado.';});
 const legal={
@@ -263,7 +278,7 @@ privacy:['Política de Privacidade',[
 ['Direitos e contato','Os meios para exercer os direitos previstos na legislação aplicável e entrar em contato serão publicados antes do lançamento.'],
 ['Atualizações','Este documento é provisório e será revisado para corresponder ao funcionamento real do Taskly.']
 ]]};
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];const pagePhoto=document.createElement('div');pagePhoto.className='page-photo '+p;const photo=document.createElement('img');photo.src=p==='terms'?'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1500&q=88':'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1500&q=88';photo.alt=p==='terms'?'Ambiente de trabalho iluminado':'Mesa organizada com computador e materiais de escritório';pagePhoto.append(photo);$('legal-body').replaceChildren(pagePhoto,...item[1].map(([h,t],i)=>{const block=document.createElement('article'),title=document.createElement('h3'),body=document.createElement('p');block.className='legal-card';block.style.animationDelay=(i*.07)+'s';title.textContent=h;body.textContent=t;body.className='reveal-copy';block.append(title,body);return block;}));show('legal');}));
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];const pagePhoto=document.createElement('div');pagePhoto.className='page-photo '+p;const photo=document.createElement('img');photo.src=p==='terms'?'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=90':'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=90';photo.alt=p==='terms'?'Ambiente de trabalho iluminado':'Mesa organizada com computador e materiais de escritório';pagePhoto.append(photo);$('legal-body').replaceChildren(pagePhoto,...item[1].map(([h,t],i)=>{const block=document.createElement('article'),title=document.createElement('h3'),body=document.createElement('p');block.className='legal-card';block.style.animationDelay=(i*.07)+'s';title.textContent=h;body.textContent=t;body.className='reveal-copy';block.append(title,body);return block;}));show('legal');}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('login')));
 document.addEventListener('click',e=>{const button=e.target.closest('button');if(!button||button.disabled)return;button.classList.remove('tap-feedback');void button.offsetWidth;button.classList.add('tap-feedback');button.addEventListener('animationend',()=>button.classList.remove('tap-feedback'),{once:true});});
 </script>
