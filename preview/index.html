@@ -59,6 +59,24 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
 @media(max-width:650px){.assist-orb{right:16px;bottom:86px;width:59px;height:59px;border-radius:20px}.assist-orb .mascot{width:43px;height:43px}.assist-panel{right:12px;bottom:155px;width:calc(100vw - 24px);height:min(520px,calc(100dvh - 185px))}}
 @media(prefers-reduced-motion:reduce){.assist-orb{animation:none}}
 
+
+/* Ajustes de presença, movimento e interação da Web */
+.assist-orb{z-index:9999!important;position:fixed!important;display:flex!important;align-items:center;justify-content:center;overflow:visible;isolation:isolate;right:22px;bottom:calc(24px + env(safe-area-inset-bottom));left:auto;top:auto;width:70px;height:70px;border-radius:24px;background:radial-gradient(circle at 28% 16%,#fff 0,#e0d7ff 12%,#9d89d9 40%,#574777 72%,#292238 100%);border:1px solid #e7dcffb8;box-shadow:0 12px 34px #000b,0 0 0 8px #b49af51c,0 0 35px #9c7ce855,inset 0 2px 10px #fff9;animation:webBob 3.6s ease-in-out infinite;will-change:transform;touch-action:none}
+.assist-orb:before{content:"";position:absolute;inset:-8px;border-radius:30px;border:1px solid #c4b0ff35;animation:webPulse 2.8s ease-out infinite;pointer-events:none}
+.assist-orb:after{content:"";position:absolute;inset:5px;border-radius:19px;border:1px solid #ffffff38;pointer-events:none}
+.assist-orb .mascot{width:51px;height:51px;z-index:1;border-radius:18px;background:radial-gradient(ellipse at 30% 15%,#fff 0,#e5defb 12%,#b5a5e9 33%,#7665a6 67%,#38304f 100%);box-shadow:inset 3px 4px 9px #fff9,inset -5px -7px 13px #29213fa8,0 7px 15px #241b3c99;animation:webTurn 5s ease-in-out infinite}
+.assist-orb .mascot-face{gap:9px}.assist-orb .eye{width:6px;height:9px;box-shadow:0 0 7px #fff9}.assist-orb .mouth{top:33px}.assist-orb .mascot-glint{width:7px;height:7px}
+.assist-orb .orb-dot{z-index:3;right:-2px;top:-2px;width:14px;height:14px;border:3px solid #292238;box-shadow:0 0 12px #8bd9ae}
+.orb-label{position:absolute;right:76px;top:50%;transform:translateY(-50%);padding:7px 11px;border:1px solid #ffffff22;border-radius:10px;background:#17141ff2;color:#eee8ff;font:700 11px Manrope,sans-serif;letter-spacing:.2px;box-shadow:0 6px 20px #0008;pointer-events:none}
+.assist-panel{z-index:9998!important}
+.assist-panel.open{display:flex!important}
+.assist-panel-head .mini-mascot{background:radial-gradient(circle at 30% 15%,#fff,#c9b9f5 38%,#554674 80%);box-shadow:inset 0 1px 5px #fff9,0 3px 12px #0008;animation:webBob 3.5s ease-in-out infinite}
+@keyframes webBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes webTurn{0%,100%{transform:translateY(0) rotateY(-8deg) rotateX(2deg)}30%{transform:translateY(-2px) rotateY(8deg) rotateX(-2deg)}65%{transform:translateY(1px) rotateY(0) rotateX(3deg)}}
+@keyframes webPulse{0%{transform:scale(.92);opacity:.65}75%,100%{transform:scale(1.22);opacity:0}}
+@media(max-width:650px){.assist-orb{right:15px;bottom:calc(82px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:22px}.assist-orb .mascot{width:47px;height:47px}.orb-label{right:69px}.assist-panel{right:12px;bottom:calc(154px + env(safe-area-inset-bottom));width:calc(100vw - 24px);height:min(520px,calc(100dvh - 185px))}}
+@media(prefers-reduced-motion:reduce){.assist-orb,.assist-orb:before,.assist-orb .mascot,.assist-panel-head .mini-mascot{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -80,10 +98,10 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
     <div class="workspace">
       <section class="create-card" id="create-panel">
         <div class="assistant-head">
-          <div class="mascot-wrap" aria-label="Mascote Talsky animado">
+          <div class="mascot-wrap" aria-label="Mascote Web animado">
             <div class="mascot-halo"></div><div class="mascot"><div class="mascot-glint"></div><div class="mascot-face"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div></div><div class="mascot-shadow"></div>
           </div>
-          <div class="assistant-copy"><div class="online"><i></i> Disponível</div><h2>Olá, eu sou a Talsky.</h2><p>Posso ajudar a tirar sua ideia do papel. Me conte como imagina seu aplicativo.</p></div>
+          <div class="assistant-copy"><div class="online"><i></i> Disponível</div><h2>Olá, eu sou a Web.</h2><p>Posso ajudar a tirar sua ideia do papel. Me conte como imagina seu aplicativo.</p></div>
         </div>
         <form id="create-form">
           <label class="prompt-label" for="idea">Descreva seu aplicativo <span id="char-count">0 / 1200</span></label>
@@ -105,12 +123,12 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
 </main>
 </div>
 
-<button class="assist-orb" id="assist-orb" type="button" aria-label="Abrir assistente" title="Arraste para mover ou toque para conversar">
+<button class="assist-orb" id="assist-orb" type="button" aria-label="Abrir assistente" title="Arraste para mover ou toque para conversar"><span class="orb-label">Web</span>
  <span class="mascot"><span class="mascot-glint"></span><span class="mascot-face"><i class="eye"></i><i class="eye"></i><i class="mouth"></i></span></span><i class="orb-dot"></i>
 </button>
 <section class="assist-panel" id="assist-panel" aria-label="Conversa com a assistente" aria-hidden="true">
- <header class="assist-panel-head"><span class="mini-mascot"></span><div class="assist-panel-title"><strong>Assistente Talsky</strong><span>Seu espaço de conversa</span></div><button type="button" id="assist-close" aria-label="Fechar conversa">×</button></header>
- <div class="assist-chat-messages" id="assist-chat-messages"><div class="assist-msg bot">Oi! Pode conversar comigo por aqui enquanto navega pelo Talsky. Esta conversa fica separada dos chats dos seus projetos.</div></div>
+ <header class="assist-panel-head"><span class="mini-mascot"></span><div class="assist-panel-title"><strong>Assistente Web</strong><span>Conversa independente</span></div><button type="button" id="assist-close" aria-label="Fechar conversa">×</button></header>
+ <div class="assist-chat-messages" id="assist-chat-messages"><div class="assist-msg bot">Oi! Eu sou a Web. Posso acompanhar você enquanto navega pelo Talsky. Arraste meu ícone para qualquer canto ou toque para abrir esta conversa.</div></div>
  <form class="assist-composer" id="assist-form"><textarea id="assist-input" rows="1" maxlength="1200" placeholder="Escreva sua mensagem..." aria-label="Mensagem"></textarea><button type="submit" aria-label="Enviar">↑</button></form>
  <div class="assist-note">Arraste o mascote para mudar sua posição na tela.</div>
 </section>
@@ -144,10 +162,10 @@ const orb=$('assist-orb'),assistPanel=$('assist-panel');
 let dragState=null,dragMoved=false;
 function openAssist(){assistPanel.classList.add('open');assistPanel.setAttribute('aria-hidden','false');$('assist-input').focus({preventScroll:true});}
 function closeAssist(){assistPanel.classList.remove('open');assistPanel.setAttribute('aria-hidden','true');}
-orb.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;const r=orb.getBoundingClientRect();dragState={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};dragMoved=false;orb.setPointerCapture(e.pointerId);});
+orb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAssist();}});\norb.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;const r=orb.getBoundingClientRect();dragState={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};dragMoved=false;orb.setPointerCapture(e.pointerId);});
 orb.addEventListener('pointermove',e=>{if(!dragState||dragState.id!==e.pointerId)return;const dx=e.clientX-dragState.x,dy=e.clientY-dragState.y;if(Math.abs(dx)+Math.abs(dy)>7)dragMoved=true;if(!dragMoved)return;const left=Math.max(8,Math.min(innerWidth-orb.offsetWidth-8,dragState.left+dx));const top=Math.max(8,Math.min(innerHeight-orb.offsetHeight-8,dragState.top+dy));orb.style.left=left+'px';orb.style.top=top+'px';orb.style.right='auto';orb.style.bottom='auto';});
 orb.addEventListener('pointerup',e=>{if(!dragState||dragState.id!==e.pointerId)return;const moved=dragMoved;dragState=null;if(!moved)openAssist();});
-orb.addEventListener('pointercancel',()=>{dragState=null;});
+orb.addEventListener('pointercancel',()=>{dragState=null;});\nwindow.addEventListener('resize',()=>{if(orb.style.left){const r=orb.getBoundingClientRect();orb.style.left=Math.max(8,Math.min(innerWidth-orb.offsetWidth-8,r.left))+'px';orb.style.top=Math.max(8,Math.min(innerHeight-orb.offsetHeight-8,r.top))+'px';}});
 $('assist-close').addEventListener('click',closeAssist);
 $('assist-form').addEventListener('submit',e=>{e.preventDefault();const value=$('assist-input').value.trim();if(!value)return;const node=document.createElement('div');node.className='assist-msg me';node.textContent=value;$('assist-chat-messages').append(node);$('assist-chat-messages').scrollTop=$('assist-chat-messages').scrollHeight;$('assist-input').value='';});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAssist();});
