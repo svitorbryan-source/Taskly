@@ -916,99 +916,55 @@ document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener
 $('all-project-search').addEventListener('input',renderAllProjects);
 $('projects-new').addEventListener('click',showCreatePage);
 
-/* Abertura do chat Web: interação nativa, sem captura de ponteiro ou arraste. */
+/* Chat Web — abertura independente da conversa dos projetos e da IA Taskly. */
 const orb=$('assist-orb'),assistPanel=$('assist-panel');
 if(assistPanel && assistPanel.parentElement!==document.body)document.body.appendChild(assistPanel);
+
 function openAssist(){
   if(!orb||!assistPanel)return;
+  assistPanel.inert=false;
+  assistPanel.hidden=false;
   assistPanel.classList.add('open');
-  orb.classList.remove('is-opening');
-  void orb.offsetWidth;
   orb.classList.add('is-opening','is-open');
   assistPanel.style.setProperty('position','fixed','important');
   assistPanel.style.setProperty('display','flex','important');
   assistPanel.style.setProperty('visibility','visible','important');
   assistPanel.style.setProperty('opacity','1','important');
   assistPanel.style.setProperty('pointer-events','auto','important');
-  assistPanel.style.setProperty('z-index','10000','important');
-  assistPanel.style.setProperty('right','12px','important');
-  assistPanel.style.setProperty('bottom','calc(154px + env(safe-area-inset-bottom))','important');
+  assistPanel.style.setProperty('z-index','2147483000','important');
+  assistPanel.style.setProperty('right',window.matchMedia('(max-width: 650px)').matches?'12px':'24px','important');
   assistPanel.style.setProperty('left','auto','important');
   assistPanel.style.setProperty('top','auto','important');
-  assistPanel.style.setProperty('width','min(410px, calc(100vw - 24px))','important');
-  assistPanel.style.setProperty('height','min(520px, calc(100dvh - 180px))','important');
-  assistPanel.style.setProperty('max-height','calc(100dvh - 180px)','important');
-  assistPanel.style.setProperty('min-height','260px','important');
+  assistPanel.style.setProperty('bottom',window.matchMedia('(max-width: 650px)').matches?'calc(154px + env(safe-area-inset-bottom))':'104px','important');
+  assistPanel.style.setProperty('width',window.matchMedia('(max-width: 650px)').matches?'calc(100vw - 24px)':'min(410px, calc(100vw - 48px))','important');
+  assistPanel.style.setProperty('height',window.matchMedia('(max-width: 650px)').matches?'min(520px, calc(100dvh - 180px))':'min(540px, calc(100dvh - 130px))','important');
+  assistPanel.style.setProperty('max-height',window.matchMedia('(max-width: 650px)').matches?'calc(100dvh - 180px)':'calc(100dvh - 130px)','important');
   assistPanel.setAttribute('aria-hidden','false');
   orb.setAttribute('aria-expanded','true');
+  orb.classList.remove('is-opening');
+  void orb.offsetWidth;
+  orb.classList.add('is-opening');
   const input=$('assist-input');
   if(input)input.focus({preventScroll:true});
 }
+
 function closeAssist(){
   if(!orb||!assistPanel)return;
   assistPanel.classList.remove('open');
+  assistPanel.inert=true;
   orb.classList.remove('is-open','is-opening');
-  assistPanel.style.removeProperty('position');
-  assistPanel.style.removeProperty('right');
-  assistPanel.style.removeProperty('bottom');
-  assistPanel.style.removeProperty('left');
-  assistPanel.style.removeProperty('top');
-  assistPanel.style.removeProperty('width');
-  assistPanel.style.removeProperty('height');
-  assistPanel.style.removeProperty('max-height');
-  assistPanel.style.removeProperty('min-height');
-  assistPanel.style.setProperty('display','none','important');
-  assistPanel.style.setProperty('visibility','hidden','important');
-  assistPanel.style.setProperty('opacity','0','important');
-  assistPanel.style.setProperty('pointer-events','none','important');
+  ['position','right','bottom','left','top','width','height','max-height','display','visibility','opacity','pointer-events','z-index'].forEach(prop=>assistPanel.style.removeProperty(prop));
   assistPanel.setAttribute('aria-hidden','true');
   orb.setAttribute('aria-expanded','false');
 }
-orb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openAssist();},true);
+
+orb.addEventListener('click',event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  openAssist();
+});
 $('assist-close').addEventListener('click',closeAssist);
 
-const webHistory=[];
-function webMessage(kind,text){
- const node=document.createElement('div');node.className='assist-msg '+kind;node.textContent=text;
- $('assist-chat-messages').append(node);$('assist-chat-messages').scrollTop=$('assist-chat-messages').scrollHeight;return node;
-}
-function buildProjectPrompt(){
- const context=webHistory.map(m=>(m.role==='user'?'Pedido: ':'Contexto: ')+m.text).join('\n');
- return 'Atue como uma equipe sênior de produto, UX/UI e engenharia de software. Implemente no projeto as solicitações abaixo, preservando o que já funciona.\n\n'+context+'\n\nEntregue uma solução completa, responsiva, acessível e consistente. Antes de alterar, analise a estrutura existente; não invente integrações ou dados. Defina arquitetura, telas, fluxos, estados de carregamento/erro/vazio, validações e critérios de aceite. Para decisões visuais, mantenha uma interface profissional e coerente. Teste os fluxos afetados e corrija regressões.';
-}
-function addPromptCard(prompt){
- const card=document.createElement('div');card.className='assist-prompt-card';
- const title=document.createElement('strong');title.textContent='Prompt preparado';
- const desc=document.createElement('p');desc.textContent='Revise o pedido e envie diretamente para a conversa do projeto.';
- const pre=document.createElement('pre');pre.textContent=prompt;
- const apply=document.createElement('button');apply.type='button';apply.textContent='Aplicar no projeto';
- apply.addEventListener('click',()=>{
-   const project=projects.find(p=>p.id===activeProject)||projects[0];
-   if(!project){webMessage('system','Crie um projeto primeiro. Depois, abra-o e aplique este prompt.');return;}
-   project.messages=project.messages||[];
-   project.messages.push({role:'user',text:prompt});
-   activeProject=project.id;persist();renderProjects();openProject(project.id);
-   webMessage('system','Prompt enviado para '+project.name+'.');
-   closeAssist();
- });
- card.append(title,desc,pre,apply);$('assist-chat-messages').append(card);
- $('assist-chat-messages').scrollTop=$('assist-chat-messages').scrollHeight;
-}
-$('assist-form').addEventListener('submit',e=>{
- e.preventDefault();const value=$('assist-input').value.trim();if(!value)return;
- webHistory.push({role:'user',text:value});webMessage('me',value);$('assist-input').value='';
- const normalized=value.toLocaleLowerCase('pt-BR');
- const wantsPrompt=/\b(prompt|crie|criar|monte|montar|desenvolva|desenvolver|implemente|implementar|aplique|aplicativo|app|projeto|construa|construir)\b/.test(normalized);
- if(wantsPrompt){
-   const prompt=buildProjectPrompt();
-   webMessage('bot','Organizei suas solicitações em um prompt de implementação. Você pode revisar e aplicar no projeto.');
-   addPromptCard(prompt);
- }else{
-   webMessage('bot','Entendi sua mensagem. Posso ajudar a transformar uma ideia em requisitos e instruções para o aplicativo. Quando quiser que eu prepare o prompt, peça para criar ou montar o prompt.');
- }
-});
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAssist();});
 
 
 /* O pet descansa quando está sem interação e desperta ao ser tocado. */
