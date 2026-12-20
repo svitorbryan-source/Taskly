@@ -397,6 +397,52 @@ button:focus-visible,input:focus-visible{outline:2px solid #d4d4d8;outline-offse
 @keyframes navIn{from{opacity:0;transform:translateY(13px) scale(.99);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @media(max-width:560px){.section-grid{grid-template-columns:1fr}.info-card{min-height:unset}.footer-nav{max-width:360px}.nav-item{min-height:54px}}
 @media(prefers-reduced-motion:reduce){.intro-mark,.intro h1,.intro .sub,.intro .actions,.state-enter,.state-leave{animation:none!important}.legal-card,.info-card,.step,.nav-item,.back{transition:none!important}}
+
+/* Intro, login and About page final polish */
+.intro{width:min(100%,500px);padding:34px 24px;text-align:center;transform:none}
+.intro-mark{width:92px;height:92px;margin:0 auto 30px;border-radius:28px;background:linear-gradient(145deg,#303036,#151518);border-color:#ffffff35;box-shadow:inset 0 1px #ffffff25,0 22px 60px #0008,0 0 45px #ffffff0a}
+.intro-mark svg{width:51px;height:51px}
+.intro h1{font-size:clamp(58px,11vw,76px);letter-spacing:-.085em;line-height:.98;margin-bottom:14px}
+.intro .sub{max-width:340px;font-size:14px;line-height:1.8;color:#a3a3ab}
+.intro .actions{width:min(100%,330px);margin:34px auto 0}
+.intro .primary{height:58px;border-radius:17px;font-size:14px;letter-spacing:.01em}
+.login-panel{width:min(100%,460px);transform:none}
+.login-card{padding:clamp(25px,5vw,36px);border-radius:26px}
+.login-head{gap:14px;margin-bottom:30px}
+.login-panel .logo-small{width:48px;height:48px;flex-basis:48px;border-radius:15px}
+.login-card .login-head h1{font-size:30px;letter-spacing:-.055em}
+.login-card .field{margin-bottom:19px}
+.login-card .field input{height:56px;border-radius:14px}
+.login-card #auth-submit{height:55px;margin-top:9px;border-radius:15px}
+.login-card .fineprint{max-width:310px;margin:20px auto 0;line-height:1.75}
+.login-card .form-note{margin-top:14px}
+.about-heading-mark{margin:0 0 20px}
+.about-heading-mark svg{width:27px;height:27px}
+#about>.eyebrow{margin:0 0 10px;color:#96969f}
+#about>h2{margin-bottom:12px}
+#about>.lead{margin:0 0 22px;max-width:650px}
+#about .about-intro-card{margin-top:0}
+#about .about-section-title{margin:28px 0 12px;font-size:15px;letter-spacing:-.02em}
+#about .about-step-card{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:14px}
+#about .about-step-card h3{margin:1px 0 7px}
+#about .about-step-card p,#about .about-feature-card p{margin:0}
+.about-step-number{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 8px;border:1px solid #ffffff22;border-radius:11px;background:#ffffff08;color:#dedee3;font-size:10px;letter-spacing:.06em;white-space:nowrap}
+.about-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#about .about-feature-card{min-height:142px}
+#about .about-feature-card h3{margin:13px 0 7px}
+#about .meta{margin-top:24px}
+#about .page-cta{margin-top:16px}
+@media(max-width:560px){
+ .intro{padding:22px 8px;transform:none}
+ .intro-mark{width:82px;height:82px;margin-bottom:25px}
+ .intro h1{font-size:60px}
+ .intro .actions{margin-top:29px}
+ .login-panel{transform:none}
+ .login-card{padding:25px 21px;border-radius:23px}
+ .about-feature-grid{grid-template-columns:1fr}
+ #about .about-feature-card{min-height:unset}
+}
+@media(prefers-reduced-motion:reduce){.intro-mark,.intro h1,.intro .sub,.intro .actions{animation:none!important}}
 </style>
 </head>
 <body class="intro-background">
@@ -417,33 +463,31 @@ button:focus-visible,input:focus-visible{outline:2px solid #d4d4d8;outline-offse
 <form id="login-form" novalidate>
 <label class="field"><span>Usuário</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário" required minlength="3" maxlength="32"></label>
 <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="8"></label>
-<label class="field" id="confirm-wrap"><span>Confirmar senha</span><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Digite a senha novamente"></label>
+
 <button class="primary" id="auth-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
 <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
 </form>
-<p class="fineprint">Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.</p><button type="button" id="auth-toggle" class="auth-toggle">Não tem uma conta? <span>Criar conta</span></button>
+<p class="fineprint">Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.</p>
 </div>
 
 </section>
 <section id="legal" class="page hidden"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7M8 12h12"/></svg><span>Voltar</span></button><h2 id="legal-title"></h2><div id="legal-body"></div></section>
 <section id="about" class="page hidden">
-<button class="back" data-back>← Voltar</button>
-<div class="about-hero"><div class="about-divider" aria-hidden="true"></div><div class="logo-small"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="eyebrow">Conheça o produto</p><h2>Sobre o Taskly</h2><p class="lead">O Taskly é um espaço de organização pessoal feito para reunir tarefas, prioridades e acompanhamento da rotina em uma experiência clara e objetiva.</p></div>
-<h3>Como funciona</h3><div class="steps">
-<div class="step"><span class="step-num">01</span><div><h3>Crie sua conta</h3><p>Entre com seu usuário e senha para acessar seu espaço pessoal. Seus dados de acesso devem ser protegidos e não compartilhados.</p></div></div>
-<div class="step"><span class="step-num">02</span><div><h3>Organize suas tarefas</h3><p>Registre o que precisa fazer, defina títulos, detalhes, prazos e prioridades de acordo com sua rotina.</p></div></div>
-<div class="step"><span class="step-num">03</span><div><h3>Acompanhe o andamento</h3><p>Consulte suas tarefas, atualize o que estiver em andamento e marque como concluído quando finalizar.</p></div></div>
-<div class="step"><span class="step-num">04</span><div><h3>Mantenha sua rotina em dia</h3><p>Volte ao Taskly para revisar suas atividades e ajustar suas prioridades sempre que necessário.</p></div></div>
+<button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7M8 12h12"/></svg><span>Voltar</span></button>
+<div class="legal-heading-mark about-heading-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="eyebrow">CONHEÇA O PRODUTO</p><h2>Sobre o Taskly</h2>
+<p class="lead">Um espaço de organização pessoal para reunir tarefas, prioridades e acompanhar sua rotina com clareza.</p>
+<article class="legal-card about-intro-card"><h3>Uma rotina mais organizada</h3><p>O Taskly foi pensado para tornar o planejamento diário mais simples: registre suas atividades, defina o que é prioridade e acompanhe seu progresso em um só lugar.</p></article>
+<h3 class="about-section-title">Como funciona</h3>
+<article class="legal-card about-step-card"><span class="about-step-number">01</span><div><h3>Crie seu espaço</h3><p>Acesse com seu usuário e senha. Mantenha suas credenciais protegidas e não as compartilhe.</p></div></article><article class="legal-card about-step-card"><span class="about-step-number">02</span><div><h3>Organize suas tarefas</h3><p>Registre atividades, adicione detalhes e defina prazos e prioridades de acordo com sua rotina.</p></div></article><article class="legal-card about-step-card"><span class="about-step-number">03</span><div><h3>Acompanhe o progresso</h3><p>Revise o que está pendente, em andamento ou concluído e atualize suas tarefas quando necessário.</p></div></article><article class="legal-card about-step-card"><span class="about-step-number">04</span><div><h3>Ajuste sua rotina</h3><p>Volte ao Taskly para revisar suas atividades e reorganizar prioridades sempre que precisar.</p></div></article>
+<h3 class="about-section-title">O que você encontrará</h3>
+<div class="about-feature-grid">
+<article class="legal-card about-feature-card"><span class="about-step-number">01 / ORGANIZAÇÃO</span><h3>Lista de tarefas</h3><p>Registre atividades e mantenha tudo reunido.</p></article><article class="legal-card about-feature-card"><span class="about-step-number">02 / PLANEJAMENTO</span><h3>Prioridades e prazos</h3><p>Identifique o que merece atenção e quando.</p></article><article class="legal-card about-feature-card"><span class="about-step-number">03 / ACOMPANHAMENTO</span><h3>Progresso</h3><p>Visualize o andamento das suas atividades.</p></article><article class="legal-card about-feature-card"><span class="about-step-number">04 / EXPERIÊNCIA</span><h3>Visual limpo</h3><p>Uma interface objetiva, adaptada a celulares e computadores.</p></article>
 </div>
-<h3>O que você encontrará</h3><div class="section-grid">
-<article class="info-card"><span class="num">01 / ORGANIZAÇÃO</span><h3>Lista de tarefas</h3><p>Um espaço para registrar atividades e manter tudo reunido.</p></article>
-<article class="info-card"><span class="num">02 / PLANEJAMENTO</span><h3>Prioridades e prazos</h3><p>Identifique o que merece atenção e quando precisa ser feito.</p></article>
-<article class="info-card"><span class="num">03 / ACOMPANHAMENTO</span><h3>Progresso</h3><p>Visualize o que está pendente, em andamento ou concluído.</p></article>
-<article class="info-card"><span class="num">04 / EXPERIÊNCIA</span><h3>Visual limpo</h3><p>Interface escura, objetiva e adaptada a celulares e computadores.</p></article>
-</div>
-<h3>Sobre o projeto</h3><p>O Taskly está em desenvolvimento. Esta página apresenta a proposta e a experiência inicial do produto. As funcionalidades descritas serão disponibilizadas conforme forem implementadas e validadas.</p><p>O Taskly é um projeto independente de organização pessoal. Não há vínculo com serviços de terceiros mencionado nesta página.</p>
+<h3 class="about-section-title">Sobre o projeto</h3>
+<article class="legal-card"><p>O Taskly está em desenvolvimento. Esta página apresenta a proposta e a experiência inicial do produto. As funcionalidades serão disponibilizadas conforme forem implementadas e validadas.</p></article>
 <p class="meta">Taskly · Versão de prévia 1.2.0 · Interface em desenvolvimento</p>
-<button class="primary page-cta" id="about-continue">Ir para o acesso →</button>
+<button class="primary page-cta" id="about-continue">Ir para o acesso <span aria-hidden="true">→</span></button>
 </section>
 </main>
 <footer id="footer" class="hidden">
@@ -461,10 +505,7 @@ function show(id){if(id===currentSection||transitionLock)return;transitionLock=t
 $('continue').addEventListener('click',()=>show('login'));
 $('about-continue').addEventListener('click',()=>show('login'));
 document.querySelectorAll('.field input').forEach(input=>input.addEventListener('input',()=>{input.classList.remove('is-typing');void input.offsetWidth;input.classList.add('is-typing');}));
-let authMode='signin';
-function setAuthMode(mode){authMode=mode;const card=document.querySelector('.login-card');card.classList.remove('mode-transition');void card.offsetWidth;card.classList.add('mode-transition');const signup=mode==='signup';$('login').classList.toggle('is-signup',signup);$('auth-title').textContent=signup?'Criar conta':'Entrar';$('auth-submit').innerHTML=(signup?'Criar conta':'Entrar')+' <span aria-hidden="true">→</span>';$('auth-toggle').innerHTML=signup?'Já tem uma conta? <span>Acessar</span>':'Não tem uma conta? <span>Criar conta</span>';$('password').setAttribute('autocomplete',signup?'new-password':'current-password');$('confirm-password').required=signup;$('form-note').textContent='';}
-$('auth-toggle').addEventListener('click',()=>setAuthMode(authMode==='signin'?'signup':'signin'));
-$('login-form').addEventListener('submit',e=>{e.preventDefault();const card=document.querySelector('.login-card'),submit=$('auth-submit');card.classList.remove('auth-action');submit.classList.remove('auth-action');void card.offsetWidth;card.classList.add('auth-action');submit.classList.add('auth-action');const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}if(authMode==='signup'&&p!==$('confirm-password').value){$('form-note').textContent='As senhas não coincidem.';$('confirm-password').focus();return;}$('form-note').textContent=authMode==='signup'?'Cadastro visual pronto. A criação de contas ainda não está conectada; nenhum dado foi enviado ou armazenado.':'Acesso visual pronto. A autenticação ainda não está conectada; nenhum dado foi enviado ou armazenado.';});
+$('login-form').addEventListener('submit',e=>{e.preventDefault();const card=document.querySelector('.login-card'),submit=$('auth-submit');card.classList.remove('auth-action');submit.classList.remove('auth-action');void card.offsetWidth;card.classList.add('auth-action');submit.classList.add('auth-action');const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}$('form-note').textContent='A autenticação ainda não está conectada. Nenhum dado foi enviado ou armazenado.';});
 const legal={
 terms:['Termos de Uso',[
 ['Sobre o serviço','O Taskly é um projeto de organização pessoal atualmente em desenvolvimento. Esta versão é uma prévia de interface e não oferece ainda todos os recursos do produto.'],
