@@ -223,6 +223,34 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
   overflow:hidden !important;
 }
 
+
+/* Fix: impedir que a imagem da Web ultrapasse o botão flutuante */
+#assist-orb{
+  width:60px!important;height:60px!important;
+  min-width:60px!important;min-height:60px!important;
+  max-width:60px!important;max-height:60px!important;
+  padding:0!important;overflow:visible!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#assist-orb .web-avatar-orb{
+  position:relative!important;display:block!important;
+  flex:0 0 46px!important;width:46px!important;min-width:46px!important;max-width:46px!important;
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  aspect-ratio:1/1!important;overflow:hidden!important;
+  border-radius:50%!important;padding:0!important;margin:0!important;
+}
+#assist-orb .web-avatar-orb img{
+  position:absolute!important;inset:0!important;
+  display:block!important; width:100%!important;min-width:100%!important;max-width:100%!important;
+  height:100%!important;min-height:100%!important;max-height:100%!important;
+  object-fit:cover!important;object-position:50% 48%!important;
+  transform:scale(1.35)!important;
+}
+@media(max-width:650px){
+  #assist-orb{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;max-width:56px!important;max-height:56px!important}
+  #assist-orb .web-avatar-orb{flex-basis:42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;min-height:42px!important;max-height:42px!important}
+}
+
 </style>
 </head>
 <body>
