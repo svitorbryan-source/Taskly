@@ -183,6 +183,46 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:76px;display:flex;align-item
 .web-avatar-conversation{width:22px!important;height:22px!important;min-width:22px!important;max-width:22px!important;min-height:22px!important;max-height:22px!important;border-radius:50%!important;overflow:hidden!important}
 .conversation-name .mini-mascot{display:none!important}
 
+
+/* Fix definitivo: avatar da Web na seção Meus projetos */
+#project-list .web-avatar-empty,
+#project-list .web-avatar-empty-small {
+  display:inline-flex !important;
+  position:relative !important;
+  flex:0 0 30px !important;
+  width:30px !important;
+  min-width:30px !important;
+  max-width:30px !important;
+  height:30px !important;
+  min-height:30px !important;
+  max-height:30px !important;
+  aspect-ratio:1 / 1 !important;
+  overflow:hidden !important;
+  border-radius:50% !important;
+  padding:0 !important;
+}
+#project-list .web-avatar-empty > img,
+#project-list .web-avatar-empty-small > img {
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  min-width:100% !important;
+  max-width:100% !important;
+  height:100% !important;
+  min-height:100% !important;
+  max-height:100% !important;
+  object-fit:cover !important;
+  object-position:50% 48% !important;
+  transform:scale(1.55) !important;
+  transform-origin:center !important;
+}
+#project-list .empty-projects,
+#project-list .project-empty-filter {
+  min-width:0 !important;
+  overflow:hidden !important;
+}
+
 </style>
 </head>
 <body>
