@@ -799,6 +799,14 @@ button:focus-visible,textarea:focus-visible,.project-item:focus-visible{outline-
 @keyframes webChatContentIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.assist-orb.is-opening,.assist-panel.open,.assist-panel.open .assist-panel-head,.assist-panel.open .assist-chat-messages,.assist-panel.open .assist-composer,.assist-panel.open .assist-note{animation:none!important}}
 
+
+/* Correção definitiva de visibilidade e layout do chat Web */
+#assist-panel{position:fixed!important;right:12px!important;bottom:calc(154px + env(safe-area-inset-bottom))!important;left:auto!important;top:auto!important;width:min(410px,calc(100vw - 24px))!important;height:min(520px,calc(100dvh - 180px))!important;min-height:260px!important;max-height:calc(100dvh - 180px)!important;z-index:10000!important;flex-direction:column!important}
+#assist-panel:not(.open){display:none!important;visibility:hidden!important;pointer-events:none!important}
+#assist-panel.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#assist-orb{z-index:10001!important;cursor:pointer!important;touch-action:manipulation!important}
+@media(min-width:651px){#assist-panel{right:24px!important;bottom:104px!important;width:min(410px,calc(100vw - 48px))!important;height:min(540px,calc(100dvh - 130px))!important;max-height:calc(100dvh - 130px)!important}}
+
 </style>
 </head>
 <body>
@@ -906,18 +914,26 @@ $('projects-new').addEventListener('click',showCreatePage);
 const orb=$('assist-orb'),assistPanel=$('assist-panel');
 function openAssist(){
   if(!orb||!assistPanel)return;
+  assistPanel.classList.add('open');
   orb.classList.remove('is-opening');
   void orb.offsetWidth;
-  orb.classList.add('is-opening');
-  assistPanel.classList.remove('open');
-  void assistPanel.offsetWidth;
-  assistPanel.classList.add('open');
-  orb.classList.add('is-open');
-  assistPanel.style.display='flex';
-  assistPanel.style.visibility='visible';
-  assistPanel.style.opacity='1';
-  assistPanel.style.pointerEvents='auto';
+  orb.classList.add('is-opening','is-open');
+  assistPanel.style.setProperty('position','fixed','important');
+  assistPanel.style.setProperty('display','flex','important');
+  assistPanel.style.setProperty('visibility','visible','important');
+  assistPanel.style.setProperty('opacity','1','important');
+  assistPanel.style.setProperty('pointer-events','auto','important');
+  assistPanel.style.setProperty('z-index','10000','important');
+  assistPanel.style.setProperty('right','12px','important');
+  assistPanel.style.setProperty('bottom','calc(154px + env(safe-area-inset-bottom))','important');
+  assistPanel.style.setProperty('left','auto','important');
+  assistPanel.style.setProperty('top','12px','important');
+  assistPanel.style.setProperty('width','min(410px, calc(100vw - 24px))','important');
+  assistPanel.style.setProperty('height','auto','important');
+  assistPanel.style.setProperty('max-height','calc(100dvh - 180px)','important');
+  assistPanel.style.setProperty('min-height','260px','important');
   assistPanel.setAttribute('aria-hidden','false');
+  orb.setAttribute('aria-expanded','true');
   const input=$('assist-input');
   if(input)input.focus({preventScroll:true});
 }
@@ -925,15 +941,23 @@ function closeAssist(){
   if(!orb||!assistPanel)return;
   assistPanel.classList.remove('open');
   orb.classList.remove('is-open','is-opening');
-  assistPanel.style.display='none';
-  assistPanel.style.visibility='hidden';
-  assistPanel.style.opacity='0';
-  assistPanel.style.pointerEvents='none';
+  assistPanel.style.removeProperty('position');
+  assistPanel.style.removeProperty('right');
+  assistPanel.style.removeProperty('bottom');
+  assistPanel.style.removeProperty('left');
+  assistPanel.style.removeProperty('top');
+  assistPanel.style.removeProperty('width');
+  assistPanel.style.removeProperty('height');
+  assistPanel.style.removeProperty('max-height');
+  assistPanel.style.removeProperty('min-height');
+  assistPanel.style.setProperty('display','none','important');
+  assistPanel.style.setProperty('visibility','hidden','important');
+  assistPanel.style.setProperty('opacity','0','important');
+  assistPanel.style.setProperty('pointer-events','none','important');
   assistPanel.setAttribute('aria-hidden','true');
+  orb.setAttribute('aria-expanded','false');
 }
 orb.addEventListener('click',e=>{e.preventDefault();openAssist();});
-orb.addEventListener('pointerup',e=>{if(e.pointerType==='touch'||e.pointerType==='pen'){e.preventDefault();openAssist();}});
-orb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAssist();}});
 $('assist-close').addEventListener('click',closeAssist);
 
 const webHistory=[];
