@@ -735,6 +735,22 @@ body.intro-background main{padding:0}
 @media(max-width:560px){.intro{min-height:70vh}.intro-stage{gap:22px;min-height:260px}}
 @media(prefers-reduced-motion:reduce){.intro-stage .intro-mark,.intro-wordmark{animation:none!important}.intro-stage .intro-mark img{transition:none!important}}
 
+
+/* Login inspirado no fluxo móvel da Muse: hierarquia curta e foco no acesso. */
+.login-intro{margin:0 0 22px;text-align:left}
+.login-intro h1{margin:0 0 6px;font-size:25px!important;line-height:1.15;letter-spacing:-.055em}
+.login-intro p{margin:0;color:#96969f;font-size:12px;line-height:1.5}
+.login-card .auth-switch{margin-bottom:21px;padding:4px;border-radius:12px;background:#ffffff08;border-color:#ffffff18}
+.login-card .auth-mode{height:39px;border-radius:9px;font-size:12px}
+.login-card .auth-mode[aria-selected="true"]{background:#f1f1f3;color:#111;box-shadow:0 2px 8px #0005}
+.password-field input{padding-right:49px!important}
+.password-toggle{position:absolute;right:10px;top:29px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#85858e;padding:8px;transition:color .18s,background .18s}
+.password-toggle svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.password-toggle:hover,.password-toggle[aria-pressed="true"]{color:#f4f4f5;background:#ffffff0c}
+.login-card .fineprint{font-size:10px;color:#85858d}
+@media(max-width:560px){.login-intro h1{font-size:23px!important}.login-intro{margin-bottom:19px}}
+@media(prefers-reduced-motion:reduce){.password-toggle{transition:none}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -754,10 +770,11 @@ body.intro-background main{padding:0}
 <div class="login-site-name">Taskly</div>
 </div>
 <div class="login-card">
+<div class="login-intro"><h1>Acesse sua conta</h1><p>Entre para continuar.</p></div>
 <div class="auth-switch" role="tablist" aria-label="Tipo de acesso"><button type="button" class="auth-mode is-active" id="mode-login" role="tab" aria-selected="true">Entrar</button><button type="button" class="auth-mode" id="mode-signup" role="tab" aria-selected="false">Criar conta</button></div>
 <form id="login-form" novalidate>
 <label class="field"><span class="field-label">Usuário</span><span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.4 3.1-5.1 7-5.1s6.2 1.7 7 5.1"/></svg></span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário" required minlength="3" maxlength="32"></label>
-<label class="field"><span class="field-label">Senha</span><span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="8"></label>
+<label class="field password-field"><span class="field-label">Senha</span><span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="8"><button class="password-toggle" id="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></label>
 <label class="field confirm-field hidden" id="confirm-wrap"><span>Confirmar senha</span><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Repita sua senha" minlength="8"></label>
 <button class="primary" id="auth-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
 <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
@@ -799,6 +816,16 @@ let currentSection='intro',transitionLock=false;
 function show(id){if(id===currentSection||transitionLock)return;transitionLock=true;const previous=$(currentSection);previous.classList.add('state-leave');setTimeout(()=>{sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');document.body.classList.toggle('intro-background',id==='intro');document.body.classList.toggle('page-background',['about','legal'].includes(id));const next=$(id);next.classList.remove('state-leave');next.classList.add('state-enter');next.addEventListener('animationend',()=>next.classList.remove('state-enter'),{once:true});const legalPage=document.querySelector('#legal-title').textContent.toLowerCase().includes('termos')?'terms':'privacy';document.querySelectorAll('.nav-item').forEach(item=>{const active=(id==='about'&&item.dataset.page==='about')||(id==='legal'&&item.dataset.page===legalPage);item.toggleAttribute('aria-current',active);});currentSection=id;window.scrollTo({top:0,behavior:'smooth'});transitionLock=false;},160);}
 document.addEventListener('click',()=>{if(currentSection==='intro')show('login');});
 $('about-continue').addEventListener('click',()=>show('login'));
+
+
+$('password-toggle').addEventListener('click',()=>{
+  const field=$('password'),toggle=$('password-toggle');
+  const visible=field.type==='password';
+  field.type=visible?'text':'password';
+  toggle.setAttribute('aria-pressed',String(visible));
+  toggle.setAttribute('aria-label',visible?'Ocultar senha':'Mostrar senha');
+  field.focus({preventScroll:true});
+});
 
 let authMode='login';
 function setAuthMode(mode){authMode=mode;const signup=mode==='signup';const card=document.querySelector('.login-card');card.classList.add('mode-transition');$('mode-login').classList.toggle('is-active',!signup);$('mode-signup').classList.toggle('is-active',signup);$('mode-login').setAttribute('aria-selected',String(!signup));$('mode-signup').setAttribute('aria-selected',String(signup));$('confirm-wrap').classList.toggle('hidden',!signup);$('password').autocomplete=signup?'new-password':'current-password';$('auth-submit').innerHTML=(signup?'Criar conta':'Entrar')+' <span aria-hidden="true">→</span>';$('form-note').textContent='';}
