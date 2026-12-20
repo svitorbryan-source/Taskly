@@ -101,8 +101,10 @@ body:after{width:300px;height:300px;background:#45454c;right:-120px;bottom:8%;an
 
 
 /* Login: photographic background, simplified account switch and tactile feedback */
-body.login-background:before{content:"";inset:0;width:100vw;height:100vh;border-radius:0;filter:grayscale(1) brightness(.32) contrast(1.08);opacity:.34;background:linear-gradient(90deg,#080809e8,#080809a8 55%,#080809d9),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;animation:loginBgIn .8s ease both}
-body.login-background:after{opacity:.18}
+body.login-background:before{content:"";inset:0;width:100vw;height:100vh;border-radius:0;filter:brightness(.58) contrast(1.04);opacity:.78;background:linear-gradient(90deg,#080809b8,#08080968 55%,#080809a8),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;animation:loginBgIn .8s ease both}
+body.login-background:after{opacity:.08}
+body.intro-background:before{content:"";inset:0;width:100vw;height:100vh;border-radius:0;filter:brightness(.62) contrast(1.06);opacity:.82;background:linear-gradient(90deg,#080809a8,#08080945 52%,#080809a8),url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;animation:loginBgIn 1s ease both}
+body.intro-background:after{opacity:.06}
 .login-card .login-head{margin-bottom:26px}
 .login-card .login-head h1{font-size:29px}
 .login-card{background:linear-gradient(145deg,#111114d9,#09090bcf);border-color:#ffffff35}
@@ -118,6 +120,23 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @keyframes buttonTap{0%{transform:scale(1)}35%{transform:scale(.965)}70%{transform:scale(1.018)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){body.login-background:before{animation:none}button.tap-feedback{animation:none}}
 
+
+/* Full-color photographic scenes and deliberate account interaction */
+body.intro-background{background:#080809}
+body.login-background{background:#080809}
+body.intro-background:before,body.login-background:before{background-color:#080809}
+body.intro-background .shell,body.login-background .shell{position:relative;z-index:1}
+.intro .logo-orbit{margin-top:0}
+.login-card.mode-transition{animation:modeFlip .62s cubic-bezier(.16,1,.3,1) both}
+.login-card.auth-action{animation:authPulse .72s cubic-bezier(.16,1,.3,1) both}
+.primary.auth-action{animation:buttonLaunch .72s cubic-bezier(.16,1,.3,1) both}
+.primary.auth-action:after{content:"";position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,#ffffffa8 0%,#ffffff30 22%,transparent 62%);animation:buttonBurst .72s ease-out both;pointer-events:none}
+@keyframes modeFlip{0%{opacity:1;transform:perspective(900px) rotateX(0) scale(1);filter:blur(0)}45%{opacity:.35;transform:perspective(900px) rotateX(-7deg) scale(.97);filter:blur(3px)}100%{opacity:1;transform:perspective(900px) rotateX(0) scale(1);filter:blur(0)}}
+@keyframes authPulse{0%{transform:scale(1);box-shadow:0 28px 90px #0008,inset 0 1px #ffffff20}32%{transform:scale(1.018);box-shadow:0 30px 100px #000b,0 0 0 1px #ffffff4a,inset 0 1px #ffffff40}68%{transform:scale(.995);box-shadow:0 28px 90px #0008,0 0 44px #ffffff18,inset 0 1px #ffffff20}100%{transform:scale(1);box-shadow:0 28px 90px #0008,inset 0 1px #ffffff20}}
+@keyframes buttonLaunch{0%{transform:scale(1)}25%{transform:scale(.95)}55%{transform:scale(1.035);filter:brightness(1.18)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes buttonBurst{0%{transform:scale(.1);opacity:0}35%{opacity:.9}100%{transform:scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.login-card.mode-transition,.login-card.auth-action,.primary.auth-action{animation:none!important}.primary.auth-action:after{display:none}}
+
 </style>
 </head>
 <body>
@@ -125,7 +144,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <header class="topbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TASKLY</div><div class="top-note">Organização pessoal</div></header>
 <main>
 <section id="intro" class="panel intro">
-<div class="photo-strip" aria-label="Fotografia de um espaço de trabalho minimalista"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85" alt="Mesa de trabalho com notebook e materiais de organização" loading="eager"><span class="photo-caption">Seu espaço. Seu ritmo.</span></div>
 <div class="logo-orbit" aria-hidden="true"><div class="logo-core"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="#f4f4f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 1 1-4.7-7.3" stroke="#929299" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
 <h1>Taskly</h1><p class="sub">Organização pessoal.</p>
 <div class="actions"><button class="primary" id="continue">Continuar <span aria-hidden="true">→</span></button></div>
@@ -172,14 +190,14 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </div>
 <script>
 const $=id=>document.getElementById(id);const sections=['intro','login','legal','about'];
-function show(id){sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');window.scrollTo({top:0,behavior:'smooth'});}
+function show(id){sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));$('footer').classList.toggle('hidden',!['login','about','legal'].includes(id));document.body.classList.toggle('login-background',id==='login');document.body.classList.toggle('intro-background',id==='intro');window.scrollTo({top:0,behavior:'smooth'});}
 $('continue').addEventListener('click',()=>show('login'));
 $('about-continue').addEventListener('click',()=>show('login'));
 document.querySelectorAll('.field input').forEach(input=>input.addEventListener('input',()=>{input.classList.remove('is-typing');void input.offsetWidth;input.classList.add('is-typing');}));
 let authMode='signin';
-function setAuthMode(mode){authMode=mode;const signup=mode==='signup';$('login').classList.toggle('is-signup',signup);$('auth-title').textContent=signup?'Criar conta':'Acessar conta';$('auth-submit').innerHTML=(signup?'Criar minha conta':'Acessar conta')+' <span aria-hidden="true">→</span>';$('auth-toggle').innerHTML=signup?'Já tem uma conta? <span>Acessar</span>':'Não tem uma conta? <span>Criar conta</span>';$('password').setAttribute('autocomplete',signup?'new-password':'current-password');$('confirm-password').required=signup;$('form-note').textContent='';}
+function setAuthMode(mode){authMode=mode;const card=document.querySelector('.login-card');card.classList.remove('mode-transition');void card.offsetWidth;card.classList.add('mode-transition');const signup=mode==='signup';$('login').classList.toggle('is-signup',signup);$('auth-title').textContent=signup?'Criar conta':'Acessar conta';$('auth-submit').innerHTML=(signup?'Criar minha conta':'Acessar conta')+' <span aria-hidden="true">→</span>';$('auth-toggle').innerHTML=signup?'Já tem uma conta? <span>Acessar</span>':'Não tem uma conta? <span>Criar conta</span>';$('password').setAttribute('autocomplete',signup?'new-password':'current-password');$('confirm-password').required=signup;$('form-note').textContent='';}
 $('auth-toggle').addEventListener('click',()=>setAuthMode(authMode==='signin'?'signup':'signin'));
-$('login-form').addEventListener('submit',e=>{e.preventDefault();const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}if(authMode==='signup'&&p!==$('confirm-password').value){$('form-note').textContent='As senhas não coincidem.';$('confirm-password').focus();return;}$('form-note').textContent=authMode==='signup'?'Cadastro visual pronto. A criação de contas ainda não está conectada; nenhum dado foi enviado ou armazenado.':'Acesso visual pronto. A autenticação ainda não está conectada; nenhum dado foi enviado ou armazenado.';});
+$('login-form').addEventListener('submit',e=>{e.preventDefault();const card=document.querySelector('.login-card'),submit=$('auth-submit');card.classList.remove('auth-action');submit.classList.remove('auth-action');void card.offsetWidth;card.classList.add('auth-action');submit.classList.add('auth-action');const u=$('username').value.trim(),p=$('password').value;$('form-note').textContent='';if(u.length<3){$('form-note').textContent='Informe um usuário com pelo menos 3 caracteres.';$('username').focus();return;}if(p.length<8){$('form-note').textContent='A senha deve ter pelo menos 8 caracteres.';$('password').focus();return;}if(authMode==='signup'&&p!==$('confirm-password').value){$('form-note').textContent='As senhas não coincidem.';$('confirm-password').focus();return;}$('form-note').textContent=authMode==='signup'?'Cadastro visual pronto. A criação de contas ainda não está conectada; nenhum dado foi enviado ou armazenado.':'Acesso visual pronto. A autenticação ainda não está conectada; nenhum dado foi enviado ou armazenado.';});
 const legal={
 terms:['Termos de Uso',[
 ['Sobre o serviço','O Taskly é um projeto de organização pessoal atualmente em desenvolvimento. Esta versão é uma prévia de interface e não oferece ainda todos os recursos do produto.'],
