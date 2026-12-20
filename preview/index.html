@@ -302,7 +302,7 @@
   <div class="studio-content">
     <div class="studio-welcome"><div><p class="studio-eyebrow">SEU AMBIENTE DE DESENVOLVIMENTO</p><h1 id="studio-heading">Bom trabalho. Vamos construir?</h1><p id="user-greeting">Seu próximo aplicativo começa com uma ideia.</p></div><div class="welcome-mark" aria-hidden="true">M<span>.</span></div></div>
     <section class="create-panel"><div class="create-panel-head"><div><span class="section-overline">NOVO PROJETO</span><h2>O que vamos criar hoje?</h2><p>Descreva sua ideia para iniciar um novo projeto.</p></div><div class="create-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></div></div>
-     <form id="project-form" class="studio-create-form"><textarea id="project-idea" maxlength="600" placeholder="Ex.: Um aplicativo de finanças pessoais com metas, gráficos e controle de despesas..." required></textarea><div class="idea-meta"><span>Descreva com clareza o que deseja desenvolver.</span><span id="idea-count">0 / 600</span></div><div class="create-form-bottom"><span>Você poderá estruturar e desenvolver o projeto no estúdio.</span><button class="studio-create-button" type="submit"><span>＋</span> Criar projeto</button></div></form>
+     <form id="project-form" class="studio-create-form"><textarea id="project-idea" maxlength="600" placeholder="Ex.: Um aplicativo de finanças pessoais com metas, gráficos e controle de despesas..." required></textarea><div class="idea-meta"><span>Descreva com clareza o que deseja desenvolver.</span><span id="idea-count">0 / 600</span></div><div class="create-form-bottom"><span>Você poderá estruturar e desenvolver o projeto no estúdio.</span><button class="studio-create-button" type="submit"><span>＋</span> Criar projeto</button></div></form><div class="creation-chat-status" id="creation-chat-status" hidden aria-live="polite"><span class="chat-avatar">M</span><div class="chat-status-copy"><strong>Mylo</strong><span id="creation-chat-message">Está digitando<span class="typing-dots"><i></i><i></i><i></i></span></span></div></div>
     </section>
     <div class="studio-section-heading"><div><span class="section-overline">SEU WORKSPACE</span><h2>Continue de onde parou</h2></div><button class="subtle-action" type="button" data-open="projects">Ver projetos <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></div>
     <div class="studio-projects" id="dash-list"><div class="empty-projects"><div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5zM14 4v5h5M8 14h8m-8 3h6"/></svg></div><strong>Nenhum projeto por enquanto</strong><span>As suas criações vão aparecer aqui.</span></div></div>
@@ -421,7 +421,8 @@ $('save-settings')?.addEventListener('click',()=>{const name=$('settings-name').
 
 function renderProjects(){const list=$('dash-list');list.replaceChildren();if(!projects.length){const empty=document.createElement('div');empty.className='empty-projects';empty.innerHTML='<div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5zM14 4v5h5M8 14h8m-8 3h6"/></svg></div><strong>Nenhum projeto por enquanto</strong><span>As suas criações vão aparecer aqui.</span>';list.append(empty);return}projects.forEach(p=>{const item=document.createElement('article');item.className='studio-project-card';const top=document.createElement('div');top.className='project-card-top';const icon=document.createElement('span');icon.className='project-file-icon';icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>';const kind=document.createElement('span');kind.className='project-kind';kind.textContent='PROJETO';top.append(icon,kind);const title=document.createElement('strong');title.textContent=p.name;const description=document.createElement('p');description.textContent=p.description;item.append(top,title,description);list.append(item)})}
 $('project-idea').addEventListener('input',()=>{$('idea-count').textContent=$('project-idea').value.length+' / 600'});
-$('project-form').addEventListener('submit',e=>{e.preventDefault();const description=$('project-idea').value.trim();if(!description)return;const name=description.split(/[.!?\n]/)[0].slice(0,52)||'Novo projeto';projects.unshift({name,description});$('project-idea').value='';$('idea-count').textContent='0 / 600';renderProjects();toast('Projeto adicionado nesta sessão.');});
+let creationChatTimer=null;
+$('project-form').addEventListener('submit',e=>{e.preventDefault();const description=$('project-idea').value.trim();if(!description)return;const status=$('creation-chat-status');const message=$('creation-chat-message');status.hidden=false;message.innerHTML='Está digitando<span class="typing-dots"><i></i><i></i><i></i></span>';const submit=$('project-form').querySelector('button[type=submit]');submit.disabled=true;clearTimeout(creationChatTimer);creationChatTimer=setTimeout(()=>{const name=description.split(/[.!?\n]/)[0].slice(0,52)||'Novo projeto';projects.unshift({name,description});$('project-idea').value='';$('idea-count').textContent='0 / 600';renderProjects();message.textContent='Solicitação recebida. O projeto foi registrado no workspace.';submit.disabled=false;toast('Projeto adicionado nesta sessão.');},900);});
 </script>
 
 <style>
@@ -458,6 +459,17 @@ $('project-form').addEventListener('submit',e=>{e.preventDefault();const descrip
 .studio-topbar.is-compact .studio-menu-toggle{padding-top:7px;padding-bottom:7px}
 @media(max-width:760px){.studio-topbar{height:58px}.studio-topbar.is-compact{height:48px}}
 @media(prefers-reduced-motion:reduce){.studio-topbar{transition:none}}
+</style>
+
+<style>
+/* Estado de processamento da conversa de criação */
+.creation-chat-status{display:flex;align-items:center;gap:10px;margin-top:15px;padding:12px 13px;border:1px solid #ffffff16;border-radius:12px;background:#090d13a8;animation:cardReveal .25s both}
+.creation-chat-status[hidden]{display:none}
+.chat-avatar{width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px;border:1px solid #398fff55;border-radius:9px;background:#398fff18;color:#b8d8ff;font-size:11px;font-weight:800}
+.chat-status-copy{display:grid;gap:4px}.chat-status-copy strong{font-size:9px;color:#dce8f8}.chat-status-copy>span{font-size:10px;color:#9aa6b5}
+.typing-dots{display:inline-flex;gap:3px;margin-left:5px;vertical-align:middle}.typing-dots i{width:4px;height:4px;border-radius:50%;background:#91bfff;animation:typingPulse .9s infinite ease-in-out}.typing-dots i:nth-child(2){animation-delay:.15s}.typing-dots i:nth-child(3){animation-delay:.3s}
+@keyframes typingPulse{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.typing-dots i{animation:none;opacity:1}}
 </style>
 </body></html>
 <style>
