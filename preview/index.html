@@ -390,7 +390,7 @@ function addPageNavigation(){
  document.querySelectorAll('.app-page-wrap').forEach(wrap=>{
   if(wrap.querySelector('.page-navigation'))return;
   const pageId=wrap.closest('.app-page')?.id;
-  if(!pageId)return;
+  if(!pageId||pageId==='complete')return;
   const index=studioFlow.indexOf(pageId);
   const nav=document.createElement('div');nav.className='page-navigation';
   const back=document.createElement('button');back.type='button';back.className='secondary-action';back.textContent='← Voltar';back.disabled=index<=0;back.addEventListener('click',()=>openStudioPage(studioFlow[Math.max(0,index-1)]));
