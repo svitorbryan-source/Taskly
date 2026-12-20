@@ -558,7 +558,41 @@ button:focus-visible,input:focus-visible{outline:2px solid #d4d4d8;outline-offse
  .auth-mode,.login-card{transition:none!important}
 }
 
+
+/* Tipografia Google Fonts, intro e acesso centralizados */
+:root{--font-body:"DM Sans",sans-serif;--font-display:"Space Grotesk",sans-serif}
+html,body,button,input{font-family:var(--font-body)}
+h1,h2,h3,.brand,.login-site-name,.eyebrow{font-family:var(--font-display)}
+.intro{transform:none!important;width:min(100%,480px);margin-inline:auto;text-align:center}
+.intro h1{font-family:var(--font-display);font-weight:700;letter-spacing:-.085em}
+.intro .sub{font-family:var(--font-body);font-weight:500}
+.login-panel{width:min(100%,460px);margin:0 auto;transform:none!important;align-self:center}
+.login-identity{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px}
+.login-site-name{font-family:var(--font-display);font-size:23px;font-weight:700;letter-spacing:-.055em}
+.login-card{width:100%;margin-inline:auto}
+.login-card .auth-switch,.login-card form,.login-card .fineprint{width:100%}
+.login-card .field span{font-family:var(--font-body);font-weight:600;letter-spacing:.01em}
+.login-card input,.login-card button{font-family:var(--font-body)}
+.letter-reveal{display:inline-block;white-space:pre}
+.letter-reveal span{display:inline-block;opacity:0;transform:translateY(.48em) rotateX(-55deg);filter:blur(5px);animation:letterIn .62s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*38ms)}
+.intro h1 .letter-reveal span{animation-duration:.72s}
+@keyframes letterIn{to{opacity:1;transform:translateY(0) rotateX(0);filter:blur(0)}}
+button,.auth-mode,.nav-item,.links button,.back{transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,border-color .22s,color .22s,box-shadow .22s}
+button:active,.auth-mode:active{transform:scale(.965)}
+.field input:focus{transform:translateY(-1px)}
+.login-card .primary{min-height:54px}
+@media(max-width:560px){
+ .login-panel{width:min(100%,430px);padding-bottom:8px}
+ .login-card{padding:22px 19px;border-radius:21px}
+ .login-identity{margin-bottom:19px}
+ .intro{padding-inline:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .letter-reveal span{opacity:1;transform:none;filter:none;animation:none!important}
+}
+
 </style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="intro-background">
 <div class="shell">
@@ -645,5 +679,27 @@ privacy:['Política de Privacidade',[
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='about'){show('about');return;}const item=legal[p];$('legal-title').textContent=item[0];const pagePhoto=document.createElement('div');pagePhoto.className='legal-heading-mark';pagePhoto.setAttribute('aria-hidden','true');pagePhoto.innerHTML='<svg viewBox="0 0 24 24" fill="none"><path d="M7 3.8h7l4 4V20H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 4v4h4M9 12h6m-6 4h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';$('legal-body').replaceChildren(pagePhoto,...item[1].map(([h,t],i)=>{const block=document.createElement('article'),title=document.createElement('h3'),body=document.createElement('p');block.className='legal-card';block.style.animationDelay=(i*.07)+'s';title.textContent=h;body.textContent=t;body.className='reveal-copy';block.append(title,body);return block;}));show('legal');}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('login')));
 document.addEventListener('click',e=>{const button=e.target.closest('button');if(!button||button.disabled)return;button.classList.remove('tap-feedback');void button.offsetWidth;button.classList.add('tap-feedback');button.addEventListener('animationend',()=>button.classList.remove('tap-feedback'),{once:true});});
+
+// Animação de entrada por caractere, mantendo o texto acessível e sem duplicá-lo.
+function animateLetters(element){
+  if(!element || element.dataset.lettersReady)return;
+  const label=element.textContent;
+  element.dataset.lettersReady='true';
+  element.setAttribute('aria-label',label);
+  const visual=document.createElement('span');
+  visual.className='letter-reveal';
+  visual.setAttribute('aria-hidden','true');
+  Array.from(label).forEach((character,index)=>{
+    const letter=document.createElement('span');
+    letter.style.setProperty('--i',index);
+    letter.textContent=character===' '?'\u00a0':character;
+    visual.append(letter);
+  });
+  element.textContent='';
+  element.append(visual);
+}
+animateLetters(document.querySelector('#intro h1'));
+animateLetters(document.querySelector('.login-site-name'));
+
 </script>
 </body></html>
