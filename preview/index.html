@@ -1337,9 +1337,6 @@ function updateJourney(){
  $('journey-progress-label').textContent=completed+' de '+total+' missões';
  $('journey-progress-bar').style.width=(completed/total*100)+'%';
  $('journey-xp').textContent=(journeyState.xp||0)+' XP';$('journey-streak').textContent=(journeyState.streak||0)+' dias';
- $('journey-next-title').textContent=completed===total?'Jornada concluída':'Unidade '+(journeyStep+1)+' · '+getWorkflow()[journeyStep][0];
- $('journey-next-copy').textContent=completed===total?'Seu roteiro está completo. Registre o projeto no workspace.':'Conclua as missões para desbloquear novas atividades.';
- $('journey-start').innerHTML=completed===total?'Criar projeto no workspace <span>→</span>':'Continuar missão <span>→</span>';
  renderJourneyDetail();
 }
 
@@ -1362,12 +1359,7 @@ $('journey-map')?.addEventListener('click',e=>{
 $('lesson-back')?.addEventListener('click',()=>{show('journey');updateJourney();});
 $('mylo-lesson-continue')?.addEventListener('click',()=>{show('journey');updateJourney();});
 $('journey-mission-done')?.addEventListener('change',e=>{if(e.target.checked)completeCurrentMission();});
-$('journey-start')?.addEventListener('click',()=>{
- if(countCompletedMissions()===countAllMissions()){openStudioPage('create');return;}
- const workflow=getWorkflow();let found=false;
- for(let i=0;i<workflow.length&&!found;i++){const checks=journeyState.checks[String(i)]||[];const mission=checks.findIndex(value=>!value);if(mission>=0){journeyStep=i;journeyMission=mission;found=true;}}
- if(found){renderJourneyDetail();show('mission-screen');}
-});
+
 $('journey-notes')?.addEventListener('input',e=>{journeyState.notes[String(journeyStep)]=e.target.value;saveJourney()});
 let selectedGoal=journeyState.goal||'Construir meu primeiro projeto',selectedLevel=journeyState.level||'Iniciante',pathStep=0;
 function updatePathOnboarding(){const steps=[...document.querySelectorAll('[data-path-step]')];steps.forEach((el,i)=>el.classList.toggle('active',i===pathStep));const pct=(pathStep+1)/steps.length*100;$('path-step-label').textContent='ETAPA '+(pathStep+1)+' DE '+steps.length;$('path-step-percent').textContent=Math.round(pct)+'%';$('path-progress-fill').style.width=pct+'%';$('path-step-back').disabled=pathStep===0;$('path-step-next').innerHTML=pathStep===steps.length-1?'Montar minha jornada <span>→</span>':'Continuar <span>→</span>';$('path-step-hint').textContent='Etapa '+(pathStep+1)+' de '+steps.length;$('path-daily-summary').textContent=(profileDraft.dailyGoal||10)+' minutos';}
