@@ -200,6 +200,43 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 .legal-links{justify-content:center;text-align:center}
 .auth-foot a,.legal-links button{color:#8fc2ff}
 </style>
+
+<style>
+.profile-onboarding-screen{align-items:center;justify-content:center;padding:24px 18px;background:radial-gradient(ellipse at 50% 0%,#142b46 0,transparent 55%),#090a0e}
+.profile-onboarding-screen:before,.profile-onboarding-screen:after{display:none}
+.profile-onboarding-shell{width:min(100%,620px);min-height:min(700px,calc(100svh - 48px));display:flex;flex-direction:column;padding:clamp(20px,5vw,42px);border:1px solid #ffffff19;border-radius:25px;background:linear-gradient(145deg,#171c24f2,#0e1219f5);box-shadow:0 28px 90px #0008;overflow:hidden}
+.profile-onboarding-header{display:grid;grid-template-columns:1fr auto;gap:13px 18px;align-items:center}
+.profile-brand{font-size:21px;font-weight:800;letter-spacing:-1px}.profile-progress-copy{display:flex;gap:12px;color:#9ba8b8;font-size:9px;font-weight:700;letter-spacing:.1em}.profile-progress-copy span:last-child{color:#a9d2ff}
+.profile-progress-track{grid-column:1/-1;height:5px;border-radius:10px;background:#ffffff13;overflow:hidden}.profile-progress-track span{display:block;width:20%;height:100%;border-radius:10px;background:linear-gradient(90deg,#287ed0,#8bc4ff);transition:width .35s ease}
+.profile-question-stage{position:relative;flex:1;display:flex;align-items:center;min-height:440px;padding:28px 0}
+.profile-question{display:none;width:100%;animation:profileSlideIn .38s cubic-bezier(.2,.75,.25,1) both}.profile-question.active{display:block}
+.profile-kicker{color:#91bfff;font-size:9px;font-weight:800;letter-spacing:.17em}
+.profile-question h1{margin:12px 0 8px;font-size:clamp(25px,5vw,35px);line-height:1.15;letter-spacing:-1.3px}.profile-question>p{margin:0 0 27px;color:#929dab;font-size:11px;line-height:1.7}
+.profile-input-label{display:block;margin:0 0 9px;color:#cbd5e2;font-size:10px;font-weight:700}
+.profile-name-input{width:100%;height:54px;padding:0 15px;border:1px solid #ffffff20;border-radius:13px;background:#090d13;color:#f5f8fc;font:500 13px var(--font);outline:none;transition:border-color .2s,box-shadow .2s}
+.profile-name-input:focus{border-color:#70b5ff;box-shadow:0 0 0 4px #398fff19}
+.age-value{display:flex;align-items:baseline;gap:8px;margin:30px 0 25px}.age-value strong{font-size:64px;line-height:1;font-weight:800;letter-spacing:-3px;color:#eaf4ff}.age-value span{color:#9aa8b9;font-size:12px}
+.age-slider{width:100%;height:8px;appearance:none;border-radius:20px;background:linear-gradient(90deg,#398fff 0%,#398fff 11.4%,#ffffff20 11.4%,#ffffff20 100%);outline:none;touch-action:pan-y}
+.age-slider::-webkit-slider-thumb{appearance:none;width:25px;height:25px;border:4px solid #dcecff;border-radius:50%;background:#398fff;box-shadow:0 0 0 5px #398fff25,0 4px 12px #0008}
+.age-slider::-moz-range-thumb{width:17px;height:17px;border:4px solid #dcecff;border-radius:50%;background:#398fff;box-shadow:0 0 0 5px #398fff25}
+.age-slider-labels{display:flex;justify-content:space-between;margin-top:13px;color:#798696;font-size:9px}
+.profile-interest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.profile-interest{display:flex;align-items:center;gap:11px;min-height:62px;padding:12px;border:1px solid #ffffff17;border-radius:13px;background:#ffffff07;color:#e9eff8;text-align:left;transition:.2s}
+.profile-interest span{font-size:21px}.profile-interest b{font-size:10px}.profile-interest.selected{border-color:#70b5ff;background:#398fff1c;box-shadow:inset 0 0 0 1px #398fff24}
+.profile-answer-list{display:grid;gap:9px}
+.profile-answer{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:12px;padding:13px;border:1px solid #ffffff17;border-radius:13px;background:#ffffff07;color:#eaf0f8;text-align:left;transition:.2s}
+.profile-answer>span{grid-row:1/3;width:36px;height:36px;display:grid;place-items:center;border:1px solid #ffffff14;border-radius:10px;background:#ffffff08;font-size:17px}
+.profile-answer b{font-size:11px}.profile-answer i{margin-top:4px;color:#8995a4;font-size:9px;font-style:normal}.profile-answer.selected{border-color:#70b5ff;background:#398fff1c}
+.profile-interest:hover,.profile-answer:hover{border-color:#70b5ff88;transform:translateY(-1px)}
+.profile-onboarding-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:19px;border-top:1px solid #ffffff12}
+.profile-onboarding-footer button{min-height:43px;padding:0 17px;border-radius:11px;font:700 10px var(--font);transition:.2s}
+.profile-back{border:1px solid #ffffff1a;background:#ffffff08;color:#b5c0ce}.profile-back:disabled{opacity:.25}
+.profile-next{border:1px solid #cce4ff;background:linear-gradient(110deg,#dcecff,#83baff);color:#0b1c31;box-shadow:0 7px 20px #398fff32}.profile-next:hover{transform:translateY(-2px);filter:brightness(1.05)}.profile-next:active{transform:scale(.97)}
+.profile-onboarding-footer>span{color:#778596;font-size:9px;text-align:center}
+@keyframes profileSlideIn{from{opacity:0;transform:translateX(32px);filter:blur(4px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
+@media(max-width:560px){.profile-onboarding-screen{padding:12px}.profile-onboarding-shell{min-height:calc(100svh - 24px);padding:23px 19px;border-radius:21px}.profile-question-stage{min-height:0;padding:36px 0;flex:1}.profile-question h1{font-size:27px}.profile-interest-grid{grid-template-columns:1fr}.profile-interest{min-height:54px}.profile-onboarding-footer{gap:8px}.profile-onboarding-footer button{padding:0 13px}.profile-onboarding-footer>span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.profile-question,.profile-progress-track span{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <main>
@@ -405,6 +442,59 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 <div class="settings-group settings-options"><div class="settings-row"><div><b>Aparência</b><span>Tema visual do Mylo</span></div><span class="settings-value">Escuro</span></div><div class="settings-row"><div><b>Movimento</b><span>Animações da interface</span></div><span class="settings-value">Padrão do dispositivo</span></div><div class="settings-row"><div><b>Conta</b><span>Método de acesso atual</span></div><span class="settings-value">Demonstração local</span></div></div>
 <div class="settings-danger-zone"><div><b>Gerenciar projetos</b><span>Selecione os projetos que deseja excluir.</span></div><button class="secondary-action" id="manage-project-deletion" type="button">Selecionar projetos</button><div class="project-selection" id="project-selection" hidden></div><div class="settings-account-danger"><div><b>Excluir conta</b><span>Remove a conta de demonstração e os projetos desta sessão.</span></div><button class="danger-action settings-delete-account" id="settings-delete-account" type="button">Excluir conta</button></div></div><button class="studio-create-button settings-save" id="save-settings">Salvar alterações</button>
 </div></section></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<section class="screen profile-onboarding-screen" id="profile-onboarding" aria-label="Configuração do perfil">
+ <div class="profile-onboarding-shell">
+  <header class="profile-onboarding-header">
+   <div class="profile-brand">mylo</div>
+   <div class="profile-progress-copy"><span id="profile-step-label">ETAPA 1 DE 5</span><span id="profile-progress-percent">20%</span></div>
+   <div class="profile-progress-track"><span id="profile-progress-fill"></span></div>
+  </header>
+  <main class="profile-question-stage" id="profile-question-stage">
+   <section class="profile-question active" data-profile-step="0">
+    <span class="profile-kicker">SOBRE VOCÊ</span><h1>Como podemos te chamar?</h1><p>Vamos personalizar sua experiência no Mylo.</p>
+    <label class="profile-input-label" for="profile-name">Seu nome</label><input id="profile-name" class="profile-name-input" type="text" maxlength="32" autocomplete="given-name" placeholder="Digite seu nome">
+   </section>
+   <section class="profile-question" data-profile-step="1">
+    <span class="profile-kicker">SOBRE VOCÊ</span><h1>Quantos anos você tem?</h1><p>Deslize a barra até sua idade.</p>
+    <div class="age-value"><strong id="profile-age-value">18</strong><span>anos</span></div>
+    <input id="profile-age" class="age-slider" type="range" min="10" max="80" value="18" step="1" aria-label="Idade">
+    <div class="age-slider-labels"><span>10 anos</span><span>80 anos</span></div>
+   </section>
+   <section class="profile-question" data-profile-step="2">
+    <span class="profile-kicker">SEUS INTERESSES</span><h1>O que você gosta de fazer?</h1><p>Escolha uma ou mais opções.</p>
+    <div class="profile-interest-grid">
+     <button type="button" class="profile-interest" data-interest="Estudar"><span>📚</span><b>Estudar</b></button>
+     <button type="button" class="profile-interest" data-interest="Programar"><span>⌨️</span><b>Programar</b></button>
+     <button type="button" class="profile-interest" data-interest="Criar coisas"><span>🎨</span><b>Criar coisas</b></button>
+     <button type="button" class="profile-interest" data-interest="Jogar"><span>🎮</span><b>Jogar</b></button>
+     <button type="button" class="profile-interest" data-interest="Explorar tecnologia"><span>💡</span><b>Explorar tecnologia</b></button>
+    </div>
+   </section>
+   <section class="profile-question" data-profile-step="3">
+    <span class="profile-kicker">SEU OBJETIVO</span><h1>O que você quer criar?</h1><p>Você poderá explorar outras possibilidades depois.</p>
+    <div class="profile-answer-list">
+     <button type="button" class="profile-answer selected" data-profile-kind="Site"><span>◫</span><b>Sites</b><i>Sites e páginas para a web</i></button>
+     <button type="button" class="profile-answer" data-profile-kind="Aplicativo"><span>▣</span><b>Aplicativos</b><i>Aplicativos para celular e web</i></button>
+     <button type="button" class="profile-answer" data-profile-kind="Bot Discord"><span>⌘</span><b>Bots para Discord</b><i>Automações e experiências para servidores</i></button>
+    </div>
+   </section>
+   <section class="profile-question" data-profile-step="4">
+    <span class="profile-kicker">SEU PONTO DE PARTIDA</span><h1>Qual é sua experiência?</h1><p>Assim ajustamos o ritmo das próximas etapas.</p>
+    <div class="profile-answer-list">
+     <button type="button" class="profile-answer selected" data-profile-level="Iniciante"><span>🌱</span><b>Estou começando</b><i>Quero aprender desde o básico</i></button>
+     <button type="button" class="profile-answer" data-profile-level="Intermediário"><span>⚡</span><b>Já tenho alguma experiência</b><i>Conheço alguns conceitos</i></button>
+     <button type="button" class="profile-answer" data-profile-level="Avançado"><span>🚀</span><b>Tenho experiência</b><i>Quero avançar para a prática</i></button>
+    </div>
+   </section>
+  </main>
+  <footer class="profile-onboarding-footer">
+   <button type="button" id="profile-back" class="profile-back" disabled>Voltar</button>
+   <span id="profile-step-hint">Leva só alguns instantes</span>
+   <button type="button" id="profile-next" class="profile-next">Continuar <span>→</span></button>
+  </footer>
+ </div>
+</section>
 <script>
 const screens=[...document.querySelectorAll('.screen')];let authMode='login',previousScreen='auth',currentUser=null,projects=[],isGuest=false;
 const $=id=>document.getElementById(id);
@@ -420,8 +510,8 @@ function markLastUsed(method){try{localStorage.setItem('mylo-last-auth',method)}
 function restoreLastUsed(){let method='';try{method=localStorage.getItem('mylo-last-auth')||''}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=!method||tag.closest('[data-provider]')?.dataset.provider!==method});document.querySelectorAll('.email-last-used').forEach(tag=>{tag.hidden=method!=='E-mail'});}
 document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',()=>toast('A entrada com '+button.dataset.provider+' ainda precisa ser conectada.')));
 restoreLastUsed();
-function enter(user){currentUser=user;isGuest=false;markLastUsed('E-mail');$('user-greeting').textContent='Olá, '+user+'. Seu próximo projeto começa com uma ideia.';$('studio-user-name').textContent=user;$('studio-avatar').textContent=(user.trim()[0]||'M').toUpperCase();$('menu-logout').innerHTML='<span>↪</span> Sair da conta';renderProjects();openStudioPage('dashboard');}
-function continueAsGuest(){isGuest=true;currentUser='Visitante';$('user-greeting').textContent='Você está explorando o Mylo. Escolha o que quer construir.';$('studio-user-name').textContent='Visitante';$('studio-avatar').textContent='V';$('menu-logout').innerHTML='<span>↗</span> Entrar / salvar progresso';renderProjects();openStudioPage('dashboard');toast('Você entrou como visitante.');}
+function enter(user){currentUser=user;isGuest=false;markLastUsed('E-mail');$('user-greeting').textContent='Olá, '+user+'. Seu próximo projeto começa com uma ideia.';$('studio-user-name').textContent=user;$('studio-avatar').textContent=(user.trim()[0]||'M').toUpperCase();$('menu-logout').innerHTML='<span>↪</span> Sair da conta';renderProjects();openProfileOnboarding();}
+function continueAsGuest(){isGuest=true;currentUser='Visitante';$('user-greeting').textContent='Você está explorando o Mylo. Escolha o que quer construir.';$('studio-user-name').textContent='Visitante';$('studio-avatar').textContent='V';$('menu-logout').innerHTML='<span>↗</span> Entrar / salvar progresso';renderProjects();openProfileOnboarding();toast('Você entrou como visitante.');}
 $('guest-continue')?.addEventListener('click',continueAsGuest);
 function openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
 $('intro').addEventListener('click',e=>{e.preventDefault();openIntro()});$('intro').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openIntro()}});
@@ -541,6 +631,48 @@ function renderProjects(){const list=$('dash-list');list.replaceChildren();if(!p
 $('project-idea').addEventListener('input',()=>{$('idea-count').textContent=$('project-idea').value.length+' / 600'});
 let creationChatTimer=null;
 $('project-form').addEventListener('submit',e=>{e.preventDefault();const description=$('project-idea').value.trim();if(!description)return;const status=$('creation-chat-status');const message=$('creation-chat-message');status.hidden=false;message.innerHTML='Está digitando<span class="typing-dots"><i></i><i></i><i></i></span>';const submit=$('project-form').querySelector('button[type=submit]');submit.disabled=true;clearTimeout(creationChatTimer);creationChatTimer=setTimeout(()=>{const name=description.split(/[.!?\n]/)[0].slice(0,52)||'Novo projeto';projects.unshift({name,description});$('project-idea').value='';$('idea-count').textContent='0 / 600';renderProjects();message.textContent='Solicitação recebida. O projeto foi registrado no workspace.';submit.disabled=false;toast('Projeto adicionado nesta sessão.');},900);});
+
+// Mylo: onboarding de perfil em cinco etapas, antes do estúdio.
+const profileStoreKey='mylo-user-profile-v1';
+let profileStep=0;
+let profileDraft={name:'',age:18,interests:[],kind:'Site',level:'Iniciante'};
+const profileQuestions=[...document.querySelectorAll('[data-profile-step]')];
+function updateProfileOnboarding(){
+ profileQuestions.forEach((q,i)=>q.classList.toggle('active',i===profileStep));
+ const pct=Math.round(((profileStep+1)/profileQuestions.length)*100);
+ $('profile-step-label').textContent='ETAPA '+(profileStep+1)+' DE 5';
+ $('profile-progress-percent').textContent=pct+'%';
+ $('profile-progress-fill').style.width=pct+'%';
+ $('profile-back').disabled=profileStep===0;
+ $('profile-next').innerHTML=profileStep===4?'Concluir <span>✓</span>':'Continuar <span>→</span>';
+ $('profile-step-hint').textContent=['Leva só alguns instantes','Use a barra para selecionar sua idade','Você pode escolher mais de uma opção','Escolha seu principal objetivo','Não se preocupe: você pode evoluir'][profileStep];
+}
+function openProfileOnboarding(){
+ try{const saved=JSON.parse(localStorage.getItem(profileStoreKey)||'null');if(saved&&typeof saved==='object')profileDraft={...profileDraft,...saved};}catch{}
+ $('profile-name').value=profileDraft.name||'';
+ $('profile-age').value=profileDraft.age||18;
+ $('profile-age-value').textContent=$('profile-age').value;
+ document.querySelectorAll('[data-interest]').forEach(b=>b.classList.toggle('selected',profileDraft.interests.includes(b.dataset.interest)));
+ document.querySelectorAll('[data-profile-kind]').forEach(b=>b.classList.toggle('selected',b.dataset.profileKind===profileDraft.kind));
+ document.querySelectorAll('[data-profile-level]').forEach(b=>b.classList.toggle('selected',b.dataset.profileLevel===profileDraft.level));
+ profileStep=0;updateProfileOnboarding();show('profile-onboarding');
+}
+$('profile-age').addEventListener('input',e=>{$('profile-age-value').textContent=e.target.value;const pct=(Number(e.target.value)-10)/70*100;e.target.style.background='linear-gradient(90deg,#398fff 0%,#398fff '+pct+'%,#ffffff20 '+pct+'%,#ffffff20 100%)';profileDraft.age=Number(e.target.value);});
+$('profile-name').addEventListener('input',e=>profileDraft.name=e.target.value.trim());
+document.querySelectorAll('[data-interest]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.interest;profileDraft.interests=profileDraft.interests.includes(v)?profileDraft.interests.filter(x=>x!==v):[...profileDraft.interests,v];b.classList.toggle('selected',profileDraft.interests.includes(v));}));
+document.querySelectorAll('[data-profile-kind]').forEach(b=>b.addEventListener('click',()=>{profileDraft.kind=b.dataset.profileKind;document.querySelectorAll('[data-profile-kind]').forEach(x=>x.classList.toggle('selected',x===b));}));
+document.querySelectorAll('[data-profile-level]').forEach(b=>b.addEventListener('click',()=>{profileDraft.level=b.dataset.profileLevel;document.querySelectorAll('[data-profile-level]').forEach(x=>x.classList.toggle('selected',x===b));}));
+$('profile-back').addEventListener('click',()=>{if(profileStep>0){profileStep--;updateProfileOnboarding();}});
+$('profile-next').addEventListener('click',()=>{
+ if(profileStep===0){profileDraft.name=$('profile-name').value.trim();if(!profileDraft.name){$('profile-name').focus();toast('Digite seu nome para continuar.');return;}}
+ if(profileStep===2&&!profileDraft.interests.length){toast('Escolha pelo menos uma atividade.');return;}
+ if(profileStep<4){profileStep++;updateProfileOnboarding();return;}
+ profileDraft.age=Number($('profile-age').value);
+ try{localStorage.setItem(profileStoreKey,JSON.stringify(profileDraft));}catch{}
+ selectedProjectKind=profileDraft.kind;
+ $('onboarding-project').textContent=profileDraft.kind.toLowerCase();
+ openStudioPage('path-onboarding');
+});
 </script>
 
 <style>
