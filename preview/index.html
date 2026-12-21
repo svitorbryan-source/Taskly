@@ -1057,6 +1057,7 @@ function show(id){if(id==='dashboard')id='journey';screens.forEach(s=>s.classLis
 function page(id){previousScreen=document.querySelector('.screen.active')?.id||'auth';show(id);}
 function setMode(){$('auth-submit').textContent='Entrar na conta';$('password').autocomplete='current-password';$('auth-error').textContent='';$('confirm-password')?.remove();$('confirm-wrap')?.remove();}
 
+$('auth-form')?.addEventListener('submit',e=>{e.preventDefault();const username=$('username').value.trim();const password=$('password').value;if(!username||!password){$('auth-error').textContent='Preencha seu usuário e sua senha para continuar.';return;}if(password.length<6){$('auth-error').textContent='A senha precisa ter pelo menos 6 caracteres.';return;}$('auth-error').textContent='';try{localStorage.setItem('mylo-intro-seen-v1','1')}catch(e){}enter(username);});
 $('auth-submit').addEventListener('pointerdown',()=>{$('auth-submit').classList.add('is-pressed')});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('auth-submit').addEventListener(ev,()=>$('auth-submit').classList.remove('is-pressed')));
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();page(b.dataset.page)}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const destination=isTourMode?'explore':'dashboard';show(destination);if(destination==='explore')history.replaceState(null,'','#explore');else if(location.hash==='#explore')history.replaceState(null,'',location.pathname+location.search);}));
@@ -1069,8 +1070,10 @@ function enter(user){currentUser=user;isGuest=false;markLastUsed('E-mail');$('us
 function continueAsGuest(){isGuest=true;isTourMode=true;currentUser='Visitante';$('guest-continue')?.classList.remove('is-entering');show('explore');}
 function startExploreTour(){const button=$('guest-continue');if(button){button.classList.add('is-entering');button.disabled=true;}window.setTimeout(()=>{if(button)button.disabled=false;continueAsGuest()},320);}
 $('guest-continue')?.addEventListener('click',startExploreTour);
-function openIntro(){if(!$('intro').classList.contains('active'))return;try{sessionStorage.setItem('mylo-intro-seen','1')}catch(e){}show('auth')}
-try{if(sessionStorage.getItem('mylo-intro-seen')==='1')show('auth')}catch(e){}
+function introAlreadySeen(){try{return localStorage.getItem('mylo-intro-seen-v1')==='1'||sessionStorage.getItem('mylo-intro-seen')==='1'}catch(e){return false}}
+function markIntroSeen(){try{localStorage.setItem('mylo-intro-seen-v1','1');sessionStorage.setItem('mylo-intro-seen','1')}catch(e){}}
+function openIntro(){if(!$('intro').classList.contains('active'))return;markIntroSeen();show('auth')}
+if(introAlreadySeen())show('auth');
 $('intro')?.addEventListener('click',openIntro);
 window.setTimeout(()=>{if($('intro')?.classList.contains('active'))openIntro()},4000);
 function closeProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
@@ -1426,8 +1429,9 @@ function addTourGuide(id){
  guide.querySelector('[data-tour-back]').addEventListener('click',()=>openStudioPage('explore'));
  guide.querySelector('[data-exit-tour]').addEventListener('click',exitExploreTour);
 }
-function exitExploreTour(){isTourMode=false;isGuest=false;currentUser=null;document.querySelectorAll('.tour-guide').forEach(el=>el.remove());document.querySelectorAll('.tour-mode').forEach(el=>el.classList.remove('tour-mode'));try{sessionStorage.setItem('mylo-intro-seen','1')}catch(e){}show('auth');history.replaceState(null,'',location.pathname+location.search);}
-document.addEventListener('click',e=>{const exit=e.target.closest('[data-exit-tour]');if(!exit)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();exitExploreTour();},true);
+function exitExploreTour(){isTourMode=false;isGuest=false;currentUser=null;document.querySelectorAll('.tour-guide').forEach(el=>el.remove());document.querySelectorAll('.tour-mode').forEach(el=>el.classList.remove('tour-mode'));markIntroSeen();show('auth');history.replaceState(null,'',location.pathname+location.search);}
+document.querySelectorAll('[data-exit-tour]').forEach(button=>{button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();exitExploreTour();});});
+document.addEventListener('click',e=>{const exit=e.target.closest('[data-exit-tour]');if(!exit)return;e.preventDefault();e.stopPropagation();exitExploreTour();},true);
 function openTourPage(id){if(!tourPages.includes(id))return;openStudioPage(id);}
 document.querySelectorAll('[data-tour-open]').forEach(b=>b.addEventListener('click',()=>openTourPage(b.dataset.tourOpen)));
 document.querySelectorAll('[data-exit-tour]').forEach(b=>b.addEventListener('click',exitExploreTour));
