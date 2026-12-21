@@ -1060,7 +1060,7 @@ function setMode(){$('auth-submit').textContent='Entrar na conta';$('password').
 $('auth-form')?.addEventListener('submit',e=>{e.preventDefault();const username=$('username').value.trim();const password=$('password').value;if(!username||!password){$('auth-error').textContent='Preencha seu usuário e sua senha para continuar.';return;}if(password.length<6){$('auth-error').textContent='A senha precisa ter pelo menos 6 caracteres.';return;}$('auth-error').textContent='';try{localStorage.setItem('mylo-intro-seen-v1','1')}catch(e){}enter(username);});
 $('auth-submit').addEventListener('pointerdown',()=>{$('auth-submit').classList.add('is-pressed')});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('auth-submit').addEventListener(ev,()=>$('auth-submit').classList.remove('is-pressed')));
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();page(b.dataset.page)}));
-document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const destination=isTourMode?'explore':'dashboard';show(destination);if(destination==='explore')history.replaceState(null,'','#explore');else if(location.hash==='#explore')history.replaceState(null,'',location.pathname+location.search);}));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const destination=isTourMode?'explore':'auth';if(destination==='auth'){exitExploreTour();return;}show('explore');history.replaceState(null,'','#explore');}));
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function markLastUsed(method){try{localStorage.setItem('mylo-last-auth',method)}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=tag.closest('[data-provider]')?.dataset.provider!==method});document.querySelectorAll('.email-last-used').forEach(tag=>{tag.hidden=method!=='E-mail'});}
 function restoreLastUsed(){let method='';try{method=localStorage.getItem('mylo-last-auth')||''}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=!method||tag.closest('[data-provider]')?.dataset.provider!==method});document.querySelectorAll('.email-last-used').forEach(tag=>{tag.hidden=method!=='E-mail'});}
@@ -1427,14 +1427,11 @@ function addTourGuide(id){
  guide.innerHTML='<div><span>VISITA GUIADA · '+(tourPages.indexOf(id)+1)+' DE '+tourPages.length+'</span><b>'+heading+'</b><p>'+description+'</p></div><div class="tour-guide-actions"><button type="button" data-tour-back>Visão geral</button><button type="button" data-exit-tour>Sair</button></div>';
  target.prepend(guide);
  guide.querySelector('[data-tour-back]').addEventListener('click',()=>openStudioPage('explore'));
- guide.querySelector('[data-exit-tour]').addEventListener('click',exitExploreTour);
 }
 function exitExploreTour(){isTourMode=false;isGuest=false;currentUser=null;document.querySelectorAll('.tour-guide').forEach(el=>el.remove());document.querySelectorAll('.tour-mode').forEach(el=>el.classList.remove('tour-mode'));markIntroSeen();show('auth');history.replaceState(null,'',location.pathname+location.search);}
-document.querySelectorAll('[data-exit-tour]').forEach(button=>{button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();exitExploreTour();});});
-document.addEventListener('click',e=>{const exit=e.target.closest('[data-exit-tour]');if(!exit)return;e.preventDefault();e.stopPropagation();exitExploreTour();},true);
+document.addEventListener('click',e=>{const exit=e.target.closest('[data-exit-tour]');if(!exit)return;e.preventDefault();e.stopImmediatePropagation();exitExploreTour();},true);
 function openTourPage(id){if(!tourPages.includes(id))return;openStudioPage(id);}
 document.querySelectorAll('[data-tour-open]').forEach(b=>b.addEventListener('click',()=>openTourPage(b.dataset.tourOpen)));
-document.querySelectorAll('[data-exit-tour]').forEach(b=>b.addEventListener('click',exitExploreTour));
 document.addEventListener('click',e=>{
  if(!isTourMode)return;
  const allowed=e.target.closest('[data-open],[data-tour-open],[data-tour-back],[data-exit-tour],[data-back]');
