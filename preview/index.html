@@ -838,6 +838,123 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 #journey .mylo-path-unit-heading small{font-size:10px}
 #journey .mylo-path-unit-heading b{font-size:20px}
 </style>
+
+<style id="mylo-journey-world-overhaul">
+/* Jornada 2.0 — mapa de aventura de inverno, navegação e feedback */
+#journey.app-page{min-height:100svh!important;overflow:hidden!important;isolation:isolate;background:#07131c!important;color:#f4f9ff!important;padding:18px 16px 140px!important}
+#journey .app-page-wrap{width:min(760px,100%)!important;max-width:760px!important;padding:0 0 24px!important;position:relative;z-index:2}
+#journey .journey-world-art{position:absolute;inset:0 0 auto;height:min(70vh,620px);z-index:-2;overflow:hidden;pointer-events:none}
+#journey .journey-world-art img{width:100%;height:100%;object-fit:cover;object-position:center 44%;opacity:.42;filter:saturate(.72) contrast(1.08)}
+#journey .journey-world-shade{position:absolute;inset:0;background:linear-gradient(180deg,#07131c55 0%,#07131cbb 55%,#07131c 100%),linear-gradient(90deg,#07131c88,#07131c22 50%,#07131c88)}
+#journey .journey-aurora{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 12%,#6dbfff25,transparent 38%),radial-gradient(ellipse at 85% 20%,#9cddff19,transparent 34%);mix-blend-mode:screen}
+#journey:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#07131c00 0,#07131c 55%),radial-gradient(ellipse at 50% 30%,#15334a 0,transparent 68%);pointer-events:none}
+#journey .journey-topline{position:relative;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 16px;padding:5px 2px 12px;border-bottom:1px solid #d8efff1b}
+#journey .journey-profile-chip{display:flex;align-items:center;gap:10px;min-width:0}
+#journey .journey-avatar{width:44px;height:44px;flex:0 0 44px;border:2px solid #b5e3ff8c;background:linear-gradient(145deg,#29465b,#142838);box-shadow:0 5px 18px #0005}
+#journey .journey-profile-chip>span:last-child{display:grid;gap:3px;min-width:0}
+#journey .journey-profile-chip small{font-size:8px;font-weight:900;letter-spacing:.17em;color:#a6cce5}
+#journey .journey-profile-chip b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#journey .journey-rewards{gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#journey .journey-rewards span{min-width:0;gap:5px;padding:8px 10px;border:1px solid #d9efff26;border-radius:13px;background:#102333eF;color:#f7fbff;font-size:12px;box-shadow:0 4px 14px #0003}
+#journey .journey-rewards b{font-size:11px;font-variant-numeric:tabular-nums}
+#journey .journey-daily-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:14px;align-items:center;margin:0 0 18px;padding:17px 17px 15px;border:1px solid #b8e2ff3d;border-radius:19px;background:linear-gradient(120deg,#18364aee,#102537f2 62%,#17374bdf);box-shadow:0 12px 30px #0004,inset 0 1px #ffffff17;overflow:hidden}
+#journey .journey-daily-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#d4f0ff,#5cb9f3)}
+#journey .journey-daily-copy{display:grid;gap:6px;min-width:0}
+#journey .journey-daily-kicker{color:#b4dfff;font-size:8px;font-weight:900;letter-spacing:.16em}
+#journey .journey-daily-copy strong{font-size:16px;letter-spacing:-.4px}
+#journey .journey-daily-copy small{color:#afc1d0;font-size:10px;line-height:1.45}
+#journey .journey-daily-progress{grid-column:1;display:flex;align-items:center;gap:9px}
+#journey .journey-daily-progress .journey-progress{height:7px;flex:1;overflow:hidden;border-radius:99px;background:#ffffff20}
+#journey .journey-daily-progress .journey-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#70c7ff,#e4f7ff);box-shadow:0 0 12px #75caff70;transition:width .5s}
+#journey .journey-daily-progress small{white-space:nowrap;color:#b7d5e8;font-size:8px;font-weight:800}
+#journey .journey-resume{grid-column:2;grid-row:1/3;width:42px;height:42px;display:grid;place-items:center;border:1px solid #d9f2ff8a;border-radius:15px;background:linear-gradient(145deg,#dff5ff,#78c9f6);color:#0b2638;font-size:14px;box-shadow:0 4px 0 #367fa8,0 8px 18px #0003;transition:transform .18s,filter .18s}
+#journey .journey-resume:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#journey .journey-resume:active{transform:translateY(2px);box-shadow:0 2px 0 #367fa8}
+#journey .journey-unit-jumps{position:sticky;top:8px;z-index:7;display:flex;gap:7px;overflow-x:auto;padding:7px 2px 13px;margin:0 -2px 17px;scrollbar-width:none;overscroll-behavior-x:contain}
+#journey .journey-unit-jumps::-webkit-scrollbar{display:none}
+#journey .journey-unit-jump{flex:0 0 auto;min-height:34px;padding:0 11px;border:1px solid #b8e2ff2c;border-radius:99px;background:#0d1e2bdc;color:#bdd6e8;font-size:9px;font-weight:800;box-shadow:0 4px 12px #0002;backdrop-filter:blur(12px);transition:background .2s,border-color .2s,transform .2s}
+#journey .journey-unit-jump:hover{background:#1c4058;border-color:#8bcfff88;transform:translateY(-1px)}
+#journey .journey-map{position:relative;z-index:2;display:flex;flex-direction:column;gap:34px;max-width:590px;margin:0 auto;padding:8px 0 34px}
+#journey .mylo-path-unit{position:relative;padding:0 0 13px;border:0;background:transparent;overflow:visible}
+#journey .mylo-path-unit-heading{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 49px;align-items:center;gap:12px;margin:0 0 18px;padding:15px 16px 17px;border:1px solid #c4eaffb0;border-radius:20px 20px 17px 17px;background:linear-gradient(145deg,#eaf8ff,#a9d8f2 70%,#87c5e7);color:#14334a;box-shadow:0 6px 0 #4d8cae,0 13px 24px #0004,inset 0 2px #fff}
+#journey .mylo-path-unit-heading:before{content:"";position:absolute;top:-8px;left:13px;width:54px;height:17px;border-radius:50%;background:#eaf8ff;box-shadow:34px 1px 0 -1px #d5edfa,70px 3px 0 -3px #eaf8ff;opacity:.98}
+#journey .journey-unit-cloud{width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffffb0;border-radius:14px;background:#ffffff91;font-size:22px;box-shadow:0 3px 8px #315e7720}
+#journey .journey-unit-copy{display:grid;gap:3px;min-width:0}
+#journey .mylo-path-unit-heading small{color:#416b83;font-size:8px;font-weight:950;letter-spacing:.15em}
+#journey .mylo-path-unit-heading b{font-size:clamp(14px,3.7vw,18px);line-height:1.2;color:#14334a}
+#journey .mylo-path-unit-heading span:not(.journey-unit-cloud){display:block;color:#41677d;font-size:9px;line-height:1.35}
+#journey .mylo-path-unit-count{width:46px;height:46px;display:grid;align-content:center;justify-items:center;gap:1px;border:2px solid #ffffffb8;border-radius:50%;background:#d5effc;color:#16415c;box-shadow:0 2px 7px #37647c20}
+#journey .mylo-path-unit-count b{font-size:10px}
+#journey .mylo-path-unit-count small{font-size:8px;color:#527b91}
+#journey .journey-unit-meter{position:absolute;left:16px;right:16px;bottom:6px;height:3px;border-radius:99px;background:#3f789533;overflow:hidden}
+#journey .journey-unit-meter:after{content:"";display:block;width:var(--unit-progress,0%);height:100%;border-radius:inherit;background:#267aa8;transition:width .4s}
+#journey .mylo-path-unit.is-locked .mylo-path-unit-heading{filter:saturate(.45);opacity:.7}
+#journey .mylo-mission-path{position:relative;display:grid;grid-template-columns:1fr;justify-items:center;gap:1px;padding:2px 0 8px}
+#journey .mylo-mission-path:before{content:"";position:absolute;top:23px;bottom:28px;left:50%;width:8px;transform:translateX(-50%);border:1px solid #d4f0ff20;border-radius:99px;background:repeating-linear-gradient(to bottom,#b5e8ff 0 9px,#6aa6c5 9px 14px,transparent 14px 24px);opacity:.48;box-shadow:0 0 15px #70caff22}
+#journey .mylo-mission-node{position:relative;z-index:2;width:160px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:0 4px 12px;border:0;background:transparent;color:#f5fbff;text-align:center;transform:translateX(0);transition:filter .2s,transform .2s}
+#journey .mylo-mission-node:nth-child(4n+1){transform:translateX(-83px)}
+#journey .mylo-mission-node:nth-child(4n+2){transform:translateX(0)}
+#journey .mylo-mission-node:nth-child(4n+3){transform:translateX(83px)}
+#journey .mylo-mission-node:nth-child(4n){transform:translateX(0)}
+#journey .mylo-mission-node:hover:not(:disabled){filter:brightness(1.12);z-index:4}
+#journey .mylo-mission-node:active:not(:disabled){transform:translateY(3px) scale(.97)}
+#journey .mylo-mission-orb{position:relative;width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border:4px solid #c3e9ff;border-radius:50%;background:linear-gradient(145deg,#e6f7ff,#8cc9ed);color:#173a50;font-size:28px;box-shadow:0 6px 0 #3e7c9b,0 11px 20px #0005,inset 0 2px #fff;transition:transform .2s,box-shadow .2s,border-color .2s}
+#journey .journey-node-emoji{position:relative;z-index:2;filter:drop-shadow(0 2px 2px #19394b24)}
+#journey .mylo-mission-node.is-current .mylo-mission-orb{width:88px;height:88px;flex-basis:88px;border-color:#f3fdff;background:linear-gradient(145deg,#9be0ff,#3299d5);color:#062a40;box-shadow:0 7px 0 #1d638e,0 0 0 6px #a5ddff23,0 13px 28px #168ed477,inset 0 2px #fff;animation:journeyCurrentFloat 2.5s ease-in-out infinite}
+#journey .mylo-mission-node.is-complete .mylo-mission-orb{border-color:#c5ffe1;background:linear-gradient(145deg,#9bf0c5,#38ad7d);color:#083b2b;box-shadow:0 6px 0 #236e53,0 11px 20px #0005,inset 0 2px #fff}
+#journey .mylo-mission-node.is-locked .mylo-mission-orb{border-color:#647d8c;background:linear-gradient(145deg,#536a78,#293e4b);color:#dce9f1;filter:saturate(.55);opacity:.83;box-shadow:0 5px 0 #1c303d,0 9px 17px #0004}
+#journey .journey-node-halo{position:absolute;inset:-9px;border:1px solid #b9eaff77;border-radius:50%;animation:journeyHalo 2.4s ease-out infinite}
+#journey .mylo-mission-label{max-width:152px;color:#e9f5fc;font-size:9px;font-weight:800;line-height:1.35;text-shadow:0 2px 6px #07131c}
+#journey .journey-node-state{padding:3px 7px;border:1px solid #ffffff1a;border-radius:99px;background:#0c1c29cc;color:#9ebbd0;font-size:7px;font-weight:900;letter-spacing:.1em}
+#journey .mylo-mission-node.is-current .journey-node-state{border-color:#9bdcff66;color:#c8eeff;background:#124566d9}
+#journey .mylo-mission-node.is-complete .journey-node-state{border-color:#8be3b477;color:#a9f2ce;background:#123d31dd}
+#journey .mylo-mission-node.is-locked .journey-node-state{color:#91a2ad}
+#journey .mylo-mission-node.is-locked{cursor:not-allowed}
+#journey .journey-path-reward{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:72px;margin:-3px 0 2px;transform:translateX(100px);color:#f5d99a;text-shadow:0 2px 8px #000}
+#journey .journey-path-reward span{width:48px;height:43px;display:grid;place-items:center;border:1px solid #f5d99a8a;border-radius:13px;background:linear-gradient(145deg,#76552b,#3b2d1d);font-size:25px;box-shadow:0 5px 0 #302216,0 9px 18px #0006}
+#journey .journey-path-reward small{font-size:7px;font-weight:900;letter-spacing:.12em}
+#journey .journey-side-badges{display:none!important}
+#journey .journey-snow{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+#journey .journey-flake{position:absolute;top:-30px;left:var(--x);color:#e7f7ffb8;font-style:normal;font-size:var(--size);text-shadow:0 0 9px #bceaff;animation:journeySnowfall var(--duration) var(--delay) linear infinite;will-change:transform;opacity:.72}
+#journey .journey-world-footer{display:flex;align-items:center;justify-content:center;gap:10px;padding:19px 10px 28px;color:#9eb8c8;font-size:9px;text-align:center}
+#journey .journey-world-footer span:first-child,#journey .journey-world-footer span:last-child{font-size:18px}
+#journey .mylo-mission-node.is-guided .mylo-mission-orb{animation:journeyGuided .7s ease-in-out 2}
+@keyframes journeySnowfall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.65}100%{transform:translate3d(var(--drift),110vh,0) rotate(300deg);opacity:0}}
+@keyframes journeyCurrentFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes journeyHalo{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+@keyframes journeyGuided{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(max-width:600px){
+ #journey.app-page{padding:12px 11px 126px!important}
+ #journey .journey-topline{align-items:flex-start;margin-bottom:12px}
+ #journey .journey-avatar{width:39px;height:39px;flex-basis:39px;font-size:23px}
+ #journey .journey-profile-chip b{font-size:12px;max-width:130px}
+ #journey .journey-rewards{gap:4px}
+ #journey .journey-rewards span{padding:7px 7px;font-size:10px;border-radius:11px}
+ #journey .journey-rewards b{font-size:10px}
+ #journey .journey-daily-card{padding:14px 13px;gap:9px}
+ #journey .journey-daily-copy strong{font-size:14px}
+ #journey .journey-daily-progress{gap:6px}
+ #journey .journey-daily-progress small{font-size:7px}
+ #journey .journey-unit-jump{font-size:8px;min-height:32px;padding:0 9px}
+ #journey .journey-map{gap:26px}
+ #journey .mylo-path-unit-heading{grid-template-columns:37px minmax(0,1fr) 43px;gap:9px;padding:13px 12px 15px}
+ #journey .journey-unit-cloud{width:36px;height:36px;font-size:19px}
+ #journey .mylo-path-unit-count{width:41px;height:41px}
+ #journey .mylo-mission-node{width:145px;min-height:112px}
+ #journey .mylo-mission-node:nth-child(4n+1){transform:translateX(-69px)}
+ #journey .mylo-mission-node:nth-child(4n+3){transform:translateX(69px)}
+ #journey .mylo-mission-orb{width:69px;height:69px;flex-basis:69px;font-size:25px}
+ #journey .mylo-mission-node.is-current .mylo-mission-orb{width:80px;height:80px;flex-basis:80px}
+ #journey .mylo-mission-label{font-size:8px;max-width:136px}
+ #journey .journey-path-reward{transform:translateX(75px)}
+}
+@media(max-width:370px){#journey .journey-rewards span{padding:6px 5px}#journey .journey-profile-chip{gap:7px}#journey .journey-profile-chip b{max-width:105px}#journey .mylo-mission-node:nth-child(4n+1){transform:translateX(-57px)}#journey .mylo-mission-node:nth-child(4n+3){transform:translateX(57px)}}
+@media(prefers-reduced-motion:reduce){
+ #journey .journey-flake,#journey .journey-node-halo,#journey .mylo-mission-node.is-current .mylo-mission-orb{animation:none!important}
+ #journey .journey-flake{display:none}
+ #journey .mylo-mission-orb,#journey .journey-unit-meter:after{transition:none!important}
+}
+</style>
 </head>
 <body>
 <main>
@@ -1058,14 +1175,27 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 </section>
 
 <section class="screen studio-screen app-page" id="journey"><div class="app-page-wrap">
- <div class="journey-topline">
-  <span class="journey-avatar" aria-hidden="true">🧑🏻‍💻</span>
-  <div class="journey-rewards"><span title="Moedas">🪙 <b id="journey-xp">0</b></span><span title="Sequência">🔥 <b id="journey-streak">0</b></span><span title="Energia">❤️ <b id="journey-progress-label">0</b></span></div>
+ <div class="journey-world-art" aria-hidden="true">
+  <img src="https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=1800&q=82" alt="" fetchpriority="low" decoding="async">
+  <div class="journey-world-shade"></div><div class="journey-aurora"></div>
  </div>
- <div class="journey-hero"><span class="studio-eyebrow">SUA JORNADA NO MYLO</span><h1 id="journey-title">Vamos construir algo.</h1><p id="journey-description">Siga cada etapa para transformar sua ideia em um projeto pronto.</p><div class="journey-progress"><span id="journey-progress-bar"></span></div></div>
- <div class="journey-side-badges" aria-hidden="true"><span>🎁</span><span>🏅</span><span>🦉</span></div>
- <div class="journey-snow" aria-hidden="true"><i>❄</i><i>✦</i><i>❅</i><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i></div>
- <div class="journey-map" id="journey-map" aria-label="Trilha de missões"></div>
+ <header class="journey-topline">
+  <div class="journey-profile-chip"><span class="journey-avatar" aria-hidden="true">🧑🏻‍💻</span><span><small>SEU PERCURSO</small><b id="journey-title">Minha jornada</b></span></div>
+  <div class="journey-rewards">
+   <span title="Moedas acumuladas">🪙 <b id="journey-xp">0</b></span>
+   <span title="Dias de sequência">🔥 <b id="journey-streak">0</b></span>
+   <span title="Missões concluídas">🏅 <b id="journey-progress-label">0</b></span>
+  </div>
+ </header>
+ <section class="journey-daily-card" aria-label="Resumo da jornada">
+  <div class="journey-daily-copy"><span class="journey-daily-kicker">❄️ SUA AVENTURA DE HOJE</span><strong id="journey-daily-title">Um passo de cada vez.</strong><small id="journey-description">Complete uma missão para avançar no seu projeto.</small></div>
+  <div class="journey-daily-progress"><div class="journey-progress"><span id="journey-progress-bar"></span></div><small id="journey-daily-count">0% concluído</small></div>
+  <button class="journey-resume" id="journey-resume" type="button" aria-label="Ir para a próxima missão">▶</button>
+ </section>
+ <nav class="journey-unit-jumps" id="journey-unit-jumps" aria-label="Navegar pelas unidades"></nav>
+ <div class="journey-snow" id="journey-snow" aria-hidden="true"></div>
+ <div class="journey-map" id="journey-map" aria-label="Mapa de missões"></div>
+ <footer class="journey-world-footer"><span>🏔️</span><span>Continue explorando. Cada missão aproxima sua ideia do mundo real.</span><span>✨</span></footer>
 </div></section>
 <section class="screen studio-screen app-page" id="create"><div class="app-page-wrap narrow">
  <div class="app-page-head"><div><span class="studio-eyebrow">NOVO WORKSPACE</span><h1>Criar aplicativo</h1><p>Defina a base do seu próximo projeto.</p></div></div>
@@ -1452,36 +1582,52 @@ function renderJourneyDetail(){
 }
 function renderMissionPath(){
  const map=$('journey-map');if(!map)return;map.replaceChildren();
- const workflow=getWorkflow(),icons=['🎯','🧭','🧩','🛠️','🧪','🚀','💡','👥','⭐','🗂️','📐','🎨','💻','⚙️','🔧','🔍','📱','🌐','🔒','🚦','📦','☁️'];
+ const workflow=getWorkflow(),icons=['🧭','🧩','🛠️','🧪','🚀','💡','👥','⭐','🗂️','📐','🎨','💻','⚙️','🔧','🔍','📱','🌐','🔒','🚦','📦','☁️','🪄','🧱','🧰','🛰️','🧬','🧠','🪄','🛡️','🧵','🪜','🧲','🧯','🧿','🪙','🏆','🧑‍🚀','🦉','🐧','🦊','🐻','🐼','🦋','🌲','🏔️','❄️','🌟','🎯','🧑‍💻','🧑‍🎨','🧑‍🔬','🧑‍🚀','🧑‍🏫','🧑‍🔧','🧑‍💼','🧑‍🎤','🧑‍🚒','🧑‍⚖️','🧑‍🍳','🧑‍🌾','🧑‍🔬','🧑‍🚀','🧑‍💻','🧑‍🎨','🧑‍🏫','🧑‍🔧','🧑‍💼','🧑‍🚒','🧑‍⚖️','🧑‍🍳','🧑‍🌾','🧑‍🔬','🧑‍🚀','🧑‍💻','🧑‍🎨','🧑‍🏫','🧑‍🔧'];
  let globalIndex=0;
+ const jumps=$('journey-unit-jumps');if(jumps){jumps.replaceChildren();workflow.forEach((stage,i)=>{const chip=document.createElement('button');chip.type='button';chip.className='journey-unit-jump';chip.textContent=['🌱','🧭','🛠️','🧪','🏁'][i]+' '+stage[0];chip.dataset.jumpUnit=String(i);chip.setAttribute('aria-label','Ir para unidade '+(i+1)+': '+stage[0]);jumps.append(chip);});}
  workflow.forEach((stage,stageIndex)=>{
-  const tasks=stage.slice(2),checks=journeyState.checks[String(stageIndex)]||[],unitDone=journeyState.done.includes(stageIndex),unitLocked=stageIndex>0&&!journeyState.done.includes(stageIndex-1);
-  const unit=document.createElement('section');unit.className='mylo-path-unit'+(unitLocked?' is-locked':'')+(unitDone?' is-done':'');
+  const tasks=stage.slice(2),checks=journeyState.checks[String(stageIndex)]||[],unitDone=tasks.every((_,i)=>!!checks[i]),unitLocked=stageIndex>0&&!journeyState.done.includes(stageIndex-1);
+  const completedCount=checks.filter(Boolean).length,pct=Math.round(completedCount/Math.max(1,tasks.length)*100);
+  const unit=document.createElement('section');unit.className='mylo-path-unit'+(unitLocked?' is-locked':'')+(unitDone?' is-done':'');unit.id='journey-unit-'+stageIndex;unit.dataset.unit=String(stageIndex);
   const heading=document.createElement('div');heading.className='mylo-path-unit-heading';
-  const eyebrow=document.createElement('small');eyebrow.textContent='SEÇÃO '+String(stageIndex+1).padStart(2,'0')+' · UNIDADE '+String(stageIndex+1);
+  const cloud=document.createElement('span');cloud.className='journey-unit-cloud';cloud.textContent=['🌲','🧭','🏕️','🧊','🚩'][stageIndex]||'❄️';cloud.setAttribute('aria-hidden','true');
+  const copy=document.createElement('div');copy.className='journey-unit-copy';
+  const eyebrow=document.createElement('small');eyebrow.textContent='MUNDO '+String(stageIndex+1).padStart(2,'0');
   const title=document.createElement('b');title.textContent=stage[0];
   const desc=document.createElement('span');desc.textContent=stage[1];
-  const count=document.createElement('strong');count.className='mylo-path-unit-count';count.textContent=checks.filter(Boolean).length+' / '+tasks.length;
-  heading.append(eyebrow,title,desc,count);unit.append(heading);
+  copy.append(eyebrow,title,desc);
+  const count=document.createElement('div');count.className='mylo-path-unit-count';count.innerHTML='<b>'+completedCount+'/'+tasks.length+'</b><small>'+pct+'%</small>';
+  const meter=document.createElement('span');meter.className='journey-unit-meter';meter.style.setProperty('--unit-progress',pct+'%');
+  heading.append(cloud,copy,count,meter);unit.append(heading);
   const path=document.createElement('div');path.className='mylo-mission-path';path.setAttribute('aria-label','Missões da unidade '+(stageIndex+1));
   tasks.forEach((task,taskIndex)=>{
    const completed=!!checks[taskIndex],locked=unitLocked||(!completed&&tasks.slice(0,taskIndex).some((_,i)=>!checks[i]));
    const node=document.createElement('button');node.type='button';node.className='mylo-mission-node'+(completed?' is-complete':'')+(locked?' is-locked':'')+(!completed&&!locked?' is-current':'');
    node.disabled=locked;node.dataset.stage=stageIndex;node.dataset.mission=taskIndex;node.style.setProperty('--node-order',String(globalIndex));
-   node.setAttribute('aria-label',(completed?'Missão concluída: ':locked?'Missão bloqueada: ':'Começar missão: ')+task);
-   const orb=document.createElement('span');orb.className='mylo-mission-orb';orb.textContent=completed?'✓':locked?'🔒':icons[globalIndex%icons.length];
+   node.setAttribute('aria-label',(completed?'Missão concluída: ':locked?'Missão bloqueada: ':'Próxima missão: ')+task);
+   node.setAttribute('aria-pressed','false');
+   const orb=document.createElement('span');orb.className='mylo-mission-orb';
+   const emoji=document.createElement('span');emoji.className='journey-node-emoji';emoji.textContent=completed?'✓':locked?'🔒':icons[globalIndex%icons.length];
+   orb.append(emoji);
+   if(!locked&&!completed){const halo=document.createElement('span');halo.className='journey-node-halo';halo.setAttribute('aria-hidden','true');orb.append(halo);}
    const label=document.createElement('span');label.className='mylo-mission-label';label.textContent=task;
-   node.title=task;node.append(orb,label);path.append(node);globalIndex++;
+   const state=document.createElement('small');state.className='journey-node-state';state.textContent=completed?'CONCLUÍDA':locked?'BLOQUEADA':'COMEÇAR';
+   node.title=task;node.append(orb,label,state);path.append(node);globalIndex++;
+   if((globalIndex%5===0)&&globalIndex<80){const reward=document.createElement('div');reward.className='journey-path-reward';reward.innerHTML='<span>🎁</span><small>RECOMPENSA</small>';reward.setAttribute('aria-label','Recompensa ao concluir mais cinco missões');path.append(reward);}
   });
   unit.append(path);map.append(unit);
  });
+ ensureJourneySnow();
 }
 function updateJourney(){
  renderMissionPath();
- const total=countAllMissions(),completed=countCompletedMissions();
- $('journey-progress-label').textContent=completed+' de '+total+' missões';
- $('journey-progress-bar').style.width=(completed/total*100)+'%';
- $('journey-xp').textContent=(journeyState.xp||0)+' XP';$('journey-streak').textContent=(journeyState.streak||0)+' dias';
+ const total=countAllMissions(),completed=countCompletedMissions(),pct=Math.round(completed/Math.max(1,total)*100);
+ $('journey-progress-label').textContent=completed;
+ $('journey-progress-bar').style.width=pct+'%';
+ $('journey-xp').textContent=journeyState.xp||0;$('journey-streak').textContent=journeyState.streak||0;
+ const count=$('journey-daily-count');if(count)count.textContent=pct+'% concluído · '+completed+'/'+total+' missões';
+ const title=$('journey-daily-title');if(title)title.textContent=completed===total?'Jornada completa!':completed?'Você está no caminho certo.':'Sua primeira missão começa aqui.';
+ const description=$('journey-description');if(description)description.textContent=completed===total?'Você concluiu todas as etapas de aprendizagem.':(total-completed)+' missões ainda esperam por você.';
  renderJourneyDetail();
 }
 
@@ -1687,6 +1833,21 @@ document.addEventListener('click',event=>{
  }
 },true);
 updateAppNav();
+
+function ensureJourneySnow(){
+ const host=$('journey-snow');if(!host||host.dataset.ready==='1')return;host.dataset.ready='1';
+ const frag=document.createDocumentFragment();
+ for(let i=0;i<34;i++){const flake=document.createElement('i');flake.className='journey-flake';flake.textContent=['❄','✦','❅','·'][i%4];flake.style.setProperty('--x',(i*29%100)+'%');flake.style.setProperty('--delay',(-((i*7)%24))+'s');flake.style.setProperty('--duration',(13+(i*11%17))+'s');flake.style.setProperty('--size',(7+(i*13%13))+'px');flake.style.setProperty('--drift',((i*17%90)-45)+'px');frag.append(flake);}
+ host.append(frag);
+}
+$('journey-resume')?.addEventListener('click',()=>{
+ const target=document.querySelector('#journey-map .mylo-mission-node.is-current:not(:disabled)')||document.querySelector('#journey-map .mylo-mission-node:not(:disabled)');
+ if(target){target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});target.classList.add('is-guided');setTimeout(()=>target.classList.remove('is-guided'),1300);}
+});
+$('journey-unit-jumps')?.addEventListener('click',e=>{
+ const button=e.target.closest('[data-jump-unit]');if(!button)return;
+ const target=$('journey-unit-'+button.dataset.jumpUnit);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
 </script>
 
 <style>
