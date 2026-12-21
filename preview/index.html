@@ -635,6 +635,11 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  #mission-screen .mylo-phase-answer{min-height:66px!important}
 }
 </style>
+
+/* Login: fundo preto sólido, sem imagem ou arte decorativa ao fundo. */
+#auth::before{background:#050505!important;background-image:none!important}
+#auth::after{background:#050505!important;background-image:none!important}
+#auth{background:#050505!important}
 </head>
 <body>
 <main>
@@ -981,17 +986,7 @@ restoreLastUsed();
 function enter(user){currentUser=user;isGuest=false;markLastUsed('E-mail');$('user-greeting').textContent='Olá, '+user+'. Seu próximo projeto começa com uma ideia.';$('studio-user-name').textContent=user;$('studio-avatar').textContent=(user.trim()[0]||'M').toUpperCase();$('menu-logout').innerHTML='<span>↪</span> Sair da conta';renderProjects();if(location.hash==='#journey'){openStudioPage('journey');}else{openProfileOnboarding();}}
 function continueAsGuest(){isGuest=true;currentUser='Visitante';$('user-greeting').textContent='Você está explorando o Mylo. Escolha o que quer construir.';$('studio-user-name').textContent='Visitante';$('studio-avatar').textContent='V';$('menu-logout').innerHTML='<span>↗</span> Entrar / salvar progresso';renderProjects();if(location.hash==='#journey'){openStudioPage('journey');}else{openProfileOnboarding();}toast('Você entrou como visitante.');}
 $('guest-continue')?.addEventListener('click',continueAsGuest);
-let breathTimer=null,breathRun=0;
-function finishBreathing(){clearTimeout(breathTimer);breathTimer=null;breathRun++;$('mylo-breath-orbit').classList.remove('is-inhale','is-hold','is-exhale');show('auth');}
-function startBreathing(){
- clearTimeout(breathTimer);const run=++breathRun;show('breathing');
- const phases=[{name:'Inspire',seconds:4,cls:'is-inhale',hint:'Puxe o ar suavemente pelo nariz.'},{name:'Segure',seconds:2,cls:'is-hold',hint:'Mantenha o ar sem fazer força.'},{name:'Expire',seconds:6,cls:'is-exhale',hint:'Solte o ar devagar.'}];
- let phaseIndex=0,cycle=0;
- $('mylo-breath-progress').innerHTML='<span></span><span></span>';
- function step(){
-  if(run!==breathRun)return;
-  if(cycle>=2){$('mylo-breath-phase').textContent='Muito bem';$('mylo-breath-count').textContent='Seu momento de pausa terminou.';breathTimer=setTimeout(()=>{if(run===breathRun)finishBreathing()},1100);return;}
-  const phase=phasefunction openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
+function openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
 $('intro').addEventListener('click',e=>{e.preventDefault();openIntro()});$('intro').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openIntro()}});
 loseProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
 profileToggle?.addEventListener('click',()=>{const opening=profileMenu.hidden;profileMenu.hidden=!opening;profileToggle.setAttribute('aria-expanded',String(opening))});
