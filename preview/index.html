@@ -855,7 +855,8 @@ function renderJourneyDetail(){
  $('journey-detail-copy').textContent='Missão '+(mission+1)+' de '+stage.slice(2).length+' · '+stage[0]+' · '+data.level;
  $('lesson-unit-label').textContent='UNIDADE '+String(journeyStep+1).padStart(2,'0')+' · '+stage[0].toUpperCase();
  $('mylo-lesson-symbol').textContent=phaseIcons[activePhase];
- $('lesson-progress-label').textContent='MISSÃO '+(countCompletedMissions()+1)+' / 80';
+ const missionNumber=getWorkflow().slice(0,journeyStep).reduce((n,unit)=>n+unit.slice(2).length,0)+mission+1;
+ $('lesson-progress-label').textContent='MISSÃO '+missionNumber+' / 80';
  $('lesson-progress-fill').style.width=(countCompletedMissions()/80*100)+'%';
  $('journey-mission-done').checked=done;
  $('lesson-completion').hidden=true;
@@ -981,7 +982,7 @@ document.querySelectorAll('[data-project-kind]').forEach(card=>card.addEventList
 document.querySelectorAll('[data-goal]').forEach(card=>card.addEventListener('click',()=>{selectedGoal=card.dataset.goal;document.querySelectorAll('[data-goal]').forEach(x=>x.classList.toggle('selected',x===card))}));
 document.querySelectorAll('[data-level]').forEach(card=>card.addEventListener('click',()=>{selectedLevel=card.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('selected',x===card))}));
 $('path-step-back')?.addEventListener('click',()=>{if(pathStep>0){pathStep--;updatePathOnboarding()}});
-$('path-step-next')?.addEventListener('click',()=>{if(pathStep===0){pathStep=1;updatePathOnboarding();return;}journeyState.goal=selectedGoal;journeyState.level=selectedLevel;saveJourney();journeyState.level=selectedLevel;saveJourney();$('journey-intro-kind').textContent=selectedProjectKind;$('journey-intro-level').textContent=selectedLevel;$('journey-intro-goal').textContent=selectedGoal;$('journey-intro-daily').textContent=(profileDraft.dailyGoal||10)+' minutos';show('journey-intro')});
+$('path-step-next')?.addEventListener('click',()=>{if(pathStep===0){pathStep=1;updatePathOnboarding();return;}journeyState.goal=selectedGoal;journeyState.level=selectedLevel;saveJourney();$('journey-intro-kind').textContent=selectedProjectKind;$('journey-intro-level').textContent=selectedLevel;$('journey-intro-goal').textContent=selectedGoal;$('journey-intro-daily').textContent=(profileDraft.dailyGoal||10)+' minutos';show('journey-intro')});
 $('journey-intro-start')?.addEventListener('click',()=>{$('journey-title').textContent='Vamos construir '+(selectedProjectKind==='Bot do Discord'?'seu bot do Discord':selectedProjectKind==='Site'?'seu site':'seu aplicativo')+'.';$('journey-description').textContent='Sua trilha foi preparada para '+selectedGoal.toLowerCase()+'. Comece pela primeira lição.';updateJourney();openStudioPage('journey')});
 
 const studioFlow=['dashboard','journey','create','editor','git','library','projects','build','preview','settings'];
