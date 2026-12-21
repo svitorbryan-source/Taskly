@@ -1393,6 +1393,18 @@ function addPageNavigation(){
  });
 }
 function openStudioPage(id){if(id==='dashboard')id='journey';if(!document.getElementById(id))return;if(isTourMode&&!tourPages.includes(id)&&id!=='explore'){toast('Esta área não faz parte da visita guiada.');return;}const activeScreen=document.querySelector('.screen.active')?.id;if(activeScreen&&activeScreen!==id)previousScreen=activeScreen;show(id);if(isTourMode&&id!=='explore')addTourGuide(id);if(id==='journey'){history.replaceState(null,'','#journey');updateJourney()}else if(location.hash==='#journey')history.replaceState(null,'',location.pathname+location.search);document.querySelectorAll('[data-open]').forEach(b=>{const targetId=b.dataset.open==='dashboard'?'journey':b.dataset.open;const active=targetId===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings'){$('settings-name').value=currentUser||'';$('settings-email').value='';$('settings-password').value='';syncSettingsAvatar();}syncPageNavigation(id);closeStudioMenu?.();}
+ 
+// Navegação inferior do aplicativo: conecta cada aba à sua página correspondente.
+document.getElementById('mylo-app-nav')?.addEventListener('click',event=>{
+ const button=event.target.closest('[data-app-tab]');
+ if(!button||button.disabled)return;
+ const target=button.dataset.appTab;
+ const destinations={journey:'journey',projects:'projects',create:'create',library:'library',settings:'settings'};
+ if(!destinations[target])return;
+ event.preventDefault();
+ openStudioPage(destinations[target]);
+});
+
 const tourPages=['projects','editor','git','library','create','build','preview','settings','about'];
 const tourCopy={
  projects:['📁 Projetos','Este espaço reúne os trabalhos do usuário. Em um fluxo completo, cada projeto pode ser retomado e acompanhado sem misturar arquivos ou objetivos. Nesta visita, os dados são apenas demonstrativos.'],
