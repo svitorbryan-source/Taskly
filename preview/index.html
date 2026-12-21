@@ -216,11 +216,9 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
      <span>Google</span><span class="last-used" hidden>Último uso</span>
     </button>
    </div>
-   <div class="auth-tabs"><button type="button" class="active" data-mode="login">Entrar</button><button type="button" data-mode="register">Criar conta</button></div>
    <form id="auth-form" novalidate>
-    <label class="field"><span>Usuário ou e-mail</span><input id="username" name="username" autocomplete="username" placeholder="Seu usuário ou e-mail" required></label>
+    <label class="field"><span>Usuário ou e-mail <em class="email-last-used" hidden>Último uso</em></span><input id="username" name="username" autocomplete="username" placeholder="Seu usuário ou e-mail" required></label>
     <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required minlength="6"></label>
-    <label class="field" id="confirm-wrap" hidden><span>Confirmar senha</span><input id="confirm-password" type="password" autocomplete="new-password" placeholder="Digite a senha novamente"></label>
     <button class="primary" id="auth-submit" type="submit">Entrar na conta</button><p class="auth-error" id="auth-error" aria-live="polite"></p>
    </form>
   </div>
@@ -248,13 +246,13 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  </div><p class="page-note">Política informativa da versão demonstrativa atual. Se forem adicionados cadastro real, banco de dados, métricas ou integrações, esta página deverá ser atualizada para explicar exatamente quais dados serão tratados, por qual finalidade, por quanto tempo e com quem serão compartilhados.</p></div>
 </section>
 <section class="screen page-screen" id="about">
- <div class="page-shell"><div class="page-top"><button class="back" data-back>← Voltar</button></div><header class="page-heading"><p class="page-kicker">Conheça o projeto</p><h1>Sobre</h1><p>Um espaço para transformar ideias em projetos, com uma experiência simples e organizada.</p></header>
+ <div class="page-shell"><div class="page-top"><button class="back" data-back>← Voltar</button></div><header class="page-heading"><p class="page-kicker">Conheça o projeto</p><h1>Sobre o Mylo</h1><p>Uma plataforma para transformar ideias em sites, aplicativos e bots de Discord, acompanhando cada etapa do desenvolvimento.</p></header>
  <div class="glass-grid">
-  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><h2>O que é</h2><p>aplicativo é um projeto de aplicativo voltado à organização de ideias e à criação de projetos digitais. A proposta é reunir o início do processo em uma interface simples e organizada.</p></article>
-  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div><h2>Nosso objetivo</h2><p>Reduzir a distância entre uma ideia e seu primeiro protótipo, mantendo o processo compreensível e acessível.</p></article>
-  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div><h2>Experiência</h2><p>Interface responsiva, foco na legibilidade, animações sutis e componentes com aparência de vidro inspirada no design do iOS.</p></article>
-  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div><h2>Em evolução</h2><p>O produto está em desenvolvimento. As telas de acesso e criação de projetos ainda funcionam em modo demonstrativo local, sem autenticação ou armazenamento em servidor.</p></article>
- </div><p class="page-note">aplicativo · Seu espaço de criação. Versão demonstrativa em desenvolvimento.</p></div>
+  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><h2>O que é o Mylo</h2><p>O Mylo organiza o processo de criação de projetos digitais em uma jornada guiada. A proposta é ajudar a sair da ideia inicial, estruturar o projeto, desenvolver, testar e preparar a publicação.</p></article>
+  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div><h2>Referência de experiência</h2><p>Usamos o Duolingo como referência para a organização visual e a dinâmica da jornada: cards, etapas conectadas, progresso e desbloqueio gradual. A referência é de experiência e gamificação; a identidade visual e o conteúdo do Mylo são próprios.</p></article>
+  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div><h2>Como funciona</h2><p>A pessoa escolhe o tipo de projeto — site, aplicativo ou bot de Discord — e segue uma jornada com orientação para planejar, construir, corrigir e validar cada parte.</p></article>
+  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div><h2>Em desenvolvimento</h2><p>O Mylo está em evolução. Algumas áreas ainda são demonstrativas e serão ampliadas gradualmente com recursos reais de desenvolvimento, integração e publicação.</p></article>
+ </div><p class="page-note">Mylo · Seu espaço de criação. A experiência de jornada tem como referência a progressão gamificada do Duolingo, sem reproduzir sua marca ou interface.</p></div>
 </section>
 <section class="screen studio-screen" id="dashboard">
  <div class="studio-layout">
@@ -396,20 +394,20 @@ const screens=[...document.querySelectorAll('.screen')];let authMode='login',pre
 const $=id=>document.getElementById(id);
 function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='auth')$('username').focus({preventScroll:true});}
 function page(id){previousScreen=document.querySelector('.screen.active')?.id||'auth';show(id);}
-function setMode(mode){authMode=mode;document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===mode);b.setAttribute('aria-pressed',String(b.dataset.mode===mode));if(b.dataset.mode===mode){b.style.animation='none';void b.offsetWidth;b.style.animation='';}});$('auth-submit').textContent=mode==='login'?'Entrar na conta':'Criar minha conta';$('confirm-wrap').hidden=mode!=='register';$('password').autocomplete=mode==='login'?'current-password':'new-password';$('auth-error').textContent='';const form=$('auth-form');form.classList.remove('mode-switch');void form.offsetWidth;form.classList.add('mode-switch');}
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+function setMode(){$('auth-submit').textContent='Entrar na conta';$('password').autocomplete='current-password';$('auth-error').textContent='';$('confirm-password')?.remove();$('confirm-wrap')?.remove();}
+
 $('auth-submit').addEventListener('pointerdown',()=>{$('auth-submit').classList.add('is-pressed')});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('auth-submit').addEventListener(ev,()=>$('auth-submit').classList.remove('is-pressed')));
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();page(b.dataset.page)}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('dashboard')));
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
-function markLastUsed(method){try{localStorage.setItem('mylo-last-auth',method)}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=tag.closest('[data-provider]')?.dataset.provider!==method});}
-function restoreLastUsed(){let method='';try{method=localStorage.getItem('mylo-last-auth')||''}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=!method||tag.closest('[data-provider]')?.dataset.provider!==method});}
+function markLastUsed(method){try{localStorage.setItem('mylo-last-auth',method)}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=tag.closest('[data-provider]')?.dataset.provider!==method});document.querySelectorAll('.email-last-used').forEach(tag=>{tag.hidden=method!=='E-mail'});}
+function restoreLastUsed(){let method='';try{method=localStorage.getItem('mylo-last-auth')||''}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=!method||tag.closest('[data-provider]')?.dataset.provider!==method});document.querySelectorAll('.email-last-used').forEach(tag=>{tag.hidden=method!=='E-mail'});}
 document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',()=>toast('A entrada com '+button.dataset.provider+' ainda precisa ser conectada.')));
 restoreLastUsed();
 function enter(user){currentUser=user;markLastUsed('E-mail');$('user-greeting').textContent='Olá, '+user+'. Seu próximo aplicativo começa com uma ideia.';$('studio-user-name').textContent=user;$('studio-avatar').textContent=(user.trim()[0]||'M').toUpperCase();renderProjects();openStudioPage('dashboard');}
 function openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
 $('intro').addEventListener('click',e=>{e.preventDefault();openIntro()});$('intro').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openIntro()}});
-$('auth-form').addEventListener('submit',e=>{e.preventDefault();const user=$('username').value.trim(),pass=$('password').value,confirm=$('confirm-password').value;const error=$('auth-error');error.textContent='';if(!user||!pass){error.textContent='Preencha usuário e senha.';return}if(pass.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return}if(authMode==='register'&&pass!==confirm){error.textContent='As senhas não coincidem.';return}if(authMode==='register'){toast('Conta de demonstração criada.');}else{toast('Sessão de demonstração iniciada.')}enter(user);});
+$('auth-form').addEventListener('submit',e=>{e.preventDefault();const user=$('username').value.trim(),pass=$('password').value;const error=$('auth-error');error.textContent='';if(!user||!pass){error.textContent='Preencha usuário e senha.';return}if(pass.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return}toast('Sessão de demonstração iniciada.');enter(user);});
 function logoutSession(){if(!confirm('Deseja realmente sair da sua conta?'))return;currentUser=null;$('auth-form').reset();setMode('login');show('auth');toast('Você saiu da sua conta.');}
 $('profile-logout')?.addEventListener('click',()=>{closeProfileMenu();logoutSession()});
 $('menu-logout')?.addEventListener('click',()=>{closeStudioMenu();logoutSession()});
