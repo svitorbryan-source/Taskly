@@ -358,6 +358,34 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 }
 @media(prefers-reduced-motion:reduce){.mission-node.is-current .mission-node-orb{animation:none}}
 </style>
+
+<style>
+.mylo-lesson-phases{width:100%;margin-top:20px;text-align:left}
+.mylo-phase-level{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:11px 13px;border:1px solid #398fff35;border-radius:12px;background:#398fff12}
+.mylo-phase-level span{color:#a8d3ff;font-size:8px;font-weight:850;letter-spacing:.13em}
+.mylo-phase-level b{color:#dceeff;font-size:9px}
+.mylo-phase-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.mylo-phase-tab{min-width:0;min-height:45px;padding:7px 4px;border:1px solid #ffffff17;border-radius:10px;background:#ffffff07;color:#8292a5;font:700 7px/1.35 var(--font);transition:.2s}
+.mylo-phase-tab.active{border-color:#70b5ff88;background:#398fff20;color:#d8ebff}
+.mylo-phase-tab.done{border-color:#4bb98755;color:#8de0b4}
+.mylo-phase-card{padding:19px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(145deg,#1b2b3d,#121b26);animation:cardReveal .25s both}
+.mylo-phase-card>small{color:#91c5ff;font-size:8px;font-weight:850;letter-spacing:.13em}
+.mylo-phase-card h2{margin:8px 0;font-size:19px;color:#f1f7ff}
+.mylo-phase-card>p{margin:0;color:#aebdce;font-size:10px;line-height:1.8}
+.mylo-phase-example,.mylo-phase-hint{margin-top:13px;padding:12px;border:1px solid #ffffff13;border-radius:11px;background:#ffffff08;color:#c6d6e7;font-size:9px;line-height:1.7}
+.mylo-phase-question{display:block;margin-top:17px;color:#eaf4ff;font-size:11px;line-height:1.65}
+.mylo-phase-answers{display:grid;gap:8px;margin-top:12px}
+.mylo-phase-answer{width:100%;padding:12px 13px;border:1px solid #ffffff1b;border-radius:11px;background:#ffffff08;color:#dce8f5;text-align:left;font:600 9px/1.6 var(--font);transition:.2s}
+.mylo-phase-answer:hover{border-color:#70b5ff77;background:#398fff16;transform:translateY(-1px)}
+.mylo-phase-answer.incorrect{border-color:#e78b8b;background:#7d303022}
+.mylo-phase-next,.mylo-phase-secondary{min-height:42px;padding:0 14px;border:1px solid #70b5ff55;border-radius:11px;background:linear-gradient(110deg,#287ed0,#398fff);color:white;font:800 9px var(--font);transition:.2s}
+.mylo-phase-next{width:100%;margin-top:14px}
+.mylo-phase-secondary{background:#ffffff08;border-color:#ffffff1c;color:#cbd8e7}
+.mylo-phase-footer{display:flex;justify-content:space-between;gap:9px;margin-top:13px}
+.mylo-phase-secondary:disabled{opacity:.35}
+@media(max-width:520px){.mylo-phase-tabs{gap:4px}.mylo-phase-tab{font-size:6px;padding:6px 2px}.mylo-phase-card{padding:16px}.mylo-phase-footer>*{flex:1}}
+</style>
+
 </head>
 <body>
 <main>
@@ -543,14 +571,14 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
     <span><small>OBJETIVO</small><b id="journey-intro-goal">Começar do zero</b></span>
    </div>
   </div>
-  <div class="journey-intro-plan-head"><div><span class="studio-eyebrow">SEU PLANO DE APRENDIZADO</span><h2>6 unidades até a entrega.</h2></div><span class="journey-intro-plan-count">01 — 06</span></div>
+  <div class="journey-intro-plan-head"><div><span class="studio-eyebrow">SEU PLANO DE APRENDIZADO</span><h2>5 unidades e 80 missões.</h2></div><span class="journey-intro-plan-count">01 — 05</span></div>
   <div class="journey-intro-units">
    <div class="journey-intro-unit"><span class="journey-unit-number">01</span><span class="journey-unit-icon">⌕</span><div><b>Planejamento</b><small>Defina o que vai criar e para quem.</small></div><span class="journey-unit-state">INÍCIO</span></div>
    <div class="journey-intro-unit"><span class="journey-unit-number">02</span><span class="journey-unit-icon">▦</span><div><b>Estrutura</b><small>Organize páginas, módulos e recursos.</small></div><span class="journey-unit-state">02</span></div>
    <div class="journey-intro-unit"><span class="journey-unit-number">03</span><span class="journey-unit-icon">⌘</span><div><b>Desenvolvimento</b><small>Construa as funções do seu projeto.</small></div><span class="journey-unit-state">03</span></div>
    <div class="journey-intro-unit"><span class="journey-unit-number">04</span><span class="journey-unit-icon">✳</span><div><b>Ajustes e correções</b><small>Refine detalhes e resolva problemas.</small></div><span class="journey-unit-state">04</span></div>
    <div class="journey-intro-unit"><span class="journey-unit-number">05</span><span class="journey-unit-icon">✓</span><div><b>Testes</b><small>Confira se tudo funciona como esperado.</small></div><span class="journey-unit-state">05</span></div>
-   <div class="journey-intro-unit"><span class="journey-unit-number">06</span><span class="journey-unit-icon">↗</span><div><b>Publicação</b><small>Prepare seu projeto para chegar ao público.</small></div><span class="journey-unit-state">FINAL</span></div>
+   
   </div>
   <div class="journey-intro-bottom">
    <div class="journey-intro-daily"><span class="journey-daily-icon">◷</span><span><small>SUA META DIÁRIA</small><b id="journey-intro-daily">10 minutos</b></span></div>
@@ -678,8 +706,9 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
    <div class="mylo-lesson-symbol" id="mylo-lesson-symbol">🎯</div>
    <h1 id="journey-detail-title">Sua primeira missão</h1>
    <p class="mylo-lesson-description" id="journey-detail-copy"></p>
-   <article class="mylo-lesson-challenge"><span>DESAFIO DA MISSÃO</span><p id="lesson-task-text"></p></article>
-   <div class="lesson-completion" id="lesson-completion"><label><input type="checkbox" id="journey-mission-done"><span><b>Concluir missão</b><small>Seu progresso será salvo automaticamente.</small></span></label></div>
+   <div id="mylo-lesson-phases" class="mylo-lesson-phases"></div>
+   <article class="mylo-lesson-challenge" hidden><span>DESAFIO DA MISSÃO</span><p id="lesson-task-text"></p></article>
+   <div class="lesson-completion" id="lesson-completion" hidden><label><input type="checkbox" id="journey-mission-done"><span><b>Concluir missão</b><small>Seu progresso será salvo automaticamente.</small></span></label></div>
    <div class="lesson-feedback" id="lesson-feedback" hidden>Missão concluída. A próxima atividade foi desbloqueada.</div>
    <button type="button" class="mylo-lesson-continue" id="mylo-lesson-continue" hidden>Continuar <span>→</span></button>
   </div>
@@ -722,31 +751,181 @@ const journeySteps=[];
 const journeyStoreKey='mylo-guided-workflow-v1';
 let journeyState={kind:'Aplicativo',done:[],checks:{},notes:{}};
 try{const saved=JSON.parse(localStorage.getItem(journeyStoreKey)||'null');if(saved&&typeof saved==='object')journeyState={...journeyState,...saved};}catch{}selectedProjectKind=journeyState.kind||'Aplicativo';
-const workflowByKind={
-'Site':[
-['Definir o objetivo','Identifique o problema que o site resolve.','Definir o objetivo principal','Descrever o público que vai acessar','Escolher a ação principal do visitante'],
-['Planejar páginas e visual','Organize conteúdo, navegação e identidade visual.','Listar as páginas necessárias','Definir navegação e hierarquia','Escolher referências visuais e identidade'],
-['Construir a interface','Implemente a estrutura e os componentes do site.','Criar estrutura HTML e componentes','Aplicar estilos e identidade visual','Implementar interações e formulários'],
-['Revisar e corrigir','Revise conteúdo, links e comportamento.','Verificar links e botões','Corrigir conteúdo e estados vazios','Conferir acessibilidade básica'],
-['Testar em dispositivos','Valide o site em diferentes tamanhos de tela.','Testar em celular','Testar em desktop','Verificar desempenho e metadados'],
-['Preparar publicação','Organize domínio, hospedagem e versão final.','Escolher hospedagem e domínio','Preparar variáveis e configurações','Revisar a versão que será publicada']],
-'Aplicativo':[
-['Definir o produto','Especifique usuários, problema e resultado esperado.','Definir o objetivo do aplicativo','Identificar usuários e permissões','Listar funcionalidades essenciais'],
-['Planejar telas e dados','Desenhe fluxos, telas e estrutura de dados.','Mapear telas e navegação','Definir dados e estados','Escolher tecnologias e integrações'],
-['Desenvolver funcionalidades','Construa a interface e a lógica do aplicativo.','Implementar telas e componentes','Conectar regras e estados','Implementar persistência e integrações necessárias'],
-['Completar e corrigir','Procure fluxos incompletos e comportamentos incorretos.','Revisar ações e formulários','Tratar erros e estados de carregamento','Conferir permissões e validações'],
-['Testar e validar','Verifique experiência, estabilidade e compatibilidade.','Testar fluxos principais','Validar em celular e desktop','Corrigir problemas encontrados'],
-['Preparar publicação','Prepare ambiente, build e distribuição.','Configurar ambiente de produção','Revisar segurança e configurações','Definir canal de publicação']],
-'Bot do Discord':[
-['Definir o bot','Determine a finalidade e quem poderá usar os comandos.','Definir objetivo e funções do bot','Listar comandos e eventos','Definir cargos e permissões'],
-['Planejar a estrutura','Organize módulos, eventos e configuração.','Escolher linguagem e biblioteca','Separar comandos e eventos','Planejar intents, permissões e variáveis'],
-['Desenvolver comandos','Implemente comandos, respostas e automações.','Criar estrutura e inicialização','Implementar comandos e eventos','Conectar armazenamento e integrações'],
-['Completar e proteger','Revise permissões, erros e possíveis abusos.','Tratar erros e respostas inválidas','Validar permissões por comando','Adicionar limites e proteção contra spam'],
-['Testar no servidor','Valide comandos e cenários de uso.','Testar comandos permitidos e negados','Verificar intents e cargos','Testar estabilidade e logs'],
-['Hospedar o bot','Prepare segredos, processo e monitoramento.','Configurar variáveis secretas','Escolher hospedagem e inicialização','Validar conexão e monitoramento']]
+
+const topicsByKind={"Site":[["Objetivo principal da página","Perfil do público e suas necessidades","Proposta de valor do site","Pesquisa de referências e concorrentes","Mapa de conteúdo essencial","Hierarquia das informações","Arquitetura de navegação","Fluxos entre páginas","Wireframes de baixa fidelidade","Sistema visual e identidade","Tipografia e escala tipográfica","Paleta e contraste de cores","Estrutura semântica do HTML","Cabeçalho, navegação e rodapé","Organização de componentes reutilizáveis","Formulários e validação de campos","Estados vazios e mensagens de interface"],["Modelo de caixas do CSS","Seletores, especificidade e cascata","Flexbox para alinhamento","Grid para layouts complexos","Unidades relativas e escaláveis","Variáveis CSS e temas","Pseudoclasses e estados interativos","Responsividade mobile-first","Breakpoints orientados ao conteúdo","Imagens responsivas e formatos modernos","Acessibilidade por teclado","Semântica e leitores de tela","Contraste e legibilidade","Metadados e compartilhamento social","Estrutura de URLs e links internos","Organização de arquivos e pastas","Componentização de seções"],["Fundamentos de JavaScript no navegador","Variáveis, tipos e conversões","Condições e fluxos de decisão","Laços e processamento de listas","Funções e responsabilidade única","Eventos e manipulação do DOM","Validação de formulários no cliente","Armazenamento local com critérios","Consumo de APIs com fetch","Tratamento de respostas HTTP","Estados de carregamento e erro","Renderização de listas dinâmicas","Busca, filtros e ordenação","Rotas e navegação entre telas","Animações com respeito a preferências","Otimização de recursos e carregamento","Integração entre interface e dados"],["Diagnóstico de erros no console","Depuração com breakpoints","Correção de links e rotas quebradas","Prevenção de XSS na interface","Validação e sanitização de entradas","Política de conteúdo e recursos externos","Proteção de dados em formulários","Cabeçalhos e práticas de segurança","Acessibilidade em componentes customizados","Testes de componentes e interações","Testes de navegação ponta a ponta","Compatibilidade entre navegadores","Auditoria de desempenho","Otimização de imagens e fontes","SEO técnico e indexação","Monitoramento de erros em produção","Revisão de qualidade antes da entrega"],["Configuração de hospedagem estática","Build e publicação automatizada","Conexão de domínio personalizado","Configuração de DNS essencial","HTTPS e certificado TLS","Variáveis de ambiente no deploy","Prévia de deploy e revisão","Estratégia de rollback","Analytics com privacidade","Monitoramento de disponibilidade","Documentação para manutenção","Checklist de lançamento"]],"Aplicativo":[["Problema que o aplicativo resolve","Perfil de usuário e contexto de uso","Proposta de valor do produto","Escopo da primeira versão","Requisitos funcionais","Requisitos não funcionais","Histórias de usuário","Critérios de aceitação","Fluxos principais de navegação","Mapa de telas","Wireframes e protótipos","Design system inicial","Modelo de permissões por perfil","Priorização do backlog","Escolha da plataforma alvo","Seleção de tecnologias","Plano de entregas incrementais"],["Arquitetura em camadas","Separação entre interface e domínio","Componentes e responsabilidades","Navegação e rotas protegidas","Estado local e estado global","Modelagem de entidades","Relacionamentos entre dados","Persistência local e remota","Estratégia de sincronização","Cache e invalidação","Contratos de API","Tratamento de falhas de rede","Autenticação e sessão","Autorização por recurso","Configuração por ambiente","Estrutura de módulos","Padrões de projeto adequados"],["Construção de componentes de interface","Formulários e regras de validação","Listas e paginação","Busca e filtros","Gerenciamento de estado assíncrono","Integração com API REST","Serialização e desserialização","Operações CRUD completas","Upload e tratamento de arquivos","Notificações e feedback","Fluxos de autenticação","Recuperação de sessão","Persistência e migrações","Tarefas em segundo plano","Deep links e navegação externa","Internacionalização básica","Acessibilidade em controles"],["Tratamento centralizado de exceções","Estados de carregamento e vazio","Prevenção de condições de corrida","Validação no servidor","Proteção de segredos e tokens","Controle de acesso por função","Armazenamento seguro de credenciais","Proteção contra abuso de API","Logs sem dados sensíveis","Correção de vazamentos de memória","Resiliência a falhas de conexão","Testes unitários de regras","Testes de integração de serviços","Testes de interface","Testes de regressão","Profiling de consumo e latência","Revisão de dependências e riscos"],["Configuração de build por ambiente","Assinatura e identificação do app","Preparação de metadados da loja","Política de privacidade e permissões","Pipeline de integração contínua","Distribuição para testes internos","Versionamento semântico","Estratégia de lançamento gradual","Monitoramento de falhas","Métricas de estabilidade","Plano de rollback","Documentação de operação"]],"Bot do Discord":[["Objetivo e público do bot","Casos de uso prioritários","Comandos essenciais do servidor","Eventos que exigem automação","Perfis de usuário e permissões","Regras de moderação do servidor","Escopo do primeiro lançamento","Critérios de sucesso do bot","Fluxos de interação","Comandos públicos e privados","Respostas e mensagens do bot","Política de uso e limites","Escolha de linguagem","Escolha da biblioteca Discord","Estrutura do projeto","Configuração de desenvolvimento","Plano de evolução do bot"],["Ciclo de vida de um bot Discord","Gateway e eventos recebidos","Intents necessários","Permissões OAuth2 e escopos","Comandos slash e registro","Estrutura modular de comandos","Handlers de eventos","Configuração por ambiente","Segredos e variáveis de ambiente","Camadas de serviço e dados","Persistência de configurações","Modelagem de membros e servidores","Cache de dados do servidor","Filas e tarefas assíncronas","Limites de taxa da API","Tratamento de desconexões","Logs estruturados"],["Comandos slash com opções","Validação de parâmetros","Respostas efêmeras e públicas","Autocompletar opções","Botões e menus de seleção","Modais e formulários","Embeds e Components V2","Sistema de cargos automático","Boas-vindas e onboarding","Sistema de tickets","Registro de moderação","Sistema de níveis e XP","Agendamentos e tarefas","Integração com APIs externas","Banco de dados para configurações","Painéis administrativos","Respostas com tratamento de exceções"],["Verificação de permissões por ação","Separação de comandos de staff","Proteção contra spam","Rate limit por usuário","Validação de links externos","Prevenção de menções abusivas","Tratamento de interações expiradas","Recuperação após reinicialização","Proteção de tokens e segredos","Auditoria de ações administrativas","Logs sem exposição de dados","Testes de comandos isolados","Testes de eventos e permissões","Simulação de falhas da API","Compatibilidade de intents","Análise de dependências","Revisão de segurança do bot"],["Criação e configuração da aplicação","Configuração do servidor de teste","Permissões mínimas de convite","Configuração de variáveis no host","Processo de inicialização confiável","Persistência entre reinicializações","Health checks e monitoramento","Logs e alertas operacionais","Deploy de atualização controlado","Plano de rollback","Documentação para administradores","Checklist de entrada em produção"]]};
+const unitNames=["Planejamento e fundamentos","Estrutura e arquitetura","Desenvolvimento","Qualidade, segurança e correções","Testes e publicação"];
+const unitDescriptions=["Defina o propósito, os usuários e os requisitos do projeto.","Organize a estrutura técnica antes de ampliar a implementação.","Construa os recursos e conecte as partes do projeto.","Identifique falhas, proteja dados e melhore a confiabilidade.","Valide o resultado e prepare uma entrega controlada."];
+const unitSizes=[17,17,17,17,12];
+const levelProfiles={
+ 'Iniciante':{label:'Fundamentos guiados',theory:'Explicação passo a passo, conceitos essenciais e exemplos pequenos.',practice:'Atividade curta com orientação e uma decisão por vez.',challenge:'Desafio guiado que combina os conceitos recém-aprendidos.'},
+ 'Intermediário':{label:'Aplicação prática',theory:'Explicação objetiva com contexto técnico, dependências e boas práticas.',practice:'Atividade que combina mais de um conceito e exige justificar a escolha.',challenge:'Desafio com requisitos simultâneos, validação e análise de trade-offs.'},
+ 'Avançado':{label:'Engenharia aprofundada',theory:'Análise de arquitetura, restrições, riscos e implicações de manutenção.',practice:'Atividade com restrições técnicas, cenários de falha e decisões justificadas.',challenge:'Desafio de ponta a ponta com critérios de qualidade, segurança e escalabilidade.'}
 };
-function getWorkflow(){return workflowByKind[selectedProjectKind]||workflowByKind.Aplicativo}
+const phaseNames=['Aprender','Conhecer alternativas','Praticar','Encontrar e corrigir erros','Desafio final'];
+const phaseIcons=['📘','🧭','🧩','🛠️','🏁'];
+function getWorkflow(){
+ const list=topicsByKind[selectedProjectKind]||topicsByKind['Aplicativo'];
+ return unitSizes.map((size,index)=>[unitNames[index],unitDescriptions[index],...list[index].slice(0,size)]);
+}
 function countCompletedMissions(){return getWorkflow().reduce((total,stage,index)=>total+stage.slice(2).filter((_,i)=>(journeyState.checks[String(index)]||[])[i]).length,0)}
+function getMissionKey(stage,mission){return stage+':'+mission}
+function getMissionPhaseState(stage,mission){journeyState.phases=journeyState.phases||{};return journeyState.phases[getMissionKey(stage,mission)]||[]}
+function getMissionLevel(){return levelProfiles[journeyState.level]||levelProfiles['Iniciante']}
+function getMissionData(stageIndex,missionIndex){
+ const stage=getWorkflow()[stageIndex],title=stage[2+missionIndex],level=journeyState.level||'Iniciante',profile=getMissionLevel();
+ const topic=title.toLowerCase();
+ const contexts={
+  'Site':'na página e na experiência do visitante',
+  'Aplicativo':'no fluxo e na arquitetura do aplicativo',
+  'Bot do Discord':'no comportamento e nas permissões do bot'
+ };
+ const context=contexts[selectedProjectKind]||'no projeto';
+ const questions=[
+  'Qual decisão demonstra que você entendeu '+topic+'?',
+  'Ao comparar soluções para '+topic+', qual critério deve orientar a escolha?',
+  'Qual sequência é mais segura para aplicar '+topic+'?',
+  'Durante a revisão de '+topic+', qual correção resolve a causa em vez de esconder o sintoma?',
+  'Qual entrega comprova que '+topic+' foi implementado com qualidade?'
+ ];
+ const correct=[
+  'Identificar o objetivo, o contexto de uso e o resultado esperado.',
+  'Comparar requisitos, custo de manutenção, segurança e impacto para o usuário.',
+  'Implementar uma parte pequena, validar o comportamento e então ampliar.',
+  'Reproduzir o problema, localizar a causa e corrigir o ponto responsável.',
+  'Entregar a solução, testar os critérios de aceitação e registrar limitações.'
+ ];
+ const wrong=[
+  ['Começar pela ferramenta mais popular sem analisar o problema.','Adicionar recursos extras antes de definir o resultado esperado.'],
+  ['Escolher apenas pela quantidade de recursos disponíveis.','Ignorar manutenção e compatibilidade para terminar mais rápido.'],
+  ['Alterar várias partes ao mesmo tempo sem validar cada mudança.','Pular a validação porque a interface parece correta.'],
+  ['Ocultar a mensagem de erro sem investigar sua origem.','Desativar a validação para impedir que o erro apareça.'],
+  ['Considerar concluído sem testar os cenários principais.','Publicar imediatamente e deixar a revisão para depois.']
+ ];
+ const prompts=[
+  'Estude o conceito e relacione-o ao objetivo desta missão.',
+  'Compare as abordagens possíveis antes de escolher uma solução.',
+  'Aplique o conceito '+context+' em uma alteração pequena e verificável.',
+  'Analise um cenário com falha e escolha uma correção baseada na causa.',
+  'Conclua uma entrega que demonstre domínio de '+topic+'.'
+ ];
+ const levelExtra={
+  'Iniciante':'Trabalhe com um exemplo simples e explique cada decisão antes de avançar.',
+  'Intermediário':'Considere pelo menos dois requisitos e valide o resultado em um cenário realista.',
+  'Avançado':'Considere casos-limite, observabilidade, segurança e custo de manutenção.'
+ };
+ return {title,level,profile,context,questions,correct,wrong,prompts,levelExtra:levelExtra[level]||levelExtra['Iniciante']};
+}
+function countAllMissions(){return getWorkflow().reduce((n,stage)=>n+stage.slice(2).length,0)}
+function missionIsComplete(stage,mission){return !!(journeyState.checks[String(stage)]||[])[mission]}
+function completeCurrentMission(){
+ const key=String(journeyStep),checks=[...(journeyState.checks[key]||[])];
+ checks[journeyMission]=true;journeyState.checks[key]=checks;
+ const phaseKey=getMissionKey(journeyStep,journeyMission);
+ journeyState.completedPhases=journeyState.completedPhases||{};
+ journeyState.completedPhases[phaseKey]=[true,true,true,true,true];
+ if(checks.every(Boolean)&&!journeyState.done.includes(journeyStep)){journeyState.done.push(journeyStep);awardJourneyXP('unit-'+journeyStep);}
+ saveJourney();renderJourneyDetail();updateJourney();checkMissionMilestone();
+}
+function renderJourneyDetail(){
+ const stage=getWorkflow()[journeyStep];if(!stage)return;
+ const mission=Math.max(0,Math.min(journeyMission,stage.slice(2).length-1));
+ const data=getMissionData(journeyStep,mission),done=missionIsComplete(journeyStep,mission);
+ const phaseState=getMissionPhaseState(journeyStep,mission);
+ const currentPhase=Math.min(4,phaseState.filter(Boolean).length);
+ const activePhase=done?4:currentPhase;
+ $('journey-detail-title').textContent=data.title;
+ $('journey-detail-copy').textContent='Missão '+(mission+1)+' de '+stage.slice(2).length+' · '+stage[0]+' · '+data.level;
+ $('lesson-unit-label').textContent='UNIDADE '+String(journeyStep+1).padStart(2,'0')+' · '+stage[0].toUpperCase();
+ $('mylo-lesson-symbol').textContent=phaseIcons[activePhase];
+ $('lesson-progress-label').textContent='MISSÃO '+(countCompletedMissions()+1)+' / 80';
+ $('lesson-progress-fill').style.width=(countCompletedMissions()/80*100)+'%';
+ $('journey-mission-done').checked=done;
+ $('lesson-completion').hidden=true;
+ $('lesson-feedback').hidden=!done;
+ $('mylo-lesson-continue').hidden=!done;
+ const host=$('mylo-lesson-phases');if(!host)return;host.replaceChildren();
+ const profile=getMissionLevel();
+ const top=document.createElement('div');top.className='mylo-phase-level';
+ const levelTag=document.createElement('span');levelTag.textContent='TRILHA '+data.level.toUpperCase();
+ const difficulty=document.createElement('b');difficulty.textContent=profile.label;
+ top.append(levelTag,difficulty);host.append(top);
+ const nav=document.createElement('div');nav.className='mylo-phase-tabs';
+ phaseNames.forEach((name,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='mylo-phase-tab'+(i===activePhase?' active':'')+(phaseState[i]?' done':'');
+  b.textContent='NÍVEL '+(i+1)+' · '+name;b.disabled=i>currentPhase&&!done;
+  b.addEventListener('click',()=>{if(i<=currentPhase||done){journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=i;renderJourneyDetail();}});
+  nav.append(b);
+ });host.append(nav);
+ const phase=done?4:activePhase,card=document.createElement('article');card.className='mylo-phase-card';
+ const kicker=document.createElement('small');kicker.textContent='NÍVEL '+(phase+1)+' DE 5 · '+phaseNames[phase].toUpperCase();
+ const heading=document.createElement('h2');heading.textContent=phaseNames[phase];
+ const body=document.createElement('p');body.textContent=phase===0?data.prompts[0]+' '+profile.theory+' '+data.levelExtra:phase===1?data.prompts[1]+' '+profile.practice:phase===2?data.prompts[2]+' '+profile.practice:phase===3?data.prompts[3]+' '+data.levelExtra:data.prompts[4]+' '+profile.challenge;
+ card.append(kicker,heading,body);
+ if(phase===0){
+  const example=document.createElement('div');example.className='mylo-phase-example';example.textContent='Objetivo: '+data.title+'. Resultado esperado: uma solução compreensível, verificável e adequada ao tipo de projeto.';card.append(example);
+ }else{
+  const question=document.createElement('strong');question.className='mylo-phase-question';question.textContent=data.questions[phase];card.append(question);
+  const answers=document.createElement('div');answers.className='mylo-phase-answers';
+  const correctIndex=(journeyStep*7+mission*3+phase)%3;
+  const options=[data.correct[phase],...data.wrong[phase]].map((value,index)=>({value,index:index===0?correctIndex:(index===1?(correctIndex+1)%3:(correctIndex+2)%3)})).sort((a,b)=>a.index-b.index);
+  options.forEach((option,index)=>{
+   const button=document.createElement('button');button.type='button';button.className='mylo-phase-answer';button.textContent=option.value;
+   button.addEventListener('click',()=>{
+    if(option.value!==data.correct[phase]){button.classList.add('incorrect');toast('Ainda não. Revise o conceito e tente outra alternativa.');return;}
+    const states=[...getMissionPhaseState(journeyStep,mission)];states[phase]=true;journeyState.phases=journeyState.phases||{};journeyState.phases[getMissionKey(journeyStep,mission)]=states;saveJourney();
+    if(phase===4){completeCurrentMission();return;}
+    journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=phase+1;renderJourneyDetail();
+   });
+   answers.append(button);
+  });card.append(answers);
+  const hint=document.createElement('div');hint.className='mylo-phase-hint';hint.textContent=phase===3?'Dica: procure a causa raiz; não desative a proteção nem esconda o sintoma.':'Dica: pense no objetivo da missão e nos critérios de qualidade do projeto.';card.append(hint);
+ }
+ if(phase===0){
+  const next=document.createElement('button');next.type='button';next.className='mylo-phase-next';next.textContent='Entendi · avançar →';next.addEventListener('click',()=>{const states=[...getMissionPhaseState(journeyStep,mission)];states[0]=true;journeyState.phases=journeyState.phases||{};journeyState.phases[getMissionKey(journeyStep,mission)]=states;journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=1;saveJourney();renderJourneyDetail();});card.append(next);
+ }
+ host.append(card);
+ const footer=document.createElement('div');footer.className='mylo-phase-footer';
+ const prev=document.createElement('button');prev.type='button';prev.className='mylo-phase-secondary';prev.textContent='← Fase anterior';prev.disabled=activePhase===0;prev.addEventListener('click',()=>{journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=Math.max(0,activePhase-1);renderJourneyDetail();});
+ const nextMission=document.createElement('button');nextMission.type='button';nextMission.className='mylo-phase-secondary';nextMission.textContent='Sair para a jornada';nextMission.addEventListener('click',()=>{show('journey');updateJourney();});
+ footer.append(prev,nextMission);host.append(footer);
+}
+function renderMissionPath(){
+ const map=$('journey-map');if(!map)return;map.replaceChildren();
+ const workflow=getWorkflow(),icons=['🎯','🧭','🧩','🛠️','🧪','🚀','💡','👥','⭐','🗂️','📐','🎨','💻','⚙️','🔧','🔍','📱','🌐','🔒','🚦','📦','☁️'];
+ let globalIndex=0;
+ workflow.forEach((stage,stageIndex)=>{
+  const tasks=stage.slice(2),checks=journeyState.checks[String(stageIndex)]||[],unitLocked=stageIndex>0&&!journeyState.done.includes(stageIndex-1);
+  const unit=document.createElement('section');unit.className='mylo-path-unit'+(unitLocked?' is-locked':'')+(journeyState.done.includes(stageIndex)?' is-done':'');
+  const heading=document.createElement('div');heading.className='mylo-path-unit-heading';
+  const eyebrow=document.createElement('small');eyebrow.textContent='UNIDADE '+String(stageIndex+1).padStart(2,'0')+' · '+tasks.length+' MISSÕES';
+  const title=document.createElement('b');title.textContent=stage[0];
+  const desc=document.createElement('span');desc.textContent=stage[1];
+  heading.append(eyebrow,title,desc);unit.append(heading);
+  const path=document.createElement('div');path.className='mylo-mission-path';
+  tasks.forEach((task,taskIndex)=>{
+   const completed=!!checks[taskIndex],locked=unitLocked||(!completed&&tasks.slice(0,taskIndex).some((_,i)=>!checks[i]));
+   const node=document.createElement('button');node.type='button';node.className='mylo-mission-node'+(completed?' is-complete':'')+(locked?' is-locked':'')+(!completed&&!locked?' is-current':'');
+   node.disabled=locked;node.dataset.stage=stageIndex;node.dataset.mission=taskIndex;node.style.setProperty('--node-order',String(globalIndex));
+   const orb=document.createElement('span');orb.className='mylo-mission-orb';orb.textContent=completed?'✓':icons[globalIndex%icons.length];
+   const label=document.createElement('span');label.className='mylo-mission-label';label.textContent=task;
+   const state=document.createElement('small');state.textContent=completed?'CONCLUÍDA':locked?'BLOQUEADA':'COMEÇAR';
+   node.append(orb,label,state);path.append(node);globalIndex++;
+  });
+  unit.append(path);map.append(unit);
+ });
+}
+function updateJourney(){
+ renderMissionPath();
+ const total=countAllMissions(),completed=countCompletedMissions();
+ $('journey-progress-label').textContent=completed+' de '+total+' missões';
+ $('journey-progress-bar').style.width=(completed/total*100)+'%';
+ $('journey-xp').textContent=(journeyState.xp||0)+' XP';$('journey-streak').textContent=(journeyState.streak||0)+' dias';
+ $('journey-next-title').textContent=completed===total?'Jornada concluída':'Unidade '+(journeyStep+1)+' · '+getWorkflow()[journeyStep][0];
+ $('journey-next-copy').textContent=completed===total?'Seu roteiro está completo. Registre o projeto no workspace.':'Conclua as missões para desbloquear novas atividades.';
+ $('journey-start').innerHTML=completed===total?'Criar projeto no workspace <span>→</span>':'Continuar missão <span>→</span>';
+ renderJourneyDetail();
+}
+
 function checkMissionMilestone(){const total=countCompletedMissions(),milestone=Math.floor(total/5)*5;if(milestone<5)return;journeyState.celebratedMissionMilestones=journeyState.celebratedMissionMilestones||[];if(journeyState.celebratedMissionMilestones.includes(milestone))return;journeyState.celebratedMissionMilestones.push(milestone);saveJourney();showMissionCelebration(milestone)}
 function showMissionCelebration(total){const modal=$('mission-celebration');if(!modal)return;$('mission-celebration-title').textContent=total===5?'Parabéns!':'Você está avançando!';$('mission-celebration-copy').textContent='Você concluiu '+total+' missões. Seu esforço está construindo seu projeto. Continue assim!';modal.hidden=false;$('mission-celebration-close').focus({preventScroll:true})}
 function closeMissionCelebration(){$('mission-celebration').hidden=true}
@@ -806,36 +985,34 @@ function updateJourney(){
  $('journey-start').innerHTML=completed===total?'Criar projeto no workspace <span>→</span>':'Continuar missão <span>→</span>';
  renderJourneyDetail();
 }
+
 let journeyMission=0;
 $('journey-map')?.addEventListener('click',e=>{
  const node=e.target.closest('.mylo-mission-node');if(!node||node.disabled)return;
- journeyStep=Number(node.dataset.stage);journeyMission=Number(node.dataset.mission);renderJourneyDetail();show('mission-screen');
+ journeyStep=Number(node.dataset.stage);journeyMission=Number(node.dataset.mission);
+ journeyState.activePhase=journeyState.activePhase||{};
+ const phaseKey=getMissionKey(journeyStep,journeyMission);
+ journeyState.activePhase[phaseKey]=Math.min(4,getMissionPhaseState(journeyStep,journeyMission).filter(Boolean).length);
+ renderJourneyDetail();show('mission-screen');
 });
 $('lesson-back')?.addEventListener('click',()=>{show('journey');updateJourney();});
 $('mylo-lesson-continue')?.addEventListener('click',()=>{show('journey');updateJourney();});
-$('journey-mission-done')?.addEventListener('change',e=>{
- if(!e.target.checked)return;
- const stage=getWorkflow()[journeyStep],key=String(journeyStep),checks=[...(journeyState.checks[key]||[])];
- checks[journeyMission]=true;journeyState.checks[key]=checks;saveJourney();
- if(checks.every(Boolean)&&!journeyState.done.includes(journeyStep)){journeyState.done.push(journeyStep);awardJourneyXP(journeyStep);}
- renderJourneyDetail();updateJourney();
- $('lesson-feedback').hidden=false;$('lesson-completion').classList.add('is-done');$('mylo-lesson-continue').hidden=false;
- checkMissionMilestone();
-});
+$('journey-mission-done')?.addEventListener('change',e=>{if(e.target.checked)completeCurrentMission();});
 $('journey-start')?.addEventListener('click',()=>{
- if(countCompletedMissions()===getWorkflow().reduce((n,x)=>n+x.slice(2).length,0)){openStudioPage('create');return;}
- const next=getWorkflow().findIndex((stage,i)=>!journeyState.done.includes(i));
- if(next>=0){journeyStep=next;const checks=journeyState.checks[String(next)]||[];journeyMission=Math.max(0,checks.findIndex(x=>!x));renderJourneyDetail();show('mission-screen');}
+ if(countCompletedMissions()===countAllMissions()){openStudioPage('create');return;}
+ const workflow=getWorkflow();let found=false;
+ for(let i=0;i<workflow.length&&!found;i++){const checks=journeyState.checks[String(i)]||[];const mission=checks.findIndex(value=>!value);if(mission>=0){journeyStep=i;journeyMission=mission;found=true;}}
+ if(found){renderJourneyDetail();show('mission-screen');}
 });
 $('journey-notes')?.addEventListener('input',e=>{journeyState.notes[String(journeyStep)]=e.target.value;saveJourney()});
-let selectedGoal='Construir meu primeiro projeto',selectedLevel='Iniciante',pathStep=0;
+let selectedGoal=journeyState.goal||'Construir meu primeiro projeto',selectedLevel=journeyState.level||'Iniciante',pathStep=0;
 function updatePathOnboarding(){const steps=[...document.querySelectorAll('[data-path-step]')];steps.forEach((el,i)=>el.classList.toggle('active',i===pathStep));const pct=(pathStep+1)/steps.length*100;$('path-step-label').textContent='ETAPA '+(pathStep+1)+' DE '+steps.length;$('path-step-percent').textContent=Math.round(pct)+'%';$('path-progress-fill').style.width=pct+'%';$('path-step-back').disabled=pathStep===0;$('path-step-next').innerHTML=pathStep===steps.length-1?'Montar minha jornada <span>→</span>':'Continuar <span>→</span>';$('path-step-hint').textContent='Etapa '+(pathStep+1)+' de '+steps.length;$('path-daily-summary').textContent=(profileDraft.dailyGoal||10)+' minutos';}
 function openPathOnboarding(){pathStep=0;updatePathOnboarding();openStudioPage('path-onboarding');}
-document.querySelectorAll('[data-project-kind]').forEach(card=>card.addEventListener('click',()=>{selectedProjectKind=card.dataset.projectKind;journeyState={kind:selectedProjectKind,done:[],checks:{},notes:{},xp:0,awarded:[]};journeyStep=0;saveJourney();$('onboarding-project').textContent=selectedProjectKind==='Bot do Discord'?'um bot do Discord':selectedProjectKind==='Site'?'um site':'um aplicativo';openPathOnboarding()}));
+document.querySelectorAll('[data-project-kind]').forEach(card=>card.addEventListener('click',()=>{selectedProjectKind=card.dataset.projectKind;journeyState={kind:selectedProjectKind,done:[],checks:{},phases:{},activePhase:{},completedPhases:{},notes:{},xp:0,awarded:[],level:selectedLevel};journeyStep=0;saveJourney();$('onboarding-project').textContent=selectedProjectKind==='Bot do Discord'?'um bot do Discord':selectedProjectKind==='Site'?'um site':'um aplicativo';openPathOnboarding()}));
 document.querySelectorAll('[data-goal]').forEach(card=>card.addEventListener('click',()=>{selectedGoal=card.dataset.goal;document.querySelectorAll('[data-goal]').forEach(x=>x.classList.toggle('selected',x===card))}));
 document.querySelectorAll('[data-level]').forEach(card=>card.addEventListener('click',()=>{selectedLevel=card.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('selected',x===card))}));
 $('path-step-back')?.addEventListener('click',()=>{if(pathStep>0){pathStep--;updatePathOnboarding()}});
-$('path-step-next')?.addEventListener('click',()=>{if(pathStep===0){pathStep=1;updatePathOnboarding();return;}journeyState.goal=selectedGoal;journeyState.level=selectedLevel;saveJourney();$('journey-intro-kind').textContent=selectedProjectKind;$('journey-intro-level').textContent=selectedLevel;$('journey-intro-goal').textContent=selectedGoal;$('journey-intro-daily').textContent=(profileDraft.dailyGoal||10)+' minutos';show('journey-intro')});
+$('path-step-next')?.addEventListener('click',()=>{if(pathStep===0){pathStep=1;updatePathOnboarding();return;}journeyState.goal=selectedGoal;journeyState.level=selectedLevel;saveJourney();journeyState.level=selectedLevel;saveJourney();$('journey-intro-kind').textContent=selectedProjectKind;$('journey-intro-level').textContent=selectedLevel;$('journey-intro-goal').textContent=selectedGoal;$('journey-intro-daily').textContent=(profileDraft.dailyGoal||10)+' minutos';show('journey-intro')});
 $('journey-intro-start')?.addEventListener('click',()=>{$('journey-title').textContent='Vamos construir '+(selectedProjectKind==='Bot do Discord'?'seu bot do Discord':selectedProjectKind==='Site'?'seu site':'seu aplicativo')+'.';$('journey-description').textContent='Sua trilha foi preparada para '+selectedGoal.toLowerCase()+'. Comece pela primeira lição.';updateJourney();openStudioPage('journey')});
 
 const studioFlow=['dashboard','journey','create','editor','git','library','projects','build','preview','settings'];
