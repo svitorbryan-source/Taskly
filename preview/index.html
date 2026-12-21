@@ -591,6 +591,50 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 }
 @media(prefers-reduced-motion:reduce){#mission-screen .mylo-answer-feedback{animation:none!important}}
 </style>
+
+<style id="mylo-question-only-and-replay">
+#mission-screen .mylo-lesson-content h1,
+#mission-screen .mylo-lesson-description,
+#mission-screen .mylo-phase-card>h2,
+#mission-screen .mylo-phase-card>p,
+#mission-screen .mylo-phase-card>small,
+#mission-screen .mylo-phase-level,
+#mission-screen .mylo-phase-tabs,
+#mission-screen .mylo-phase-hint{display:none!important}
+#mission-screen .mylo-phase-card{margin:0!important;padding:0!important}
+#mission-screen .mylo-phase-question{
+ display:block!important;margin:0 0 25px!important;
+ font-size:clamp(21px,4.6vw,27px)!important;line-height:1.4!important;
+ font-weight:800!important;letter-spacing:-.45px!important;color:#f5f8f8!important;
+}
+#mission-screen .mylo-phase-answers{
+ display:grid!important;grid-template-columns:1fr!important;
+ gap:12px!important;margin:0!important;
+}
+#mission-screen .mylo-phase-answer{
+ min-height:68px!important;padding:17px 19px!important;
+ border-width:2px!important;border-radius:15px!important;
+ text-align:left!important;font-size:14px!important;
+}
+#mission-screen .mylo-answer-feedback{margin-top:16px!important}
+#mission-screen .mylo-mission-finished{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:16px;min-height:48vh;text-align:center;padding:28px 12px;
+}
+#mission-screen .mylo-finished-mark{
+ width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+ background:color-mix(in srgb,var(--mission-accent) 20%,transparent);
+ border:2px solid var(--mission-accent);color:var(--mission-accent);
+ font-size:34px;font-weight:900;
+}
+#mission-screen .mylo-mission-finished h2{margin:0 0 10px;font-size:23px;color:#f5f8f8}
+#mission-screen .mylo-mission-finished .mylo-phase-next,
+#mission-screen .mylo-mission-finished .mylo-phase-secondary{width:min(100%,360px);min-height:52px}
+@media(max-width:520px){
+ #mission-screen .mylo-phase-question{margin-bottom:22px!important}
+ #mission-screen .mylo-phase-answer{min-height:66px!important}
+}
+</style>
 </head>
 <body>
 <main>
@@ -1054,8 +1098,10 @@ function renderJourneyDetail(){
  const data=getMissionData(journeyStep,mission),done=missionIsComplete(journeyStep,mission);
  const phaseState=getMissionPhaseState(journeyStep,mission);
  const currentPhase=Math.min(4,phaseState.filter(Boolean).length);
- const savedPhase=(journeyState.activePhase||{})[getMissionKey(journeyStep,mission)];
- const activePhase=done?4:Math.min(currentPhase,Number.isInteger(savedPhase)?savedPhase:currentPhase);
+ const phaseKey=getMissionKey(journeyStep,mission);
+ const replaying=!!((journeyState.replaying||{})[phaseKey]);
+ const savedPhase=(journeyState.activePhase||{})[phaseKey];
+ const activePhase=done&&!replaying?4:Math.min(currentPhase,Number.isInteger(savedPhase)?savedPhase:currentPhase);
  $('journey-detail-title').textContent=data.title;
  $('journey-detail-copy').textContent='Missão '+(mission+1)+' de '+stage.slice(2).length+' · '+stage[0]+' · '+data.level;
  $('lesson-unit-label').textContent='UNIDADE '+String(journeyStep+1).padStart(2,'0')+' · '+stage[0].toUpperCase();
@@ -1073,6 +1119,21 @@ function renderJourneyDetail(){
  $('lesson-feedback').hidden=!done;
  $('mylo-lesson-continue').hidden=!done;
  const host=$('mylo-lesson-phases');if(!host)return;host.replaceChildren();
+ if(done&&!replaying){
+  const finished=document.createElement('section');finished.className='mylo-mission-finished';
+  const mark=document.createElement('div');mark.className='mylo-finished-mark';mark.textContent='✓';
+  const title=document.createElement('h2');title.textContent='Missão concluída';
+  const again=document.createElement('button');again.type='button';again.className='mylo-phase-next';again.textContent='Fazer novamente';
+  again.addEventListener('click',()=>{
+   journeyState.replaying=journeyState.replaying||{};journeyState.replaying[phaseKey]=true;
+   journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[phaseKey]=0;
+   journeyState.phases=journeyState.phases||{};journeyState.phases[phaseKey]=[false,false,false,false,false];
+   saveJourney();renderJourneyDetail();
+  });
+  const back=document.createElement('button');back.type='button';back.className='mylo-phase-secondary';back.textContent='Voltar à trilha';
+  back.addEventListener('click',()=>{show('journey');updateJourney();});
+  finished.append(mark,title,again,back);host.append(finished);
+ }else{
  const profile=getMissionLevel();
  const top=document.createElement('div');top.className='mylo-phase-level';
  const levelTag=document.createElement('span');levelTag.textContent='TRILHA '+data.level.toUpperCase();
@@ -1085,7 +1146,7 @@ function renderJourneyDetail(){
   b.addEventListener('click',()=>{if(i<=currentPhase||done){journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=i;renderJourneyDetail();}});
   nav.append(b);
  });host.append(nav);
- const phase=done?4:activePhase,card=document.createElement('article');card.className='mylo-phase-card';
+ const phase=done&&!replaying?4:activePhase,card=document.createElement('article');card.className='mylo-phase-card';
  const kicker=document.createElement('small');kicker.textContent='NÍVEL '+(phase+1)+' DE 5 · '+phaseNames[phase].toUpperCase();
  const heading=document.createElement('h2');heading.textContent=phaseNames[phase];
  const body=document.createElement('p');body.textContent=phase===0?data.prompts[0]+' '+profile.theory+' '+data.levelExtra:phase===1?data.prompts[1]+' '+profile.practice:phase===2?data.prompts[2]+' '+profile.practice:phase===3?data.prompts[3]+' '+data.levelExtra:data.prompts[4]+' '+profile.challenge;
@@ -1149,7 +1210,10 @@ function renderJourneyDetail(){
  function advanceMissionPhase(completedPhase){
   const states=[...getMissionPhaseState(journeyStep,mission)];states[completedPhase]=true;
   journeyState.phases=journeyState.phases||{};journeyState.phases[getMissionKey(journeyStep,mission)]=states;
-  if(completedPhase===4){saveJourney();completeCurrentMission();return;}
+  if(completedPhase===4){
+   journeyState.replaying=journeyState.replaying||{};delete journeyState.replaying[getMissionKey(journeyStep,mission)];
+   saveJourney();completeCurrentMission();return;
+  }
   journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=completedPhase+1;
   saveJourney();renderJourneyDetail();
  }
@@ -1162,6 +1226,7 @@ function renderJourneyDetail(){
  const next=document.createElement('button');next.type='button';next.className='mylo-phase-secondary';next.textContent='Próxima missão →';next.disabled=!done||flatIndex>=flat.length-1;next.addEventListener('click',()=>{if(!done)return;const target=flat[flatIndex+1];journeyStep=target.unitIndex;journeyMission=target.missionIndex;renderJourneyDetail();});
  const exit=document.createElement('button');exit.type='button';exit.className='mylo-phase-secondary';exit.textContent='Sair da missão';exit.addEventListener('click',()=>{show('journey');updateJourney();});
  footer.append(prev,prevMission,next,exit);host.append(footer);
+ }
 }
 function renderMissionPath(){
  const map=$('journey-map');if(!map)return;map.replaceChildren();
