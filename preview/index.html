@@ -727,7 +727,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
     <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required minlength="6"></label>
     <button class="primary" id="auth-submit" type="submit">Entrar na conta</button><p class="auth-error" id="auth-error" aria-live="polite"></p>
    </form>
-   <button class="guest-continue" id="guest-continue" type="button">Explore a Mylo <span>→</span></button>
+   <button class="guest-continue" id="guest-continue" type="button"><span class="guest-continue-label">Explorar a Mylo</span><span class="guest-continue-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12h14M13 5.5 19.5 12 13 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
    <p class="guest-note">Conheça as áreas e os recursos antes de começar.</p>
   </div>
   <nav class="legal-links" aria-label="Informações"><button type="button" data-page="about">Sobre</button></nav>
@@ -1069,7 +1069,9 @@ function enter(user){currentUser=user;isGuest=false;markLastUsed('E-mail');$('us
 function continueAsGuest(){isGuest=true;isTourMode=true;currentUser='Visitante';$('guest-continue')?.classList.remove('is-entering');show('explore');}
 function startExploreTour(){const button=$('guest-continue');if(button){button.classList.add('is-entering');button.disabled=true;}window.setTimeout(()=>{if(button)button.disabled=false;continueAsGuest()},320);}
 $('guest-continue')?.addEventListener('click',startExploreTour);
-function openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
+function openIntro(){if(!$('intro').classList.contains('active'))return;try{sessionStorage.setItem('mylo-intro-seen','1')}catch(e){}show('auth')}
+try{if(sessionStorage.getItem('mylo-intro-seen')==='1')show('auth')}catch(e){}
+$('intro')?.addEventListener('click',openIntro);
 window.setTimeout(()=>{if($('intro')?.classList.contains('active'))openIntro()},4000);
 function closeProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
 profileToggle?.addEventListener('click',()=>{const opening=profileMenu.hidden;profileMenu.hidden=!opening;profileToggle.setAttribute('aria-expanded',String(opening))});
@@ -1424,7 +1426,8 @@ function addTourGuide(id){
  guide.querySelector('[data-tour-back]').addEventListener('click',()=>openStudioPage('explore'));
  guide.querySelector('[data-exit-tour]').addEventListener('click',exitExploreTour);
 }
-function exitExploreTour(){isTourMode=false;isGuest=false;currentUser=null;document.querySelectorAll('.tour-guide').forEach(el=>el.remove());document.querySelectorAll('.tour-mode').forEach(el=>el.classList.remove('tour-mode'));show('auth');}
+function exitExploreTour(){isTourMode=false;isGuest=false;currentUser=null;document.querySelectorAll('.tour-guide').forEach(el=>el.remove());document.querySelectorAll('.tour-mode').forEach(el=>el.classList.remove('tour-mode'));try{sessionStorage.setItem('mylo-intro-seen','1')}catch(e){}show('auth');history.replaceState(null,'',location.pathname+location.search);}
+document.addEventListener('click',e=>{const exit=e.target.closest('[data-exit-tour]');if(!exit)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();exitExploreTour();},true);
 function openTourPage(id){if(!tourPages.includes(id))return;openStudioPage(id);}
 document.querySelectorAll('[data-tour-open]').forEach(b=>b.addEventListener('click',()=>openTourPage(b.dataset.tourOpen)));
 document.querySelectorAll('[data-exit-tour]').forEach(b=>b.addEventListener('click',exitExploreTour));
@@ -1833,6 +1836,22 @@ $('profile-next').addEventListener('click',()=>{
 #mission-screen .mylo-phase-answer{font-size:12px;line-height:1.6}
 </style>
 
+
+<style id="mylo-auth-explore-fixes">
+/* Intro aparece apenas na primeira visita da sessão; voltar ao login não a reinicia. */
+#auth .guest-continue{min-height:50px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-color:#398fff38;background:linear-gradient(110deg,#142235,#101923 70%,#111821);color:#eaf4ff;box-shadow:inset 0 1px #ffffff12,0 8px 22px #0002;letter-spacing:.01em}
+#auth .guest-continue-label{flex:1;text-align:center;font-size:11px;font-weight:750}
+#auth .guest-continue-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:1px solid #70b5ff38;border-radius:10px;background:#398fff18;color:#a9d3ff;transition:transform .22s,border-color .22s,background .22s}
+#auth .guest-continue-icon svg{width:16px;height:16px;display:block}
+#auth .guest-continue:hover .guest-continue-icon{transform:translateX(3px);border-color:#70b5ff88;background:#398fff2b}
+#auth .guest-continue:active{transform:scale(.985)}
+#auth .guest-continue.is-entering .guest-continue-icon{animation:exploreArrow .42s ease both}
+@keyframes exploreArrow{50%{transform:translateX(5px)}100%{transform:translateX(0)}}
+.explore-bottom [data-exit-tour]{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:0 17px;border:1px solid #70b5ff55;border-radius:12px;background:linear-gradient(110deg,#1b3a5b,#14283e);color:#eaf4ff;font:700 10px var(--font);box-shadow:0 8px 22px #0003,inset 0 1px #ffffff18;transition:transform .2s,border-color .2s,background .2s}
+.explore-bottom [data-exit-tour]:hover{transform:translateY(-2px);border-color:#8bc8ff;background:linear-gradient(110deg,#244d75,#193653)}
+.explore-bottom [data-exit-tour]:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){#auth .guest-continue-icon{transition:none!important}}
+</style>
 </body></html>
 <style>
 /* Navegação compacta por menu */
