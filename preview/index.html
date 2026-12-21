@@ -764,6 +764,72 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 }
 @media(prefers-reduced-motion:reduce){#journey .mylo-mission-node.is-current .mylo-mission-orb{animation:none!important}#journey .mylo-mission-orb{transition:none!important}}
 </style>
+<style id="mylo-journey-reference-polish">
+#journey{position:relative;overflow:hidden;background:#102021!important;color:#f6fff9}
+#journey .app-page-wrap{position:relative;max-width:720px;padding-top:10px}
+#journey .journey-topline{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;margin:0 0 15px;padding:5px 3px}
+#journey .journey-avatar{width:46px;height:46px;display:grid;place-items:center;border:3px solid #31554c;border-radius:50%;background:#233c35;font-size:27px;box-shadow:0 4px 0 #0a1713}
+#journey .journey-rewards{display:flex;align-items:center;gap:8px}
+#journey .journey-rewards span{display:flex;align-items:center;gap:5px;min-width:48px;justify-content:center;padding:7px 10px;border:0;border-radius:20px;background:#1c302c;color:#f5fff8;font-size:13px}
+#journey .journey-rewards b{font-size:12px}
+#journey .journey-hero{position:relative;z-index:2;margin:0 0 28px;padding:14px 17px 16px;border-radius:17px;background:#65d500;box-shadow:0 6px 0 #398f00,0 12px 22px #0003}
+#journey .journey-hero:before{content:"";position:absolute;top:-8px;left:0;right:0;height:17px;border-radius:50%;background:#b6eaff}
+#journey .journey-hero .studio-eyebrow{color:#eaffd7;font-size:9px}
+#journey .journey-hero h1{margin:4px 0;color:#fff;font-size:clamp(17px,4vw,22px);line-height:1.2}
+#journey .journey-hero p{margin:0 0 9px;color:#efffe4;font-size:10px}
+#journey .journey-progress{height:6px;background:#398f0055}
+#journey .journey-progress span{background:#fff}
+#journey .journey-map{position:relative;z-index:2;display:flex;flex-direction:column;gap:23px;margin:0 auto;padding:0 0 30px}
+#journey .mylo-path-unit-heading{margin:0 0 22px;padding:15px 17px 16px;border-radius:0 0 18px 18px;background:#65d500;box-shadow:0 6px 0 #368d00;text-align:left}
+#journey .mylo-path-unit-heading:before{height:18px;top:-9px;background:#b9eaff}
+#journey .mylo-path-unit-heading small{font-size:9px}
+#journey .mylo-path-unit-heading b{font-size:clamp(17px,4vw,21px)}
+#journey .mylo-path-unit-heading span{font-size:0;line-height:0}
+#journey .mylo-path-unit-count{width:42px;height:42px}
+#journey .mylo-mission-path{gap:0;padding:2px 0 10px}
+#journey .mylo-mission-path:before{top:28px;bottom:36px;width:9px;background:repeating-linear-gradient(to bottom,#416157 0 12px,transparent 12px 22px)}
+#journey .mylo-mission-node{width:130px;min-height:112px;gap:0;padding:0 4px 12px}
+#journey .mylo-mission-node:nth-child(4n+1),#journey .mylo-mission-node:nth-child(4n+3){transform:translateX(0)}
+#journey .mylo-mission-node:nth-child(4n+2){transform:translateX(82px)}
+#journey .mylo-mission-node:nth-child(4n){transform:translateX(-82px)}
+#journey .mylo-mission-orb{width:82px;height:82px;flex-basis:82px;border-width:6px;font-size:31px}
+#journey .mylo-mission-node.is-current .mylo-mission-orb{width:92px;height:92px;flex-basis:92px}
+#journey .mylo-mission-node.is-locked .mylo-mission-orb{width:76px;height:76px;flex-basis:76px;font-size:23px}
+#journey .mylo-mission-label,#journey .mylo-mission-node small{display:none!important}
+#journey .mylo-path-unit.is-locked .mylo-path-unit-heading{opacity:.7}
+#journey .journey-side-badges{position:absolute;z-index:3;left:0;top:230px;display:flex;flex-direction:column;gap:16px;font-size:37px;filter:drop-shadow(0 4px 3px #0005);pointer-events:none}
+#journey .journey-side-badges span:nth-child(2){margin-left:9px}
+#journey .journey-side-badges span:nth-child(3){margin-left:-4px}
+#journey .journey-snow{position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none}
+#journey .journey-snow i{position:absolute;top:-8%;left:var(--x,10%);color:#bcecff;font-size:16px;font-style:normal;opacity:.9;text-shadow:0 0 8px #bcecff66;animation:myloSnowFall var(--duration,13s) linear var(--delay,0s) infinite}
+#journey .journey-snow i:nth-child(1){--x:8%;--duration:14s;--delay:-3s}
+#journey .journey-snow i:nth-child(2){--x:21%;--duration:17s;--delay:-11s}
+#journey .journey-snow i:nth-child(3){--x:37%;--duration:15s;--delay:-7s}
+#journey .journey-snow i:nth-child(4){--x:53%;--duration:18s;--delay:-14s}
+#journey .journey-snow i:nth-child(5){--x:68%;--duration:16s;--delay:-5s}
+#journey .journey-snow i:nth-child(6){--x:84%;--duration:19s;--delay:-9s}
+#journey .journey-snow i:nth-child(7){--x:95%;--duration:15s;--delay:-2s}
+#journey .journey-snow i:nth-child(8){--x:15%;--duration:20s;--delay:-16s}
+#journey .journey-snow i:nth-child(9){--x:46%;--duration:17s;--delay:-12s}
+#journey .journey-snow i:nth-child(10){--x:74%;--duration:14s;--delay:-8s}
+#journey .journey-snow i:nth-child(11){--x:29%;--duration:18s;--delay:-6s}
+#journey .journey-snow i:nth-child(12){--x:90%;--duration:16s;--delay:-13s}
+#journey .journey-snow i:nth-child(13){--x:60%;--duration:19s;--delay:-4s}
+#journey .journey-snow i:nth-child(14){--x:3%;--duration:17s;--delay:-10s}
+@keyframes myloSnowFall{0%{transform:translate3d(0,-8vh,0) rotate(0);opacity:0}12%{opacity:.9}88%{opacity:.75}100%{transform:translate3d(25px,110vh,0) rotate(300deg);opacity:0}}
+.mylo-app-nav .app-nav-emoji{font-size:25px;line-height:1}
+.mylo-app-nav .app-nav-create.app-nav-emoji{width:38px;height:38px;margin-top:-13px;border:3px solid #101419;border-radius:14px;background:#65d500;box-shadow:0 5px 0 #398f00;color:#fff}
+@media(max-width:600px){
+ #journey .app-page-wrap{padding-left:12px;padding-right:12px}
+ #journey .journey-side-badges{left:-2px;top:225px;font-size:31px}
+ #journey .mylo-mission-node:nth-child(4n+2){transform:translateX(69px)}
+ #journey .mylo-mission-node:nth-child(4n){transform:translateX(-69px)}
+ #journey .mylo-mission-node{min-height:104px}
+ #journey .mylo-mission-orb{width:74px;height:74px;flex-basis:74px}
+ #journey .mylo-mission-node.is-current .mylo-mission-orb{width:86px;height:86px;flex-basis:86px}
+}
+@media(prefers-reduced-motion:reduce){#journey .journey-snow i{animation:none!important;display:none}#journey .mylo-mission-orb{transition:none!important}}
+</style>
 </head>
 <body>
 <main>
@@ -868,11 +934,11 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 </div></div></header>
    <nav class="studio-mobile-nav" aria-label="Navegação do estúdio">
     <button class="active" type="button" data-open="dashboard"><span class="mobile-nav-icon">⌂</span><span>Estúdio</span></button>
-    <button type="button" data-open="projects"><span class="mobile-nav-icon">▦</span><span>Projetos</span></button>
+    <button type="button" data-open="projects"><span class="mobile-nav-icon">▦</span><span>Moedas</span></button>
     <button type="button" data-open="editor"><span class="mobile-nav-icon">⌘</span><span>Editor</span></button>
     <button type="button" data-open="git"><span class="mobile-nav-icon">⑂</span><span>Git</span></button>
     <button type="button" data-open="library"><span class="mobile-nav-icon">▤</span><span>Biblioteca</span></button>
-    <button type="button" data-open="create"><span class="mobile-nav-icon">＋</span><span>Criar</span></button>
+    <button type="button" data-open="create"><span class="mobile-nav-icon">＋</span><span>Conquistas</span></button>
     <button type="button" data-open="build"><span class="mobile-nav-icon">◷</span><span>Build</span></button>
     <button type="button" data-open="preview"><span class="mobile-nav-icon">▣</span><span>Preview</span></button>
     <button type="button" data-open="settings"><span class="mobile-nav-icon">⚙</span><span>Ajustes</span></button>
@@ -984,10 +1050,14 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 </section>
 
 <section class="screen studio-screen app-page" id="journey"><div class="app-page-wrap">
- <div class="journey-topline"><span class="journey-progress-label" id="journey-progress-label">0 de 6 etapas</span><div class="journey-rewards"><span>⚡ <b id="journey-xp">0 XP</b></span><span>🔥 <b id="journey-streak">0 dias</b></span></div></div>
+ <div class="journey-topline">
+  <span class="journey-avatar" aria-hidden="true">🧑🏻‍💻</span>
+  <div class="journey-rewards"><span title="Moedas">🪙 <b id="journey-xp">0</b></span><span title="Sequência">🔥 <b id="journey-streak">0</b></span><span title="Energia">❤️ <b id="journey-progress-label">0</b></span></div>
+ </div>
  <div class="journey-hero"><span class="studio-eyebrow">SUA JORNADA NO MYLO</span><h1 id="journey-title">Vamos construir algo.</h1><p id="journey-description">Siga cada etapa para transformar sua ideia em um projeto pronto.</p><div class="journey-progress"><span id="journey-progress-bar"></span></div></div>
+ <div class="journey-side-badges" aria-hidden="true"><span>🎁</span><span>🏅</span><span>🦉</span></div>
+ <div class="journey-snow" aria-hidden="true"><i>❄</i><i>✦</i><i>❅</i><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i></div>
  <div class="journey-map" id="journey-map" aria-label="Trilha de missões"></div>
- <p class="mylo-path-hint">Sua jornada · toque em uma missão para começar</p>
 </div></section>
 <section class="screen studio-screen app-page" id="create"><div class="app-page-wrap narrow">
  <div class="app-page-head"><div><span class="studio-eyebrow">NOVO WORKSPACE</span><h1>Criar aplicativo</h1><p>Defina a base do seu próximo projeto.</p></div></div>
@@ -1393,8 +1463,7 @@ function renderMissionPath(){
    node.setAttribute('aria-label',(completed?'Missão concluída: ':locked?'Missão bloqueada: ':'Começar missão: ')+task);
    const orb=document.createElement('span');orb.className='mylo-mission-orb';orb.textContent=completed?'✓':locked?'🔒':icons[globalIndex%icons.length];
    const label=document.createElement('span');label.className='mylo-mission-label';label.textContent=task;
-   const state=document.createElement('small');state.textContent=completed?'CONCLUÍDA':locked?'BLOQUEADA':'COMEÇAR';
-   node.append(orb,label,state);path.append(node);globalIndex++;
+   node.title=task;node.append(orb,label);path.append(node);globalIndex++;
   });
   unit.append(path);map.append(unit);
  });
@@ -1987,8 +2056,8 @@ updateAppNav();
 
 <nav class="mylo-app-nav" id="mylo-app-nav" aria-label="Navegação principal" hidden>
  <button type="button" data-app-tab="journey" aria-label="Jornada"><span class="app-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c2-4 4-6 8-6s6-2 8-8"/><circle cx="4" cy="19" r="2"/><circle cx="12" cy="13" r="2"/><circle cx="20" cy="5" r="2"/></svg></span><span>Jornada</span></button>
- <button type="button" data-app-tab="projects" aria-label="Projetos"><span class="app-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span>Projetos</span></button>
- <button type="button" data-app-tab="create" aria-label="Criar projeto"><span class="app-nav-icon app-nav-create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Criar</span></button>
+ <button type="button" data-app-tab="projects" aria-label="Projetos"><span class="app-nav-icon app-nav-emoji" aria-hidden="true">🪙</span><span>Projetos</span></button>
+ <button type="button" data-app-tab="create" aria-label="Criar projeto"><span class="app-nav-icon app-nav-create app-nav-emoji" aria-hidden="true">🏆</span><span>Criar</span></button>
  <button type="button" data-app-tab="library" aria-label="Biblioteca"><span class="app-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H20M9 6h7M9 9h7"/></svg></span><span>Biblioteca</span></button>
  <button type="button" data-app-tab="settings" aria-label="Perfil"><span class="app-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>Perfil</span></button>
 </nav>
