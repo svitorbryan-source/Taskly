@@ -381,17 +381,29 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  <div class="library-drop"><div class="library-icon">▤</div><b>Sua biblioteca está vazia</b><p>Imagens, documentos e outros recursos dos projetos poderão ser organizados aqui.</p><span>O armazenamento de arquivos será conectado em uma próxima etapa.</span></div>
 </div></section>
 <section class="screen studio-screen app-page" id="path-onboarding"><div class="app-page-wrap narrow path-onboarding-wrap">
- <div class="path-onboarding-top"><button class="secondary-action" type="button" data-open="dashboard">← Voltar</button><span class="studio-eyebrow">CONFIGURAR SUA TRILHA</span></div>
- <div class="path-onboarding-card"><span class="path-onboarding-icon">✦</span><span class="studio-eyebrow">SEU PRÓXIMO PASSO</span><h1>Vamos personalizar sua jornada.</h1><p>O Mylo vai organizar as lições de acordo com o que você quer alcançar.</p>
- <div class="path-question"><b>O que você quer fazer?</b><div class="path-choice-grid">
- <button type="button" data-goal="Construir meu primeiro projeto" class="path-choice selected"><strong>Começar do zero</strong><small>Aprender enquanto construo.</small></button>
- <button type="button" data-goal="Desenvolver uma ideia que já tenho" class="path-choice"><strong>Tenho uma ideia</strong><small>Transformar uma ideia em projeto.</small></button>
- <button type="button" data-goal="Melhorar um projeto existente" class="path-choice"><strong>Melhorar um projeto</strong><small>Revisar, corrigir e evoluir.</small></button></div></div>
- <div class="path-question"><b>Qual é seu nível atual?</b><div class="path-choice-grid path-level-grid">
- <button type="button" data-level="Iniciante" class="path-choice selected"><strong>Iniciante</strong><small>Quero aprender passo a passo.</small></button>
- <button type="button" data-level="Intermediário" class="path-choice"><strong>Intermediário</strong><small>Já conheço o básico.</small></button>
- <button type="button" data-level="Avançado" class="path-choice"><strong>Avançado</strong><small>Quero ir direto à prática.</small></button></div></div>
- <div class="path-onboarding-footer"><span>Trilha selecionada: <strong id="onboarding-project">seu projeto</strong></span><button class="studio-create-button" id="onboarding-start" type="button">Começar jornada <span>→</span></button></div></div>
+ <div class="path-onboarding-top"><button class="secondary-action" type="button" data-open="dashboard">← Voltar</button><span class="studio-eyebrow">PERSONALIZAR JORNADA</span></div>
+ <div class="path-onboarding-card">
+  <div class="path-personalize-head"><div class="path-onboarding-icon">✦</div><div class="path-progress-copy"><span id="path-step-label">ETAPA 1 DE 2</span><strong id="path-step-percent">50%</strong></div></div>
+  <div class="path-progress-track"><span id="path-progress-fill"></span></div>
+  <div class="path-step active" data-path-step="0">
+   <span class="studio-eyebrow">SEU OBJETIVO</span><h1>O que você quer fazer?</h1><p>Vamos adaptar as atividades ao momento do seu projeto.</p>
+   <div class="path-choice-grid">
+    <button type="button" data-goal="Construir meu primeiro projeto" class="path-choice selected"><span class="path-choice-symbol">✦</span><strong>Começar do zero</strong><small>Aprender enquanto construo meu primeiro projeto.</small></button>
+    <button type="button" data-goal="Desenvolver uma ideia que já tenho" class="path-choice"><span class="path-choice-symbol">◇</span><strong>Tenho uma ideia</strong><small>Transformar uma ideia em um projeto real.</small></button>
+    <button type="button" data-goal="Melhorar um projeto existente" class="path-choice"><span class="path-choice-symbol">↗</span><strong>Melhorar um projeto</strong><small>Revisar, corrigir e evoluir o que já existe.</small></button>
+   </div>
+  </div>
+  <div class="path-step" data-path-step="1">
+   <span class="studio-eyebrow">SEU PONTO DE PARTIDA</span><h1>Como está sua experiência?</h1><p>O ritmo das explicações e dos desafios será ajustado ao seu nível.</p>
+   <div class="path-choice-grid path-level-grid">
+    <button type="button" data-level="Iniciante" class="path-choice selected"><span class="path-choice-symbol">🌱</span><strong>Estou começando</strong><small>Quero aprender passo a passo, desde o básico.</small></button>
+    <button type="button" data-level="Intermediário" class="path-choice"><span class="path-choice-symbol">⚡</span><strong>Já tenho alguma experiência</strong><small>Conheço alguns conceitos e quero praticar.</small></button>
+    <button type="button" data-level="Avançado" class="path-choice"><span class="path-choice-symbol">🚀</span><strong>Tenho experiência</strong><small>Quero avançar direto para desafios práticos.</small></button>
+   </div>
+  </div>
+  <div class="path-personalize-summary"><span class="path-summary-icon">◎</span><span><b id="onboarding-project">seu projeto</b><small>Meta diária de <strong id="path-daily-summary">10 minutos</strong></small></span></div>
+  <div class="path-onboarding-footer"><button type="button" id="path-step-back" class="secondary-action" disabled>Voltar</button><span id="path-step-hint">Etapa 1 de 2</span><button class="studio-create-button" id="path-step-next" type="button">Continuar <span>→</span></button></div>
+ </div>
 </div></section>
 
 <section class="screen journey-intro-screen" id="journey-intro" aria-label="Apresentação da jornada">
@@ -606,11 +618,14 @@ function updateJourney(){
 journeySteps.forEach((card,i)=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');const open=()=>{if(i>0&&!journeyState.done.includes(i-1)){toast('Conclua a etapa anterior primeiro.');return}journeyStep=i;updateJourney()};card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
 $('journey-notes')?.addEventListener('input',e=>{journeyState.notes[String(journeyStep)]=e.target.value;saveJourney()});
 $('journey-complete-step')?.addEventListener('click',()=>{if(!journeyState.done.includes(journeyStep)){const tasks=getWorkflow()[journeyStep].slice(2);if(!tasks.every((_,i)=>(journeyState.checks[String(journeyStep)]||[])[i]))return;journeyState.done.push(journeyStep);awardJourneyXP(journeyStep)}if(journeyStep<5)journeyStep++;saveJourney();updateJourney()});
-let selectedGoal='Construir meu primeiro projeto',selectedLevel='Iniciante';
-document.querySelectorAll('[data-project-kind]').forEach(card=>card.addEventListener('click',()=>{selectedProjectKind=card.dataset.projectKind;journeyState={kind:selectedProjectKind,done:[],checks:{},notes:{},xp:0,awarded:[]};journeyStep=0;saveJourney();$('onboarding-project').textContent=selectedProjectKind==='Bot do Discord'?'um bot do Discord':selectedProjectKind==='Site'?'um site':'um aplicativo';openStudioPage('path-onboarding')}));
+let selectedGoal='Construir meu primeiro projeto',selectedLevel='Iniciante',pathStep=0;
+function updatePathOnboarding(){const steps=[...document.querySelectorAll('[data-path-step]')];steps.forEach((el,i)=>el.classList.toggle('active',i===pathStep));const pct=(pathStep+1)/steps.length*100;$('path-step-label').textContent='ETAPA '+(pathStep+1)+' DE '+steps.length;$('path-step-percent').textContent=Math.round(pct)+'%';$('path-progress-fill').style.width=pct+'%';$('path-step-back').disabled=pathStep===0;$('path-step-next').innerHTML=pathStep===steps.length-1?'Montar minha jornada <span>→</span>':'Continuar <span>→</span>';$('path-step-hint').textContent='Etapa '+(pathStep+1)+' de '+steps.length;$('path-daily-summary').textContent=(profileDraft.dailyGoal||10)+' minutos';}
+function openPathOnboarding(){pathStep=0;updatePathOnboarding();openStudioPage('path-onboarding');}
+document.querySelectorAll('[data-project-kind]').forEach(card=>card.addEventListener('click',()=>{selectedProjectKind=card.dataset.projectKind;journeyState={kind:selectedProjectKind,done:[],checks:{},notes:{},xp:0,awarded:[]};journeyStep=0;saveJourney();$('onboarding-project').textContent=selectedProjectKind==='Bot do Discord'?'um bot do Discord':selectedProjectKind==='Site'?'um site':'um aplicativo';openPathOnboarding()}));
 document.querySelectorAll('[data-goal]').forEach(card=>card.addEventListener('click',()=>{selectedGoal=card.dataset.goal;document.querySelectorAll('[data-goal]').forEach(x=>x.classList.toggle('selected',x===card))}));
 document.querySelectorAll('[data-level]').forEach(card=>card.addEventListener('click',()=>{selectedLevel=card.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('selected',x===card))}));
-$('onboarding-start')?.addEventListener('click',()=>{journeyState.goal=selectedGoal;journeyState.level=selectedLevel;saveJourney();$('journey-intro-kind').textContent=selectedProjectKind;$('journey-intro-level').textContent=selectedLevel;$('journey-intro-goal').textContent=selectedGoal;$('journey-intro-daily').textContent=(profileDraft.dailyGoal||10)+' minutos';show('journey-intro')});
+$('path-step-back')?.addEventListener('click',()=>{if(pathStep>0){pathStep--;updatePathOnboarding()}});
+$('path-step-next')?.addEventListener('click',()=>{if(pathStep===0){pathStep=1;updatePathOnboarding();return;}journeyState.goal=selectedGoal;journeyState.level=selectedLevel;saveJourney();$('journey-intro-kind').textContent=selectedProjectKind;$('journey-intro-level').textContent=selectedLevel;$('journey-intro-goal').textContent=selectedGoal;$('journey-intro-daily').textContent=(profileDraft.dailyGoal||10)+' minutos';show('journey-intro')});
 $('journey-intro-start')?.addEventListener('click',()=>{$('journey-title').textContent='Vamos construir '+(selectedProjectKind==='Bot do Discord'?'seu bot do Discord':selectedProjectKind==='Site'?'seu site':'seu aplicativo')+'.';$('journey-description').textContent='Sua trilha foi preparada para '+selectedGoal.toLowerCase()+'. Comece pela primeira lição.';updateJourney();openStudioPage('journey')});
 $('journey-start')?.addEventListener('click',()=>{if(journeyState.done.length===6){const typeSelect=$('new-app-type');if(typeSelect)typeSelect.value=selectedProjectKind==='Site'?'Site':selectedProjectKind==='Bot do Discord'?'Bot do Discord':'Aplicativo web';openStudioPage('create');return}const tasks=getWorkflow()[journeyStep].slice(2);if(!tasks.every((_,i)=>(journeyState.checks[String(journeyStep)]||[])[i])){toast('Conclua os itens desta etapa para continuar.');return}if(!journeyState.done.includes(journeyStep)){journeyState.done.push(journeyStep);awardJourneyXP(journeyStep)}if(journeyStep<5)journeyStep++;saveJourney();updateJourney()});
 const studioFlow=['dashboard','journey','create','editor','git','library','projects','build','preview','settings'];
@@ -673,7 +688,7 @@ function updateProfileOnboarding(){
  $('profile-progress-percent').textContent=pct+'%';
  $('profile-progress-fill').style.width=pct+'%';
  $('profile-back').disabled=profileStep===0;
- $('profile-next').innerHTML=profileStep===4?'Concluir <span>✓</span>':'Continuar <span>→</span>';
+ $('profile-next').innerHTML=profileStep===5?'Concluir <span>✓</span>':'Continuar <span>→</span>';
  $('profile-step-hint').textContent=['Leva só alguns instantes','Use a barra para selecionar sua idade','Você pode escolher mais de uma opção','Escolha seu principal objetivo','Não se preocupe: você pode evoluir','Defina quanto tempo quer dedicar por dia'][profileStep];
 }
 function openProfileOnboarding(){
@@ -832,6 +847,38 @@ $('profile-next').addEventListener('click',()=>{
 .journey-step.locked{filter:saturate(.55)}
 @media(max-width:650px){.path-choice-grid{grid-template-columns:1fr}.path-choice{min-height:0;display:grid;grid-template-columns:1fr;gap:4px;padding:12px}.path-onboarding-footer{align-items:stretch;flex-direction:column}.path-onboarding-footer button{width:100%}.journey-topline{flex-wrap:wrap;gap:9px}.journey-rewards{width:100%;justify-content:flex-end}.journey-map{padding-left:0}.journey-step,.journey-step:nth-child(even){margin-left:0;max-width:none;grid-template-columns:43px minmax(0,1fr);padding:13px}.journey-step-number{width:39px;height:39px}.journey-step-state{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.path-choice{transition:none}}
+</style>
+
+<style>
+/* Personalização progressiva da jornada — uma decisão por tela */
+.path-onboarding-wrap{width:min(100%,690px)!important;padding-top:clamp(22px,6vh,58px)!important}
+.path-onboarding-card{padding:clamp(21px,5vw,38px);min-height:510px;display:flex;flex-direction:column}
+.path-personalize-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.path-personalize-head .path-onboarding-icon{margin:0;width:42px;height:42px}
+.path-progress-copy{display:flex;align-items:center;gap:12px;color:#8998aa;font-size:9px;font-weight:800;letter-spacing:.12em}
+.path-progress-copy strong{color:#b9d9ff;font-size:10px;letter-spacing:0}
+.path-progress-track{height:5px;margin-bottom:30px;border-radius:20px;background:#ffffff12;overflow:hidden}
+.path-progress-track span{display:block;width:50%;height:100%;border-radius:20px;background:linear-gradient(90deg,#287ed0,#91c8ff);box-shadow:0 0 13px #398fff55;transition:width .35s ease}
+.path-step{display:none;flex:1;animation:pathSlide .38s cubic-bezier(.2,.75,.25,1) both}
+.path-step.active{display:block}
+.path-step h1{margin:9px 0;font-size:clamp(25px,5vw,34px);letter-spacing:-1.2px}
+.path-step>p{margin:0 0 25px;color:#9aa5b3;font-size:11px;line-height:1.7}
+.path-choice-grid{grid-template-columns:1fr;gap:10px}
+.path-choice{position:relative;min-height:75px;display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:13px;padding:14px 16px;border-radius:14px}
+.path-choice-symbol{grid-row:1/3;width:36px;height:36px;display:grid;place-items:center;border:1px solid #398fff35;border-radius:11px;background:#398fff13;color:#acd2ff;font-size:17px}
+.path-choice strong{font-size:11px;align-self:end}.path-choice small{font-size:9px;line-height:1.55;align-self:start}
+.path-choice.selected{border-color:#70b5ff;background:linear-gradient(100deg,#398fff22,#398fff0b);box-shadow:inset 3px 0 #70b5ff,0 7px 20px #0002}
+.path-choice.selected:after{content:'✓';position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#9bcaff;font-size:14px;font-weight:800}
+.path-personalize-summary{display:flex;align-items:center;gap:11px;margin-top:23px;padding:12px 14px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff06}
+.path-summary-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#398fff17;color:#a9d2ff;font-size:16px}
+.path-personalize-summary>span:last-child{display:grid;gap:4px}.path-personalize-summary b{font-size:10px;color:#e4edf8}.path-personalize-summary small{font-size:9px;color:#8996a6}.path-personalize-summary small strong{color:#b8d8ff}
+.path-onboarding-footer{margin-top:17px;padding-top:16px}
+.path-onboarding-footer #path-step-hint{color:#7f8b9b;font-size:9px}
+.path-onboarding-footer #path-step-back{min-width:90px;padding:10px 14px}
+.path-onboarding-footer #path-step-next{min-width:150px}
+@keyframes pathSlide{from{opacity:0;transform:translateX(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(max-width:600px){.path-onboarding-wrap{padding:15px 13px 28px!important}.path-onboarding-card{min-height:0;padding:21px 17px}.path-progress-track{margin-bottom:25px}.path-step>p{margin-bottom:19px}.path-choice{min-height:70px;padding:12px}.path-onboarding-footer{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}.path-onboarding-footer #path-step-back{min-width:0}.path-onboarding-footer #path-step-next{min-width:0;padding:11px 12px}.path-onboarding-footer #path-step-hint{text-align:center}}
+@media(prefers-reduced-motion:reduce){.path-step{animation:none!important}.path-progress-track span{transition:none!important}}
 </style>
 </body></html>
 <style>
