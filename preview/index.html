@@ -669,6 +669,22 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  </div>
 </section>
 
+<section class="screen studio-screen app-page mylo-lesson-screen" id="mission-screen">
+ <div class="mylo-lesson-shell">
+  <header class="mylo-lesson-top"><button type="button" class="mylo-lesson-back" id="lesson-back">← Jornada</button><span id="lesson-progress-label">MISSÃO 1</span></header>
+  <div class="mylo-lesson-progress"><span id="lesson-progress-fill"></span></div>
+  <div class="mylo-lesson-content">
+   <span class="mylo-lesson-unit" id="lesson-unit-label">UNIDADE 01</span>
+   <div class="mylo-lesson-symbol" id="mylo-lesson-symbol">🎯</div>
+   <h1 id="journey-detail-title">Sua primeira missão</h1>
+   <p class="mylo-lesson-description" id="journey-detail-copy"></p>
+   <article class="mylo-lesson-challenge"><span>DESAFIO DA MISSÃO</span><p id="lesson-task-text"></p></article>
+   <div class="lesson-completion" id="lesson-completion"><label><input type="checkbox" id="journey-mission-done"><span><b>Concluir missão</b><small>Seu progresso será salvo automaticamente.</small></span></label></div>
+   <div class="lesson-feedback" id="lesson-feedback" hidden>Missão concluída. A próxima atividade foi desbloqueada.</div>
+   <button type="button" class="mylo-lesson-continue" id="mylo-lesson-continue" hidden>Continuar <span>→</span></button>
+  </div>
+ </div>
+</section>
 <script>
 const screens=[...document.querySelectorAll('.screen')];let authMode='login',previousScreen='auth',currentUser=null,projects=[],isGuest=false;
 const $=id=>document.getElementById(id);
@@ -1185,22 +1201,7 @@ $('profile-next').addEventListener('click',()=>{
 @media(max-width:600px){#journey .journey-map{gap:15px;margin:20px auto 26px;padding:0 2px}#journey .journey-map:before{left:50%}.path-unit{padding:14px 10px 11px;border-radius:16px}.path-mission-node{width:94%;min-height:70px;grid-template-columns:47px minmax(0,1fr) auto;gap:9px;padding:9px}.path-mission-node:nth-child(odd){transform:translateX(-10px)}.path-mission-node:nth-child(even){transform:translateX(10px)}.path-node-orb{width:43px;height:43px}.path-mission-node.is-current .path-node-orb{width:48px;height:48px}.path-node-name{font-size:9px}.path-mission-node>small{font-size:6px}.journey-work-panel{padding:17px}.lesson-heading h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.path-mission-node,.path-mission-node.is-current .path-node-orb{animation:none!important}.path-mission-node,.lesson-progress span{transition:none!important}}
 </style>
-<section class="screen studio-screen app-page mylo-lesson-screen" id="mission-screen">
- <div class="mylo-lesson-shell">
-  <header class="mylo-lesson-top"><button type="button" class="mylo-lesson-back" id="lesson-back">← Jornada</button><span id="lesson-progress-label">MISSÃO 1</span></header>
-  <div class="mylo-lesson-progress"><span id="lesson-progress-fill"></span></div>
-  <div class="mylo-lesson-content">
-   <span class="mylo-lesson-unit" id="lesson-unit-label">UNIDADE 01</span>
-   <div class="mylo-lesson-symbol" id="mylo-lesson-symbol">🎯</div>
-   <h1 id="journey-detail-title">Sua primeira missão</h1>
-   <p class="mylo-lesson-description" id="journey-detail-copy"></p>
-   <article class="mylo-lesson-challenge"><span>DESAFIO DA MISSÃO</span><p id="lesson-task-text"></p></article>
-   <div class="lesson-completion" id="lesson-completion"><label><input type="checkbox" id="journey-mission-done"><span><b>Concluir missão</b><small>Seu progresso será salvo automaticamente.</small></span></label></div>
-   <div class="lesson-feedback" id="lesson-feedback" hidden>Missão concluída. A próxima atividade foi desbloqueada.</div>
-   <button type="button" class="mylo-lesson-continue" id="mylo-lesson-continue" hidden>Continuar <span>→</span></button>
-  </div>
- </div>
-</section>
+
 </body></html>
 <style>
 /* Navegação compacta por menu */
