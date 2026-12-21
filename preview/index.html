@@ -642,21 +642,6 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  <div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><path class="brand-stroke" d="M13 73C17 51 26 27 40 27C54 27 56 66 68 66C80 66 83 27 97 27C108 27 113 51 107 73" stroke="url(#brandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="brandBlue" x1="23" y1="30" x2="102" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg></div>
  <div class="intro-name">Mylo</div><div class="intro-caption">Aprenda criando.</div><div class="intro-hint">Toque para começar</div>
 </section>
-<section class="screen mylo-breath-screen" id="breathing" aria-label="Respiração guiada">
- <div class="mylo-breath-wrap">
-  <div class="mylo-breath-brand">MYLO</div>
-  <p class="mylo-breath-eyebrow">UM MOMENTO PARA VOCÊ</p>
-  <h1>Antes de começar,<br>respire.</h1>
-  <p class="mylo-breath-copy">Acalme o ritmo. Inspire devagar e solte o ar no seu tempo.</p>
-  <div class="mylo-breath-orbit" id="mylo-breath-orbit" aria-hidden="true"><div class="mylo-breath-core"></div></div>
-  <div class="mylo-breath-phase" id="mylo-breath-phase" aria-live="polite">Prepare-se</div>
-  <div class="mylo-breath-count" id="mylo-breath-count">Encontre uma posição confortável</div>
-  <div class="mylo-breath-actions">
-   <button type="button" class="mylo-breath-skip" id="mylo-breath-skip">Pular por agora</button>
-  </div>
-  <div class="mylo-breath-progress" id="mylo-breath-progress"><span></span><span></span></div>
- </div>
-</section>
 <section class="screen" id="auth">
  <div class="auth-wrap">
   <div class="mini-brand"><svg viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M3 29C4 20 7 10 13 10C19 10 20 25 24 25C28 25 29 10 35 10C39 10 40 20 41 29" stroke="url(#miniBlue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="miniBlue" x1="3" y1="10" x2="40" y2="29"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg>Mylo</div>
@@ -1006,25 +991,9 @@ function startBreathing(){
  function step(){
   if(run!==breathRun)return;
   if(cycle>=2){$('mylo-breath-phase').textContent='Muito bem';$('mylo-breath-count').textContent='Seu momento de pausa terminou.';breathTimer=setTimeout(()=>{if(run===breathRun)finishBreathing()},1100);return;}
-  const phase=phases[phaseIndex];$('mylo-breath-orbit').className='mylo-breath-orbit '+phase.cls;
-  $('mylo-breath-phase').textContent=phase.name;$('mylo-breath-count').textContent=phase.hint;
-  let remaining=phase.seconds;$('mylo-breath-count').dataset.hint=phase.hint;
-  const tick=()=>{if(run!==breathRun)return;remaining--;if(remaining>0){$('mylo-breath-phase').textContent=phase.name+' · '+remaining;breathTimer=setTimeout(tick,1000);return;}
-   phaseIndex++;if(phaseIndex===phases.length){phaseIndex=0;cycle++;$('mylo-breath-progress').children[cycle-1]?.classList.add('done');}
-   breathTimer=setTimeout(step,180);
-  };$('mylo-breath-phase').textContent=phase.name+' · '+remaining;breathTimer=setTimeout(tick,1000);
- }
- $('mylo-breath-phase').textContent='Prepare-se';$('mylo-breath-count').textContent='Duas respirações, no seu ritmo.';breathTimer=setTimeout(step,900);
-}
-function openIntro(){if(!$('intro').classList.contains('active'))return;startBreathing()}
+  const phase=phasefunction openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
 $('intro').addEventListener('click',e=>{e.preventDefault();openIntro()});$('intro').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openIntro()}});
-$('mylo-breath-skip').addEventListener('click',()=>{breathRun++;finishBreathing()});
-$('auth-form').addEventListener('submit',e=>{e.preventDefault();const user=$('username').value.trim(),pass=$('password').value;const error=$('auth-error');error.textContent='';if(!user||!pass){error.textContent='Preencha usuário e senha.';return}if(pass.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return}toast('Sessão de demonstração iniciada.');enter(user);});
-function logoutSession(){if(isGuest){isGuest=false;currentUser=null;show('auth');return}if(!confirm('Deseja realmente sair da sua conta?'))return;currentUser=null;isGuest=false;$('auth-form').reset();setMode('login');show('auth');toast('Você saiu da sua conta.');}
-$('profile-logout')?.addEventListener('click',()=>{closeProfileMenu();logoutSession()});
-$('menu-logout')?.addEventListener('click',()=>{closeStudioMenu();logoutSession()});
-const profileToggle=$('profile-menu-toggle'),profileMenu=$('profile-menu');
-function closeProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
+loseProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
 profileToggle?.addEventListener('click',()=>{const opening=profileMenu.hidden;profileMenu.hidden=!opening;profileToggle.setAttribute('aria-expanded',String(opening))});
 document.addEventListener('click',e=>{if(profileMenu&&!e.target.closest('.profile-actions'))closeProfileMenu()});
 
@@ -1746,33 +1715,7 @@ $('profile-next').addEventListener('click',()=>{
 #mission-screen .mylo-phase-question{font-size:15px;line-height:1.65}
 #mission-screen .mylo-phase-answer{font-size:12px;line-height:1.6}
 </style>
-<style id="mylo-guided-breathing">
-#breathing{--breath-green:#a5e86b;--breath-muted:#c0d6bd;background:#14231b!important;color:#f5fff1;text-align:center;overflow:hidden}
-#breathing::before{background:radial-gradient(ellipse at 50% 42%,#315b3a 0%,#203d2b 35%,transparent 72%),linear-gradient(160deg,#101d16,#1b3022 54%,#101c15)!important}
-#breathing::after{background:linear-gradient(180deg,#07100a10,#07100a48)!important}
-.mylo-breath-wrap{width:min(100%,390px);display:flex;flex-direction:column;align-items:center;padding:20px 12px 12px}
-.mylo-breath-brand{font:900 12px "Nunito","Inter",sans-serif;letter-spacing:.24em;color:#dff2d7}
-.mylo-breath-eyebrow{margin:42px 0 12px;color:#a5c69b;font:750 9px "Inter",sans-serif;letter-spacing:.18em}
-.mylo-breath-wrap h1{margin:0;color:#f5fff1;font:900 clamp(27px,7vw,34px)/1.2 "Nunito","Inter",sans-serif;letter-spacing:-.8px}
-.mylo-breath-copy{max-width:285px;margin:13px 0 0;color:#c0d6bd;font:400 12px/1.8 "Inter",sans-serif}
-.mylo-breath-orbit{width:166px;height:166px;margin:39px 0 25px;border:1px solid #a5e86b55;border-radius:50%;display:grid;place-items:center;background:#a5e86b0a;box-shadow:0 0 0 13px #a5e86b08,0 0 55px #a5e86b12;transform:scale(.82);transition:transform 4s cubic-bezier(.35,0,.2,1),background 4s,box-shadow 4s}
-.mylo-breath-core{width:94px;height:94px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4ffad,#8bd65f 58%,#5b9d42);box-shadow:0 0 35px #a5e86b55;transition:transform 4s cubic-bezier(.35,0,.2,1)}
-.mylo-breath-orbit.is-inhale{transform:scale(1.13);background:#a5e86b17;box-shadow:0 0 0 20px #a5e86b0b,0 0 65px #a5e86b25}
-.mylo-breath-orbit.is-inhale .mylo-breath-core{transform:scale(1.1)}
-.mylo-breath-orbit.is-hold{transform:scale(1.13);transition-duration:0s}
-.mylo-breath-orbit.is-exhale{transform:scale(.82);transition-duration:6s}
-.mylo-breath-orbit.is-exhale .mylo-breath-core{transform:scale(.88);transition-duration:6s}
-.mylo-breath-phase{min-height:28px;color:#f4ffef;font:850 18px "Nunito","Inter",sans-serif}
-.mylo-breath-count{min-height:34px;margin-top:5px;color:#b9cfb3;font:400 10px/1.7 "Inter",sans-serif}
-.mylo-breath-actions{width:100%;margin-top:22px}
-.mylo-breath-skip{padding:11px 20px;border:1px solid #ffffff27;border-radius:30px;background:#ffffff0a;color:#e4f1df;font:650 10px "Inter",sans-serif;transition:background .2s,transform .2s}
-.mylo-breath-skip:active{transform:scale(.97);background:#ffffff16}
-.mylo-breath-progress{display:flex;gap:7px;margin-top:24px}
-.mylo-breath-progress span{width:22px;height:4px;border-radius:8px;background:#ffffff25;transition:background .3s}
-.mylo-breath-progress span.done{background:#a5e86b}
-@media(max-height:700px){.mylo-breath-eyebrow{margin-top:22px}.mylo-breath-orbit{width:135px;height:135px;margin:22px 0 17px}.mylo-breath-core{width:76px;height:76px}}
-@media(prefers-reduced-motion:reduce){.mylo-breath-orbit,.mylo-breath-core,.mylo-breath-progress span{transition:none!important}}
-</style>
+
 </body></html>
 <style id="mylo-native-intro-auth">
 /* Identidade mobile do Mylo: intro e autenticação */
