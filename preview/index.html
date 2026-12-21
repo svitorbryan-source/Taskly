@@ -444,6 +444,122 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 }
 @media(prefers-reduced-motion:reduce){.mylo-phase-card,.mylo-lesson-content{animation:none!important}}
 </style>
+
+<style id="mylo-duolingo-mission-refresh">
+/* Missões: linguagem visual inspirada no exercício mobile da referência */
+#mission-screen.mylo-lesson-screen{
+ --lesson-bg:#112022;
+ --lesson-panel:#17292b;
+ --lesson-line:#35494c;
+ --lesson-text:#f3f8f8;
+ --lesson-muted:#a4b5b6;
+ min-height:100svh!important;
+ background:
+  radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(--mission-accent) 18%,transparent),transparent 54%),
+  var(--lesson-bg)!important;
+ color:var(--lesson-text)!important;
+}
+#mission-screen .mylo-lesson-shell{width:min(100%,720px)!important}
+#mission-screen .mylo-lesson-top{margin:0 0 18px!important;gap:16px}
+#mission-screen .mylo-lesson-back{
+ width:44px;min-width:44px;min-height:44px;padding:0!important;
+ display:grid;place-items:center;border:0!important;border-radius:50%!important;
+ background:transparent!important;color:#a8b9ba!important;font-size:0!important;
+}
+#mission-screen .mylo-lesson-back:before{content:"×";font-size:38px;font-weight:300;line-height:1}
+#mission-screen .mylo-lesson-top>span{color:var(--lesson-muted)!important;font-size:10px!important}
+#mission-screen .mylo-lesson-progress{height:12px!important;background:#344448!important;border-radius:20px!important}
+#mission-screen .mylo-lesson-progress span{
+ background:var(--mission-accent)!important;
+ box-shadow:inset 0 2px 0 #ffffff40,0 0 14px color-mix(in srgb,var(--mission-accent) 35%,transparent)!important;
+}
+#mission-screen .mylo-lesson-content{
+ margin-top:22px!important;padding:8px 0 28px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;text-align:left!important;
+}
+#mission-screen .mylo-lesson-unit{display:none!important}
+#mission-screen .mylo-lesson-symbol{display:none!important}
+#mission-screen .mylo-lesson-content h1{
+ margin:0 0 12px!important;color:var(--lesson-text)!important;
+ font-family:"Manrope",var(--font)!important;font-size:clamp(25px,5vw,32px)!important;
+ line-height:1.22!important;letter-spacing:-.8px!important;font-weight:800!important;
+}
+#mission-screen .mylo-lesson-description{color:var(--lesson-muted)!important;font-size:14px!important;line-height:1.7!important}
+#mission-screen .mylo-phase-level,#mission-screen .mylo-phase-tabs{display:none!important}
+#mission-screen .mylo-phase-card{
+ margin-top:12px!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;text-align:left!important;
+}
+#mission-screen .mylo-phase-card>small{
+ display:block;margin:0 0 9px!important;color:var(--mission-accent)!important;
+ font-size:10px!important;font-weight:850!important;letter-spacing:.12em!important;
+}
+#mission-screen .mylo-phase-card h2{
+ margin:0 0 12px!important;color:var(--lesson-text)!important;
+ font-size:clamp(19px,4vw,23px)!important;letter-spacing:-.4px!important;
+}
+#mission-screen .mylo-phase-card>p{
+ margin:0 0 24px!important;color:#d4dfdf!important;font-size:14px!important;line-height:1.75!important;
+}
+#mission-screen .mylo-phase-question{
+ display:block;margin:0 0 22px!important;color:var(--lesson-text)!important;
+ font-size:clamp(17px,3.8vw,21px)!important;line-height:1.55!important;font-weight:800!important;
+}
+#mission-screen .mylo-phase-answers{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;margin-top:clamp(110px,22vh,250px)!important;
+}
+#mission-screen .mylo-phase-answer{
+ min-height:76px!important;padding:15px 13px!important;
+ border:3px solid var(--lesson-line)!important;border-radius:16px!important;
+ background:transparent!important;color:var(--lesson-text)!important;
+ font-family:var(--font)!important;font-size:14px!important;font-weight:650!important;
+ line-height:1.45!important;text-align:center!important;
+ transition:border-color .16s,background .16s,transform .16s,opacity .16s!important;
+}
+#mission-screen .mylo-phase-answer:hover:not(:disabled){border-color:color-mix(in srgb,var(--mission-accent) 65%,var(--lesson-line))!important}
+#mission-screen .mylo-phase-answer:active:not(:disabled){transform:scale(.98)}
+#mission-screen .mylo-phase-answer.correct{
+ border-color:#58c98a!important;background:#58c98a20!important;color:#baf2d0!important;
+}
+#mission-screen .mylo-phase-answer.incorrect{
+ border-color:#ed7777!important;background:#ed77771a!important;color:#ffc1c1!important;
+}
+#mission-screen .mylo-phase-answer:disabled{opacity:1!important;cursor:default!important}
+#mission-screen .mylo-answer-feedback{
+ margin-top:16px!important;padding:16px!important;border:1px solid var(--lesson-line)!important;
+ border-radius:15px!important;background:var(--lesson-panel)!important;
+}
+#mission-screen .mylo-answer-feedback.is-wrong{border-color:#ed777766!important;background:#542d3038!important}
+#mission-screen .mylo-answer-feedback.is-right{border-color:#58c98a66!important;background:#1e493738!important}
+#mission-screen .mylo-answer-feedback b{font-size:15px!important}
+#mission-screen .mylo-answer-feedback p{margin:7px 0 0!important;color:#d4dfdf!important;font-size:13px!important;line-height:1.65!important}
+#mission-screen .mylo-phase-hint{margin-top:15px!important;color:#8fa3a5!important;font-size:11px!important;line-height:1.6!important}
+#mission-screen .mylo-phase-next,#mission-screen .mylo-feedback-next{
+ min-height:52px!important;border:0!important;border-radius:14px!important;
+ background:var(--mission-accent)!important;color:#142022!important;
+ font-size:13px!important;font-weight:850!important;
+}
+#mission-screen .mylo-phase-footer{display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin-top:22px!important}
+#mission-screen .mylo-phase-secondary{
+ min-height:43px!important;padding:0 13px!important;border:1px solid var(--lesson-line)!important;
+ border-radius:12px!important;background:#ffffff08!important;color:#d4dfdf!important;
+ font-size:11px!important;font-weight:700!important;
+}
+#mission-screen .mylo-phase-secondary:disabled{opacity:.3!important}
+@media(max-width:520px){
+ #mission-screen.mylo-lesson-screen{padding:16px 20px 36px!important}
+ #mission-screen .mylo-lesson-top{margin-bottom:22px!important}
+ #mission-screen .mylo-lesson-content{padding-top:6px!important}
+ #mission-screen .mylo-phase-answers{gap:9px!important;margin-top:clamp(90px,18vh,190px)!important}
+ #mission-screen .mylo-phase-answer{min-height:76px!important;padding:12px 8px!important;font-size:13px!important}
+ #mission-screen .mylo-phase-footer{display:grid!important;grid-template-columns:1fr 1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #mission-screen .mylo-phase-answer{transition:none!important}
+}
+</style>
 </head>
 <body>
 <main>
@@ -912,7 +1028,11 @@ function renderJourneyDetail(){
  $('journey-detail-title').textContent=data.title;
  $('journey-detail-copy').textContent='Missão '+(mission+1)+' de '+stage.slice(2).length+' · '+stage[0]+' · '+data.level;
  $('lesson-unit-label').textContent='UNIDADE '+String(journeyStep+1).padStart(2,'0')+' · '+stage[0].toUpperCase();
- $('mission-screen').style.setProperty('--mission-accent',['#73b7ff','#a78bfa','#54c7a5','#f0b36b','#e58cae'][journeyStep%5]); $('mission-screen').dataset.unitTheme=String(journeyStep%5);
+ const missionPalette=['#91d83e','#45c6b8','#4da8f5','#a58af5','#f2ae55','#ed7e9c','#62c98d','#e3c65c','#61b7d8','#b38be8'];
+ const missionColorIndex=(journeyStep*17+mission)%missionPalette.length;
+ $('mission-screen').style.setProperty('--mission-accent',missionPalette[missionColorIndex]);
+ $('mission-screen').dataset.unitTheme=String(missionColorIndex);
+ $('mission-screen').dataset.missionTheme=String(missionColorIndex);
  $('mylo-lesson-symbol').textContent=phaseIcons[activePhase];
  const missionNumber=getWorkflow().slice(0,journeyStep).reduce((n,unit)=>n+unit.slice(2).length,0)+mission+1;
  $('lesson-progress-label').textContent='MISSÃO '+missionNumber+' / 80';
@@ -964,7 +1084,7 @@ function renderJourneyDetail(){
     if(option.value!==data.correct[phase]){
      button.classList.add('incorrect');
      feedback.className='mylo-answer-feedback is-wrong';feedback.replaceChildren();
-     const title=document.createElement('b');title.textContent='Não é essa. Tente mais uma vez.';
+     const title=document.createElement('b');title.textContent='Resposta incorreta';
      const reason=document.createElement('p');
      const wrongIndex=data.wrong[phase].indexOf(option.value);
      const explanations={
@@ -974,11 +1094,9 @@ function renderJourneyDetail(){
      };
      reason.textContent=(explanations[phase]||['A alternativa não resolve o que a tarefa pede. Volte ao objetivo e escolha uma opção que atenda a ele.','Essa escolha deixa uma parte importante sem solução. Pense no resultado esperado e tente outra opção.'])[Math.max(0,wrongIndex)];
      feedback.append(title,reason);
-     const retry=document.createElement('button');retry.type='button';retry.className='mylo-phase-next mylo-retry-answer';retry.textContent='Escolher outra resposta';retry.addEventListener('click',()=>{
-      feedback.hidden=true;answers.querySelectorAll('button').forEach(b=>b.classList.remove('is-selected','incorrect'));
-      const first=answers.querySelector('button:not(:disabled)');if(first)first.focus({preventScroll:true});
-     });
-     feedback.append(retry);feedback.hidden=false;
+     answered=true;
+     answers.querySelectorAll('button').forEach(b=>{b.disabled=true;});
+     feedback.hidden=false;
      answers.classList.remove('has-error');void answers.offsetWidth;answers.classList.add('has-error');
      return;
     }
