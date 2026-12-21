@@ -780,26 +780,43 @@ function getMissionData(stageIndex,missionIndex){
   'Bot do Discord':'no comportamento e nas permissões do bot'
  };
  const context=contexts[selectedProjectKind]||'no projeto';
- const questions=[
-  'Qual decisão demonstra que você entendeu '+topic+'?',
-  'Ao comparar soluções para '+topic+', qual critério deve orientar a escolha?',
-  'Qual sequência é mais segura para aplicar '+topic+'?',
-  'Durante a revisão de '+topic+', qual correção resolve a causa em vez de esconder o sintoma?',
-  'Qual entrega comprova que '+topic+' foi implementado com qualidade?'
- ];
+ const questionSets={
+  'Iniciante':[
+   'Para que serve '+topic+' '+context+'?',
+   'Qual alternativa é mais simples e adequada para começar '+topic+'?',
+   'Qual é o primeiro passo seguro para praticar '+topic+'?',
+   'Se '+topic+' não funcionar, o que você deve verificar primeiro?',
+   'Qual resultado básico mostra que '+topic+' foi compreendido?'
+  ],
+  'Intermediário':[
+   'Como '+topic+' atende aos requisitos do projeto '+context+'?',
+   'Qual critério diferencia as alternativas de implementação de '+topic+'?',
+   'Como integrar '+topic+' sem quebrar os recursos existentes?',
+   'Qual análise ajuda a localizar a causa de uma falha em '+topic+'?',
+   'Como validar '+topic+' em mais de um cenário de uso?'
+  ],
+  'Avançado':[
+   'Quais restrições arquiteturais devem orientar '+topic+' '+context+'?',
+   'Qual trade-off deve ser medido antes de escolher a estratégia de '+topic+'?',
+   'Como implementar '+topic+' com resiliência, observabilidade e manutenção?',
+   'Como isolar a causa raiz de uma falha complexa em '+topic+'?',
+   'Quais evidências justificam liberar '+topic+' em produção?'
+  ]
+ };
+ const questions=questionSets[level]||questionSets['Iniciante'];
  const correct=[
-  'Identificar o objetivo, o contexto de uso e o resultado esperado.',
-  'Comparar requisitos, custo de manutenção, segurança e impacto para o usuário.',
-  'Implementar uma parte pequena, validar o comportamento e então ampliar.',
-  'Reproduzir o problema, localizar a causa e corrigir o ponto responsável.',
-  'Entregar a solução, testar os critérios de aceitação e registrar limitações.'
+  level==='Iniciante'?'Entender o objetivo de '+topic+' e identificar um exemplo simples de uso.':level==='Intermediário'?'Relacionar '+topic+' aos requisitos e validar o comportamento esperado.':'Definir invariantes, restrições e métricas para avaliar '+topic+'.',
+  level==='Iniciante'?'Escolher uma opção clara, fácil de testar e adequada ao objetivo de '+topic+'.':level==='Intermediário'?'Comparar compatibilidade, manutenção e impacto das alternativas de '+topic+'.':'Medir custo operacional, riscos, escalabilidade e reversibilidade das opções de '+topic+'.',
+  level==='Iniciante'?'Fazer uma alteração pequena em '+topic+' e conferir o resultado.':level==='Intermediário'?'Integrar '+topic+' em etapas e testar os fluxos afetados.':'Implementar '+topic+' com limites, telemetria e estratégia de recuperação.',
+  level==='Iniciante'?'Repetir o cenário, observar a mensagem e verificar a etapa que falhou em '+topic+'.':level==='Intermediário'?'Inspecionar logs, entradas e dependências para localizar a falha em '+topic+'.':'Correlacionar sinais, reproduzir sob controle e isolar a causa raiz de '+topic+'.',
+  level==='Iniciante'?'Mostrar que '+topic+' funciona no exemplo e explicar o resultado.':level==='Intermediário'?'Demonstrar '+topic+' com critérios de aceitação e testes de integração.':'Apresentar evidências de '+topic+': testes, métricas, segurança e plano de reversão.'
  ];
  const wrong=[
-  ['Começar pela ferramenta mais popular sem analisar o problema.','Adicionar recursos extras antes de definir o resultado esperado.'],
-  ['Escolher apenas pela quantidade de recursos disponíveis.','Ignorar manutenção e compatibilidade para terminar mais rápido.'],
-  ['Alterar várias partes ao mesmo tempo sem validar cada mudança.','Pular a validação porque a interface parece correta.'],
-  ['Ocultar a mensagem de erro sem investigar sua origem.','Desativar a validação para impedir que o erro apareça.'],
-  ['Considerar concluído sem testar os cenários principais.','Publicar imediatamente e deixar a revisão para depois.']
+  ['Ignorar o objetivo de '+topic+' e começar por uma ferramenta aleatória.','Copiar uma solução de '+topic+' sem entender o que ela faz.'],
+  ['Escolher a alternativa de '+topic+' apenas pela aparência.','Ignorar os custos de manutenção de '+topic+' para terminar mais rápido.'],
+  ['Implementar '+topic+' de uma só vez sem validar as partes.','Alterar recursos não relacionados durante a prática de '+topic+'.'],
+  ['Esconder o erro de '+topic+' sem investigar a origem.','Desativar verificações importantes para fazer '+topic+' parecer funcional.'],
+  ['Marcar '+topic+' como pronto sem verificar o resultado.','Liberar '+topic+' sem testar os cenários de falha.']
  ];
  const prompts=[
   'Estude o conceito e relacione-o ao objetivo desta missão.',
