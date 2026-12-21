@@ -660,6 +660,11 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 #intro .intro-mark{width:152px;height:152px;margin:0;animation:markAppear .9s .15s cubic-bezier(.2,.8,.2,1) both}
 #intro .intro-mark:before{inset:-25px}
 @media(max-width:600px){#intro .intro-mark{width:144px;height:144px}}
+
+#intro{background:#000!important}
+#intro::before{background:#000!important;background-image:none!important;opacity:1!important}
+#intro::after{background:#000!important;background-image:none!important;opacity:1!important}
+#intro .intro-mark{position:relative;z-index:3}
 </style>
 </head>
 <body>
