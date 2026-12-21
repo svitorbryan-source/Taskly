@@ -564,16 +564,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  <div class="journey-topline"><button class="secondary-action" type="button" data-open="dashboard">← Estúdio</button><span class="journey-progress-label" id="journey-progress-label">0 de 6 etapas</span><div class="journey-rewards"><span>⚡ <b id="journey-xp">0 XP</b></span><span>🔥 <b id="journey-streak">0 dias</b></span></div></div>
  <div class="journey-hero"><span class="studio-eyebrow">SUA JORNADA NO MYLO</span><h1 id="journey-title">Vamos construir algo.</h1><p id="journey-description">Siga cada etapa para transformar sua ideia em um projeto pronto.</p><div class="journey-progress"><span id="journey-progress-bar"></span></div></div>
  <div class="journey-map" id="journey-map" aria-label="Trilha de missões"></div>
- <section class="journey-work-panel" id="journey-work-panel" aria-live="polite">
-  <div class="lesson-top"><button class="lesson-back" id="lesson-back" type="button">← Voltar à trilha</button><span id="lesson-progress-label">MISSÃO 1</span></div>
-  <div class="lesson-progress"><span id="lesson-progress-fill"></span></div>
-  <div class="lesson-heading"><span class="lesson-kicker" id="lesson-unit-label">UNIDADE 1</span><h2 id="journey-detail-title">Sua primeira missão</h2><p id="journey-detail-copy">Aprenda fazendo, uma atividade de cada vez.</p></div>
-  <div class="lesson-activity"><span class="lesson-activity-icon">✦</span><div><b>DESAFIO PRÁTICO</b><p id="lesson-task-text">Escolha uma missão na trilha para começar.</p></div></div>
-  <div class="lesson-completion" id="lesson-completion"><label><input type="checkbox" id="journey-mission-done"><span><b>Atividade realizada</b><small>O Mylo registra seu progresso automaticamente.</small></span></label></div>
-  <div class="lesson-feedback" id="lesson-feedback" hidden>Missão concluída. A próxima atividade foi desbloqueada.</div>
- </section>
- <div class="journey-footer"><div><strong id="journey-next-title">Pronto para começar?</strong><p id="journey-next-copy">Conclua os itens para avançar.</p></div><button class="studio-create-button" id="journey-start" type="button">Continuar <span>→</span></button></div>
- <p class="journey-disclaimer">As etapas mostram o fluxo de trabalho. Execução de código, diagnóstico automático e publicação serão habilitados conforme as integrações do Mylo forem conectadas.</p>
+ <p class="mylo-path-hint">Sua jornada · toque em uma missão para começar</p>
 </div></section>
 <section class="screen studio-screen app-page" id="create"><div class="app-page-wrap narrow">
  <div class="app-page-head"><div><span class="studio-eyebrow">NOVO WORKSPACE</span><h1>Criar aplicativo</h1><p>Defina a base do seu próximo projeto.</p></div></div>
@@ -754,6 +745,8 @@ function renderJourneyDetail(){
  $('journey-detail-copy').textContent='Missão '+(mission+1)+' de '+stage.slice(2).length+' · '+stage[0];
  $('lesson-unit-label').textContent='UNIDADE '+String(journeyStep+1).padStart(2,'0')+' · '+stage[0].toUpperCase();
  $('lesson-task-text').textContent=stage[2+mission];
+ $('mylo-lesson-symbol').textContent=['🎯','🧭','🧩','🛠️','🧪','🚀','💡','👥','⭐','🗂️','📐','🎨','💻','⚙️','🔧','🔍','📱','🌐','🔒','🚦','📦','☁️'][(journeyStep*3+mission)%22];
+ $('mylo-lesson-continue').hidden=!missionDone;
  $('lesson-progress-label').textContent='MISSÃO '+(total+1);
  $('lesson-progress-fill').style.width=(total/ getWorkflow().reduce((n,x)=>n+x.slice(2).length,0)*100)+'%';
  $('journey-mission-done').checked=missionDone;
@@ -763,28 +756,27 @@ function renderJourneyDetail(){
 }
 function renderMissionPath(){
  const map=$('journey-map');if(!map)return;map.replaceChildren();
- const workflow=getWorkflow();let globalIndex=0;
+ const workflow=getWorkflow(),icons=['🎯','🧭','🧩','🛠️','🧪','🚀','💡','👥','⭐','🗂️','📐','🎨','💻','⚙️','🔧','🔍','📱','🌐','🔒','🚦','📦','☁️'];
+ let globalIndex=0;
  workflow.forEach((stage,stageIndex)=>{
-  const tasks=stage.slice(2),checks=journeyState.checks[String(stageIndex)]||[],done=journeyState.done.includes(stageIndex),unitLocked=stageIndex>0&&!journeyState.done.includes(stageIndex-1);
-  const unit=document.createElement('section');unit.className='path-unit'+(unitLocked?' is-locked':'')+(done?' is-done':'');
-  const head=document.createElement('div');head.className='path-unit-heading';
-  const label=document.createElement('div');label.innerHTML='<small>UNIDADE '+String(stageIndex+1).padStart(2,'0')+'</small><b></b><span></span>';
-  label.querySelector('b').textContent=stage[0];label.querySelector('span').textContent=stage[1];
-  const progress=document.createElement('strong');progress.textContent=checks.filter(Boolean).length+'/'+tasks.length;
-  head.append(label,progress);unit.append(head);
-  const nodes=document.createElement('div');nodes.className='path-unit-nodes';
+  const tasks=stage.slice(2),checks=journeyState.checks[String(stageIndex)]||[],unitLocked=stageIndex>0&&!journeyState.done.includes(stageIndex-1);
+  const unit=document.createElement('section');unit.className='mylo-path-unit'+(unitLocked?' is-locked':'')+(journeyState.done.includes(stageIndex)?' is-done':'');
+  const heading=document.createElement('div');heading.className='mylo-path-unit-heading';
+  const eyebrow=document.createElement('small');eyebrow.textContent='UNIDADE '+String(stageIndex+1).padStart(2,'0');
+  const title=document.createElement('b');title.textContent=stage[0];
+  const desc=document.createElement('span');desc.textContent=stage[1];
+  heading.append(eyebrow,title,desc);unit.append(heading);
+  const path=document.createElement('div');path.className='mylo-mission-path';
   tasks.forEach((task,taskIndex)=>{
    const completed=!!checks[taskIndex],locked=unitLocked||(!completed&&tasks.slice(0,taskIndex).some((_,i)=>!checks[i]));
-   const node=document.createElement('button');node.type='button';node.className='path-mission-node'+(completed?' is-complete':'')+(locked?' is-locked':'')+(!completed&&!locked?' is-current':'');
-   node.disabled=locked;node.dataset.stage=stageIndex;node.dataset.mission=taskIndex;
-   const orb=document.createElement('span');orb.className='path-node-orb';orb.textContent=completed?'✓':locked?'⌑':String(globalIndex+1);
-   const name=document.createElement('span');name.className='path-node-name';name.textContent=task;
-   const state=document.createElement('small');state.textContent=completed?'CONCLUÍDA':locked?'BLOQUEADA':'INICIAR';
-   node.append(orb,name,state);nodes.append(node);globalIndex++;
+   const node=document.createElement('button');node.type='button';node.className='mylo-mission-node'+(completed?' is-complete':'')+(locked?' is-locked':'')+(!completed&&!locked?' is-current':'');
+   node.disabled=locked;node.dataset.stage=stageIndex;node.dataset.mission=taskIndex;node.style.setProperty('--node-order',String(globalIndex));
+   const orb=document.createElement('span');orb.className='mylo-mission-orb';orb.textContent=completed?'✓':icons[(stageIndex*3+taskIndex)%icons.length];
+   const label=document.createElement('span');label.className='mylo-mission-label';label.textContent=task;
+   const state=document.createElement('small');state.textContent=completed?'CONCLUÍDA':locked?'BLOQUEADA':'COMEÇAR';
+   node.append(orb,label,state);path.append(node);globalIndex++;
   });
-  unit.append(nodes);
-  const foot=document.createElement('div');foot.className='path-unit-foot';foot.textContent=done?'Unidade concluída':unitLocked?'Conclua a unidade anterior para desbloquear':'Complete as três missões para avançar';
-  unit.append(foot);map.append(unit);
+  unit.append(path);map.append(unit);
  });
 }
 function updateJourney(){
@@ -800,22 +792,24 @@ function updateJourney(){
 }
 let journeyMission=0;
 $('journey-map')?.addEventListener('click',e=>{
- const node=e.target.closest('.path-mission-node');if(!node||node.disabled)return;
- journeyStep=Number(node.dataset.stage);journeyMission=Number(node.dataset.mission);updateJourney();
- $('journey-work-panel').scrollIntoView({behavior:'smooth',block:'start'});
+ const node=e.target.closest('.mylo-mission-node');if(!node||node.disabled)return;
+ journeyStep=Number(node.dataset.stage);journeyMission=Number(node.dataset.mission);renderJourneyDetail();show('mission-screen');
 });
-$('lesson-back')?.addEventListener('click',()=>$('journey-map').scrollIntoView({behavior:'smooth',block:'start'}));
+$('lesson-back')?.addEventListener('click',()=>{show('journey');updateJourney();});
+$('mylo-lesson-continue')?.addEventListener('click',()=>{show('journey');updateJourney();});
 $('journey-mission-done')?.addEventListener('change',e=>{
  if(!e.target.checked)return;
  const stage=getWorkflow()[journeyStep],key=String(journeyStep),checks=[...(journeyState.checks[key]||[])];
  checks[journeyMission]=true;journeyState.checks[key]=checks;saveJourney();
  if(checks.every(Boolean)&&!journeyState.done.includes(journeyStep)){journeyState.done.push(journeyStep);awardJourneyXP(journeyStep);if(journeyStep<getWorkflow().length-1){journeyStep++;journeyMission=0;}}
- updateJourney();checkMissionMilestone();
+ renderJourneyDetail();updateJourney();
+ $('lesson-feedback').hidden=false;$('lesson-completion').classList.add('is-done');$('mylo-lesson-continue').hidden=false;
+ checkMissionMilestone();
 });
 $('journey-start')?.addEventListener('click',()=>{
  if(countCompletedMissions()===getWorkflow().reduce((n,x)=>n+x.slice(2).length,0)){openStudioPage('create');return;}
  const next=getWorkflow().findIndex((stage,i)=>!journeyState.done.includes(i));
- if(next>=0){journeyStep=next;const checks=journeyState.checks[String(next)]||[];journeyMission=Math.max(0,checks.findIndex(x=>!x));updateJourney();$('journey-work-panel').scrollIntoView({behavior:'smooth',block:'start'});}
+ if(next>=0){journeyStep=next;const checks=journeyState.checks[String(next)]||[];journeyMission=Math.max(0,checks.findIndex(x=>!x));renderJourneyDetail();show('mission-screen');}
 });
 $('journey-notes')?.addEventListener('input',e=>{journeyState.notes[String(journeyStep)]=e.target.value;saveJourney()});
 let selectedGoal='Construir meu primeiro projeto',selectedLevel='Iniciante',pathStep=0;
@@ -1191,6 +1185,22 @@ $('profile-next').addEventListener('click',()=>{
 @media(max-width:600px){#journey .journey-map{gap:15px;margin:20px auto 26px;padding:0 2px}#journey .journey-map:before{left:50%}.path-unit{padding:14px 10px 11px;border-radius:16px}.path-mission-node{width:94%;min-height:70px;grid-template-columns:47px minmax(0,1fr) auto;gap:9px;padding:9px}.path-mission-node:nth-child(odd){transform:translateX(-10px)}.path-mission-node:nth-child(even){transform:translateX(10px)}.path-node-orb{width:43px;height:43px}.path-mission-node.is-current .path-node-orb{width:48px;height:48px}.path-node-name{font-size:9px}.path-mission-node>small{font-size:6px}.journey-work-panel{padding:17px}.lesson-heading h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.path-mission-node,.path-mission-node.is-current .path-node-orb{animation:none!important}.path-mission-node,.lesson-progress span{transition:none!important}}
 </style>
+<section class="screen studio-screen app-page mylo-lesson-screen" id="mission-screen">
+ <div class="mylo-lesson-shell">
+  <header class="mylo-lesson-top"><button type="button" class="mylo-lesson-back" id="lesson-back">← Jornada</button><span id="lesson-progress-label">MISSÃO 1</span></header>
+  <div class="mylo-lesson-progress"><span id="lesson-progress-fill"></span></div>
+  <div class="mylo-lesson-content">
+   <span class="mylo-lesson-unit" id="lesson-unit-label">UNIDADE 01</span>
+   <div class="mylo-lesson-symbol" id="mylo-lesson-symbol">🎯</div>
+   <h1 id="journey-detail-title">Sua primeira missão</h1>
+   <p class="mylo-lesson-description" id="journey-detail-copy"></p>
+   <article class="mylo-lesson-challenge"><span>DESAFIO DA MISSÃO</span><p id="lesson-task-text"></p></article>
+   <div class="lesson-completion" id="lesson-completion"><label><input type="checkbox" id="journey-mission-done"><span><b>Concluir missão</b><small>Seu progresso será salvo automaticamente.</small></span></label></div>
+   <div class="lesson-feedback" id="lesson-feedback" hidden>Missão concluída. A próxima atividade foi desbloqueada.</div>
+   <button type="button" class="mylo-lesson-continue" id="mylo-lesson-continue" hidden>Continuar <span>→</span></button>
+  </div>
+ </div>
+</section>
 </body></html>
 <style>
 /* Navegação compacta por menu */
@@ -1245,4 +1255,57 @@ $('profile-next').addEventListener('click',()=>{
 @keyframes stepBreathe{0%,100%{box-shadow:0 0 0 0 #398fff00}50%{box-shadow:0 0 0 5px #398fff12}}
 @media(max-width:650px){.mylo-type-grid{grid-template-columns:1fr}.mylo-type-card{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:11px;align-items:center;padding:13px}.type-card-icon{grid-row:1/3}.mylo-type-card strong{align-self:end}.mylo-type-card small{min-height:0;align-self:start}.type-card-cta{grid-column:2;margin-top:2px;padding-top:8px}.journey-step{grid-template-columns:38px minmax(0,1fr);gap:11px;padding:14px}.journey-step-state{grid-column:2;justify-self:start}.journey-footer{align-items:stretch;flex-direction:column}.journey-footer button{width:100%}.journey-hero{padding:20px}}
 @media(prefers-reduced-motion:reduce){.path-spark,.journey-step-number{animation:none!important}.mylo-type-card,.journey-step,.journey-progress span{transition:none!important}}
+</style>
+<style>
+/* Mylo — mapa de jornada com nós circulares e lições em página própria */
+#journey .app-page-wrap{max-width:760px}
+#journey .journey-hero{padding:22px 24px;border-radius:22px}
+#journey .journey-map{display:flex;flex-direction:column;gap:30px;max-width:560px;margin:30px auto 45px;position:relative}
+#journey .journey-map:before{content:"";position:absolute;top:48px;bottom:48px;left:50%;width:7px;transform:translateX(-50%);border-radius:12px;background:repeating-linear-gradient(to bottom,#34475c 0 13px,transparent 13px 23px);opacity:.8}
+.mylo-path-unit{position:relative;z-index:1;padding:0 0 12px;background:transparent;border:0;box-shadow:none}
+.mylo-path-unit-heading{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;margin:0 0 18px}
+.mylo-path-unit-heading small{color:#8bbfff;font-size:8px;font-weight:800;letter-spacing:.17em}
+.mylo-path-unit-heading b{font-size:15px;color:#f0f5fc}
+.mylo-path-unit-heading span{max-width:340px;color:#8291a3;font-size:9px;line-height:1.55}
+.mylo-mission-path{display:grid;grid-template-columns:1fr;justify-items:center;gap:20px;position:relative}
+.mylo-mission-node{position:relative;z-index:2;width:150px;min-height:122px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:0 5px;border:0;background:transparent;color:#eaf3ff;text-align:center;transition:transform .2s,filter .2s}
+.mylo-mission-node:nth-child(3n+1){transform:translateX(-88px)}
+.mylo-mission-node:nth-child(3n+2){transform:translateX(0)}
+.mylo-mission-node:nth-child(3n){transform:translateX(88px)}
+.mylo-mission-node:hover:not(:disabled){filter:brightness(1.15)}
+.mylo-mission-orb{width:76px;height:76px;display:grid;place-items:center;border:5px solid #40546b;border-radius:50%;background:linear-gradient(145deg,#29394b,#182433);color:#e5f1ff;font-size:30px;box-shadow:0 7px 0 #0a111a,0 12px 20px #0005;transition:transform .2s,box-shadow .2s,border-color .2s}
+.mylo-mission-node.is-current .mylo-mission-orb{border-color:#9bd0ff;background:linear-gradient(145deg,#68baff,#287ed0);box-shadow:0 7px 0 #174b7c,0 0 0 6px #398fff18,0 12px 26px #247edb55;animation:myloOrbPulse 2s ease-in-out infinite}
+.mylo-mission-node.is-complete .mylo-mission-orb{border-color:#70d9a6;background:linear-gradient(145deg,#50c98e,#207c57);color:white}
+.mylo-mission-node.is-locked .mylo-mission-orb{border-color:#293747;background:linear-gradient(145deg,#202b37,#151c25);filter:saturate(.4);opacity:.62}
+.mylo-mission-label{max-width:145px;color:#e0e9f5;font-size:9px;font-weight:750;line-height:1.45}
+.mylo-mission-node small{color:#8293a8;font-size:7px;font-weight:850;letter-spacing:.13em}
+.mylo-mission-node.is-current small{color:#a8d5ff}.mylo-mission-node.is-complete small{color:#8ce0b4}
+.mylo-mission-node.is-locked{cursor:not-allowed}
+.mylo-path-unit.is-locked .mylo-path-unit-heading{opacity:.45}
+.mylo-path-hint{margin:22px 0 0;text-align:center;color:#8191a5;font-size:9px;letter-spacing:.04em}
+.mylo-lesson-screen{align-items:flex-start!important;justify-content:center!important;padding:24px 16px 48px!important;background:radial-gradient(ellipse at 50% 0%,#12375d 0,transparent 48%),#090d14!important}
+.mylo-lesson-shell{width:min(100%,620px);margin:auto}
+.mylo-lesson-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.mylo-lesson-back{padding:10px 14px;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff09;color:#dce8f6;font:700 10px var(--font)}
+.mylo-lesson-top>span{color:#9bcaff;font-size:9px;font-weight:850;letter-spacing:.12em}
+.mylo-lesson-progress{height:9px;overflow:hidden;border-radius:12px;background:#ffffff14}
+.mylo-lesson-progress span{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,#398fff,#9bd2ff);transition:width .35s}
+.mylo-lesson-content{padding:clamp(24px,6vw,42px);margin-top:30px;border:1px solid #ffffff19;border-radius:25px;background:linear-gradient(145deg,#182432,#101720);box-shadow:0 24px 70px #0006;text-align:center;animation:cardReveal .35s both}
+.mylo-lesson-unit{color:#8bbfff;font-size:9px;font-weight:850;letter-spacing:.15em}
+.mylo-lesson-symbol{width:88px;height:88px;display:grid;place-items:center;margin:24px auto 18px;border:1px solid #75baff55;border-radius:27px;background:linear-gradient(145deg,#398fff27,#ffffff08);font-size:43px;box-shadow:0 12px 30px #0003}
+.mylo-lesson-content h1{margin:0;font-size:clamp(24px,5vw,34px);letter-spacing:-1px;color:#f2f7ff}
+.mylo-lesson-description{margin:9px 0 25px;color:#9eacbd;font-size:11px;line-height:1.7}
+.mylo-lesson-challenge{padding:19px;border:1px solid #ffffff17;border-radius:16px;background:#ffffff08;text-align:left}
+.mylo-lesson-challenge span{color:#9bcaff;font-size:8px;font-weight:850;letter-spacing:.14em}
+.mylo-lesson-challenge p{margin:9px 0 0;color:#e8f0fa;font-size:12px;line-height:1.7}
+.mylo-lesson-content .lesson-completion{margin-top:16px}
+.mylo-lesson-content .lesson-completion label{justify-content:flex-start;text-align:left;padding:16px;border-radius:14px}
+.mylo-lesson-content .lesson-completion b{font-size:11px}
+.mylo-lesson-content .lesson-completion small{font-size:9px}
+.mylo-lesson-content .lesson-feedback{margin-top:14px}
+.mylo-lesson-continue{width:100%;min-height:50px;margin-top:16px;border:0;border-radius:14px;background:linear-gradient(110deg,#287ed0,#398fff);color:#fff;font:800 11px var(--font)}
+.mylo-lesson-continue span{margin-left:8px;font-size:16px}
+@keyframes myloOrbPulse{0%,100%{box-shadow:0 7px 0 #174b7c,0 0 0 5px #398fff13,0 12px 26px #247edb40}50%{box-shadow:0 7px 0 #174b7c,0 0 0 11px #398fff08,0 12px 32px #247edb60}}
+@media(max-width:600px){#journey .journey-map{margin-top:24px;gap:24px}#journey .journey-hero{padding:19px}.mylo-mission-node{min-height:116px}.mylo-mission-orb{width:72px;height:72px}.mylo-mission-node:nth-child(3n+1){transform:translateX(-76px)}.mylo-mission-node:nth-child(3n){transform:translateX(76px)}.mylo-lesson-content{margin-top:22px;padding:25px 19px}}
+@media(prefers-reduced-motion:reduce){.mylo-mission-node.is-current .mylo-mission-orb{animation:none!important}.mylo-mission-orb,.mylo-lesson-progress span{transition:none!important}}
 </style>
