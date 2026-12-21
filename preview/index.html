@@ -1051,7 +1051,8 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 <script>
 const screens=[...document.querySelectorAll('.screen')];let authMode='login',previousScreen='auth',currentUser=null,projects=[],isGuest=false,isTourMode=false;
 const $=id=>document.getElementById(id);
-function show(id){if(id==='dashboard')id='journey';const target=screens.find(screen=>screen.id===id);if(!target)return false;screens.forEach(screen=>screen.classList.toggle('active',screen===target));window.scrollTo({top:0,behavior:'smooth'});if(id==='auth')$('username')?.focus({preventScroll:true});return true;}
+function updateAppNav(){const nav=$('mylo-app-nav');if(!nav)return;const id=document.querySelector('.screen.active')?.id||'';const allowed=['journey','projects','create','library','settings','editor','git','build','preview'];const visible=!!currentUser&&!isGuest&&!isTourMode&&allowed.includes(id);nav.hidden=!visible;if(!visible)return;const active=id==='journey'?'journey':id;nav.querySelectorAll('[data-app-tab]').forEach(button=>{const selected=button.dataset.appTab===active;button.classList.toggle('active',selected);if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});}
+function show(id){if(id==='dashboard')id='journey';const target=screens.find(screen=>screen.id===id);if(!target)return false;screens.forEach(screen=>screen.classList.toggle('active',screen===target));window.scrollTo({top:0,behavior:'smooth'});if(id==='auth')$('username')?.focus({preventScroll:true});updateAppNav();return true;}
 function page(id){const active=document.querySelector('.screen.active')?.id;if(active&&active!==id)previousScreen=active;show(id);}
 function setMode(){$('auth-submit').textContent='Entrar na conta';$('password').autocomplete='current-password';$('auth-error').textContent='';$('confirm-password')?.remove();$('confirm-wrap')?.remove();}
 
@@ -1514,6 +1515,9 @@ document.addEventListener('click',e=>{
  const back=target.closest('[data-back]');
  if(back){e.preventDefault();e.stopImmediatePropagation();if(isTourMode){document.querySelectorAll('.tour-guide').forEach(el=>el.remove());show('explore');history.replaceState(null,'','#explore');}else{const destination=previousScreen&&$(previousScreen)?previousScreen:'auth';show(destination);history.replaceState(null,'',destination==='journey'?'#journey':location.pathname+location.search);}return;}
 },true);
+
+document.querySelectorAll('[data-app-tab]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.appTab;if(target)openStudioPage(target);}));
+updateAppNav();
 </script>
 
 <style>
@@ -1888,6 +1892,14 @@ document.addEventListener('click',e=>{
 }
 @media(prefers-reduced-motion:reduce){#explore .explore-card{transition:none!important}}
 </style>
+
+<nav class="mylo-app-nav" id="mylo-app-nav" aria-label="Navegação principal" hidden>
+ <button type="button" data-app-tab="journey" aria-label="Jornada"><span class="app-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c2-4 4-6 8-6s6-2 8-8"/><circle cx="4" cy="19" r="2"/><circle cx="12" cy="13" r="2"/><circle cx="20" cy="5" r="2"/></svg></span><span>Jornada</span></button>
+ <button type="button" data-app-tab="projects" aria-label="Projetos"><span class="app-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><span>Projetos</span></button>
+ <button type="button" data-app-tab="create" aria-label="Criar projeto"><span class="app-nav-icon app-nav-create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Criar</span></button>
+ <button type="button" data-app-tab="library" aria-label="Biblioteca"><span class="app-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H20M9 6h7M9 9h7"/></svg></span><span>Biblioteca</span></button>
+ <button type="button" data-app-tab="settings" aria-label="Perfil"><span class="app-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>Perfil</span></button>
+</nav>
 </body></html>
 <style>
 /* Navegação compacta por menu */
@@ -1995,4 +2007,24 @@ document.addEventListener('click',e=>{
 @keyframes myloOrbPulse{0%,100%{box-shadow:0 7px 0 #174b7c,0 0 0 5px #398fff13,0 12px 26px #247edb40}50%{box-shadow:0 7px 0 #174b7c,0 0 0 11px #398fff08,0 12px 32px #247edb60}}
 @media(max-width:600px){#journey .journey-map{margin-top:24px;gap:24px}#journey .journey-hero{padding:19px}.mylo-mission-node{min-height:116px}.mylo-mission-orb{width:72px;height:72px}.mylo-mission-node:nth-child(3n+1){transform:translateX(-76px)}.mylo-mission-node:nth-child(3n){transform:translateX(76px)}.mylo-lesson-content{margin-top:22px;padding:25px 19px}}
 @media(prefers-reduced-motion:reduce){.mylo-mission-node.is-current .mylo-mission-orb{animation:none!important}.mylo-mission-orb,.mylo-lesson-progress span{transition:none!important}}
+</style>
+<style id="mylo-duolingo-app-navigation">
+/* Navegação principal do Mylo: estrutura de aplicativo, inspirada na clareza do Duolingo. */
+.mylo-app-nav{position:fixed;z-index:90;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,calc(100% - 28px));min-height:76px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:9px;border:1px solid #ffffff1b;border-radius:22px;background:#101419f5;box-shadow:0 16px 48px #0009,inset 0 1px #ffffff12;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.mylo-app-nav[hidden]{display:none!important}
+.mylo-app-nav button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:5px 3px;border:1px solid transparent;border-radius:15px;background:transparent;color:#8e9aaa;font:700 9px var(--font);transition:background .2s,color .2s,transform .2s,border-color .2s}
+.mylo-app-nav button:hover{background:#ffffff09;color:#e7f1fc}
+.mylo-app-nav button:active{transform:scale(.94)}
+.mylo-app-nav button.active{background:#1b2c3d;border-color:#34516e;color:#c5e1ff;box-shadow:inset 0 1px #ffffff0c}
+.app-nav-icon{width:27px;height:27px;display:grid;place-items:center;color:currentColor}
+.app-nav-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app-nav-create{width:34px;height:34px;margin-top:-13px;border:3px solid #101419;border-radius:13px;background:linear-gradient(145deg,#8bc7ff,#398fff);color:#07192a;box-shadow:0 5px 15px #398fff55}
+.app-nav-create svg{width:21px;height:21px;stroke-width:2.3}
+.mylo-app-nav button.active .app-nav-icon{color:#a9d5ff}
+.mylo-app-nav button.active .app-nav-create{color:#07192a}
+body:has(#mylo-app-nav:not([hidden])) .app-page.active .app-page-wrap{padding-bottom:112px}
+body:has(#mylo-app-nav:not([hidden])) #journey.active .app-page-wrap{padding-bottom:112px}
+@media(min-width:900px){.mylo-app-nav{bottom:22px;min-height:80px;width:min(680px,calc(100% - 40px));padding:10px 16px}.mylo-app-nav button{font-size:10px}.app-nav-icon{width:29px;height:29px}}
+@media(max-width:600px){.mylo-app-nav{bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100% - 20px);min-height:69px;padding:7px 5px;border-radius:19px}.mylo-app-nav button{font-size:8px;gap:3px}.app-nav-icon{width:25px;height:25px}.app-nav-icon svg{width:21px;height:21px}.app-nav-create{width:32px;height:32px;margin-top:-10px}}
+@media(prefers-reduced-motion:reduce){.mylo-app-nav button{transition:none!important}}
 </style>
