@@ -640,7 +640,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 <main>
 <section class="screen intro active" id="intro" aria-label="Mylo, tela inicial" role="button" tabindex="0">
  <div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><path class="brand-stroke" d="M13 73C17 51 26 27 40 27C54 27 56 66 68 66C80 66 83 27 97 27C108 27 113 51 107 73" stroke="url(#brandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="brandBlue" x1="23" y1="30" x2="102" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg></div>
- <div class="intro-name">Mylo</div><div class="intro-caption">Seu espaço de criação</div><div class="intro-hint">Toque para continuar</div>
+ <div class="intro-name">Mylo</div><div class="intro-caption">Aprenda criando.</div><div class="intro-hint">Toque para começar</div>
 </section>
 <section class="screen" id="auth">
  <div class="auth-wrap">
@@ -1711,6 +1711,141 @@ $('profile-next').addEventListener('click',()=>{
 #mission-screen .mylo-phase-answer{font-size:12px;line-height:1.6}
 </style>
 </body></html>
+<style id="mylo-native-intro-auth">
+/* Identidade mobile do Mylo: intro e autenticação */
+#intro,#auth{
+ --mylo-green:#78c957;--mylo-green-light:#a5e86b;--mylo-ink:#17251f;
+ color:#f5f8f4;
+ font-family:"Nunito","Inter",sans-serif;
+ background:#14231b!important;
+}
+#intro::before,#auth::before{
+ background:
+  radial-gradient(ellipse at 50% 42%,#315b3a 0%,#203d2b 32%,transparent 68%),
+  linear-gradient(160deg,#101d16 0%,#1b3022 54%,#101c15 100%)!important;
+}
+#intro::after,#auth::after{
+ background:linear-gradient(180deg,#07100a12,#07100a38)!important;
+}
+#intro .intro-mark{
+ width:118px;height:118px;
+ animation:markAppear .9s cubic-bezier(.2,.8,.2,1) both,myloIntroBreathe 4.4s 1s ease-in-out infinite;
+ transform-origin:center;
+}
+#intro .intro-mark:before{
+ inset:-27px;border-radius:50%;
+ background:radial-gradient(circle,#8fe36b38 0%,#78c95718 38%,transparent 72%);
+ filter:blur(13px);
+ animation:myloGlowBreathe 4.4s 1s ease-in-out infinite;
+}
+#intro .intro-mark svg{filter:drop-shadow(0 12px 28px #78c95735)}
+#intro .brand-stroke{stroke:#a5e86b!important}
+#intro .intro-name{
+ margin-top:22px;font-family:"Nunito",sans-serif;font-size:34px;
+ font-weight:900;letter-spacing:-1.3px;color:#f7fff4;
+}
+#intro .intro-caption{
+ margin-top:5px;color:#c0d6bd;font-family:"Inter",sans-serif;
+ font-size:12px;letter-spacing:.015em;text-transform:none;
+}
+#intro .intro-hint{
+ color:#d2e6ca;font-family:"Inter",sans-serif;font-size:11px;
+ letter-spacing:0;animation:myloHintPulse 2.6s ease-in-out infinite;
+}
+#auth .auth-wrap{width:min(100%,390px);gap:0}
+#auth .mini-brand{
+ margin:0 0 25px;gap:10px;color:#f5fff1;
+ font-family:"Nunito",sans-serif;font-size:25px;font-weight:900;letter-spacing:-1px;
+}
+#auth .mini-brand svg{width:35px;height:35px}
+#auth .mini-brand svg path{stroke:#a5e86b!important}
+#auth .auth-glass{
+ width:100%;padding:26px 23px 23px;border:1px solid #ffffff16;
+ border-radius:25px;background:#1d3024;
+ box-shadow:0 18px 48px #07100a55,inset 0 1px #ffffff0c;
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+ animation:myloAuthEnter .55s cubic-bezier(.2,.75,.25,1) both;
+}
+#auth .auth-glass:before,#auth .auth-glass:after{display:none!important}
+#auth .auth-welcome h1{
+ color:#f4fff0;font-family:"Nunito",sans-serif;font-size:25px;
+ font-weight:900;letter-spacing:-.7px;
+}
+#auth .auth-welcome p{color:#b4c9b1;font-family:"Inter",sans-serif;font-size:12px}
+#auth .social-auth{display:grid;grid-template-columns:1fr;margin-bottom:16px}
+#auth .social-button{
+ min-height:49px;border:1px solid #dce8d8;border-radius:14px;
+ background:#f6faf3;color:#263c2b;font-family:"Inter",sans-serif;
+ font-size:12px;font-weight:750;box-shadow:0 3px 0 #c5d6bf;
+}
+#auth .social-button:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
+#auth .social-button:active{transform:translateY(2px);box-shadow:0 1px 0 #c5d6bf}
+#auth .last-used{
+ border-color:#548c45;background:#e6f5df;color:#315b2b;
+}
+#auth .field{margin-bottom:15px}
+#auth .field span{
+ margin:0 0 7px 2px;color:#d8e8d2;
+ font-family:"Inter",sans-serif;font-size:11px;font-weight:650;
+}
+#auth .field input{
+ height:52px;padding:0 15px;border:1.5px solid #49634b;
+ border-radius:14px;background:#14251a;color:#f6fff3;
+ font-family:"Inter",sans-serif;font-size:13px;
+ box-shadow:inset 0 2px 5px #07100a30;
+}
+#auth .field input::placeholder{color:#91a58e}
+#auth .field input:focus{
+ border-color:#9bdf7c;box-shadow:0 0 0 3px #78c95725;
+ transform:none;
+}
+#auth .primary{
+ min-height:53px;margin-top:7px;border:0;border-radius:15px;
+ background:#78c957;color:#18301c;font-family:"Nunito",sans-serif;
+ font-size:14px;font-weight:900;letter-spacing:0;
+ box-shadow:0 4px 0 #4e913b,0 8px 18px #07100a35;
+}
+#auth .primary:before{display:none}
+#auth .primary:hover{transform:translateY(-1px);background:#8cda69;box-shadow:0 5px 0 #4e913b,0 10px 20px #07100a35}
+#auth .primary:active,#auth .primary.is-pressed{transform:translateY(3px) scale(.99);box-shadow:0 1px 0 #4e913b}
+#auth .auth-error{color:#ffb5ad;font-family:"Inter",sans-serif;font-size:11px}
+#auth .guest-continue{
+ min-height:47px;border:1px solid #557455;border-radius:14px;
+ background:#263d2b;color:#e7f3e2;font-family:"Inter",sans-serif;font-size:11px;
+}
+#auth .guest-continue:hover{border-color:#8fcf76;background:#2c4930;transform:translateY(-1px)}
+#auth .guest-continue span{color:#a5e86b}
+#auth .guest-note{color:#a9bea5;font-family:"Inter",sans-serif;font-size:10px}
+#auth .legal-links{margin-top:15px}
+#auth .legal-links button{
+ min-height:35px;padding:0 17px;border:0;border-radius:10px;
+ background:transparent;color:#c2d9bb;font-family:"Inter",sans-serif;
+ font-size:11px;box-shadow:none;
+}
+#auth .legal-links button:hover{background:#ffffff0d;color:#fff;transform:none}
+@keyframes myloIntroBreathe{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.045)}
+}
+@keyframes myloGlowBreathe{
+ 0%,100%{opacity:.58;transform:scale(.94)}
+ 50%{opacity:1;transform:scale(1.12)}
+}
+@keyframes myloHintPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes myloAuthEnter{
+ from{opacity:0;transform:translateY(13px) scale(.985)}
+ to{opacity:1;transform:none}
+}
+@media(max-width:600px){
+ #auth .auth-wrap{width:min(100%,390px)}
+ #auth .auth-glass{padding:24px 19px 20px;border-radius:23px}
+ #intro .intro-mark{width:108px;height:108px}
+}
+@media(prefers-reduced-motion:reduce){
+ #intro .intro-mark,#intro .intro-mark:before,#intro .intro-hint{animation:none!important}
+ #auth .auth-glass{animation:none!important}
+}
+</style>
 <style>
 /* Navegação compacta por menu */
 .studio-layout{grid-template-columns:minmax(0,1fr)}
