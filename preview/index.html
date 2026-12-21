@@ -259,6 +259,24 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 @media(max-width:600px){.mylo-mascot{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));gap:6px}.mylo-mascot-button{width:88px;height:100px;flex-basis:88px}.mylo-mascot-bubble{max-width:min(205px,calc(100vw - 100px));font-size:9px;padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){.mylo-mascot-body,.mylo-mascot-eye,.mylo-mascot-arms{animation:none!important}.mylo-mascot-button,.mylo-mascot-bubble{transition:none!important}}
 </style>
+
+<style>
+/* Ajustes de enquadramento do símbolo e do mascote em telas móveis */
+.mini-brand{gap:10px;min-height:32px;line-height:1}
+.mini-brand svg{display:block;width:30px;height:30px;flex:0 0 30px;overflow:visible}
+.mylo-mascot{right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));}
+.mylo-mascot-button{width:96px;height:108px;flex-basis:96px;}
+#profile-onboarding.active~.mylo-mascot{right:14px;bottom:calc(88px + env(safe-area-inset-bottom));}
+#profile-onboarding.active~.mylo-mascot .mylo-mascot-button{width:80px;height:90px;flex-basis:80px;}
+@media(max-width:600px){
+ .mini-brand{gap:10px}
+ .mini-brand svg{width:30px;height:30px;flex-basis:30px}
+ .mylo-mascot{right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));gap:5px}
+ .mylo-mascot-button{width:82px;height:94px;flex-basis:82px}
+ #profile-onboarding.active~.mylo-mascot{right:12px;bottom:calc(88px + env(safe-area-inset-bottom))}
+ #profile-onboarding.active~.mylo-mascot .mylo-mascot-button{width:76px;height:86px;flex-basis:76px}
+}
+</style>
 </head>
 <body>
 <main>
@@ -268,7 +286,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 </section>
 <section class="screen" id="auth">
  <div class="auth-wrap">
-  <div class="mini-brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M3 29C4 20 7 10 13 10C19 10 20 25 24 25C28 25 29 10 35 10C39 10 40 20 41 29" stroke="url(#miniBlue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="miniBlue" x1="3" y1="10" x2="40" y2="29"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg>Mylo</div>
+  <div class="mini-brand"><svg viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M3 29C4 20 7 10 13 10C19 10 20 25 24 25C28 25 29 10 35 10C39 10 40 20 41 29" stroke="url(#miniBlue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="miniBlue" x1="3" y1="10" x2="40" y2="29"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg>Mylo</div>
   <div class="auth-glass">
    <div class="social-auth" aria-label="Entrar com provedor">
     <button class="social-button" type="button" data-provider="Google">
