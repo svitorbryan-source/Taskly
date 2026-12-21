@@ -817,7 +817,7 @@ $('journey-mission-done')?.addEventListener('change',e=>{
  if(!e.target.checked)return;
  const stage=getWorkflow()[journeyStep],key=String(journeyStep),checks=[...(journeyState.checks[key]||[])];
  checks[journeyMission]=true;journeyState.checks[key]=checks;saveJourney();
- if(checks.every(Boolean)&&!journeyState.done.includes(journeyStep)){journeyState.done.push(journeyStep);awardJourneyXP(journeyStep);if(journeyStep<getWorkflow().length-1){journeyStep++;journeyMission=0;}}
+ if(checks.every(Boolean)&&!journeyState.done.includes(journeyStep)){journeyState.done.push(journeyStep);awardJourneyXP(journeyStep);}
  renderJourneyDetail();updateJourney();
  $('lesson-feedback').hidden=false;$('lesson-completion').classList.add('is-done');$('mylo-lesson-continue').hidden=false;
  checkMissionMilestone();
