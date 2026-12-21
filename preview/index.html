@@ -762,6 +762,14 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
   <section class="screen page-screen" id="explore">
  <div class="page-shell explore-shell">
   <header class="explore-welcome"><span class="explore-eyebrow">VISITA GUIADA · MYLO</span><h1>Explore cada parte<br><span>antes de começar.</span></h1><p>Escolha uma área para entender como ela funciona e em que momento será útil no seu projeto. Esta visita é apenas demonstrativa: não inicia missões, não cria projetos e não altera seu progresso.</p></header>
+  <div class="explore-reference-row" aria-label="Referências visuais">
+   <span>REFERÊNCIAS DE INTERFACE</span>
+   <div class="explore-reference-list">
+    <div class="explore-reference"><img src="https://www.google.com/s2/favicons?domain=duolingo.com&sz=64" alt="Ícone do Duolingo"><b>Duolingo</b></div>
+    <div class="explore-reference"><img src="https://www.google.com/s2/favicons?domain=muse.ai&sz=64" alt="Ícone do Muse AI"><b>Muse AI</b></div>
+    <div class="explore-reference"><img src="https://www.google.com/s2/favicons?domain=linear.app&sz=64" alt="Ícone do Linear"><b>Linear</b></div>
+   </div>
+  </div>
   <div class="explore-grid">
    <button class="explore-card" data-tour-open="projects"><span class="explore-card-icon" aria-hidden="true">📁</span><span class="explore-card-copy"><b>Projetos</b><small>Veja onde seus sites, aplicativos e bots ficam reunidos. É o ponto de partida para retomar um trabalho e acompanhar o que está em andamento.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
    <button class="explore-card" data-tour-open="editor"><span class="explore-card-icon" aria-hidden="true">💻</span><span class="explore-card-copy"><b>Editor</b><small>Conheça o espaço de trabalho dos arquivos e do código. É nele que a estrutura e o comportamento do projeto são desenvolvidos.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
@@ -1847,6 +1855,51 @@ document.addEventListener('click',e=>{
 .explore-bottom [data-exit-tour]:hover{transform:translateY(-2px);border-color:#8bc8ff;background:linear-gradient(110deg,#244d75,#193653)}
 .explore-bottom [data-exit-tour]:active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){#auth .guest-continue-icon{transition:none!important}}
+</style>
+
+<style id="mylo-explore-native-app-redesign">
+/* Explore: fundo preto absoluto e superfícies sólidas, sem efeito de vidro. */
+#explore,
+#explore::before,
+#explore::after{background:#000!important;background-image:none!important}
+#explore{color:#f5f7fa}
+#explore .explore-shell{width:min(100%,960px);padding:clamp(26px,5vw,58px) clamp(17px,4vw,38px)}
+#explore .explore-welcome{max-width:690px;margin:0 auto 26px;text-align:left}
+#explore .explore-eyebrow{display:inline-flex;align-items:center;min-height:27px;padding:0 10px;border:1px solid #292929;border-radius:7px;background:#101010;color:#a8cfff;font-size:9px;letter-spacing:1.4px}
+#explore .explore-welcome h1{margin:18px 0 10px;color:#fff;font-size:clamp(30px,5vw,45px);letter-spacing:-1.8px;line-height:1.12}
+#explore .explore-welcome h1 span{color:#a9ceff}
+#explore .explore-welcome p{max-width:620px;margin:0;color:#a1a1a1;font-size:12px;line-height:1.8}
+#explore .explore-reference-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px;padding:13px 15px;border:1px solid #292929;border-radius:12px;background:#101010}
+#explore .explore-reference-row>span{color:#858585;font-size:8px;font-weight:800;letter-spacing:1.2px}
+#explore .explore-reference-list{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#explore .explore-reference{display:flex;align-items:center;gap:7px;min-height:31px;padding:0 9px;border:1px solid #303030;border-radius:8px;background:#181818;color:#e8e8e8}
+#explore .explore-reference img{width:17px;height:17px;object-fit:contain;border-radius:4px;background:#fff}
+#explore .explore-reference b{font-size:9px;font-weight:700}
+#explore .explore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#explore .explore-card{min-height:116px;display:flex;align-items:flex-start;gap:13px;padding:17px;border:1px solid #292929;border-radius:13px;background:#111!important;color:#f5f5f5;box-shadow:0 5px 18px #000;transition:background .18s,border-color .18s,transform .18s}
+#explore .explore-card:hover{transform:translateY(-2px);border-color:#5b8fc9;background:#171717!important}
+#explore .explore-card:active{transform:scale(.99)}
+#explore .explore-card-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #303030;border-radius:10px;background:#1b1b1b;color:#c6dcf5;font-size:20px}
+#explore .explore-card-copy{min-width:0;display:grid;gap:7px;padding-top:2px}
+#explore .explore-card-copy b{color:#f4f4f4;font-size:12px;font-weight:750}
+#explore .explore-card-copy small{color:#a5a5a5;font-size:10px;line-height:1.65}
+#explore .explore-arrow{margin-left:auto;color:#8ebcff;font-size:17px}
+#explore .explore-bottom{margin-top:22px;padding-top:16px;border-top:1px solid #252525;color:#888}
+#explore .explore-bottom button{min-height:39px;padding:0 14px;border:1px solid #3b3b3b;border-radius:9px;background:#171717;color:#eee}
+#explore .explore-bottom button:hover{background:#242424;border-color:#5b8fc9}
+#explore .tour-guide{border:1px solid #303030;border-radius:12px;background:#111!important;box-shadow:none}
+#explore .tour-guide b{color:#fff}
+#explore .tour-guide p{color:#aaa}
+#explore .tour-guide-actions button{border:1px solid #383838;background:#1a1a1a;color:#eee}
+@media(max-width:620px){
+ #explore .explore-welcome{text-align:left;margin-bottom:22px}
+ #explore .explore-reference-row{align-items:flex-start;flex-direction:column}
+ #explore .explore-grid{grid-template-columns:1fr;gap:9px}
+ #explore .explore-card{min-height:104px;padding:15px}
+ #explore .explore-bottom{align-items:stretch;flex-direction:column}
+ #explore .explore-bottom button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){#explore .explore-card{transition:none!important}}
 </style>
 </body></html>
 <style>
