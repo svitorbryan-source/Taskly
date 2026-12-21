@@ -912,6 +912,7 @@ function renderJourneyDetail(){
  $('journey-detail-title').textContent=data.title;
  $('journey-detail-copy').textContent='Missão '+(mission+1)+' de '+stage.slice(2).length+' · '+stage[0]+' · '+data.level;
  $('lesson-unit-label').textContent='UNIDADE '+String(journeyStep+1).padStart(2,'0')+' · '+stage[0].toUpperCase();
+ $('mission-screen').style.setProperty('--mission-accent',['#73b7ff','#a78bfa','#54c7a5','#f0b36b','#e58cae'][journeyStep%5]); $('mission-screen').dataset.unitTheme=String(journeyStep%5);
  $('mylo-lesson-symbol').textContent=phaseIcons[activePhase];
  const missionNumber=getWorkflow().slice(0,journeyStep).reduce((n,unit)=>n+unit.slice(2).length,0)+mission+1;
  $('lesson-progress-label').textContent='MISSÃO '+missionNumber+' / 80';
@@ -940,25 +941,53 @@ function renderJourneyDetail(){
  card.append(kicker,heading,body);
  if(phase===0){
   const example=document.createElement('div');example.className='mylo-phase-example';example.textContent='Objetivo: '+data.title+'. Resultado esperado: uma solução compreensível, verificável e adequada ao tipo de projeto.';card.append(example);
+  const next=document.createElement('button');next.type='button';next.className='mylo-phase-next';next.textContent='Entendi · avançar →';next.addEventListener('click',()=>advanceMissionPhase(phase));card.append(next);
+ }else if(phase===1){
+  const alternatives=document.createElement('div');alternatives.className='mylo-alternative-list';
+  [data.correct[phase],...data.wrong[phase]].forEach((value,index)=>{const item=document.createElement('div');item.className='mylo-alternative-item';const tag=document.createElement('span');tag.textContent='OPÇÃO '+String.fromCharCode(65+index);const copy=document.createElement('p');copy.textContent=value;item.append(tag,copy);alternatives.append(item);});
+  card.append(alternatives);
+  const next=document.createElement('button');next.type='button';next.className='mylo-phase-next';next.textContent='Verificar o que aprendi →';next.addEventListener('click',()=>advanceMissionPhase(phase));card.append(next);
  }else{
-  const question=document.createElement('strong');question.className='mylo-phase-question';question.textContent=data.questions[phase];card.append(question);
+  const questionCount=phase-1;
+  const question=document.createElement('strong');question.className='mylo-phase-question';question.textContent='PERGUNTA '+questionCount+' DE 3  ·  '+data.questions[phase];card.append(question);
   const answers=document.createElement('div');answers.className='mylo-phase-answers';
+  const feedback=document.createElement('div');feedback.className='mylo-answer-feedback';feedback.hidden=true;feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
   const correctIndex=(journeyStep*7+mission*3+phase)%3;
   const options=[data.correct[phase],...data.wrong[phase]].map((value,index)=>({value,index:index===0?correctIndex:(index===1?(correctIndex+1)%3:(correctIndex+2)%3)})).sort((a,b)=>a.index-b.index);
-  options.forEach((option,index)=>{
+  let answered=false;
+  options.forEach(option=>{
    const button=document.createElement('button');button.type='button';button.className='mylo-phase-answer';button.textContent=option.value;
    button.addEventListener('click',()=>{
-    if(option.value!==data.correct[phase]){button.classList.add('incorrect');toast('Ainda não. Revise o conceito e tente outra alternativa.');return;}
-    const states=[...getMissionPhaseState(journeyStep,mission)];states[phase]=true;journeyState.phases=journeyState.phases||{};journeyState.phases[getMissionKey(journeyStep,mission)]=states;saveJourney();
-    if(phase===4){completeCurrentMission();return;}
-    journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=phase+1;renderJourneyDetail();
+    if(answered)return;
+    answers.querySelectorAll('button').forEach(b=>b.classList.remove('is-selected','incorrect','correct'));
+    button.classList.add('is-selected');
+    if(option.value!==data.correct[phase]){
+     button.classList.add('incorrect');
+     feedback.className='mylo-answer-feedback is-wrong';feedback.replaceChildren();
+     const title=document.createElement('b');title.textContent='Ainda não. Veja o motivo';const reason=document.createElement('p');
+     reason.textContent=phase===2?'Essa escolha não atende ao objetivo da tarefa. A resposta correta é: '+data.correct[phase]+'. Ela é a opção que resolve o problema descrito sem pular a etapa necessária.':phase===3?'Essa alternativa não corrige a causa do problema. A resposta correta é: '+data.correct[phase]+'. Corrigir a origem evita apenas esconder o sintoma e reduz a chance de o erro voltar.':'A escolha não cumpre o desafio proposto. A resposta correta é: '+data.correct[phase]+'. Ela atende melhor aos requisitos apresentados nesta missão.';
+     feedback.append(title,reason);feedback.hidden=false;
+     answers.classList.remove('has-error');void answers.offsetWidth;answers.classList.add('has-error');
+     return;
+    }
+    answered=true;button.classList.remove('is-selected');button.classList.add('correct');
+    answers.querySelectorAll('button').forEach(b=>{if(b!==button)b.disabled=true;});
+    feedback.className='mylo-answer-feedback is-right';feedback.replaceChildren();
+    const title=document.createElement('b');title.textContent='Resposta correta!';const reason=document.createElement('p');reason.textContent='Isso mesmo. '+data.correct[phase]+' — essa escolha está alinhada ao objetivo desta etapa.';
+    feedback.append(title,reason);feedback.hidden=false;
+    const next=document.createElement('button');next.type='button';next.className='mylo-phase-next mylo-feedback-next';next.textContent=phase===4?'Concluir missão ✓':'Continuar →';next.addEventListener('click',()=>advanceMissionPhase(phase));feedback.append(next);
    });
    answers.append(button);
-  });card.append(answers);
+  });
+  card.append(answers,feedback);
   const hint=document.createElement('div');hint.className='mylo-phase-hint';hint.textContent=phase===3?'Dica: procure a causa raiz; não desative a proteção nem esconda o sintoma.':'Dica: pense no objetivo da missão e nos critérios de qualidade do projeto.';card.append(hint);
  }
- if(phase===0){
-  const next=document.createElement('button');next.type='button';next.className='mylo-phase-next';next.textContent='Entendi · avançar →';next.addEventListener('click',()=>{const states=[...getMissionPhaseState(journeyStep,mission)];states[0]=true;journeyState.phases=journeyState.phases||{};journeyState.phases[getMissionKey(journeyStep,mission)]=states;journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=1;saveJourney();renderJourneyDetail();});card.append(next);
+ function advanceMissionPhase(completedPhase){
+  const states=[...getMissionPhaseState(journeyStep,mission)];states[completedPhase]=true;
+  journeyState.phases=journeyState.phases||{};journeyState.phases[getMissionKey(journeyStep,mission)]=states;
+  if(completedPhase===4){saveJourney();completeCurrentMission();return;}
+  journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=completedPhase+1;
+  saveJourney();renderJourneyDetail();
  }
  host.append(card);
  const footer=document.createElement('div');footer.className='mylo-phase-footer';
@@ -1407,6 +1436,40 @@ $('profile-next').addEventListener('click',()=>{
 @media(prefers-reduced-motion:reduce){.path-mission-node,.path-mission-node.is-current .path-node-orb{animation:none!important}.path-mission-node,.lesson-progress span{transition:none!important}}
 </style>
 
+
+<style id="mylo-mission-feedback-refinement">
+#mission-screen{--mission-accent:#73b7ff;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--mission-accent) 22%,transparent),transparent 52%),#090d14!important;transition:background .35s ease}
+#mission-screen .mylo-lesson-unit,#mission-screen .mylo-lesson-top>span,#mission-screen .mylo-phase-level>span,#mission-screen .mylo-phase-question{color:var(--mission-accent)!important}
+#mission-screen .mylo-lesson-progress span{background:linear-gradient(90deg,var(--mission-accent),color-mix(in srgb,var(--mission-accent) 55%,white))!important}
+#mission-screen .mylo-lesson-symbol{border-color:color-mix(in srgb,var(--mission-accent) 48%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--mission-accent) 25%,transparent),#ffffff08);box-shadow:0 12px 30px #0003,0 0 24px color-mix(in srgb,var(--mission-accent) 12%,transparent)}
+#mission-screen .mylo-phase-tab.active{border-color:color-mix(in srgb,var(--mission-accent) 65%,transparent);background:color-mix(in srgb,var(--mission-accent) 16%,#101720);color:#fff}
+#mission-screen .mylo-phase-next{background:linear-gradient(110deg,color-mix(in srgb,var(--mission-accent) 75%,#182432),var(--mission-accent));color:#07111d;box-shadow:0 7px 20px color-mix(in srgb,var(--mission-accent) 20%,transparent);transition:transform .18s,filter .18s,box-shadow .18s}
+#mission-screen .mylo-phase-next:active{transform:scale(.975);filter:brightness(.92)}
+#mission-screen .mylo-phase-answer{position:relative;min-height:54px;padding:14px 16px;text-align:left;line-height:1.5;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+#mission-screen .mylo-phase-answer:active{transform:scale(.985)}
+#mission-screen .mylo-phase-answer.is-selected{border-color:var(--mission-accent);background:color-mix(in srgb,var(--mission-accent) 13%,#121a24);transform:translateY(-1px)}
+#mission-screen .mylo-phase-answer.incorrect{border-color:#e87979;background:#51272c;color:#ffe0e0;animation:myloWrongShake .32s ease}
+#mission-screen .mylo-phase-answer.correct{border-color:#55ca91;background:#153d30;color:#c5ffe0;box-shadow:0 0 0 3px #55ca9120;animation:myloCorrectPop .35s cubic-bezier(.2,.8,.2,1)}
+#mission-screen .mylo-phase-answer:disabled{opacity:.58;cursor:default}
+.mylo-answer-feedback{margin-top:13px;padding:15px 16px;border:1px solid #ffffff20;border-radius:14px;animation:myloFeedbackIn .25s ease both}
+.mylo-answer-feedback[hidden]{display:none}
+.mylo-answer-feedback b{display:block;font-size:13px;letter-spacing:-.2px}
+.mylo-answer-feedback p{margin:6px 0 0;font-size:11px;line-height:1.7}
+.mylo-answer-feedback.is-wrong{border-color:#e8797966;background:linear-gradient(135deg,#4b252b,#24191e);color:#ffd9dc}
+.mylo-answer-feedback.is-right{border-color:#55ca9166;background:linear-gradient(135deg,#173e30,#14251f);color:#d1ffe5}
+.mylo-feedback-next{margin-top:13px}
+.mylo-alternative-list{display:grid;gap:9px;margin:16px 0}
+.mylo-alternative-item{padding:13px 15px;border:1px solid #ffffff17;border-radius:13px;background:#ffffff08;animation:myloFeedbackIn .25s ease both}
+.mylo-alternative-item span{font-size:8px;font-weight:850;letter-spacing:.13em;color:var(--mission-accent)}
+.mylo-alternative-item p{margin:6px 0 0;color:#e4ebf4;font-size:11px;line-height:1.6}
+#mission-screen .mylo-phase-question{display:block;margin:18px 0 12px;font-size:13px;line-height:1.65;letter-spacing:0}
+#mission-screen .mylo-phase-answers{display:grid;gap:9px}
+#mission-screen .mylo-phase-hint{margin-top:13px;padding:11px 13px;border-left:2px solid var(--mission-accent);border-radius:0 10px 10px 0;background:#ffffff08;color:#aeb8c7;font-size:10px;line-height:1.6}
+@keyframes myloWrongShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes myloCorrectPop{0%{transform:scale(.97)}70%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes myloFeedbackIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#mission-screen .mylo-phase-answer,#mission-screen .mylo-phase-next{transition:none!important}.mylo-answer-feedback,.mylo-alternative-item{animation:none!important}}
+</style>
 </body></html>
 <style>
 /* Navegação compacta por menu */
