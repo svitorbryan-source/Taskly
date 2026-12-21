@@ -563,11 +563,14 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 <section class="screen studio-screen app-page" id="journey"><div class="app-page-wrap">
  <div class="journey-topline"><button class="secondary-action" type="button" data-open="dashboard">← Estúdio</button><span class="journey-progress-label" id="journey-progress-label">0 de 6 etapas</span><div class="journey-rewards"><span>⚡ <b id="journey-xp">0 XP</b></span><span>🔥 <b id="journey-streak">0 dias</b></span></div></div>
  <div class="journey-hero"><span class="studio-eyebrow">SUA JORNADA NO MYLO</span><h1 id="journey-title">Vamos construir algo.</h1><p id="journey-description">Siga cada etapa para transformar sua ideia em um projeto pronto.</p><div class="journey-progress"><span id="journey-progress-bar"></span></div></div>
- <div class="journey-map" id="journey-map" aria-label="Trilha de missões"></div> <section class="journey-work-panel" aria-live="polite">
-  <div class="journey-work-heading"><div><span class="studio-eyebrow">ETAPA EM ANDAMENTO</span><h2 id="journey-detail-title">Definir o produto</h2><p id="journey-detail-copy">Organize os pontos principais antes de desenvolver.</p></div><span class="journey-work-mark">✓</span></div>
-  <div class="journey-task-list" id="journey-task-list"></div>
-  <label class="journey-notes-label" for="journey-notes">Anotações desta etapa</label><textarea id="journey-notes" rows="3" placeholder="Registre decisões, ideias ou detalhes importantes..."></textarea>
-  <button class="secondary-action journey-complete-button" id="journey-complete-step" type="button" disabled>Concluir etapa</button>
+ <div class="journey-map" id="journey-map" aria-label="Trilha de missões"></div>
+ <section class="journey-work-panel" id="journey-work-panel" aria-live="polite">
+  <div class="lesson-top"><button class="lesson-back" id="lesson-back" type="button">← Voltar à trilha</button><span id="lesson-progress-label">MISSÃO 1</span></div>
+  <div class="lesson-progress"><span id="lesson-progress-fill"></span></div>
+  <div class="lesson-heading"><span class="lesson-kicker" id="lesson-unit-label">UNIDADE 1</span><h2 id="journey-detail-title">Sua primeira missão</h2><p id="journey-detail-copy">Aprenda fazendo, uma atividade de cada vez.</p></div>
+  <div class="lesson-activity"><span class="lesson-activity-icon">✦</span><div><b>DESAFIO PRÁTICO</b><p id="lesson-task-text">Escolha uma missão na trilha para começar.</p></div></div>
+  <div class="lesson-completion" id="lesson-completion"><label><input type="checkbox" id="journey-mission-done"><span><b>Atividade realizada</b><small>O Mylo registra seu progresso automaticamente.</small></span></label></div>
+  <div class="lesson-feedback" id="lesson-feedback" hidden>Missão concluída. A próxima atividade foi desbloqueada.</div>
  </section>
  <div class="journey-footer"><div><strong id="journey-next-title">Pronto para começar?</strong><p id="journey-next-copy">Conclua os itens para avançar.</p></div><button class="studio-create-button" id="journey-start" type="button">Continuar <span>→</span></button></div>
  <p class="journey-disclaimer">As etapas mostram o fluxo de trabalho. Execução de código, diagnóstico automático e publicação serão habilitados conforme as integrações do Mylo forem conectadas.</p>
@@ -745,55 +748,76 @@ $('mission-celebration')?.addEventListener('click',e=>{if(e.target.id==='mission
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mission-celebration')&&!$('mission-celebration').hidden)closeMissionCelebration()});
 function saveJourney(){try{journeyState.kind=selectedProjectKind;localStorage.setItem(journeyStoreKey,JSON.stringify(journeyState))}catch{}}function awardJourneyXP(step){journeyState.awarded=journeyState.awarded||[];if(journeyState.awarded.includes(step))return;journeyState.awarded.push(step);journeyState.xp=(journeyState.xp||0)+25;const today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(journeyState.lastActive!==today){journeyState.streak=journeyState.lastActive===yesterday?(journeyState.streak||0)+1:1;journeyState.lastActive=today}toast('+25 XP · Lição concluída');}
 function renderJourneyDetail(){
- const stage=getWorkflow()[journeyStep],key=String(journeyStep),checks=journeyState.checks[key]||[];
- $('journey-detail-title').textContent=stage[0];$('journey-detail-copy').textContent=stage[1];
- const list=$('journey-task-list');list.replaceChildren();
- stage.slice(2).forEach((task,i)=>{const label=document.createElement('label');label.className='journey-task';const input=document.createElement('input');input.type='checkbox';input.checked=!!checks[i];input.addEventListener('change',()=>{const next=[...(journeyState.checks[key]||[])];next[i]=input.checked;journeyState.checks[key]=next;saveJourney();updateJourney();if(input.checked)checkMissionMilestone()});const span=document.createElement('span');span.textContent=task;label.append(input,span);list.append(label)});
- $('journey-notes').value=journeyState.notes[key]||'';
- const complete=journeyState.done.includes(journeyStep),all=stage.slice(2).every((_,i)=>checks[i]);
- $('journey-complete-step').disabled=!complete&&!all;
- $('journey-complete-step').textContent=complete?'✓ Etapa concluída':journeyStep===5?'Finalizar jornada':'Concluir etapa';
+ const stage=getWorkflow()[journeyStep],key=String(journeyStep),checks=journeyState.checks[key]||[],mission=Math.max(0,Math.min(journeyMission||0,stage.slice(2).length-1));
+ const total=countCompletedMissions(),missionDone=!!checks[mission];
+ $('journey-detail-title').textContent=stage[2+mission];
+ $('journey-detail-copy').textContent='Missão '+(mission+1)+' de '+stage.slice(2).length+' · '+stage[0];
+ $('lesson-unit-label').textContent='UNIDADE '+String(journeyStep+1).padStart(2,'0')+' · '+stage[0].toUpperCase();
+ $('lesson-task-text').textContent=stage[2+mission];
+ $('lesson-progress-label').textContent='MISSÃO '+(total+1);
+ $('lesson-progress-fill').style.width=(total/ getWorkflow().reduce((n,x)=>n+x.slice(2).length,0)*100)+'%';
+ $('journey-mission-done').checked=missionDone;
+ $('lesson-completion').classList.toggle('is-done',missionDone);
+ $('lesson-feedback').hidden=!missionDone;
+ $('journey-mission-done').disabled=missionDone;
 }
 function renderMissionPath(){
  const map=$('journey-map');if(!map)return;map.replaceChildren();
  const workflow=getWorkflow();let globalIndex=0;
  workflow.forEach((stage,stageIndex)=>{
-  const tasks=stage.slice(2),checks=journeyState.checks[String(stageIndex)]||[],done=journeyState.done.includes(stageIndex),locked=stageIndex>0&&!journeyState.done.includes(stageIndex-1);
-  const unit=document.createElement('section');unit.className='journey-unit'+(locked?' is-locked':'')+(done?' is-done':'');
-  const head=document.createElement('div');head.className='journey-unit-heading';
-  const copy=document.createElement('div');copy.innerHTML='<span>UNIDADE '+String(stageIndex+1).padStart(2,'0')+'</span><h3></h3><p></p>';copy.querySelector('h3').textContent=stage[0];copy.querySelector('p').textContent=stage[1];
-  const progress=document.createElement('b');progress.className='journey-unit-progress';progress.textContent=checks.filter(Boolean).length+'/'+tasks.length;
-  head.append(copy,progress);unit.append(head);
-  const path=document.createElement('div');path.className='journey-mission-path';
+  const tasks=stage.slice(2),checks=journeyState.checks[String(stageIndex)]||[],done=journeyState.done.includes(stageIndex),unitLocked=stageIndex>0&&!journeyState.done.includes(stageIndex-1);
+  const unit=document.createElement('section');unit.className='path-unit'+(unitLocked?' is-locked':'')+(done?' is-done':'');
+  const head=document.createElement('div');head.className='path-unit-heading';
+  const label=document.createElement('div');label.innerHTML='<small>UNIDADE '+String(stageIndex+1).padStart(2,'0')+'</small><b></b><span></span>';
+  label.querySelector('b').textContent=stage[0];label.querySelector('span').textContent=stage[1];
+  const progress=document.createElement('strong');progress.textContent=checks.filter(Boolean).length+'/'+tasks.length;
+  head.append(label,progress);unit.append(head);
+  const nodes=document.createElement('div');nodes.className='path-unit-nodes';
   tasks.forEach((task,taskIndex)=>{
-   const completed=!!checks[taskIndex],missionLocked=locked||(!completed&&tasks.slice(0,taskIndex).some((_,i)=>!checks[i]));
-   const node=document.createElement('button');node.type='button';node.className='mission-node'+(completed?' is-complete':'')+(missionLocked?' is-locked':'')+(!completed&&!missionLocked?' is-current':'');
-   node.dataset.stage=stageIndex;node.dataset.mission=taskIndex;node.disabled=missionLocked;
-   const orb=document.createElement('span');orb.className='mission-node-orb';orb.textContent=completed?'✓':missionLocked?'🔒':String(taskIndex+1);
-   const label=document.createElement('span');label.className='mission-node-label';label.textContent=task;
-   const status=document.createElement('small');status.textContent=completed?'CONCLUÍDA':missionLocked?'BLOQUEADA':'MISSÃO';
-   node.append(orb,label,status);path.append(node);globalIndex++;
+   const completed=!!checks[taskIndex],locked=unitLocked||(!completed&&tasks.slice(0,taskIndex).some((_,i)=>!checks[i]));
+   const node=document.createElement('button');node.type='button';node.className='path-mission-node'+(completed?' is-complete':'')+(locked?' is-locked':'')+(!completed&&!locked?' is-current':'');
+   node.disabled=locked;node.dataset.stage=stageIndex;node.dataset.mission=taskIndex;
+   const orb=document.createElement('span');orb.className='path-node-orb';orb.textContent=completed?'✓':locked?'⌑':String(globalIndex+1);
+   const name=document.createElement('span');name.className='path-node-name';name.textContent=task;
+   const state=document.createElement('small');state.textContent=completed?'CONCLUÍDA':locked?'BLOQUEADA':'INICIAR';
+   node.append(orb,name,state);nodes.append(node);globalIndex++;
   });
-  unit.append(path);
-  const footer=document.createElement('div');footer.className='journey-unit-footer';footer.textContent=done?'Unidade concluída':locked?'Conclua a unidade anterior para desbloquear':'Complete as missões para avançar';unit.append(footer);
-  map.append(unit);
+  unit.append(nodes);
+  const foot=document.createElement('div');foot.className='path-unit-foot';foot.textContent=done?'Unidade concluída':unitLocked?'Conclua a unidade anterior para desbloquear':'Complete as três missões para avançar';
+  unit.append(foot);map.append(unit);
  });
 }
 function updateJourney(){
  renderMissionPath();
- $('journey-progress-label').textContent=countCompletedMissions()+' de '+getWorkflow().reduce((n,stage)=>n+stage.slice(2).length,0)+' missões';
- const total=getWorkflow().reduce((n,stage)=>n+stage.slice(2).length,0);
- $('journey-progress-bar').style.width=(countCompletedMissions()/total*100)+'%';
+ const total=getWorkflow().reduce((n,stage)=>n+stage.slice(2).length,0),completed=countCompletedMissions();
+ $('journey-progress-label').textContent=completed+' de '+total+' missões';
+ $('journey-progress-bar').style.width=(completed/total*100)+'%';
  $('journey-xp').textContent=(journeyState.xp||0)+' XP';$('journey-streak').textContent=(journeyState.streak||0)+' dias';
- $('journey-next-title').textContent=journeyState.done.length===6?'Jornada concluída':'Unidade '+(journeyStep+1)+' · '+getWorkflow()[journeyStep][0];
- $('journey-next-copy').textContent=journeyState.done.length===6?'Seu roteiro está completo. Registre o projeto no workspace.':'Conclua cada missão para desbloquear a próxima unidade.';
- $('journey-start').innerHTML=journeyState.done.length===6?'Criar projeto no workspace <span>→</span>':'Ir para a missão <span>→</span>';
+ $('journey-next-title').textContent=completed===total?'Jornada concluída':'Unidade '+(journeyStep+1)+' · '+getWorkflow()[journeyStep][0];
+ $('journey-next-copy').textContent=completed===total?'Seu roteiro está completo. Registre o projeto no workspace.':'Conclua as missões para desbloquear novas atividades.';
+ $('journey-start').innerHTML=completed===total?'Criar projeto no workspace <span>→</span>':'Continuar missão <span>→</span>';
  renderJourneyDetail();
 }
-$('journey-map')?.addEventListener('click',e=>{const node=e.target.closest('.mission-node');if(!node||node.disabled)return;journeyStep=Number(node.dataset.stage);updateJourney();$('journey-work-panel').scrollIntoView({behavior:'smooth',block:'start'});});
-
+let journeyMission=0;
+$('journey-map')?.addEventListener('click',e=>{
+ const node=e.target.closest('.path-mission-node');if(!node||node.disabled)return;
+ journeyStep=Number(node.dataset.stage);journeyMission=Number(node.dataset.mission);updateJourney();
+ $('journey-work-panel').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('lesson-back')?.addEventListener('click',()=>$('journey-map').scrollIntoView({behavior:'smooth',block:'start'}));
+$('journey-mission-done')?.addEventListener('change',e=>{
+ if(!e.target.checked)return;
+ const stage=getWorkflow()[journeyStep],key=String(journeyStep),checks=[...(journeyState.checks[key]||[])];
+ checks[journeyMission]=true;journeyState.checks[key]=checks;saveJourney();
+ if(checks.every(Boolean)&&!journeyState.done.includes(journeyStep)){journeyState.done.push(journeyStep);awardJourneyXP(journeyStep);if(journeyStep<getWorkflow().length-1){journeyStep++;journeyMission=0;}}
+ updateJourney();checkMissionMilestone();
+});
+$('journey-start')?.addEventListener('click',()=>{
+ if(countCompletedMissions()===getWorkflow().reduce((n,x)=>n+x.slice(2).length,0)){openStudioPage('create');return;}
+ const next=getWorkflow().findIndex((stage,i)=>!journeyState.done.includes(i));
+ if(next>=0){journeyStep=next;const checks=journeyState.checks[String(next)]||[];journeyMission=Math.max(0,checks.findIndex(x=>!x));updateJourney();$('journey-work-panel').scrollIntoView({behavior:'smooth',block:'start'});}
+});
 $('journey-notes')?.addEventListener('input',e=>{journeyState.notes[String(journeyStep)]=e.target.value;saveJourney()});
-$('journey-complete-step')?.addEventListener('click',()=>{if(!journeyState.done.includes(journeyStep)){const tasks=getWorkflow()[journeyStep].slice(2);if(!tasks.every((_,i)=>(journeyState.checks[String(journeyStep)]||[])[i]))return;journeyState.done.push(journeyStep);awardJourneyXP(journeyStep)}if(journeyStep<5)journeyStep++;saveJourney();updateJourney()});
 let selectedGoal='Construir meu primeiro projeto',selectedLevel='Iniciante',pathStep=0;
 function updatePathOnboarding(){const steps=[...document.querySelectorAll('[data-path-step]')];steps.forEach((el,i)=>el.classList.toggle('active',i===pathStep));const pct=(pathStep+1)/steps.length*100;$('path-step-label').textContent='ETAPA '+(pathStep+1)+' DE '+steps.length;$('path-step-percent').textContent=Math.round(pct)+'%';$('path-progress-fill').style.width=pct+'%';$('path-step-back').disabled=pathStep===0;$('path-step-next').innerHTML=pathStep===steps.length-1?'Montar minha jornada <span>→</span>':'Continuar <span>→</span>';$('path-step-hint').textContent='Etapa '+(pathStep+1)+' de '+steps.length;$('path-daily-summary').textContent=(profileDraft.dailyGoal||10)+' minutos';}
 function openPathOnboarding(){pathStep=0;updatePathOnboarding();openStudioPage('path-onboarding');}
