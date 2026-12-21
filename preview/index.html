@@ -487,6 +487,15 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
      <button type="button" class="profile-answer" data-profile-level="Avançado"><span>🚀</span><b>Tenho experiência</b><i>Quero avançar para a prática</i></button>
     </div>
    </section>
+   <section class="profile-question" data-profile-step="5">
+    <span class="profile-kicker">SEU RITMO</span><h1>Qual é sua meta diária?</h1><p>Escolha quanto tempo quer dedicar ao Mylo por dia. Você pode mudar isso depois.</p>
+    <div class="profile-answer-list">
+     <button type="button" class="profile-answer" data-daily-goal="5"><span>🌱</span><b>5 minutos</b><i>Um começo leve para criar o hábito.</i></button>
+     <button type="button" class="profile-answer selected" data-daily-goal="10"><span>⚡</span><b>10 minutos</b><i>Um ritmo equilibrado para evoluir.</i></button>
+     <button type="button" class="profile-answer" data-daily-goal="15"><span>🚀</span><b>15 minutos</b><i>Mais tempo para praticar.</i></button>
+     <button type="button" class="profile-answer" data-daily-goal="20"><span>🎯</span><b>20 minutos</b><i>Uma rotina de prática mais intensa.</i></button>
+    </div>
+   </section>
   </main>
   <footer class="profile-onboarding-footer">
    <button type="button" id="profile-back" class="profile-back" disabled>Voltar</button>
@@ -635,17 +644,17 @@ $('project-form').addEventListener('submit',e=>{e.preventDefault();const descrip
 // Mylo: onboarding de perfil em cinco etapas, antes do estúdio.
 const profileStoreKey='mylo-user-profile-v1';
 let profileStep=0;
-let profileDraft={name:'',age:18,interests:[],kind:'Site',level:'Iniciante'};
+let profileDraft={name:'',age:18,interests:[],kind:'Site',level:'Iniciante',dailyGoal:10};
 const profileQuestions=[...document.querySelectorAll('[data-profile-step]')];
 function updateProfileOnboarding(){
  profileQuestions.forEach((q,i)=>q.classList.toggle('active',i===profileStep));
  const pct=Math.round(((profileStep+1)/profileQuestions.length)*100);
- $('profile-step-label').textContent='ETAPA '+(profileStep+1)+' DE 5';
+ $('profile-step-label').textContent='ETAPA '+(profileStep+1)+' DE 6';
  $('profile-progress-percent').textContent=pct+'%';
  $('profile-progress-fill').style.width=pct+'%';
  $('profile-back').disabled=profileStep===0;
  $('profile-next').innerHTML=profileStep===4?'Concluir <span>✓</span>':'Continuar <span>→</span>';
- $('profile-step-hint').textContent=['Leva só alguns instantes','Use a barra para selecionar sua idade','Você pode escolher mais de uma opção','Escolha seu principal objetivo','Não se preocupe: você pode evoluir'][profileStep];
+ $('profile-step-hint').textContent=['Leva só alguns instantes','Use a barra para selecionar sua idade','Você pode escolher mais de uma opção','Escolha seu principal objetivo','Não se preocupe: você pode evoluir','Defina quanto tempo quer dedicar por dia'][profileStep];
 }
 function openProfileOnboarding(){
  try{const saved=JSON.parse(localStorage.getItem(profileStoreKey)||'null');if(saved&&typeof saved==='object')profileDraft={...profileDraft,...saved};}catch{}
@@ -655,6 +664,7 @@ function openProfileOnboarding(){
  document.querySelectorAll('[data-interest]').forEach(b=>b.classList.toggle('selected',profileDraft.interests.includes(b.dataset.interest)));
  document.querySelectorAll('[data-profile-kind]').forEach(b=>b.classList.toggle('selected',b.dataset.profileKind===profileDraft.kind));
  document.querySelectorAll('[data-profile-level]').forEach(b=>b.classList.toggle('selected',b.dataset.profileLevel===profileDraft.level));
+ document.querySelectorAll('[data-daily-goal]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.dailyGoal)===Number(profileDraft.dailyGoal||10)));
  profileStep=0;updateProfileOnboarding();show('profile-onboarding');
 }
 $('profile-age').addEventListener('input',e=>{$('profile-age-value').textContent=e.target.value;const pct=(Number(e.target.value)-10)/70*100;e.target.style.background='linear-gradient(90deg,#398fff 0%,#398fff '+pct+'%,#ffffff20 '+pct+'%,#ffffff20 100%)';profileDraft.age=Number(e.target.value);});
@@ -662,11 +672,12 @@ $('profile-name').addEventListener('input',e=>profileDraft.name=e.target.value.t
 document.querySelectorAll('[data-interest]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.interest;profileDraft.interests=profileDraft.interests.includes(v)?profileDraft.interests.filter(x=>x!==v):[...profileDraft.interests,v];b.classList.toggle('selected',profileDraft.interests.includes(v));}));
 document.querySelectorAll('[data-profile-kind]').forEach(b=>b.addEventListener('click',()=>{profileDraft.kind=b.dataset.profileKind;document.querySelectorAll('[data-profile-kind]').forEach(x=>x.classList.toggle('selected',x===b));}));
 document.querySelectorAll('[data-profile-level]').forEach(b=>b.addEventListener('click',()=>{profileDraft.level=b.dataset.profileLevel;document.querySelectorAll('[data-profile-level]').forEach(x=>x.classList.toggle('selected',x===b));}));
+document.querySelectorAll('[data-daily-goal]').forEach(b=>b.addEventListener('click',()=>{profileDraft.dailyGoal=Number(b.dataset.dailyGoal);document.querySelectorAll('[data-daily-goal]').forEach(x=>x.classList.toggle('selected',x===b));}));
 $('profile-back').addEventListener('click',()=>{if(profileStep>0){profileStep--;updateProfileOnboarding();}});
 $('profile-next').addEventListener('click',()=>{
  if(profileStep===0){profileDraft.name=$('profile-name').value.trim();if(!profileDraft.name){$('profile-name').focus();toast('Digite seu nome para continuar.');return;}}
  if(profileStep===2&&!profileDraft.interests.length){toast('Escolha pelo menos uma atividade.');return;}
- if(profileStep<4){profileStep++;updateProfileOnboarding();return;}
+ if(profileStep<5){profileStep++;updateProfileOnboarding();return;}
  profileDraft.age=Number($('profile-age').value);
  try{localStorage.setItem(profileStoreKey,JSON.stringify(profileDraft));}catch{}
  selectedProjectKind=profileDraft.kind;
