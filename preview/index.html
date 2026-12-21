@@ -705,6 +705,65 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 #intro::after{background:#000!important;background-image:none!important;opacity:1!important}
 #intro .intro-mark{position:relative;z-index:3}
 </style>
+<style id="mylo-journey-map-reference">
+/* Jornada Mylo: mapa vertical de missões, adaptado da referência visual. */
+#journey{background:#102021!important;color:#f5fbf8}
+#journey .app-page-wrap{max-width:760px}
+#journey .journey-topline{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 16px;padding:8px 2px}
+#journey .journey-progress-label{color:#d9f5e8;font-size:11px;font-weight:850}
+#journey .journey-rewards{display:flex;align-items:center;gap:9px}
+#journey .journey-rewards span{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid #ffffff16;border-radius:20px;background:#182c2b;color:#e8fff3;font-size:10px}
+#journey .journey-hero{margin:0 auto 22px;padding:16px 18px;border:0;border-radius:18px;background:#172c2b;box-shadow:0 5px 0 #0b1717,0 12px 28px #0003}
+#journey .journey-hero .studio-eyebrow{color:#9be7c0}
+#journey .journey-hero h1{margin:5px 0 4px;color:#f4fff8;font-size:clamp(20px,4vw,27px)}
+#journey .journey-hero p{margin:0 0 13px;color:#b4c9c1;font-size:11px}
+#journey .journey-progress{height:8px;background:#29413c}
+#journey .journey-progress span{background:#8ce044}
+#journey .journey-map{display:flex;flex-direction:column;gap:22px;max-width:620px;margin:0 auto 28px;padding:0 0 20px}
+#journey .mylo-path-unit{position:relative;padding:0 0 14px;border:0;background:transparent;box-shadow:none;overflow:visible}
+#journey .mylo-path-unit-heading{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:0 0 18px;padding:15px 17px 16px;border:0;border-radius:0 0 18px 18px;background:#65d500;box-shadow:0 6px 0 #368d00,0 12px 22px #0003;text-align:left;opacity:1}
+#journey .mylo-path-unit-heading:before{content:"";position:absolute;left:0;right:0;top:-7px;height:14px;border-radius:50%;background:#9beaff;opacity:.95}
+#journey .mylo-path-unit-heading small{grid-column:1;color:#eaffd8;font-size:9px;font-weight:900;letter-spacing:.08em}
+#journey .mylo-path-unit-heading b{grid-column:1;color:#fff;font-size:clamp(17px,4vw,22px);font-weight:900;line-height:1.18}
+#journey .mylo-path-unit-heading span{grid-column:1;max-width:420px;color:#f0ffe7;font-size:10px;line-height:1.45}
+#journey .mylo-path-unit-count{grid-column:2;grid-row:1/4;display:grid;place-items:center;min-width:44px;height:44px;padding:0 7px;border:2px solid #e8ffd7;border-radius:50%;background:#54b900;color:#fff;font-size:10px;font-weight:900}
+#journey .mylo-path-unit.is-done .mylo-path-unit-heading{background:#37b879;box-shadow:0 6px 0 #16734a,0 12px 22px #0003}
+#journey .mylo-path-unit.is-done .mylo-path-unit-count{background:#21895b}
+#journey .mylo-path-unit.is-locked .mylo-path-unit-heading{background:#334b46;box-shadow:0 6px 0 #1b2b28,0 12px 22px #0002}
+#journey .mylo-path-unit.is-locked .mylo-path-unit-heading small,#journey .mylo-path-unit.is-locked .mylo-path-unit-heading span{color:#c0d0ca}
+#journey .mylo-path-unit.is-locked .mylo-path-unit-count{background:#293c38;border-color:#71857d}
+#journey .mylo-mission-path{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:3px 0 8px}
+#journey .mylo-mission-path:before{content:"";position:absolute;z-index:0;top:34px;bottom:48px;left:50%;width:8px;transform:translateX(-50%);border-radius:10px;background:repeating-linear-gradient(to bottom,#405b53 0 13px,transparent 13px 23px)}
+#journey .mylo-mission-node{position:relative;z-index:1;width:168px;min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:0 7px 13px;border:0;background:transparent;color:#f1fff6;text-align:center;cursor:pointer;transition:transform .2s,filter .2s}
+#journey .mylo-mission-node:nth-child(4n+1),#journey .mylo-mission-node:nth-child(4n+3){transform:translateX(0)}
+#journey .mylo-mission-node:nth-child(4n+2){transform:translateX(88px)}
+#journey .mylo-mission-node:nth-child(4n){transform:translateX(-88px)}
+#journey .mylo-mission-node:hover:not(:disabled){filter:brightness(1.13)}
+#journey .mylo-mission-orb{position:relative;width:82px;height:82px;flex:0 0 82px;display:grid;place-items:center;border:6px solid #38534a;border-radius:50%;background:linear-gradient(145deg,#34564a,#1d342d);color:#eafff0;font-size:31px;box-shadow:0 7px 0 #0b1714,0 10px 20px #0005;transition:transform .2s,box-shadow .2s,border-color .2s}
+#journey .mylo-mission-node.is-current .mylo-mission-orb{width:94px;height:94px;flex-basis:94px;border-color:#b4ff82;background:linear-gradient(145deg,#91ec37,#55bd00);color:#fff;box-shadow:0 7px 0 #327d00,0 0 0 7px #80df321c,0 13px 26px #0005;animation:myloGreenPulse 2.2s ease-in-out infinite}
+#journey .mylo-mission-node.is-complete .mylo-mission-orb{border-color:#9cf0c0;background:linear-gradient(145deg,#50d995,#1d9b61);color:white;box-shadow:0 7px 0 #12613d,0 10px 22px #0004}
+#journey .mylo-mission-node.is-locked .mylo-mission-orb{width:76px;height:76px;flex-basis:76px;border-color:#344640;background:#263530;color:#64766f;font-size:22px;box-shadow:0 6px 0 #17221f;filter:saturate(.45);opacity:.8}
+#journey .mylo-mission-label{max-width:158px;min-height:26px;color:#e5f3eb;font-size:10px;font-weight:800;line-height:1.4;text-shadow:0 1px 2px #0008}
+#journey .mylo-mission-node small{padding:4px 9px;border:1px solid #ffffff18;border-radius:20px;background:#1c302b;color:#b8c9c1;font-size:8px;font-weight:900;letter-spacing:.08em}
+#journey .mylo-mission-node.is-current small{border-color:#a6ee6a;background:#2b571c;color:#e8ffd8}
+#journey .mylo-mission-node.is-complete small{border-color:#58c991;background:#174b35;color:#a9f0c8}
+#journey .mylo-mission-node.is-locked{cursor:not-allowed}
+#journey .mylo-path-hint{color:#9eb7ac}
+@keyframes myloGreenPulse{0%,100%{box-shadow:0 7px 0 #327d00,0 0 0 6px #80df3218,0 13px 25px #0005}50%{box-shadow:0 7px 0 #327d00,0 0 0 12px #80df3208,0 13px 30px #0006}}
+@media(max-width:600px){
+ #journey .app-page-wrap{padding-left:12px;padding-right:12px}
+ #journey .journey-map{gap:17px}
+ #journey .mylo-path-unit-heading{padding:14px 13px 15px}
+ #journey .mylo-mission-node{width:150px;min-height:137px}
+ #journey .mylo-mission-node:nth-child(4n+2){transform:translateX(72px)}
+ #journey .mylo-mission-node:nth-child(4n){transform:translateX(-72px)}
+ #journey .mylo-mission-orb{width:74px;height:74px;flex-basis:74px;font-size:28px}
+ #journey .mylo-mission-node.is-current .mylo-mission-orb{width:86px;height:86px;flex-basis:86px}
+ #journey .mylo-mission-node.is-locked .mylo-mission-orb{width:68px;height:68px;flex-basis:68px}
+ #journey .mylo-mission-path:before{width:6px}
+}
+@media(prefers-reduced-motion:reduce){#journey .mylo-mission-node.is-current .mylo-mission-orb{animation:none!important}#journey .mylo-mission-orb{transition:none!important}}
+</style>
 </head>
 <body>
 <main>
@@ -1318,19 +1377,21 @@ function renderMissionPath(){
  const workflow=getWorkflow(),icons=['🎯','🧭','🧩','🛠️','🧪','🚀','💡','👥','⭐','🗂️','📐','🎨','💻','⚙️','🔧','🔍','📱','🌐','🔒','🚦','📦','☁️'];
  let globalIndex=0;
  workflow.forEach((stage,stageIndex)=>{
-  const tasks=stage.slice(2),checks=journeyState.checks[String(stageIndex)]||[],unitLocked=stageIndex>0&&!journeyState.done.includes(stageIndex-1);
-  const unit=document.createElement('section');unit.className='mylo-path-unit'+(unitLocked?' is-locked':'')+(journeyState.done.includes(stageIndex)?' is-done':'');
+  const tasks=stage.slice(2),checks=journeyState.checks[String(stageIndex)]||[],unitDone=journeyState.done.includes(stageIndex),unitLocked=stageIndex>0&&!journeyState.done.includes(stageIndex-1);
+  const unit=document.createElement('section');unit.className='mylo-path-unit'+(unitLocked?' is-locked':'')+(unitDone?' is-done':'');
   const heading=document.createElement('div');heading.className='mylo-path-unit-heading';
-  const eyebrow=document.createElement('small');eyebrow.textContent='UNIDADE '+String(stageIndex+1).padStart(2,'0')+' · '+tasks.length+' MISSÕES';
+  const eyebrow=document.createElement('small');eyebrow.textContent='SEÇÃO '+String(stageIndex+1).padStart(2,'0')+' · UNIDADE '+String(stageIndex+1);
   const title=document.createElement('b');title.textContent=stage[0];
   const desc=document.createElement('span');desc.textContent=stage[1];
-  heading.append(eyebrow,title,desc);unit.append(heading);
-  const path=document.createElement('div');path.className='mylo-mission-path';
+  const count=document.createElement('strong');count.className='mylo-path-unit-count';count.textContent=checks.filter(Boolean).length+' / '+tasks.length;
+  heading.append(eyebrow,title,desc,count);unit.append(heading);
+  const path=document.createElement('div');path.className='mylo-mission-path';path.setAttribute('aria-label','Missões da unidade '+(stageIndex+1));
   tasks.forEach((task,taskIndex)=>{
    const completed=!!checks[taskIndex],locked=unitLocked||(!completed&&tasks.slice(0,taskIndex).some((_,i)=>!checks[i]));
    const node=document.createElement('button');node.type='button';node.className='mylo-mission-node'+(completed?' is-complete':'')+(locked?' is-locked':'')+(!completed&&!locked?' is-current':'');
    node.disabled=locked;node.dataset.stage=stageIndex;node.dataset.mission=taskIndex;node.style.setProperty('--node-order',String(globalIndex));
-   const orb=document.createElement('span');orb.className='mylo-mission-orb';orb.textContent=completed?'✓':icons[globalIndex%icons.length];
+   node.setAttribute('aria-label',(completed?'Missão concluída: ':locked?'Missão bloqueada: ':'Começar missão: ')+task);
+   const orb=document.createElement('span');orb.className='mylo-mission-orb';orb.textContent=completed?'✓':locked?'🔒':icons[globalIndex%icons.length];
    const label=document.createElement('span');label.className='mylo-mission-label';label.textContent=task;
    const state=document.createElement('small');state.textContent=completed?'CONCLUÍDA':locked?'BLOQUEADA':'COMEÇAR';
    node.append(orb,label,state);path.append(node);globalIndex++;
