@@ -654,12 +654,19 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 @keyframes myloTraceCurve{0%{stroke-dashoffset:260;opacity:0}8%{opacity:1}78%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @media(prefers-reduced-motion:reduce){#intro .brand-light-trace{animation:none!important;opacity:0!important}}
 </style>
+
+<style id="mylo-intro-symbol-only">
+#intro{cursor:default!important;pointer-events:none!important}
+#intro .intro-mark{width:152px;height:152px;margin:0;animation:markAppear .9s .15s cubic-bezier(.2,.8,.2,1) both}
+#intro .intro-mark:before{inset:-25px}
+@media(max-width:600px){#intro .intro-mark{width:144px;height:144px}}
+</style>
 </head>
 <body>
 <main>
-<section class="screen intro active" id="intro" aria-label="Mylo, tela inicial" role="button" tabindex="0">
+<section class="screen intro active" id="intro" aria-label="Tela inicial">
   <div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><path class="brand-stroke" d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#brandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path class="brand-light-trace" d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#brandTrace)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="brandTrace" x1="12" y1="68" x2="110" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#d8efff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#73bdff"/></linearGradient><linearGradient id="brandBlue" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg></div>
- <div class="intro-name">Mylo</div><div class="intro-caption">Seu espaço de criação</div><div class="intro-hint">Toque para continuar</div>
+
 </section>
 <section class="screen" id="auth">
  <div class="auth-wrap">
@@ -1001,7 +1008,7 @@ function enter(user){currentUser=user;isGuest=false;markLastUsed('E-mail');$('us
 function continueAsGuest(){isGuest=true;currentUser='Visitante';$('user-greeting').textContent='Você está explorando o Mylo. Escolha o que quer construir.';$('studio-user-name').textContent='Visitante';$('studio-avatar').textContent='V';$('menu-logout').innerHTML='<span>↗</span> Entrar / salvar progresso';renderProjects();if(location.hash==='#journey'){openStudioPage('journey');}else{openProfileOnboarding();}toast('Você entrou como visitante.');}
 $('guest-continue')?.addEventListener('click',continueAsGuest);
 function openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
-$('intro').addEventListener('click',e=>{e.preventDefault();openIntro()});$('intro').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openIntro()}});
+window.setTimeout(()=>{if($('intro')?.classList.contains('active'))openIntro()},4000);
 loseProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
 profileToggle?.addEventListener('click',()=>{const opening=profileMenu.hidden;profileMenu.hidden=!opening;profileToggle.setAttribute('aria-expanded',String(opening))});
 document.addEventListener('click',e=>{if(profileMenu&&!e.target.closest('.profile-actions'))closeProfileMenu()});
