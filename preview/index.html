@@ -386,6 +386,64 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 @media(max-width:520px){.mylo-phase-tabs{gap:4px}.mylo-phase-tab{font-size:6px;padding:6px 2px}.mylo-phase-card{padding:16px}.mylo-phase-footer>*{flex:1}}
 </style>
 
+
+<style id="mylo-mission-layout-refinement">
+/* Mission page: stronger hierarchy, readable type and consistent spacing */
+.mylo-lesson-screen{padding:clamp(18px,4vw,42px) 16px 56px!important}
+.mylo-lesson-shell{width:min(100%,760px)!important}
+.mylo-lesson-top{margin-bottom:16px!important;gap:14px}
+.mylo-lesson-back{min-height:44px;padding:0 17px!important;border-radius:13px!important;font-size:13px!important;font-weight:750!important}
+.mylo-lesson-top>span{font-size:11px!important;letter-spacing:.1em!important}
+.mylo-lesson-progress{height:10px!important;border-radius:20px!important}
+.mylo-lesson-content{margin-top:22px!important;padding:clamp(22px,4.5vw,38px)!important;border-radius:24px!important;text-align:left!important}
+.mylo-lesson-unit{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border:1px solid #70b5ff36;border-radius:999px;background:#398fff12;font-size:11px!important;letter-spacing:.1em!important}
+.mylo-lesson-symbol{width:64px!important;height:64px!important;margin:22px 0 15px!important;border-radius:19px!important;font-size:32px!important}
+.mylo-lesson-content h1{font-family:"Manrope",var(--font)!important;font-size:clamp(27px,5vw,36px)!important;line-height:1.2!important;letter-spacing:-1.1px!important;font-weight:800!important}
+.mylo-lesson-description{max-width:620px;margin:10px 0 22px!important;color:#b7c5d6!important;font-size:14px!important;line-height:1.75!important}
+.mylo-lesson-phases{margin-top:22px!important}
+.mylo-phase-level{min-height:52px;margin-bottom:15px!important;padding:12px 15px!important;border-radius:13px!important}
+.mylo-phase-level span{font-size:10px!important;letter-spacing:.1em!important}
+.mylo-phase-level b{font-size:12px!important}
+.mylo-phase-tabs{gap:8px!important;margin-bottom:17px!important}
+.mylo-phase-tab{min-height:62px!important;padding:9px 6px!important;border-radius:12px!important;font-family:"Plus Jakarta Sans",var(--font)!important;font-size:9px!important;font-weight:800!important;line-height:1.45!important;letter-spacing:.01em}
+.mylo-phase-card{padding:clamp(19px,3.8vw,27px)!important;border-radius:19px!important}
+.mylo-phase-card>small{font-size:10px!important;letter-spacing:.1em!important}
+.mylo-phase-card h2{margin:11px 0 10px!important;font-family:"Manrope",var(--font)!important;font-size:clamp(23px,4vw,28px)!important;line-height:1.25!important;letter-spacing:-.5px}
+.mylo-phase-card>p{font-size:14px!important;line-height:1.85!important;color:#c3d0df!important}
+.mylo-phase-example,.mylo-phase-hint{margin-top:17px!important;padding:15px 16px!important;border-radius:13px!important;font-size:13px!important;line-height:1.8!important}
+.mylo-phase-question{margin-top:21px!important;font-family:"Manrope",var(--font)!important;font-size:17px!important;font-weight:800!important;line-height:1.55!important}
+.mylo-phase-answers{gap:10px!important;margin-top:15px!important}
+.mylo-phase-answer{min-height:56px;padding:14px 16px!important;border-radius:13px!important;font-family:"Plus Jakarta Sans",var(--font)!important;font-size:13px!important;font-weight:650!important;line-height:1.65!important}
+.mylo-phase-next,.mylo-phase-secondary{min-height:48px!important;padding:0 17px!important;border-radius:13px!important;font-family:"Plus Jakarta Sans",var(--font)!important;font-size:12px!important;font-weight:800!important}
+.mylo-phase-next{margin-top:18px!important}
+.mylo-phase-footer{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important;margin-top:16px!important}
+.mylo-phase-secondary{width:100%;white-space:normal;line-height:1.4}
+.mylo-phase-secondary:focus-visible,.mylo-phase-answer:focus-visible,.mylo-phase-tab:focus-visible{outline:2px solid #8ac5ff;outline-offset:3px}
+@media(max-width:560px){
+ .mylo-lesson-screen{padding:14px 12px 34px!important}
+ .mylo-lesson-content{margin-top:17px!important;padding:21px 16px!important;border-radius:20px!important}
+ .mylo-lesson-top{margin-bottom:13px!important}
+ .mylo-lesson-back{min-height:42px;padding:0 13px!important;font-size:12px!important}
+ .mylo-lesson-top>span{font-size:10px!important}
+ .mylo-lesson-symbol{width:56px!important;height:56px!important;margin:17px 0 13px!important;font-size:28px!important}
+ .mylo-lesson-content h1{font-size:26px!important}
+ .mylo-lesson-description{font-size:13px!important;line-height:1.7!important}
+ .mylo-phase-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px!important}
+ .mylo-phase-tab{min-height:58px!important;padding:7px 3px!important;font-size:8px!important;overflow-wrap:anywhere}
+ .mylo-phase-level{align-items:flex-start;flex-direction:column;gap:5px}
+ .mylo-phase-card{padding:18px 15px!important}
+ .mylo-phase-card>p{font-size:13px!important}
+ .mylo-phase-question{font-size:16px!important}
+ .mylo-phase-answer{min-height:54px;padding:13px!important;font-size:12px!important}
+ .mylo-phase-footer{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:360px){
+ .mylo-phase-tabs{gap:3px!important}
+ .mylo-phase-tab{font-size:7px!important;letter-spacing:-.02em}
+ .mylo-phase-footer{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){.mylo-phase-card,.mylo-lesson-content{animation:none!important}}
+</style>
 </head>
 <body>
 <main>
