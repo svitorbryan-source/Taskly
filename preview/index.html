@@ -407,20 +407,35 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 </div></section>
 
 <section class="screen journey-intro-screen" id="journey-intro" aria-label="Apresentação da jornada">
- <div class="journey-intro-card">
-  <span class="studio-eyebrow">SUA TRILHA ESTÁ PRONTA</span>
-  <h1>Seu caminho começa aqui.</h1>
-  <p>O Mylo organizou uma jornada em etapas. Cada unidade apresenta um objetivo prático, ajuda você a construir seu projeto e libera o próximo desafio quando concluir o atual.</p>
-  <div class="journey-intro-meta"><span id="journey-intro-kind">Aplicativo</span><span id="journey-intro-level">Iniciante</span><span id="journey-intro-goal">Começar do zero</span></div>
-  <div class="journey-intro-units">
-   <div class="journey-intro-unit"><span>01</span><div><b>Planejamento</b><small>Defina a ideia e o objetivo</small></div></div>
-   <div class="journey-intro-unit"><span>02</span><div><b>Estrutura</b><small>Organize a base do projeto</small></div></div>
-   <div class="journey-intro-unit"><span>03</span><div><b>Desenvolvimento</b><small>Construa as funcionalidades</small></div></div>
-   <div class="journey-intro-unit"><span>04</span><div><b>Correções</b><small>Complete e refine o projeto</small></div></div>
-   <div class="journey-intro-unit"><span>05</span><div><b>Testes</b><small>Valide o funcionamento</small></div></div>
-   <div class="journey-intro-unit"><span>06</span><div><b>Publicação</b><small>Prepare a entrega</small></div></div>
+ <div class="journey-intro-card journey-intro-card-v2">
+  <div class="journey-intro-top"><span class="journey-intro-mark">M</span><span class="studio-eyebrow">MYLO / SUA JORNADA</span><span class="journey-intro-ready"><i></i> TRILHA PREPARADA</span></div>
+  <div class="journey-intro-hero">
+   <span class="journey-intro-overline">SEU PRÓXIMO PROJETO COMEÇA AQUI</span>
+   <h1>Seu caminho começa aqui.</h1>
+   <p>Uma etapa de cada vez. Você vai planejar, construir e testar seu projeto com atividades práticas e desafios que avançam conforme seu progresso.</p>
   </div>
-  <div class="journey-intro-footer"><small>Meta diária: <strong id="journey-intro-daily">10 minutos</strong></small><button id="journey-intro-start" type="button">Ver minha jornada →</button></div>
+  <div class="journey-intro-summary">
+   <div class="journey-intro-summary-label">SUA CONFIGURAÇÃO</div>
+   <div class="journey-intro-meta">
+    <span class="journey-meta-kind"><small>PROJETO</small><b id="journey-intro-kind">Aplicativo</b></span>
+    <span><small>NÍVEL</small><b id="journey-intro-level">Iniciante</b></span>
+    <span><small>OBJETIVO</small><b id="journey-intro-goal">Começar do zero</b></span>
+   </div>
+  </div>
+  <div class="journey-intro-plan-head"><div><span class="studio-eyebrow">SEU PLANO DE APRENDIZADO</span><h2>6 unidades até a entrega.</h2></div><span class="journey-intro-plan-count">01 — 06</span></div>
+  <div class="journey-intro-units">
+   <div class="journey-intro-unit"><span class="journey-unit-number">01</span><span class="journey-unit-icon">⌕</span><div><b>Planejamento</b><small>Defina o que vai criar e para quem.</small></div><span class="journey-unit-state">INÍCIO</span></div>
+   <div class="journey-intro-unit"><span class="journey-unit-number">02</span><span class="journey-unit-icon">▦</span><div><b>Estrutura</b><small>Organize páginas, módulos e recursos.</small></div><span class="journey-unit-state">02</span></div>
+   <div class="journey-intro-unit"><span class="journey-unit-number">03</span><span class="journey-unit-icon">⌘</span><div><b>Desenvolvimento</b><small>Construa as funções do seu projeto.</small></div><span class="journey-unit-state">03</span></div>
+   <div class="journey-intro-unit"><span class="journey-unit-number">04</span><span class="journey-unit-icon">✳</span><div><b>Ajustes e correções</b><small>Refine detalhes e resolva problemas.</small></div><span class="journey-unit-state">04</span></div>
+   <div class="journey-intro-unit"><span class="journey-unit-number">05</span><span class="journey-unit-icon">✓</span><div><b>Testes</b><small>Confira se tudo funciona como esperado.</small></div><span class="journey-unit-state">05</span></div>
+   <div class="journey-intro-unit"><span class="journey-unit-number">06</span><span class="journey-unit-icon">↗</span><div><b>Publicação</b><small>Prepare seu projeto para chegar ao público.</small></div><span class="journey-unit-state">FINAL</span></div>
+  </div>
+  <div class="journey-intro-bottom">
+   <div class="journey-intro-daily"><span class="journey-daily-icon">◷</span><span><small>SUA META DIÁRIA</small><b id="journey-intro-daily">10 minutos</b></span></div>
+   <button id="journey-intro-start" type="button">Começar jornada <span>→</span></button>
+  </div>
+  <p class="journey-intro-footnote">Seu progresso é salvo durante a jornada. Você pode avançar no seu próprio ritmo.</p>
  </div>
 </section>
 
@@ -879,6 +894,59 @@ $('profile-next').addEventListener('click',()=>{
 @keyframes pathSlide{from{opacity:0;transform:translateX(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
 @media(max-width:600px){.path-onboarding-wrap{padding:15px 13px 28px!important}.path-onboarding-card{min-height:0;padding:21px 17px}.path-progress-track{margin-bottom:25px}.path-step>p{margin-bottom:19px}.path-choice{min-height:70px;padding:12px}.path-onboarding-footer{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}.path-onboarding-footer #path-step-back{min-width:0}.path-onboarding-footer #path-step-next{min-width:0;padding:11px 12px}.path-onboarding-footer #path-step-hint{text-align:center}}
 @media(prefers-reduced-motion:reduce){.path-step{animation:none!important}.path-progress-track span{transition:none!important}}
+</style>
+
+<style>
+/* Apresentação da jornada — hierarquia visual, plano e responsividade */
+.journey-intro-screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:30px 18px;background:radial-gradient(ellipse at 50% -15%,#12345b 0,transparent 53%),radial-gradient(ellipse at 100% 100%,#07182a 0,transparent 38%),#090d13}
+.journey-intro-screen.active{display:flex;animation:journeyIntroFade .45s ease both}
+.journey-intro-card-v2{width:min(100%,760px);max-height:calc(100svh - 44px);overflow:auto;padding:clamp(22px,4vw,38px);border:1px solid #ffffff19;border-radius:25px;background:linear-gradient(145deg,#171e28f5,#0e131bf7);box-shadow:0 30px 100px #0009,inset 0 1px #ffffff0c;scrollbar-width:thin;scrollbar-color:#ffffff24 transparent}
+.journey-intro-top{display:flex;align-items:center;gap:11px;padding-bottom:23px;border-bottom:1px solid #ffffff12}
+.journey-intro-mark{width:31px;height:31px;display:grid;place-items:center;border:1px solid #6aafff55;border-radius:10px;background:linear-gradient(145deg,#398fff35,#398fff0b);color:#c0deff;font-size:14px;font-weight:900}
+.journey-intro-top .studio-eyebrow{font-size:9px;letter-spacing:.16em}
+.journey-intro-ready{display:flex;align-items:center;gap:7px;margin-left:auto;color:#8ca2b9;font-size:8px;font-weight:800;letter-spacing:.1em}
+.journey-intro-ready i{width:6px;height:6px;border-radius:50%;background:#69d7a0;box-shadow:0 0 10px #69d7a077}
+.journey-intro-hero{padding:28px 0 22px;animation:journeyIntroRise .55s .04s both}
+.journey-intro-overline{color:#83baff;font-size:9px;font-weight:800;letter-spacing:.16em}
+.journey-intro-hero h1{margin:10px 0 9px;font-size:clamp(29px,5vw,43px);line-height:1.08;letter-spacing:-1.8px;color:#f4f8ff}
+.journey-intro-hero p{max-width:570px;margin:0;color:#a0adbd;font-size:12px;line-height:1.8}
+.journey-intro-summary{padding:15px 17px;border:1px solid #ffffff13;border-radius:15px;background:linear-gradient(110deg,#398fff12,#ffffff04)}
+.journey-intro-summary-label{margin-bottom:12px;color:#8294a9;font-size:8px;font-weight:800;letter-spacing:.15em}
+.journey-intro-meta{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:12px}
+.journey-intro-meta>span{min-width:0;display:grid;gap:5px;padding-left:12px;border-left:2px solid #398fff55;color:#e8f1fc;font-size:11px;font-weight:700}
+.journey-intro-meta>span small{color:#8294a9;font-size:8px;font-weight:800;letter-spacing:.1em}
+.journey-intro-meta>span b{overflow-wrap:anywhere;font-size:10px}
+.journey-intro-plan-head{display:flex;align-items:end;justify-content:space-between;margin:26px 0 13px}
+.journey-intro-plan-head h2{margin:6px 0 0;color:#eef5ff;font-size:18px;letter-spacing:-.5px}
+.journey-intro-plan-count{color:#70839a;font-size:9px;font-weight:800;letter-spacing:.12em}
+.journey-intro-units{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.journey-intro-unit{position:relative;min-height:74px;display:grid;grid-template-columns:27px 35px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;border:1px solid #ffffff12;border-radius:13px;background:linear-gradient(130deg,#ffffff08,#ffffff03);animation:journeyIntroRise .45s both;transition:transform .2s,border-color .2s,background .2s}
+.journey-intro-unit:nth-child(2){animation-delay:.04s}.journey-intro-unit:nth-child(3){animation-delay:.08s}.journey-intro-unit:nth-child(4){animation-delay:.12s}.journey-intro-unit:nth-child(5){animation-delay:.16s}.journey-intro-unit:nth-child(6){animation-delay:.2s}
+.journey-intro-unit:hover{transform:translateY(-2px);border-color:#559ce955;background:#398fff0d}
+.journey-unit-number{color:#75869b;font-size:9px;font-weight:800;font-variant-numeric:tabular-nums}
+.journey-unit-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #398fff36;border-radius:11px;background:#398fff12;color:#a8d0ff;font-size:17px}
+.journey-intro-unit:first-child{border-color:#398fff55;background:linear-gradient(110deg,#1c3854aa,#ffffff05)}
+.journey-intro-unit:first-child .journey-unit-number{color:#9acaff}
+.journey-intro-unit>div{min-width:0;display:grid;gap:5px}
+.journey-intro-unit b{color:#e7eef8;font-size:10px;font-weight:750}
+.journey-intro-unit small{color:#8998aa;font-size:8px;line-height:1.5}
+.journey-unit-state{color:#71849a;font-size:7px;font-weight:800;letter-spacing:.08em}
+.journey-intro-unit:first-child .journey-unit-state{color:#9bcaff}
+.journey-intro-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:20px;padding-top:18px;border-top:1px solid #ffffff14}
+.journey-intro-daily{display:flex;align-items:center;gap:10px}
+.journey-daily-icon{width:37px;height:37px;display:grid;place-items:center;border:1px solid #ffffff17;border-radius:12px;background:#ffffff08;color:#a9cfff;font-size:18px}
+.journey-intro-daily>span:last-child{display:grid;gap:4px}
+.journey-intro-daily small{color:#8796a8;font-size:8px;font-weight:800;letter-spacing:.1em}
+.journey-intro-daily b{color:#eaf3ff;font-size:11px}
+.journey-intro-bottom button{min-height:46px;display:flex;align-items:center;justify-content:center;gap:13px;padding:0 19px;border:1px solid #72b5ff55;border-radius:12px;background:linear-gradient(110deg,#287ed0,#398fff);box-shadow:0 8px 24px #1676d533;color:white;font:750 11px var(--font);transition:transform .2s,filter .2s,box-shadow .2s}
+.journey-intro-bottom button:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 12px 30px #1676d555}
+.journey-intro-bottom button:active{transform:scale(.98)}
+.journey-intro-bottom button span{font-size:16px;transition:transform .2s}.journey-intro-bottom button:hover span{transform:translateX(3px)}
+.journey-intro-footnote{margin:13px 0 0;color:#657487;font-size:8px;text-align:center;line-height:1.6}
+@keyframes journeyIntroRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes journeyIntroFade{from{opacity:0}to{opacity:1}}
+@media(max-width:620px){.journey-intro-screen{align-items:flex-start;padding:12px 10px}.journey-intro-card-v2{max-height:none;padding:20px 15px;border-radius:20px}.journey-intro-top{padding-bottom:17px}.journey-intro-ready{font-size:7px}.journey-intro-hero{padding:23px 0 19px}.journey-intro-hero p{font-size:11px}.journey-intro-meta{grid-template-columns:1fr 1fr;gap:12px}.journey-intro-meta>span:last-child{grid-column:1/-1}.journey-intro-plan-head{margin-top:22px}.journey-intro-plan-head h2{font-size:16px}.journey-intro-units{grid-template-columns:1fr;gap:8px}.journey-intro-unit{min-height:67px;grid-template-columns:24px 33px minmax(0,1fr) auto;padding:10px}.journey-intro-bottom{align-items:stretch;flex-direction:column}.journey-intro-bottom button{width:100%}.journey-intro-footnote{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.journey-intro-screen.active,.journey-intro-hero,.journey-intro-unit{animation:none!important}.journey-intro-unit,.journey-intro-bottom button,.journey-intro-bottom button span{transition:none!important}}
 </style>
 </body></html>
 <style>
