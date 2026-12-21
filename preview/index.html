@@ -840,25 +840,25 @@ function getMissionData(stageIndex,missionIndex){
  const context=contexts[selectedProjectKind]||'no projeto';
  const questionSets={
   'Iniciante':[
-   'Para que serve '+topic+' '+context+'?',
-   'Qual alternativa é mais simples e adequada para começar '+topic+'?',
-   'Qual é o primeiro passo seguro para praticar '+topic+'?',
-   'Se '+topic+' não funcionar, o que você deve verificar primeiro?',
-   'Qual resultado básico mostra que '+topic+' foi compreendido?'
+   'Antes de começar, o que você precisa entender sobre '+topic+'?',
+   'Entre essas opções, qual é a melhor maneira de começar?',
+   'Você vai colocar '+topic+' em prática. Qual é o primeiro passo?',
+   'Algo não funcionou como esperado. O que vale conferir primeiro?',
+   'Como saber se '+topic+' está funcionando de verdade?'
   ],
   'Intermediário':[
-   'Como '+topic+' atende aos requisitos do projeto '+context+'?',
-   'Qual critério diferencia as alternativas de implementação de '+topic+'?',
-   'Como integrar '+topic+' sem quebrar os recursos existentes?',
-   'Qual análise ajuda a localizar a causa de uma falha em '+topic+'?',
-   'Como validar '+topic+' em mais de um cenário de uso?'
+   'O projeto já tem alguns recursos. Como '+topic+' deve entrar sem atrapalhar o que funciona?',
+   'O que você deve comparar antes de escolher uma forma de trabalhar com '+topic+'?',
+   'Como colocar '+topic+' em funcionamento sem alterar tudo de uma vez?',
+   'Depois de uma falha, que informação ajuda a encontrar a origem do problema?',
+   'Que testes mostram que '+topic+' funciona em situações diferentes?'
   ],
   'Avançado':[
-   'Quais restrições arquiteturais devem orientar '+topic+' '+context+'?',
-   'Qual trade-off deve ser medido antes de escolher a estratégia de '+topic+'?',
-   'Como implementar '+topic+' com resiliência, observabilidade e manutenção?',
-   'Como isolar a causa raiz de uma falha complexa em '+topic+'?',
-   'Quais evidências justificam liberar '+topic+' em produção?'
+   'Antes de definir a solução para '+topic+', quais limites do projeto precisam ser considerados?',
+   'Qual fator deve pesar mais na escolha da abordagem para '+topic+'?',
+   'Como implementar '+topic+' mantendo controle sobre falhas e recuperação?',
+   'Como separar a causa real de uma falha dos efeitos que ela provoca?',
+   'O que precisa estar comprovado antes de liberar '+topic+'?'
   ]
  };
  const questions=questionSets[level]||questionSets['Iniciante'];
@@ -964,16 +964,28 @@ function renderJourneyDetail(){
     if(option.value!==data.correct[phase]){
      button.classList.add('incorrect');
      feedback.className='mylo-answer-feedback is-wrong';feedback.replaceChildren();
-     const title=document.createElement('b');title.textContent='Ainda não. Veja o motivo';const reason=document.createElement('p');
-     reason.textContent=phase===2?'Essa escolha não atende ao objetivo da tarefa. A resposta correta é: '+data.correct[phase]+'. Ela é a opção que resolve o problema descrito sem pular a etapa necessária.':phase===3?'Essa alternativa não corrige a causa do problema. A resposta correta é: '+data.correct[phase]+'. Corrigir a origem evita apenas esconder o sintoma e reduz a chance de o erro voltar.':'A escolha não cumpre o desafio proposto. A resposta correta é: '+data.correct[phase]+'. Ela atende melhor aos requisitos apresentados nesta missão.';
-     feedback.append(title,reason);feedback.hidden=false;
+     const title=document.createElement('b');title.textContent='Não é essa. Tente mais uma vez.';
+     const reason=document.createElement('p');
+     const wrongIndex=data.wrong[phase].indexOf(option.value);
+     const explanations={
+      2:['Fazer tudo de uma vez dificulta descobrir em qual parte o problema apareceu. Divida o trabalho em passos pequenos e confira cada resultado.','Mudar outras partes do projeto ao mesmo tempo torna o teste confuso. Faça primeiro a alteração ligada a esta tarefa.'],
+      3:['Esconder a mensagem não resolve o que causou a falha. Leia o erro e tente reproduzir o mesmo problema antes de alterar o código.','Desligar uma verificação pode abrir uma brecha e esconder o defeito. Investigue a causa sem remover as proteções.'],
+      4:['Concluir sem conferir deixa passar problemas que só aparecem quando a funcionalidade é usada. Teste o resultado antes de seguir.','Testar apenas o caminho normal não é suficiente. Confira também o que acontece quando algo dá errado.']
+     };
+     reason.textContent=(explanations[phase]||['A alternativa não resolve o que a tarefa pede. Volte ao objetivo e escolha uma opção que atenda a ele.','Essa escolha deixa uma parte importante sem solução. Pense no resultado esperado e tente outra opção.'])[Math.max(0,wrongIndex)];
+     feedback.append(title,reason);
+     const retry=document.createElement('button');retry.type='button';retry.className='mylo-phase-next mylo-retry-answer';retry.textContent='Escolher outra resposta';retry.addEventListener('click',()=>{
+      feedback.hidden=true;answers.querySelectorAll('button').forEach(b=>b.classList.remove('is-selected','incorrect'));
+      const first=answers.querySelector('button:not(:disabled)');if(first)first.focus({preventScroll:true});
+     });
+     feedback.append(retry);feedback.hidden=false;
      answers.classList.remove('has-error');void answers.offsetWidth;answers.classList.add('has-error');
      return;
     }
     answered=true;button.classList.remove('is-selected');button.classList.add('correct');
     answers.querySelectorAll('button').forEach(b=>{if(b!==button)b.disabled=true;});
     feedback.className='mylo-answer-feedback is-right';feedback.replaceChildren();
-    const title=document.createElement('b');title.textContent='Resposta correta!';const reason=document.createElement('p');reason.textContent='Isso mesmo. '+data.correct[phase]+' — essa escolha está alinhada ao objetivo desta etapa.';
+    const title=document.createElement('b');title.textContent='Boa! Você acertou.';const reason=document.createElement('p');reason.textContent='É isso. '+data.correct[phase]+' Essa é a escolha que melhor atende ao que a tarefa pede.';
     feedback.append(title,reason);feedback.hidden=false;
     const next=document.createElement('button');next.type='button';next.className='mylo-phase-next mylo-feedback-next';next.textContent=phase===4?'Concluir missão ✓':'Continuar →';next.addEventListener('click',()=>advanceMissionPhase(phase));feedback.append(next);
    });
@@ -1469,6 +1481,17 @@ $('profile-next').addEventListener('click',()=>{
 @keyframes myloCorrectPop{0%{transform:scale(.97)}70%{transform:scale(1.015)}100%{transform:scale(1)}}
 @keyframes myloFeedbackIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#mission-screen .mylo-phase-answer,#mission-screen .mylo-phase-next{transition:none!important}.mylo-answer-feedback,.mylo-alternative-item{animation:none!important}}
+</style>
+
+<style id="mylo-mission-retry-and-copy">
+#mission-screen .mylo-phase-answers{position:relative;z-index:2;pointer-events:auto}
+#mission-screen .mylo-phase-answer{position:relative;z-index:1;pointer-events:auto;cursor:pointer}
+#mission-screen .mylo-phase-answer.incorrect{pointer-events:auto;cursor:pointer}
+#mission-screen .mylo-answer-feedback{position:relative;z-index:1}
+#mission-screen .mylo-retry-answer{width:100%;margin-top:12px;min-height:43px;font-size:11px}
+#mission-screen .mylo-answer-feedback.is-wrong p{font-size:12px;line-height:1.7}
+#mission-screen .mylo-phase-question{font-size:15px;line-height:1.65}
+#mission-screen .mylo-phase-answer{font-size:12px;line-height:1.6}
 </style>
 </body></html>
 <style>
