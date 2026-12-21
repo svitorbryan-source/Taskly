@@ -577,7 +577,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
    <div class="journey-intro-unit"><span class="journey-unit-number">02</span><span class="journey-unit-icon">▦</span><div><b>Estrutura</b><small>Organize páginas, módulos e recursos.</small></div><span class="journey-unit-state">02</span></div>
    <div class="journey-intro-unit"><span class="journey-unit-number">03</span><span class="journey-unit-icon">⌘</span><div><b>Desenvolvimento</b><small>Construa as funções do seu projeto.</small></div><span class="journey-unit-state">03</span></div>
    <div class="journey-intro-unit"><span class="journey-unit-number">04</span><span class="journey-unit-icon">✳</span><div><b>Ajustes e correções</b><small>Refine detalhes e resolva problemas.</small></div><span class="journey-unit-state">04</span></div>
-   <div class="journey-intro-unit"><span class="journey-unit-number">05</span><span class="journey-unit-icon">✓</span><div><b>Testes</b><small>Confira se tudo funciona como esperado.</small></div><span class="journey-unit-state">05</span></div>
+   <div class="journey-intro-unit"><span class="journey-unit-number">05</span><span class="journey-unit-icon">✓</span><div><b>Testes e publicação</b><small>Valide e prepare a entrega do projeto.</small></div><span class="journey-unit-state">FINAL</span></div>
    
   </div>
   <div class="journey-intro-bottom">
@@ -748,7 +748,7 @@ document.addEventListener('click',e=>{if(profileMenu&&!e.target.closest('.profil
 // Jornada de desenvolvimento guiada, com checklist e progresso salvo neste dispositivo.
 let selectedProjectKind='Aplicativo',journeyStep=0;
 const journeySteps=[];
-const journeyStoreKey='mylo-guided-workflow-v1';
+const journeyStoreKey='mylo-guided-workflow-v2';
 let journeyState={kind:'Aplicativo',done:[],checks:{},notes:{}};
 try{const saved=JSON.parse(localStorage.getItem(journeyStoreKey)||'null');if(saved&&typeof saved==='object')journeyState={...journeyState,...saved};}catch{}selectedProjectKind=journeyState.kind||'Aplicativo';
 
@@ -832,7 +832,8 @@ function renderJourneyDetail(){
  const data=getMissionData(journeyStep,mission),done=missionIsComplete(journeyStep,mission);
  const phaseState=getMissionPhaseState(journeyStep,mission);
  const currentPhase=Math.min(4,phaseState.filter(Boolean).length);
- const activePhase=done?4:currentPhase;
+ const savedPhase=(journeyState.activePhase||{})[getMissionKey(journeyStep,mission)];
+ const activePhase=done?4:Math.min(currentPhase,Number.isInteger(savedPhase)?savedPhase:currentPhase);
  $('journey-detail-title').textContent=data.title;
  $('journey-detail-copy').textContent='Missão '+(mission+1)+' de '+stage.slice(2).length+' · '+stage[0]+' · '+data.level;
  $('lesson-unit-label').textContent='UNIDADE '+String(journeyStep+1).padStart(2,'0')+' · '+stage[0].toUpperCase();
@@ -885,9 +886,13 @@ function renderJourneyDetail(){
  }
  host.append(card);
  const footer=document.createElement('div');footer.className='mylo-phase-footer';
- const prev=document.createElement('button');prev.type='button';prev.className='mylo-phase-secondary';prev.textContent='← Fase anterior';prev.disabled=activePhase===0;prev.addEventListener('click',()=>{journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=Math.max(0,activePhase-1);renderJourneyDetail();});
- const nextMission=document.createElement('button');nextMission.type='button';nextMission.className='mylo-phase-secondary';nextMission.textContent='Sair para a jornada';nextMission.addEventListener('click',()=>{show('journey');updateJourney();});
- footer.append(prev,nextMission);host.append(footer);
+ const prev=document.createElement('button');prev.type='button';prev.className='mylo-phase-secondary';prev.textContent='← Fase anterior';prev.disabled=activePhase===0;prev.addEventListener('click',()=>{journeyState.activePhase=journeyState.activePhase||{};journeyState.activePhase[getMissionKey(journeyStep,mission)]=Math.max(0,activePhase-1);saveJourney();renderJourneyDetail();});
+ const flat=[];getWorkflow().forEach((unit,unitIndex)=>unit.slice(2).forEach((name,missionIndex)=>flat.push({unitIndex,missionIndex,name})));
+ const flatIndex=flat.findIndex(item=>item.unitIndex===journeyStep&&item.missionIndex===mission);
+ const prevMission=document.createElement('button');prevMission.type='button';prevMission.className='mylo-phase-secondary';prevMission.textContent='Missão anterior';prevMission.disabled=flatIndex<=0;prevMission.addEventListener('click',()=>{const target=flat[flatIndex-1];journeyStep=target.unitIndex;journeyMission=target.missionIndex;renderJourneyDetail();});
+ const next=document.createElement('button');next.type='button';next.className='mylo-phase-secondary';next.textContent='Próxima missão →';next.disabled=!done||flatIndex>=flat.length-1;next.addEventListener('click',()=>{if(!done)return;const target=flat[flatIndex+1];journeyStep=target.unitIndex;journeyMission=target.missionIndex;renderJourneyDetail();});
+ const exit=document.createElement('button');exit.type='button';exit.className='mylo-phase-secondary';exit.textContent='Sair da missão';exit.addEventListener('click',()=>{show('journey');updateJourney();});
+ footer.append(prev,prevMission,next,exit);host.append(footer);
 }
 function renderMissionPath(){
  const map=$('journey-map');if(!map)return;map.replaceChildren();
@@ -933,59 +938,6 @@ $('mission-celebration-close')?.addEventListener('click',closeMissionCelebration
 $('mission-celebration')?.addEventListener('click',e=>{if(e.target.id==='mission-celebration')closeMissionCelebration()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mission-celebration')&&!$('mission-celebration').hidden)closeMissionCelebration()});
 function saveJourney(){try{journeyState.kind=selectedProjectKind;localStorage.setItem(journeyStoreKey,JSON.stringify(journeyState))}catch{}}function awardJourneyXP(step){journeyState.awarded=journeyState.awarded||[];if(journeyState.awarded.includes(step))return;journeyState.awarded.push(step);journeyState.xp=(journeyState.xp||0)+25;const today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(journeyState.lastActive!==today){journeyState.streak=journeyState.lastActive===yesterday?(journeyState.streak||0)+1:1;journeyState.lastActive=today}toast('+25 XP · Lição concluída');}
-function renderJourneyDetail(){
- const stage=getWorkflow()[journeyStep],key=String(journeyStep),checks=journeyState.checks[key]||[],mission=Math.max(0,Math.min(journeyMission||0,stage.slice(2).length-1));
- const total=countCompletedMissions(),missionDone=!!checks[mission];
- $('journey-detail-title').textContent=stage[2+mission];
- $('journey-detail-copy').textContent='Missão '+(mission+1)+' de '+stage.slice(2).length+' · '+stage[0];
- $('lesson-unit-label').textContent='UNIDADE '+String(journeyStep+1).padStart(2,'0')+' · '+stage[0].toUpperCase();
- $('lesson-task-text').textContent=stage[2+mission];
- $('mylo-lesson-symbol').textContent=['🎯','🧭','🧩','🛠️','🧪','🚀','💡','👥','⭐','🗂️','📐','🎨','💻','⚙️','🔧','🔍','📱','🌐','🔒','🚦','📦','☁️'][(journeyStep*3+mission)%22];
- $('mylo-lesson-continue').hidden=!missionDone;
- $('lesson-progress-label').textContent='MISSÃO '+(total+1);
- $('lesson-progress-fill').style.width=(total/ getWorkflow().reduce((n,x)=>n+x.slice(2).length,0)*100)+'%';
- $('journey-mission-done').checked=missionDone;
- $('lesson-completion').classList.toggle('is-done',missionDone);
- $('lesson-feedback').hidden=!missionDone;
- $('journey-mission-done').disabled=missionDone;
-}
-function renderMissionPath(){
- const map=$('journey-map');if(!map)return;map.replaceChildren();
- const workflow=getWorkflow(),icons=['🎯','🧭','🧩','🛠️','🧪','🚀','💡','👥','⭐','🗂️','📐','🎨','💻','⚙️','🔧','🔍','📱','🌐','🔒','🚦','📦','☁️'];
- let globalIndex=0;
- workflow.forEach((stage,stageIndex)=>{
-  const tasks=stage.slice(2),checks=journeyState.checks[String(stageIndex)]||[],unitLocked=stageIndex>0&&!journeyState.done.includes(stageIndex-1);
-  const unit=document.createElement('section');unit.className='mylo-path-unit'+(unitLocked?' is-locked':'')+(journeyState.done.includes(stageIndex)?' is-done':'');
-  const heading=document.createElement('div');heading.className='mylo-path-unit-heading';
-  const eyebrow=document.createElement('small');eyebrow.textContent='UNIDADE '+String(stageIndex+1).padStart(2,'0');
-  const title=document.createElement('b');title.textContent=stage[0];
-  const desc=document.createElement('span');desc.textContent=stage[1];
-  heading.append(eyebrow,title,desc);unit.append(heading);
-  const path=document.createElement('div');path.className='mylo-mission-path';
-  tasks.forEach((task,taskIndex)=>{
-   const completed=!!checks[taskIndex],locked=unitLocked||(!completed&&tasks.slice(0,taskIndex).some((_,i)=>!checks[i]));
-   const node=document.createElement('button');node.type='button';node.className='mylo-mission-node'+(completed?' is-complete':'')+(locked?' is-locked':'')+(!completed&&!locked?' is-current':'');
-   node.disabled=locked;node.dataset.stage=stageIndex;node.dataset.mission=taskIndex;node.style.setProperty('--node-order',String(globalIndex));
-   const orb=document.createElement('span');orb.className='mylo-mission-orb';orb.textContent=completed?'✓':icons[(stageIndex*3+taskIndex)%icons.length];
-   const label=document.createElement('span');label.className='mylo-mission-label';label.textContent=task;
-   const state=document.createElement('small');state.textContent=completed?'CONCLUÍDA':locked?'BLOQUEADA':'COMEÇAR';
-   node.append(orb,label,state);path.append(node);globalIndex++;
-  });
-  unit.append(path);map.append(unit);
- });
-}
-function updateJourney(){
- renderMissionPath();
- const total=getWorkflow().reduce((n,stage)=>n+stage.slice(2).length,0),completed=countCompletedMissions();
- $('journey-progress-label').textContent=completed+' de '+total+' missões';
- $('journey-progress-bar').style.width=(completed/total*100)+'%';
- $('journey-xp').textContent=(journeyState.xp||0)+' XP';$('journey-streak').textContent=(journeyState.streak||0)+' dias';
- $('journey-next-title').textContent=completed===total?'Jornada concluída':'Unidade '+(journeyStep+1)+' · '+getWorkflow()[journeyStep][0];
- $('journey-next-copy').textContent=completed===total?'Seu roteiro está completo. Registre o projeto no workspace.':'Conclua as missões para desbloquear novas atividades.';
- $('journey-start').innerHTML=completed===total?'Criar projeto no workspace <span>→</span>':'Continuar missão <span>→</span>';
- renderJourneyDetail();
-}
-
 let journeyMission=0;
 $('journey-map')?.addEventListener('click',e=>{
  const node=e.target.closest('.mylo-mission-node');if(!node||node.disabled)return;
