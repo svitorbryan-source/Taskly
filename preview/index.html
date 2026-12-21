@@ -766,8 +766,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  <div class="page-shell explore-shell">
   <header class="explore-welcome"><span class="explore-eyebrow">MODO DE EXPLORAÇÃO</span><h1>Conheça o Mylo<br><span>no seu próprio ritmo.</span></h1><p>Navegue pelas áreas da plataforma e entenda para que cada recurso serve. Aqui você pode conhecer tudo sem iniciar missões ou alterar seu progresso.</p></header>
   <div class="explore-grid">
-   <button class="explore-card" data-tour-open="dashboard"><span class="explore-card-icon">⌂</span><span class="explore-card-copy"><b>Visão geral</b><small>Conheça o espaço principal e seus recursos.</small></span><span class="explore-arrow">↗</span></button>
-   <button class="explore-card" data-tour-open="projects"><span class="explore-card-icon">▦</span><span class="explore-card-copy"><b>Projetos</b><small>Entenda como seus projetos ficam organizados.</small></span><span class="explore-arrow">↗</span></button>
+      <button class="explore-card" data-tour-open="projects"><span class="explore-card-icon">▦</span><span class="explore-card-copy"><b>Projetos</b><small>Entenda como seus projetos ficam organizados.</small></span><span class="explore-arrow">↗</span></button>
    <button class="explore-card" data-tour-open="editor"><span class="explore-card-icon">&lt;/&gt;</span><span class="explore-card-copy"><b>Editor</b><small>Veja a área dedicada ao código.</small></span><span class="explore-arrow">↗</span></button>
    <button class="explore-card" data-tour-open="git"><span class="explore-card-icon">⑂</span><span class="explore-card-copy"><b>Git e repositórios</b><small>Conheça a organização e o versionamento.</small></span><span class="explore-arrow">↗</span></button>
    <button class="explore-card" data-tour-open="library"><span class="explore-card-icon">▤</span><span class="explore-card-copy"><b>Biblioteca</b><small>Entenda onde ficam materiais e recursos.</small></span><span class="explore-arrow">↗</span></button>
@@ -926,7 +925,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 </section>
 
 <section class="screen studio-screen app-page" id="journey"><div class="app-page-wrap">
- <div class="journey-topline"><button class="secondary-action" type="button" data-open="dashboard">← Estúdio</button><span class="journey-progress-label" id="journey-progress-label">0 de 6 etapas</span><div class="journey-rewards"><span>⚡ <b id="journey-xp">0 XP</b></span><span>🔥 <b id="journey-streak">0 dias</b></span></div></div>
+ <div class="journey-topline"><button class="secondary-action" type="button" data-open="journey">← Mapa</button><span class="journey-progress-label" id="journey-progress-label">0 de 6 etapas</span><div class="journey-rewards"><span>⚡ <b id="journey-xp">0 XP</b></span><span>🔥 <b id="journey-streak">0 dias</b></span></div></div>
  <div class="journey-hero"><span class="studio-eyebrow">SUA JORNADA NO MYLO</span><h1 id="journey-title">Vamos construir algo.</h1><p id="journey-description">Siga cada etapa para transformar sua ideia em um projeto pronto.</p><div class="journey-progress"><span id="journey-progress-bar"></span></div></div>
  <div class="journey-map" id="journey-map" aria-label="Trilha de missões"></div>
  <p class="mylo-path-hint">Sua jornada · toque em uma missão para começar</p>
@@ -976,7 +975,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  <div class="profile-onboarding-shell">
   <header class="profile-onboarding-header">
    <div class="profile-brand">mylo</div>
-   <div class="profile-progress-copy"><span id="profile-step-label">ETAPA 1 DE 5</span><span id="profile-progress-percent">20%</span></div>
+   <div class="profile-progress-copy"><span id="profile-step-label">ETAPA 1 DE 6</span><span id="profile-progress-percent">17%</span></div>
    <div class="profile-progress-track"><span id="profile-progress-fill"></span></div>
   </header>
   <main class="profile-question-stage" id="profile-question-stage">
@@ -1054,7 +1053,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 <script>
 const screens=[...document.querySelectorAll('.screen')];let authMode='login',previousScreen='auth',currentUser=null,projects=[],isGuest=false,isTourMode=false;
 const $=id=>document.getElementById(id);
-function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='auth')$('username').focus({preventScroll:true});}
+function show(id){if(id==='dashboard')id='journey';screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='auth')$('username').focus({preventScroll:true});}
 function page(id){previousScreen=document.querySelector('.screen.active')?.id||'auth';show(id);}
 function setMode(){$('auth-submit').textContent='Entrar na conta';$('password').autocomplete='current-password';$('auth-error').textContent='';$('confirm-password')?.remove();$('confirm-wrap')?.remove();}
 
@@ -1398,10 +1397,9 @@ function addPageNavigation(){
   nav.append(back,next);wrap.append(nav);
  });
 }
-function openStudioPage(id){if(!document.getElementById(id))return;if(isTourMode&&!tourPages.includes(id)&&id!=='explore'){toast('Esta área não faz parte da visita guiada.');return;}show(id);if(isTourMode&&id!=='explore')addTourGuide(id);if(id==='journey'){history.replaceState(null,'','#journey');updateJourney()}else if(location.hash==='#journey')history.replaceState(null,'',location.pathname+location.search);document.querySelectorAll('[data-open]').forEach(b=>{const active=b.dataset.open===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings'){$('settings-name').value=currentUser||'';$('settings-email').value='';$('settings-password').value='';syncSettingsAvatar();}closeStudioMenu?.();}
-const tourPages=['dashboard','projects','editor','git','library','create','build','preview','settings','about'];
+function openStudioPage(id){if(id==='dashboard')id='journey';if(!document.getElementById(id))return;if(isTourMode&&!tourPages.includes(id)&&id!=='explore'){toast('Esta área não faz parte da visita guiada.');return;}show(id);if(isTourMode&&id!=='explore')addTourGuide(id);if(id==='journey'){history.replaceState(null,'','#journey');updateJourney()}else if(location.hash==='#journey')history.replaceState(null,'',location.pathname+location.search);document.querySelectorAll('[data-open]').forEach(b=>{const active=b.dataset.open===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings'){$('settings-name').value=currentUser||'';$('settings-email').value='';$('settings-password').value='';syncSettingsAvatar();}closeStudioMenu?.();}
+const tourPages=['projects','editor','git','library','create','build','preview','settings','about'];
 const tourCopy={
- dashboard:['Visão geral','Este é o espaço principal do Mylo. Aqui ficam os acessos às áreas de trabalho e aos recursos da plataforma.'],
  projects:['Projetos','Nesta área, a ideia é reunir e organizar os projetos que você estiver desenvolvendo. Durante a exploração, nenhuma alteração será salva.'],
  editor:['Editor de código','O editor é a área destinada a visualizar e trabalhar com os arquivos e o código do projeto.'],
  git:['Git e repositórios','Aqui você encontra os recursos relacionados ao controle de versões e à conexão com repositórios.'],
@@ -1511,9 +1509,10 @@ $('profile-next').addEventListener('click',()=>{
  if(profileStep<5){profileStep++;updateProfileOnboarding();return;}
  profileDraft.age=Number($('profile-age').value);
  try{localStorage.setItem(profileStoreKey,JSON.stringify(profileDraft));}catch{}
- selectedProjectKind=profileDraft.kind;
- $('onboarding-project').textContent=profileDraft.kind.toLowerCase();
- openStudioPage('path-onboarding');
+ selectedProjectKind=profileDraft.kind;selectedLevel=profileDraft.level;selectedGoal='Construir meu primeiro projeto';
+ journeyState.kind=selectedProjectKind;journeyState.level=selectedLevel;journeyState.goal=selectedGoal;saveJourney();
+ $('journey-intro-kind').textContent=selectedProjectKind;$('journey-intro-level').textContent=selectedLevel;$('journey-intro-goal').textContent=selectedGoal;$('journey-intro-daily').textContent=(profileDraft.dailyGoal||10)+' minutos';
+ show('journey-intro');
 });
 </script>
 
