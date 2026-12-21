@@ -638,8 +638,11 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 </head>
 <body>
 <main>
-<div class="mylo-letterbox" aria-hidden="true"><span></span><span></span></div>
-<section class="screen active" id="auth">
+<section class="screen intro active" id="intro" aria-label="Mylo, tela inicial" role="button" tabindex="0">
+ <div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><path class="brand-stroke" d="M13 73C17 51 26 27 40 27C54 27 56 66 68 66C80 66 83 27 97 27C108 27 113 51 107 73" stroke="url(#brandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="brandBlue" x1="23" y1="30" x2="102" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg></div>
+ <div class="intro-name">Mylo</div><div class="intro-caption">Aprenda criando.</div><div class="intro-hint">Toque para começar</div>
+</section>
+<section class="screen" id="auth">
  <div class="auth-wrap">
   <div class="mini-brand"><svg viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M3 29C4 20 7 10 13 10C19 10 20 25 24 25C28 25 29 10 35 10C39 10 40 20 41 29" stroke="url(#miniBlue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="miniBlue" x1="3" y1="10" x2="40" y2="29"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg>Mylo</div>
   <div class="auth-glass">
@@ -1713,19 +1716,6 @@ $('profile-next').addEventListener('click',()=>{
 #mission-screen .mylo-phase-answer{font-size:12px;line-height:1.6}
 </style>
 
-
-<style id="mylo-cinematic-letterbox">
-/* Abertura cinematográfica: barras letterbox recolhem e revelam o login. */
-.mylo-letterbox{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
-.mylo-letterbox span{position:absolute;left:0;width:100%;height:13vh;background:#030405;will-change:transform}
-.mylo-letterbox span:first-child{top:0;transform-origin:top;animation:myloLetterboxTop 1.15s cubic-bezier(.76,0,.18,1) .12s both}
-.mylo-letterbox span:last-child{bottom:0;transform-origin:bottom;animation:myloLetterboxBottom 1.15s cubic-bezier(.76,0,.18,1) .12s both}
-#auth.active{animation:myloCinemaReveal .85s cubic-bezier(.2,.7,.2,1) both}
-@keyframes myloLetterboxTop{0%{transform:translateY(0)}100%{transform:translateY(-105%)}}
-@keyframes myloLetterboxBottom{0%{transform:translateY(0)}100%{transform:translateY(105%)}}
-@keyframes myloCinemaReveal{0%{opacity:.65;filter:brightness(.65);transform:scale(1.018)}100%{opacity:1;filter:brightness(1);transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.mylo-letterbox{display:none}#auth.active{animation:none}}
-</style>
 </body></html>
 <style id="mylo-native-intro-auth">
 /* Identidade mobile do Mylo: intro e autenticação */
