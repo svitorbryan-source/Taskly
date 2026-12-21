@@ -827,7 +827,7 @@ document.querySelectorAll('[data-level]').forEach(card=>card.addEventListener('c
 $('path-step-back')?.addEventListener('click',()=>{if(pathStep>0){pathStep--;updatePathOnboarding()}});
 $('path-step-next')?.addEventListener('click',()=>{if(pathStep===0){pathStep=1;updatePathOnboarding();return;}journeyState.goal=selectedGoal;journeyState.level=selectedLevel;saveJourney();$('journey-intro-kind').textContent=selectedProjectKind;$('journey-intro-level').textContent=selectedLevel;$('journey-intro-goal').textContent=selectedGoal;$('journey-intro-daily').textContent=(profileDraft.dailyGoal||10)+' minutos';show('journey-intro')});
 $('journey-intro-start')?.addEventListener('click',()=>{$('journey-title').textContent='Vamos construir '+(selectedProjectKind==='Bot do Discord'?'seu bot do Discord':selectedProjectKind==='Site'?'seu site':'seu aplicativo')+'.';$('journey-description').textContent='Sua trilha foi preparada para '+selectedGoal.toLowerCase()+'. Comece pela primeira lição.';updateJourney();openStudioPage('journey')});
-$('journey-start')?.addEventListener('click',()=>{if(journeyState.done.length===6){const typeSelect=$('new-app-type');if(typeSelect)typeSelect.value=selectedProjectKind==='Site'?'Site':selectedProjectKind==='Bot do Discord'?'Bot do Discord':'Aplicativo web';openStudioPage('create');return}const tasks=getWorkflow()[journeyStep].slice(2);if(!tasks.every((_,i)=>(journeyState.checks[String(journeyStep)]||[])[i])){toast('Conclua os itens desta etapa para continuar.');return}if(!journeyState.done.includes(journeyStep)){journeyState.done.push(journeyStep);awardJourneyXP(journeyStep)}if(journeyStep<5)journeyStep++;saveJourney();updateJourney()});
+
 const studioFlow=['dashboard','journey','create','editor','git','library','projects','build','preview','settings'];
 function addPageNavigation(){
  document.querySelectorAll('.app-page-wrap').forEach(wrap=>{
@@ -1132,6 +1132,64 @@ $('profile-next').addEventListener('click',()=>{
 @keyframes journeyIntroFade{from{opacity:0}to{opacity:1}}
 @media(max-width:620px){.journey-intro-screen{align-items:flex-start;padding:12px 10px}.journey-intro-card-v2{max-height:none;padding:20px 15px;border-radius:20px}.journey-intro-top{padding-bottom:17px}.journey-intro-ready{font-size:7px}.journey-intro-hero{padding:23px 0 19px}.journey-intro-hero p{font-size:11px}.journey-intro-meta{grid-template-columns:1fr 1fr;gap:12px}.journey-intro-meta>span:last-child{grid-column:1/-1}.journey-intro-plan-head{margin-top:22px}.journey-intro-plan-head h2{font-size:16px}.journey-intro-units{grid-template-columns:1fr;gap:8px}.journey-intro-unit{min-height:67px;grid-template-columns:24px 33px minmax(0,1fr) auto;padding:10px}.journey-intro-bottom{align-items:stretch;flex-direction:column}.journey-intro-bottom button{width:100%}.journey-intro-footnote{padding:0 8px}}
 @media(prefers-reduced-motion:reduce){.journey-intro-screen.active,.journey-intro-hero,.journey-intro-unit{animation:none!important}.journey-intro-unit,.journey-intro-bottom button,.journey-intro-bottom button span{transition:none!important}}
+</style>
+
+<style>
+/* Mylo — mapa de missões e lições individuais */
+#journey .app-page-wrap{max-width:780px}
+#journey .journey-map{display:flex;flex-direction:column;gap:20px;max-width:650px;margin:26px auto 34px;position:relative}
+#journey .journey-map:before{content:"";position:absolute;left:50%;top:90px;bottom:90px;width:5px;transform:translateX(-50%);border-radius:8px;background:repeating-linear-gradient(to bottom,#34485d 0 12px,transparent 12px 21px);z-index:0}
+.path-unit{position:relative;z-index:1;padding:17px 18px 13px;border:1px solid #ffffff14;border-radius:19px;background:linear-gradient(145deg,#151c25,#0e131a);box-shadow:0 12px 30px #0003;animation:cardReveal .4s both}
+.path-unit.is-locked{opacity:.66}
+.path-unit-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.path-unit-heading>div{display:grid;gap:4px}
+.path-unit-heading small{font-size:8px;font-weight:800;letter-spacing:.16em;color:#86baff}
+.path-unit-heading b{font-size:13px;color:#f0f5fc}
+.path-unit-heading span{font-size:9px;line-height:1.5;color:#8d9aab}
+.path-unit-heading>strong{min-width:38px;height:30px;display:grid;place-items:center;border:1px solid #ffffff16;border-radius:10px;background:#ffffff08;color:#b6c5d7;font-size:10px}
+.path-unit-nodes{display:flex;flex-direction:column;align-items:center;gap:9px;position:relative}
+.path-mission-node{position:relative;width:min(100%,390px);min-height:76px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 14px;border:1px solid #ffffff18;border-radius:16px;background:#19212b;color:#eef4fc;text-align:left;box-shadow:0 5px 0 #090e14,0 9px 18px #0003;transition:transform .2s,border-color .2s,background .2s;animation:journeyNodeIn .35s both}
+.path-mission-node:nth-child(odd){transform:translateX(-24px)}
+.path-mission-node:nth-child(even){transform:translateX(24px)}
+.path-mission-node:hover:not(:disabled){transform:translateY(-3px) scale(1.015);border-color:#70b5ff88}
+.path-node-orb{width:49px;height:49px;display:grid;place-items:center;border:4px solid #43566b;border-radius:50%;background:linear-gradient(145deg,#344a60,#1c2a39);color:#d7e9ff;font-size:17px;font-weight:900;box-shadow:0 4px 0 #0a1119}
+.path-node-name{font-size:10px;font-weight:700;line-height:1.45}
+.path-mission-node>small{font-size:7px;font-weight:800;letter-spacing:.1em;color:#90a0b2}
+.path-mission-node.is-current{border-color:#5baaff;background:linear-gradient(110deg,#1c3c5b,#182432);box-shadow:0 5px 0 #123b61,0 0 0 4px #398fff19,0 12px 25px #0005}
+.path-mission-node.is-current .path-node-orb{width:55px;height:55px;border-color:#a8d5ff;background:linear-gradient(145deg,#78c0ff,#287ed0);color:white;animation:journeyCurrentPulse 2s ease-in-out infinite}
+.path-mission-node.is-current>small{color:#a9d3ff}
+.path-mission-node.is-complete{border-color:#4cb98755;background:linear-gradient(110deg,#153a2b,#17231f)}
+.path-mission-node.is-complete .path-node-orb{border-color:#65d6a0;background:linear-gradient(145deg,#64d5a0,#24845c);color:white}
+.path-mission-node.is-complete>small{color:#8de0b4}
+.path-mission-node.is-locked{cursor:not-allowed;filter:saturate(.5)}
+.path-unit.is-done{border-color:#4bb98744}
+.path-unit.is-done .path-unit-heading>strong{color:#8de0b4;border-color:#4bb98744}
+.path-unit-foot{margin-top:14px;padding-top:11px;border-top:1px solid #ffffff10;color:#7e8da0;font-size:8px;text-align:center}
+.journey-work-panel{margin:0 auto 25px;padding:22px;border:1px solid #ffffff1b;border-radius:20px;background:linear-gradient(145deg,#17212c,#10161e);box-shadow:0 18px 45px #0004;scroll-margin-top:18px}
+.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lesson-back{border:1px solid #ffffff18;border-radius:10px;padding:8px 11px;background:#ffffff08;color:#c4d0df;font:600 9px var(--font)}
+.lesson-top>span{font-size:8px;font-weight:800;letter-spacing:.12em;color:#90bfff}
+.lesson-progress{height:7px;margin:16px 0 23px;border-radius:10px;background:#ffffff13;overflow:hidden}
+.lesson-progress span{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#43a0f5,#a3d4ff);transition:width .35s}
+.lesson-heading{margin-bottom:18px}
+.lesson-kicker{font-size:8px;font-weight:800;letter-spacing:.14em;color:#86baff}
+.lesson-heading h2{margin:8px 0;font-size:clamp(21px,4vw,28px);letter-spacing:-.8px}
+.lesson-heading p{margin:0;color:#93a1b2;font-size:10px;line-height:1.65}
+.lesson-activity{display:flex;align-items:flex-start;gap:13px;padding:17px;border:1px solid #ffffff15;border-radius:15px;background:#ffffff08}
+.lesson-activity-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:#398fff20;color:#a9d2ff;font-size:18px}
+.lesson-activity b{font-size:8px;letter-spacing:.13em;color:#9bcaff}
+.lesson-activity p{margin:7px 0 0;color:#e2eaf4;font-size:11px;line-height:1.65}
+.lesson-completion{margin-top:13px}
+.lesson-completion label{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #ffffff17;border-radius:13px;background:#ffffff06;cursor:pointer}
+.lesson-completion input{width:19px;height:19px;accent-color:#45b985}
+.lesson-completion label span{display:grid;gap:4px}
+.lesson-completion b{font-size:10px;color:#eaf2fc}
+.lesson-completion small{font-size:8px;color:#8796a8}
+.lesson-completion.is-done label{border-color:#4bb98766;background:#163629}
+.lesson-feedback{margin-top:12px;padding:12px;border:1px solid #4bb98755;border-radius:12px;background:#173729;color:#9ce5bc;font-size:9px;line-height:1.5}
+.lesson-feedback[hidden]{display:none}
+@media(max-width:600px){#journey .journey-map{gap:15px;margin:20px auto 26px;padding:0 2px}#journey .journey-map:before{left:50%}.path-unit{padding:14px 10px 11px;border-radius:16px}.path-mission-node{width:94%;min-height:70px;grid-template-columns:47px minmax(0,1fr) auto;gap:9px;padding:9px}.path-mission-node:nth-child(odd){transform:translateX(-10px)}.path-mission-node:nth-child(even){transform:translateX(10px)}.path-node-orb{width:43px;height:43px}.path-mission-node.is-current .path-node-orb{width:48px;height:48px}.path-node-name{font-size:9px}.path-mission-node>small{font-size:6px}.journey-work-panel{padding:17px}.lesson-heading h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.path-mission-node,.path-mission-node.is-current .path-node-orb{animation:none!important}.path-mission-node,.lesson-progress span{transition:none!important}}
 </style>
 </body></html>
 <style>
