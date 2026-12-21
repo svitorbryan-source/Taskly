@@ -690,8 +690,8 @@ function markLastUsed(method){try{localStorage.setItem('mylo-last-auth',method)}
 function restoreLastUsed(){let method='';try{method=localStorage.getItem('mylo-last-auth')||''}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=!method||tag.closest('[data-provider]')?.dataset.provider!==method});document.querySelectorAll('.email-last-used').forEach(tag=>{tag.hidden=method!=='E-mail'});}
 document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',()=>toast('A entrada com '+button.dataset.provider+' ainda precisa ser conectada.')));
 restoreLastUsed();
-function enter(user){currentUser=user;isGuest=false;markLastUsed('E-mail');$('user-greeting').textContent='Olá, '+user+'. Seu próximo projeto começa com uma ideia.';$('studio-user-name').textContent=user;$('studio-avatar').textContent=(user.trim()[0]||'M').toUpperCase();$('menu-logout').innerHTML='<span>↪</span> Sair da conta';renderProjects();openProfileOnboarding();}
-function continueAsGuest(){isGuest=true;currentUser='Visitante';$('user-greeting').textContent='Você está explorando o Mylo. Escolha o que quer construir.';$('studio-user-name').textContent='Visitante';$('studio-avatar').textContent='V';$('menu-logout').innerHTML='<span>↗</span> Entrar / salvar progresso';renderProjects();openProfileOnboarding();toast('Você entrou como visitante.');}
+function enter(user){currentUser=user;isGuest=false;markLastUsed('E-mail');$('user-greeting').textContent='Olá, '+user+'. Seu próximo projeto começa com uma ideia.';$('studio-user-name').textContent=user;$('studio-avatar').textContent=(user.trim()[0]||'M').toUpperCase();$('menu-logout').innerHTML='<span>↪</span> Sair da conta';renderProjects();if(location.hash==='#journey'){openStudioPage('journey');}else{openProfileOnboarding();}}
+function continueAsGuest(){isGuest=true;currentUser='Visitante';$('user-greeting').textContent='Você está explorando o Mylo. Escolha o que quer construir.';$('studio-user-name').textContent='Visitante';$('studio-avatar').textContent='V';$('menu-logout').innerHTML='<span>↗</span> Entrar / salvar progresso';renderProjects();if(location.hash==='#journey'){openStudioPage('journey');}else{openProfileOnboarding();}toast('Você entrou como visitante.');}
 $('guest-continue')?.addEventListener('click',continueAsGuest);
 function openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
 $('intro').addEventListener('click',e=>{e.preventDefault();openIntro()});$('intro').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openIntro()}});
@@ -711,7 +711,7 @@ let selectedProjectKind='Aplicativo',journeyStep=0;
 const journeySteps=[];
 const journeyStoreKey='mylo-guided-workflow-v1';
 let journeyState={kind:'Aplicativo',done:[],checks:{},notes:{}};
-try{const saved=JSON.parse(localStorage.getItem(journeyStoreKey)||'null');if(saved&&typeof saved==='object')journeyState={...journeyState,...saved};}catch{}
+try{const saved=JSON.parse(localStorage.getItem(journeyStoreKey)||'null');if(saved&&typeof saved==='object')journeyState={...journeyState,...saved};}catch{}selectedProjectKind=journeyState.kind||'Aplicativo';
 const workflowByKind={
 'Site':[
 ['Definir o objetivo','Identifique o problema que o site resolve.','Definir o objetivo principal','Descrever o público que vai acessar','Escolher a ação principal do visitante'],
