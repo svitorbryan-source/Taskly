@@ -210,6 +210,10 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 #auth .guest-continue.is-entering{animation:exploreTap .42s ease both;border-color:#70b5ff;background:#17375b}
 @keyframes exploreTap{0%{transform:scale(1)}45%{transform:scale(.97);box-shadow:0 0 0 5px #398fff20}100%{transform:scale(1);box-shadow:0 0 25px #1687ff35}}
 
+/* Isolamento das telas: impede conteúdo de outras páginas na rolagem */
+.screen:not(.active){display:none!important}
+.screen.active{display:flex}
+#explore{height:100svh;min-height:100svh;overflow-y:auto!important;overscroll-behavior:contain}
 /* Modo de exploração: visita guiada sem missões ou alterações */
 #explore{align-items:flex-start!important;overflow-y:auto!important;background:#080b10}
 #explore::before{background:radial-gradient(ellipse at 85% 8%,#1264c522,transparent 40%),linear-gradient(180deg,#080b10,#0a0e15)!important}
@@ -758,26 +762,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
   <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div><h2>Em desenvolvimento</h2><p>O Mylo está em evolução. Algumas áreas ainda são demonstrativas e serão ampliadas gradualmente com recursos reais de desenvolvimento, integração e publicação.</p></article>
  </div><p class="page-note">Mylo · Seu espaço de criação. A experiência de jornada tem como referência a progressão gamificada do Duolingo, sem reproduzir sua marca ou interface.</p></div>
 </section>
-  <div class="about-feature-grid">
-   <article class="about-feature"><span class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><span class="about-index">01 / APRENDER</span><h3>Conhecimento na prática</h3><p>Conceitos explicados com exemplos e atividades para transformar teoria em habilidade.</p></article>
-   <article class="about-feature"><span class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span><span class="about-index">02 / CONSTRUIR</span><h3>Uma jornada organizada</h3><p>Etapas progressivas ajudam a planejar, desenvolver, testar e melhorar seu projeto.</p></article>
-   <article class="about-feature"><span class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="m4 16 5-5 4 3 7-8M14 6h6v6"/></svg></span><span class="about-index">03 / EVOLUIR</span><h3>Progresso visível</h3><p>Acompanhe suas missões e avance conforme conclui as atividades propostas.</p></article>
-  </div>
-  <section class="about-path-panel">
-   <div class="about-path-heading"><span class="about-kicker">ESCOLHA SEU CAMINHO</span><h2>O que você pode criar?</h2><p>Três possibilidades. Uma mesma ideia: aprender fazendo.</p></div>
-   <div class="about-path-list">
-    <div class="about-path-item"><span class="about-path-icon">&lt;/&gt;</span><div><h3>Sites</h3><p>Interfaces, páginas e experiências para a web.</p></div><span class="about-path-arrow">↗</span></div>
-    <div class="about-path-item"><span class="about-path-icon">▣</span><div><h3>Aplicativos</h3><p>Produtos digitais com telas, lógica e dados.</p></div><span class="about-path-arrow">↗</span></div>
-    <div class="about-path-item"><span class="about-path-icon">⌘</span><div><h3>Bots para Discord</h3><p>Automação, comandos e recursos para comunidades.</p></div><span class="about-path-arrow">↗</span></div>
-   </div>
-  </section>
-  <section class="about-reference">
-   <div class="about-reference-mark">M<span>.</span></div><div><span class="about-kicker">INSPIRAÇÃO E IDENTIDADE</span><h2>Uma experiência feita para acompanhar seu ritmo.</h2><p>A organização da jornada usa como referência a progressão gamificada do Duolingo. O Mylo mantém identidade visual, conteúdo e proposta próprios.</p></div>
-  </section>
-  <footer class="about-footer"><span>MYLO<span class="about-footer-dot">.</span></span><p>Aprenda. Construa. Evolua.</p><small>Em desenvolvimento contínuo.</small></footer>
- </div>
-</section>
-<section class="screen page-screen" id="explore">
+  <section class="screen page-screen" id="explore">
  <div class="page-shell explore-shell">
   <header class="explore-welcome"><span class="explore-eyebrow">MODO DE EXPLORAÇÃO</span><h1>Conheça o Mylo<br><span>no seu próprio ritmo.</span></h1><p>Navegue pelas áreas da plataforma e entenda para que cada recurso serve. Aqui você pode conhecer tudo sem iniciar missões ou alterar seu progresso.</p></header>
   <div class="explore-grid">
@@ -1075,7 +1060,7 @@ function setMode(){$('auth-submit').textContent='Entrar na conta';$('password').
 
 $('auth-submit').addEventListener('pointerdown',()=>{$('auth-submit').classList.add('is-pressed')});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('auth-submit').addEventListener(ev,()=>$('auth-submit').classList.remove('is-pressed')));
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();page(b.dataset.page)}));
-document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(isTourMode?'explore':'dashboard')));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const destination=isTourMode?'explore':'dashboard';show(destination);if(destination==='explore')history.replaceState(null,'','#explore');else if(location.hash==='#explore')history.replaceState(null,'',location.pathname+location.search);}));
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function markLastUsed(method){try{localStorage.setItem('mylo-last-auth',method)}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=tag.closest('[data-provider]')?.dataset.provider!==method});document.querySelectorAll('.email-last-used').forEach(tag=>{tag.hidden=method!=='E-mail'});}
 function restoreLastUsed(){let method='';try{method=localStorage.getItem('mylo-last-auth')||''}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=!method||tag.closest('[data-provider]')?.dataset.provider!==method});document.querySelectorAll('.email-last-used').forEach(tag=>{tag.hidden=method!=='E-mail'});}
