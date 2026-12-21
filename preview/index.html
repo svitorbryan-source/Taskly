@@ -707,11 +707,8 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 </head>
 <body>
 <main>
-<section class="screen intro active" id="intro" aria-label="Tela inicial">
-  <div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><path class="brand-stroke" d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#brandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path class="brand-light-trace" d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#brandTrace)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="brandTrace" x1="12" y1="68" x2="110" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#d8efff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#73bdff"/></linearGradient><linearGradient id="brandBlue" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg></div>
 
-</section>
-<section class="screen" id="auth">
+<section class="screen active" id="auth">
  <div class="auth-wrap">
   <div class="mini-brand"><svg viewBox="0 0 120 100" fill="none" aria-hidden="true"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#authBrandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="authBrandBlue" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg><span>Mylo</span></div>
      <div class="social-auth" aria-label="Entrar com provedor">
@@ -1053,11 +1050,11 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 <script>
 const screens=[...document.querySelectorAll('.screen')];let authMode='login',previousScreen='auth',currentUser=null,projects=[],isGuest=false,isTourMode=false;
 const $=id=>document.getElementById(id);
-function show(id){if(id==='dashboard')id='journey';screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='auth')$('username').focus({preventScroll:true});}
-function page(id){previousScreen=document.querySelector('.screen.active')?.id||'auth';show(id);}
+function show(id){if(id==='dashboard')id='journey';const target=screens.find(screen=>screen.id===id);if(!target)return false;screens.forEach(screen=>screen.classList.toggle('active',screen===target));window.scrollTo({top:0,behavior:'smooth'});if(id==='auth')$('username')?.focus({preventScroll:true});return true;}
+function page(id){const active=document.querySelector('.screen.active')?.id;if(active&&active!==id)previousScreen=active;show(id);}
 function setMode(){$('auth-submit').textContent='Entrar na conta';$('password').autocomplete='current-password';$('auth-error').textContent='';$('confirm-password')?.remove();$('confirm-wrap')?.remove();}
 
-$('auth-form')?.addEventListener('submit',e=>{e.preventDefault();const username=$('username').value.trim();const password=$('password').value;if(!username||!password){$('auth-error').textContent='Preencha seu usuário e sua senha para continuar.';return;}if(password.length<6){$('auth-error').textContent='A senha precisa ter pelo menos 6 caracteres.';return;}$('auth-error').textContent='';try{localStorage.setItem('mylo-intro-seen-v1','1')}catch(e){}enter(username);});
+$('auth-form')?.addEventListener('submit',e=>{e.preventDefault();const username=$('username').value.trim();const password=$('password').value;if(!username||!password){$('auth-error').textContent='Preencha seu usuário e sua senha para continuar.';return;}if(password.length<6){$('auth-error').textContent='A senha precisa ter pelo menos 6 caracteres.';return;}$('auth-error').textContent='';enter(username);});
 $('auth-submit').addEventListener('pointerdown',()=>{$('auth-submit').classList.add('is-pressed')});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('auth-submit').addEventListener(ev,()=>$('auth-submit').classList.remove('is-pressed')));
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();page(b.dataset.page)}));
 
@@ -1070,15 +1067,8 @@ function enter(user){currentUser=user;isGuest=false;markLastUsed('E-mail');$('us
 function continueAsGuest(){isGuest=true;isTourMode=true;currentUser='Visitante';$('guest-continue')?.classList.remove('is-entering');show('explore');}
 function startExploreTour(){const button=$('guest-continue');if(button){button.classList.add('is-entering');button.disabled=true;}window.setTimeout(()=>{if(button)button.disabled=false;continueAsGuest()},320);}
 $('guest-continue')?.addEventListener('click',startExploreTour);
-function introAlreadySeen(){try{return localStorage.getItem('mylo-intro-seen-v1')==='1'||sessionStorage.getItem('mylo-intro-seen')==='1'}catch(e){return false}}
-function markIntroSeen(){try{localStorage.setItem('mylo-intro-seen-v1','1');sessionStorage.setItem('mylo-intro-seen','1')}catch(e){}}
-function openIntro(){if(!$('intro').classList.contains('active'))return;markIntroSeen();show('auth')}
-if(introAlreadySeen())show('auth');
-$('intro')?.addEventListener('click',openIntro);
-window.setTimeout(()=>{if($('intro')?.classList.contains('active'))openIntro()},4000);
-function closeProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
-profileToggle?.addEventListener('click',()=>{const opening=profileMenu.hidden;profileMenu.hidden=!opening;profileToggle.setAttribute('aria-expanded',String(opening))});
-document.addEventListener('click',e=>{if(profileMenu&&!e.target.closest('.profile-actions'))closeProfileMenu()});
+
+
 
 
 
@@ -1389,7 +1379,8 @@ $('path-step-back')?.addEventListener('click',()=>{if(pathStep>0){pathStep--;upd
 $('path-step-next')?.addEventListener('click',()=>{if(pathStep===0){pathStep=1;updatePathOnboarding();return;}journeyState.goal=selectedGoal;journeyState.level=selectedLevel;saveJourney();$('journey-intro-kind').textContent=selectedProjectKind;$('journey-intro-level').textContent=selectedLevel;$('journey-intro-goal').textContent=selectedGoal;$('journey-intro-daily').textContent=(profileDraft.dailyGoal||10)+' minutos';show('journey-intro')});
 $('journey-intro-start')?.addEventListener('click',()=>{$('journey-title').textContent='Vamos construir '+(selectedProjectKind==='Bot do Discord'?'seu bot do Discord':selectedProjectKind==='Site'?'seu site':'seu aplicativo')+'.';$('journey-description').textContent='Sua trilha foi preparada para '+selectedGoal.toLowerCase()+'. Comece pela primeira lição.';updateJourney();openStudioPage('journey')});
 
-const studioFlow=['dashboard','journey','create','editor','git','library','projects','build','preview','settings'];
+const studioFlow=['journey','create','editor','git','library','projects','build','preview','settings'];
+function syncPageNavigation(id){document.querySelectorAll('.page-navigation').forEach(nav=>{const wrap=nav.parentElement;const pageId=wrap.closest('.screen')?.id||id;const flow=isTourMode?tourPages:studioFlow;const index=flow.indexOf(pageId);const buttons=nav.querySelectorAll('button');if(buttons[0])buttons[0].disabled=index<=0;if(buttons[1])buttons[1].disabled=index<0||index===flow.length-1;});}
 function addPageNavigation(){
  document.querySelectorAll('.app-page-wrap').forEach(wrap=>{
   if(wrap.querySelector('.page-navigation'))return;
@@ -1397,12 +1388,12 @@ function addPageNavigation(){
   if(!pageId||pageId==='complete')return;
   const index=studioFlow.indexOf(pageId);
   const nav=document.createElement('div');nav.className='page-navigation';
-  const back=document.createElement('button');back.type='button';back.className='secondary-action';back.textContent='← Voltar';back.disabled=index<=0;back.addEventListener('click',()=>openStudioPage(studioFlow[Math.max(0,index-1)]));
-  const next=document.createElement('button');next.type='button';next.className='studio-create-button';next.innerHTML='Continuar <span>→</span>';next.disabled=index<0||index===studioFlow.length-1;next.addEventListener('click',()=>openStudioPage(studioFlow[Math.min(studioFlow.length-1,index+1)]));
+  const back=document.createElement('button');back.type='button';back.className='secondary-action';back.textContent='← Voltar';back.addEventListener('click',()=>{const flow=isTourMode?tourPages:studioFlow;const current=flow.indexOf(wrap.closest('.screen')?.id||pageId);if(current>0)openStudioPage(flow[current-1]);});
+  const next=document.createElement('button');next.type='button';next.className='studio-create-button';next.innerHTML='Continuar <span>→</span>';next.addEventListener('click',()=>{const flow=isTourMode?tourPages:studioFlow;const current=flow.indexOf(wrap.closest('.screen')?.id||pageId);if(current>=0&&current<flow.length-1)openStudioPage(flow[current+1]);});
   nav.append(back,next);wrap.append(nav);
  });
 }
-function openStudioPage(id){if(id==='dashboard')id='journey';if(!document.getElementById(id))return;if(isTourMode&&!tourPages.includes(id)&&id!=='explore'){toast('Esta área não faz parte da visita guiada.');return;}show(id);if(isTourMode&&id!=='explore')addTourGuide(id);if(id==='journey'){history.replaceState(null,'','#journey');updateJourney()}else if(location.hash==='#journey')history.replaceState(null,'',location.pathname+location.search);document.querySelectorAll('[data-open]').forEach(b=>{const active=b.dataset.open===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings'){$('settings-name').value=currentUser||'';$('settings-email').value='';$('settings-password').value='';syncSettingsAvatar();}closeStudioMenu?.();}
+function openStudioPage(id){if(id==='dashboard')id='journey';if(!document.getElementById(id))return;if(isTourMode&&!tourPages.includes(id)&&id!=='explore'){toast('Esta área não faz parte da visita guiada.');return;}const activeScreen=document.querySelector('.screen.active')?.id;if(activeScreen&&activeScreen!==id)previousScreen=activeScreen;show(id);if(isTourMode&&id!=='explore')addTourGuide(id);if(id==='journey'){history.replaceState(null,'','#journey');updateJourney()}else if(location.hash==='#journey')history.replaceState(null,'',location.pathname+location.search);document.querySelectorAll('[data-open]').forEach(b=>{const targetId=b.dataset.open==='dashboard'?'journey':b.dataset.open;const active=targetId===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings'){$('settings-name').value=currentUser||'';$('settings-email').value='';$('settings-password').value='';syncSettingsAvatar();}syncPageNavigation(id);closeStudioMenu?.();}
 const tourPages=['projects','editor','git','library','create','build','preview','settings','about'];
 const tourCopy={
  projects:['Projetos','Nesta área, a ideia é reunir e organizar os projetos que você estiver desenvolvendo. Durante a exploração, nenhuma alteração será salva.'],
@@ -1428,11 +1419,11 @@ function addTourGuide(id){
  target.prepend(guide);
 
 }
-function exitExploreTour(){isTourMode=false;isGuest=false;currentUser=null;document.querySelectorAll('.tour-guide').forEach(el=>el.remove());document.querySelectorAll('.tour-mode').forEach(el=>el.classList.remove('tour-mode'));markIntroSeen();show('auth');history.replaceState(null,'',location.pathname+location.search);}
+function exitExploreTour(){isTourMode=false;isGuest=false;currentUser=null;document.querySelectorAll('.tour-guide').forEach(el=>el.remove());document.querySelectorAll('.tour-mode').forEach(el=>el.classList.remove('tour-mode'));show('auth');history.replaceState(null,'',location.pathname+location.search);}
 function openTourPage(id){if(!tourPages.includes(id))return;openStudioPage(id);}
 document.addEventListener('click',e=>{
  if(!isTourMode)return;
- const allowed=e.target.closest('[data-open],[data-tour-open],[data-tour-back],[data-exit-tour],[data-back],.page-navigation button');
+ const allowed=e.target.closest('[data-open],[data-tour-open],[data-tour-back],[data-exit-tour],[data-back],.page-navigation button,.studio-menu-toggle');
  const actionable=e.target.closest('button,a,input,select,textarea,[role="button"]');
  if(actionable&&!allowed){e.preventDefault();e.stopImmediatePropagation();toast('No modo de exploração, você pode apenas conhecer esta área.');}
 },true);
@@ -1528,7 +1519,7 @@ document.addEventListener('click',e=>{
  const tourCard=target.closest('[data-tour-open]');
  if(tourCard){e.preventDefault();e.stopImmediatePropagation();openTourPage(tourCard.dataset.tourOpen);return;}
  const back=target.closest('[data-back]');
- if(back){e.preventDefault();e.stopImmediatePropagation();if(isTourMode){document.querySelectorAll('.tour-guide').forEach(el=>el.remove());show('explore');history.replaceState(null,'','#explore');}else{show('auth');history.replaceState(null,'',location.pathname+location.search);}return;}
+ if(back){e.preventDefault();e.stopImmediatePropagation();if(isTourMode){document.querySelectorAll('.tour-guide').forEach(el=>el.remove());show('explore');history.replaceState(null,'','#explore');}else{const destination=previousScreen&&$(previousScreen)?previousScreen:'auth';show(destination);history.replaceState(null,'',destination==='journey'?'#journey':location.pathname+location.search);}return;}
 },true);
 </script>
 
