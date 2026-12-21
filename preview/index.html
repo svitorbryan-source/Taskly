@@ -642,10 +642,24 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 #auth::after{background:#050505!important;background-image:none!important}
 #auth{background:#050505!important}
 </style>
+
+<style id="mylo-intro-light-sweep">
+/* Intro 2 — feixe azul atravessa a tela e revela a marca. */
+#intro{background:#050505!important}
+#intro .intro-light-sweep{position:absolute!important;z-index:1!important;top:50%;left:0;width:100%;height:2px;overflow:visible;transform:translateY(-50%);pointer-events:none!important}
+#intro .intro-light-sweep::before{content:"";position:absolute;top:0;left:-70vw;width:48vw;height:2px;background:linear-gradient(90deg,transparent,#398fff55 25%,#a9d5ff 78%,#fff 100%);box-shadow:0 0 9px 2px #398fffaa,0 0 28px 7px #1687ff66;filter:blur(.25px);animation:myloLightSweep 1.35s cubic-bezier(.2,.65,.25,1) both}
+#intro .intro-mark{z-index:2;animation:markAppear .9s .25s cubic-bezier(.2,.8,.2,1) both}
+#intro .brand-stroke{animation:drawBrand 1.35s .45s cubic-bezier(.6,0,.25,1) forwards}
+#intro .intro-name{animation:wordIn .8s 1.05s both}
+#intro .intro-caption{animation:wordIn .8s 1.2s both}
+@keyframes myloLightSweep{0%{left:-70vw;opacity:0;transform:scaleX(.65)}12%{opacity:1}72%{opacity:.9}100%{left:125vw;opacity:0;transform:scaleX(1.15)}}
+@media(prefers-reduced-motion:reduce){#intro .intro-light-sweep::before{animation:none!important;opacity:0!important}}
+</style>
 </head>
 <body>
 <main>
 <section class="screen intro active" id="intro" aria-label="Mylo, tela inicial" role="button" tabindex="0">
+ <div class="intro-light-sweep" aria-hidden="true"></div>
  <div class="intro-mark" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><path class="brand-stroke" d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#brandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="brandBlue" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg></div>
  <div class="intro-name">Mylo</div><div class="intro-caption">Seu espaço de criação</div><div class="intro-hint">Toque para continuar</div>
 </section>
