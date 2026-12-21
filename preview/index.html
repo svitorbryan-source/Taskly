@@ -755,7 +755,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
   <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><h2>O que é o Mylo</h2><p>O Mylo organiza o processo de criação de projetos digitais em uma jornada guiada. A proposta é ajudar a sair da ideia inicial, estruturar o projeto, desenvolver, testar e preparar a publicação.</p></article>
   <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div><h2>Referência de experiência</h2><p>Usamos o Duolingo como referência para a organização visual e a dinâmica da jornada: cards, etapas conectadas, progresso e desbloqueio gradual. A referência é de experiência e gamificação; a identidade visual e o conteúdo do Mylo são próprios.</p></article>
   <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div><h2>Como funciona</h2><p>A pessoa escolhe o tipo de projeto — site, aplicativo ou bot de Discord — e segue uma jornada com orientação para planejar, construir, corrigir e validar cada parte.</p></article>
-  <article class="info-card"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg><h2>Em desenvolvimento</h2><p>O Mylo está em evolução. Algumas áreas ainda são demonstrativas e serão ampliadas gradualmente com recursos reais de desenvolvimento, integração e publicação.</p></article>
+  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div><h2>Em desenvolvimento</h2><p>O Mylo está em evolução. Algumas áreas ainda são demonstrativas e serão ampliadas gradualmente com recursos reais de desenvolvimento, integração e publicação.</p></article>
  </div><p class="page-note">Mylo · Seu espaço de criação. A experiência de jornada tem como referência a progressão gamificada do Duolingo, sem reproduzir sua marca ou interface.</p></div>
 </section>
   <div class="about-feature-grid">
@@ -1430,6 +1430,7 @@ const tourCopy={
 function addTourGuide(id){
  if(!isTourMode||!tourPages.includes(id))return;
  const screen=$(id);if(!screen)return;
+ screen.classList.add('tour-mode');
  screen.querySelector('.tour-guide')?.remove();
  const target=screen.querySelector('.studio-content')||screen.querySelector('.app-page-wrap')||screen.querySelector('.page-shell')||screen.firstElementChild;
  if(!target)return;
@@ -1440,7 +1441,7 @@ function addTourGuide(id){
  guide.querySelector('[data-tour-back]').addEventListener('click',()=>openStudioPage('explore'));
  guide.querySelector('[data-exit-tour]').addEventListener('click',exitExploreTour);
 }
-function exitExploreTour(){isTourMode=false;isGuest=false;currentUser=null;document.querySelectorAll('.tour-guide').forEach(el=>el.remove());show('auth');}
+function exitExploreTour(){isTourMode=false;isGuest=false;currentUser=null;document.querySelectorAll('.tour-guide').forEach(el=>el.remove());document.querySelectorAll('.tour-mode').forEach(el=>el.classList.remove('tour-mode'));show('auth');}
 function openTourPage(id){if(!tourPages.includes(id))return;openStudioPage(id);}
 document.querySelectorAll('[data-tour-open]').forEach(b=>b.addEventListener('click',()=>openTourPage(b.dataset.tourOpen)));
 document.querySelectorAll('[data-exit-tour]').forEach(b=>b.addEventListener('click',exitExploreTour));
