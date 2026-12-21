@@ -306,7 +306,15 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
    </nav>
   <div class="studio-content">
     <div class="studio-welcome"><div><p class="studio-eyebrow">SEU AMBIENTE DE DESENVOLVIMENTO</p><h1 id="studio-heading">Bom trabalho. Vamos construir?</h1><p id="user-greeting">Seu próximo aplicativo começa com uma ideia.</p></div><div class="welcome-mark" aria-hidden="true">M<span>.</span></div></div>
-    <section class="create-panel"><div class="create-panel-head"><div><span class="section-overline">NOVO PROJETO</span><h2>O que vamos criar hoje?</h2><p>Descreva sua ideia para iniciar um novo projeto.</p></div><div class="create-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></div></div>
+    <section class="mylo-path-chooser">
+ <div class="mylo-path-heading"><div><span class="studio-eyebrow">COMECE SUA JORNADA</span><h2>O que você quer construir?</h2><p>Escolha um caminho. O Mylo organiza as etapas com você.</p></div><span class="path-spark">✳</span></div>
+ <div class="mylo-type-grid">
+  <button class="mylo-type-card" type="button" data-project-kind="Site"><span class="type-card-icon">⌘</span><strong>Criar um site</strong><small>Landing pages, portfólios e sistemas web.</small><span class="type-card-cta">Escolher caminho <b>→</b></span></button>
+  <button class="mylo-type-card" type="button" data-project-kind="Aplicativo"><span class="type-card-icon">▣</span><strong>Criar um aplicativo</strong><small>Aplicativos web, mobile e ferramentas.</small><span class="type-card-cta">Escolher caminho <b>→</b></span></button>
+  <button class="mylo-type-card" type="button" data-project-kind="Bot do Discord"><span class="type-card-icon">◉</span><strong>Criar bot do Discord</strong><small>Comandos, eventos, moderação e automações.</small><span class="type-card-cta">Escolher caminho <b>→</b></span></button>
+ </div>
+</section>
+<section class="create-panel"><div class="create-panel-head"><div><span class="section-overline">NOVO PROJETO</span><h2>O que vamos criar hoje?</h2><p>Descreva sua ideia para iniciar um novo projeto.</p></div><div class="create-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></div></div>
      <form id="project-form" class="studio-create-form"><textarea id="project-idea" maxlength="600" placeholder="Ex.: Um aplicativo de finanças pessoais com metas, gráficos e controle de despesas..." required></textarea><div class="idea-meta"><span>Descreva com clareza o que deseja desenvolver.</span><span id="idea-count">0 / 600</span></div><div class="create-form-bottom"><span>Você poderá estruturar e desenvolver o projeto no estúdio.</span><button class="studio-create-button" type="submit"><span>＋</span> Criar projeto</button></div></form><div class="creation-chat-status" id="creation-chat-status" hidden aria-live="polite"><span class="chat-avatar">M</span><div class="chat-status-copy"><strong>Mylo</strong><span id="creation-chat-message">Está digitando<span class="typing-dots"><i></i><i></i><i></i></span></span></div></div>
     </section>
     <div class="studio-section-heading"><div><span class="section-overline">SEU WORKSPACE</span><h2>Continue de onde parou</h2></div><button class="subtle-action" type="button" data-open="projects">Ver projetos <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></div>
@@ -341,9 +349,23 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  <div class="app-page-head"><div><span class="studio-eyebrow">RECURSOS / ARQUIVOS</span><h1>Biblioteca</h1><p>Centralize os recursos utilizados nos seus aplicativos.</p></div><button class="secondary-action" data-integration="Upload de arquivos">＋ Adicionar arquivo</button></div>
  <div class="library-drop"><div class="library-icon">▤</div><b>Sua biblioteca está vazia</b><p>Imagens, documentos e outros recursos dos projetos poderão ser organizados aqui.</p><span>O armazenamento de arquivos será conectado em uma próxima etapa.</span></div>
 </div></section>
+<section class="screen studio-screen app-page" id="journey"><div class="app-page-wrap">
+ <div class="journey-topline"><button class="secondary-action" type="button" data-open="dashboard">← Estúdio</button><span class="journey-progress-label" id="journey-progress-label">0 de 6 etapas</span></div>
+ <div class="journey-hero"><span class="studio-eyebrow">SUA JORNADA NO MYLO</span><h1 id="journey-title">Vamos construir algo.</h1><p id="journey-description">Siga cada etapa para transformar sua ideia em um projeto pronto.</p><div class="journey-progress"><span id="journey-progress-bar"></span></div></div>
+ <div class="journey-map" id="journey-map">
+  <article class="journey-step current" data-journey-step="0"><span class="journey-step-number">01</span><div><small>ETAPA 1</small><h3>Planejar a ideia</h3><p>Defina o objetivo, o público e o que o projeto precisa fazer.</p></div><span class="journey-step-state">Começar</span></article>
+  <article class="journey-step" data-journey-step="1"><span class="journey-step-number">02</span><div><small>ETAPA 2</small><h3>Montar a estrutura</h3><p>Organize tecnologias, arquivos, páginas, módulos e arquitetura.</p></div><span class="journey-step-state">Bloqueada</span></article>
+  <article class="journey-step" data-journey-step="2"><span class="journey-step-number">03</span><div><small>ETAPA 3</small><h3>Desenvolver</h3><p>Implemente as funcionalidades e construa cada parte do projeto.</p></div><span class="journey-step-state">Bloqueada</span></article>
+  <article class="journey-step" data-journey-step="3"><span class="journey-step-number">04</span><div><small>ETAPA 4</small><h3>Completar e corrigir</h3><p>Encontre comandos faltando, erros e funcionalidades incompletas.</p></div><span class="journey-step-state">Bloqueada</span></article>
+  <article class="journey-step" data-journey-step="4"><span class="journey-step-number">05</span><div><small>ETAPA 5</small><h3>Testar e validar</h3><p>Verifique fluxos, comportamento, responsividade e estabilidade.</p></div><span class="journey-step-state">Bloqueada</span></article>
+  <article class="journey-step" data-journey-step="5"><span class="journey-step-number">06</span><div><small>ETAPA 6</small><h3>Publicar o projeto</h3><p>Prepare o build e coloque o projeto em produção.</p></div><span class="journey-step-state">Bloqueada</span></article>
+ </div>
+ <div class="journey-footer"><div><strong id="journey-next-title">Pronto para começar?</strong><p id="journey-next-copy">A primeira etapa é transformar sua ideia em um plano claro.</p></div><button class="studio-create-button" id="journey-start" type="button">Começar jornada <span>→</span></button></div>
+ <p class="journey-disclaimer">As etapas mostram o fluxo de trabalho. Execução de código, diagnóstico automático e publicação serão habilitados conforme as integrações do Mylo forem conectadas.</p>
+</div></section>
 <section class="screen studio-screen app-page" id="create"><div class="app-page-wrap narrow">
  <div class="app-page-head"><div><span class="studio-eyebrow">NOVO WORKSPACE</span><h1>Criar aplicativo</h1><p>Defina a base do seu próximo projeto.</p></div></div>
- <form class="app-form-card" id="new-app-form"><label>Nome do aplicativo<input id="new-app-name" required maxlength="48" placeholder="Ex.: Finora"></label><label>Descrição<textarea id="new-app-description" required maxlength="500" placeholder="O que seu aplicativo deve fazer?"></textarea></label><label>Tipo de projeto<select id="new-app-type"><option>Aplicativo web</option><option>Site</option><option>Dashboard</option><option>Aplicativo mobile</option><option>API / Backend</option></select></label><div class="form-actions"><button type="button" class="secondary-action" data-open="dashboard">Cancelar</button><button class="studio-create-button" type="submit">Criar projeto <span>→</span></button></div></form>
+ <form class="app-form-card" id="new-app-form"><label>Nome do aplicativo<input id="new-app-name" required maxlength="48" placeholder="Ex.: Finora"></label><label>Descrição<textarea id="new-app-description" required maxlength="500" placeholder="O que seu aplicativo deve fazer?"></textarea></label><label>Tipo de projeto<select id="new-app-type"><option>Aplicativo web</option><option>Site</option><option>Dashboard</option><option>Aplicativo mobile</option><option>Bot do Discord</option><option>API / Backend</option></select></label><div class="form-actions"><button type="button" class="secondary-action" data-open="dashboard">Cancelar</button><button class="studio-create-button" type="submit">Criar projeto <span>→</span></button></div></form>
 </div></section>
 <section class="screen studio-screen app-page" id="complete"><div class="app-page-wrap narrow completion-wrap">
  <div class="completion-card">
@@ -398,7 +420,24 @@ profileToggle?.addEventListener('click',()=>{const opening=profileMenu.hidden;pr
 document.addEventListener('click',e=>{if(profileMenu&&!e.target.closest('.profile-actions'))closeProfileMenu()});
 
 
-const studioFlow=['dashboard','projects','editor','git','library','create','build','preview','settings'];
+
+// Jornada guiada do Mylo: seleção do tipo e trilha visual de desenvolvimento.
+let selectedProjectKind='Aplicativo';
+let journeyStep=0;
+const journeySteps=[...document.querySelectorAll('[data-journey-step]')];
+function updateJourney(){
+ const names=['Planejar a ideia','Montar a estrutura','Desenvolver','Completar e corrigir','Testar e validar','Publicar o projeto'];
+ const descriptions=['Defina o objetivo, o público e o que o projeto precisa fazer.','Organize tecnologias, arquivos, páginas, módulos e arquitetura.','Implemente as funcionalidades e construa cada parte do projeto.','Encontre comandos faltando, erros e funcionalidades incompletas.','Verifique fluxos, comportamento, responsividade e estabilidade.','Prepare o build e coloque o projeto em produção.'];
+ journeySteps.forEach((card,i)=>{card.classList.toggle('done',i<journeyStep);card.classList.toggle('current',i===journeyStep);const state=card.querySelector('.journey-step-state');state.textContent=i<journeyStep?'✓ Concluída':i===journeyStep?'Etapa atual':'Bloqueada';});
+ $('journey-progress-label').textContent=journeyStep+' de 6 etapas';
+ $('journey-progress-bar').style.width=(journeyStep/6*100)+'%';
+ $('journey-next-title').textContent=journeyStep===0?'Pronto para começar?':names[journeyStep]||'Jornada concluída';
+ $('journey-next-copy').textContent=journeyStep===0?'A primeira etapa é transformar sua ideia em um plano claro.':descriptions[journeyStep]||'Seu roteiro está definido.';
+ $('journey-start').innerHTML=journeyStep===0?'Começar jornada <span>→</span>': 'Continuar <span>→</span>';
+}
+document.querySelectorAll('[data-project-kind]').forEach(card=>card.addEventListener('click',()=>{selectedProjectKind=card.dataset.projectKind;journeyStep=0;$('journey-title').textContent='Vamos criar '+(selectedProjectKind==='Bot do Discord'?'seu bot do Discord':selectedProjectKind==='Site'?'seu site':'seu aplicativo')+'.';$('journey-description').textContent='Uma etapa de cada vez. O Mylo organiza o caminho de '+selectedProjectKind.toLowerCase()+' do planejamento à publicação.';updateJourney();openStudioPage('journey');}));
+$('journey-start')?.addEventListener('click',()=>{if(journeyStep===0){journeyStep=1;updateJourney();$('journey-next-title').textContent='Planejamento iniciado';$('journey-next-copy').textContent='Agora descreva sua ideia para preparar a estrutura do projeto.';toast('Etapa de planejamento iniciada.');return;}if(journeyStep<6){journeyStep=Math.min(6,journeyStep+1);updateJourney();if(journeyStep===6){$('journey-next-title').textContent='Roteiro concluído';$('journey-next-copy').textContent='O roteiro está completo. A execução real depende das ferramentas conectadas.';$('journey-start').textContent='Começar projeto →';}return;}openStudioPage('create');});
+const studioFlow=['dashboard','journey','create','editor','git','library','projects','build','preview','settings'];
 function addPageNavigation(){
  document.querySelectorAll('.app-page-wrap').forEach(wrap=>{
   if(wrap.querySelector('.page-navigation'))return;
@@ -554,4 +593,41 @@ $('project-form').addEventListener('submit',e=>{e.preventDefault();const descrip
 .studio-menu-panel .studio-nav.active{box-shadow:inset 2px 0 #398fff}
 @keyframes menuReveal{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:none}}
 @media(max-width:760px){.studio-topbar{height:58px;padding:0 14px}.topbar-right{gap:6px}.studio-menu-wrap{margin-left:8px}.studio-menu-toggle{padding:8px 10px}.studio-menu-panel{right:-4px}}
+</style>
+
+<style>
+/* Jornada visual inspirada em experiências gamificadas */
+.mylo-path-chooser{margin:0 0 22px;padding:23px;border:1px solid #ffffff18;border-radius:18px;background:linear-gradient(145deg,#171d26,#10151c);box-shadow:0 16px 45px #0003;animation:cardReveal .55s both}
+.mylo-path-heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:17px}.mylo-path-heading h2{margin:7px 0 5px;font-size:17px;letter-spacing:-.5px}.mylo-path-heading p{margin:0;color:#8e98a6;font-size:10px}.path-spark{font-size:27px;color:#86bfff;animation:pathSpark 3s ease-in-out infinite}
+.mylo-type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.mylo-type-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px 15px;border:1px solid #ffffff17;border-radius:14px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);color:#eef4fc;text-align:left;transition:transform .22s,border-color .22s,background .22s,box-shadow .22s;animation:cardReveal .55s both}
+.mylo-type-card:nth-child(2){animation-delay:.08s}.mylo-type-card:nth-child(3){animation-delay:.16s}
+.mylo-type-card:hover{transform:translateY(-4px);border-color:#6bb2ff88;background:linear-gradient(145deg,#398fff20,#ffffff07);box-shadow:0 12px 28px #0004,0 0 0 1px #398fff13}
+.mylo-type-card:active{transform:scale(.975)}
+.type-card-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #398fff42;border-radius:12px;background:#398fff18;color:#a9d2ff;font-size:20px}
+.mylo-type-card strong{font-size:12px}.mylo-type-card small{min-height:32px;color:#8d98a6;font-size:9px;line-height:1.65}
+.type-card-cta{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:4px;padding-top:10px;border-top:1px solid #ffffff12;color:#a9cefa;font-size:9px;font-weight:700}.type-card-cta b{font-size:15px;transition:transform .2s}.mylo-type-card:hover .type-card-cta b{transform:translateX(4px)}
+#journey .app-page-wrap{max-width:850px}
+.journey-topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.journey-progress-label{color:#9bbfe8;font-size:10px;font-weight:700}
+.journey-hero{padding:25px;border:1px solid #ffffff18;border-radius:18px;background:radial-gradient(ellipse at 90% 0%,#398fff22,transparent 48%),linear-gradient(145deg,#1a2029,#10141a);animation:cardReveal .5s both}
+.journey-hero h1{margin:8px 0;font-size:clamp(25px,5vw,34px);letter-spacing:-1.2px}.journey-hero p{margin:0;color:#9aa5b3;font-size:11px;line-height:1.7}
+.journey-progress{height:8px;margin-top:22px;border-radius:20px;background:#ffffff12;overflow:hidden}.journey-progress span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#287ed0,#8bc4ff);box-shadow:0 0 14px #398fff66;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.journey-map{position:relative;display:grid;gap:12px;margin:22px 0}
+.journey-step{position:relative;display:grid;grid-template-columns:43px minmax(0,1fr) auto;align-items:center;gap:14px;padding:17px;border:1px solid #ffffff13;border-radius:15px;background:linear-gradient(145deg,#151a21,#101318);opacity:.62;transform:scale(.985);transition:opacity .25s,transform .25s,border-color .25s,background .25s;animation:cardReveal .5s both}
+.journey-step:nth-child(2){animation-delay:.04s}.journey-step:nth-child(3){animation-delay:.08s}.journey-step:nth-child(4){animation-delay:.12s}.journey-step:nth-child(5){animation-delay:.16s}.journey-step:nth-child(6){animation-delay:.2s}
+.journey-step.current{opacity:1;transform:none;border-color:#398fff70;background:linear-gradient(110deg,#17283b,#111720);box-shadow:0 8px 26px #0003, inset 3px 0 #55a5ff}
+.journey-step.done{opacity:1;transform:none;border-color:#55b88a55}
+.journey-step-number{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;border:1px solid #ffffff19;background:#ffffff08;color:#aab5c4;font-size:11px;font-weight:800}
+.journey-step.current .journey-step-number{background:#398fff25;border-color:#398fff70;color:#b9dcff;animation:stepBreathe 2.3s ease-in-out infinite}
+.journey-step.done .journey-step-number{background:#267b5630;border-color:#57bd8a66;color:#8be0b2}
+.journey-step small{font-size:8px;letter-spacing:.15em;color:#7e8da0;font-weight:700}.journey-step h3{margin:4px 0;font-size:12px}.journey-step p{margin:0;color:#8994a2;font-size:9px;line-height:1.6}
+.journey-step-state{padding:7px 9px;border-radius:9px;background:#ffffff09;color:#7e8997;font-size:8px;font-weight:700;white-space:nowrap}
+.journey-step.current .journey-step-state{background:#398fff20;color:#a9d0ff}.journey-step.done .journey-step-state{background:#267b5630;color:#8be0b2}
+.journey-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px;border:1px solid #ffffff17;border-radius:15px;background:#ffffff08}
+.journey-footer strong{font-size:12px}.journey-footer p{margin:5px 0 0;color:#8994a2;font-size:9px;line-height:1.6}
+.journey-disclaimer{margin:14px 2px;color:#707b89;font-size:9px;line-height:1.7}
+@keyframes pathSpark{0%,100%{transform:rotate(0) scale(1);opacity:.7}50%{transform:rotate(45deg) scale(1.15);opacity:1}}
+@keyframes stepBreathe{0%,100%{box-shadow:0 0 0 0 #398fff00}50%{box-shadow:0 0 0 5px #398fff12}}
+@media(max-width:650px){.mylo-type-grid{grid-template-columns:1fr}.mylo-type-card{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:11px;align-items:center;padding:13px}.type-card-icon{grid-row:1/3}.mylo-type-card strong{align-self:end}.mylo-type-card small{min-height:0;align-self:start}.type-card-cta{grid-column:2;margin-top:2px;padding-top:8px}.journey-step{grid-template-columns:38px minmax(0,1fr);gap:11px;padding:14px}.journey-step-state{grid-column:2;justify-self:start}.journey-footer{align-items:stretch;flex-direction:column}.journey-footer button{width:100%}.journey-hero{padding:20px}}
+@media(prefers-reduced-motion:reduce){.path-spark,.journey-step-number{animation:none!important}.mylo-type-card,.journey-step,.journey-progress span{transition:none!important}}
 </style>
