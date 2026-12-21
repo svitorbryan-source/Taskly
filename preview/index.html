@@ -433,10 +433,10 @@ function updateJourney(){
  $('journey-progress-bar').style.width=(journeyStep/6*100)+'%';
  $('journey-next-title').textContent=journeyStep===0?'Pronto para começar?':names[journeyStep]||'Jornada concluída';
  $('journey-next-copy').textContent=journeyStep===0?'A primeira etapa é transformar sua ideia em um plano claro.':descriptions[journeyStep]||'Seu roteiro está definido.';
- $('journey-start').innerHTML=journeyStep===0?'Começar jornada <span>→</span>': 'Continuar <span>→</span>';
+ $('journey-start').innerHTML='Começar projeto <span>→</span>';
 }
 document.querySelectorAll('[data-project-kind]').forEach(card=>card.addEventListener('click',()=>{selectedProjectKind=card.dataset.projectKind;journeyStep=0;$('journey-title').textContent='Vamos criar '+(selectedProjectKind==='Bot do Discord'?'seu bot do Discord':selectedProjectKind==='Site'?'seu site':'seu aplicativo')+'.';$('journey-description').textContent='Uma etapa de cada vez. O Mylo organiza o caminho de '+selectedProjectKind.toLowerCase()+' do planejamento à publicação.';updateJourney();openStudioPage('journey');}));
-$('journey-start')?.addEventListener('click',()=>{if(journeyStep===0){journeyStep=1;updateJourney();$('journey-next-title').textContent='Planejamento iniciado';$('journey-next-copy').textContent='Agora descreva sua ideia para preparar a estrutura do projeto.';toast('Etapa de planejamento iniciada.');return;}if(journeyStep<6){journeyStep=Math.min(6,journeyStep+1);updateJourney();if(journeyStep===6){$('journey-next-title').textContent='Roteiro concluído';$('journey-next-copy').textContent='O roteiro está completo. A execução real depende das ferramentas conectadas.';$('journey-start').textContent='Começar projeto →';}return;}openStudioPage('create');});
+$('journey-start')?.addEventListener('click',()=>{const typeSelect=$('new-app-type');if(typeSelect){typeSelect.value=selectedProjectKind==='Site'?'Site':selectedProjectKind==='Bot do Discord'?'Bot do Discord':'Aplicativo web';}openStudioPage('create');});
 const studioFlow=['dashboard','journey','create','editor','git','library','projects','build','preview','settings'];
 function addPageNavigation(){
  document.querySelectorAll('.app-page-wrap').forEach(wrap=>{
