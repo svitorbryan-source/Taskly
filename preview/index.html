@@ -1014,7 +1014,7 @@ function continueAsGuest(){isGuest=true;currentUser='Visitante';$('user-greeting
 $('guest-continue')?.addEventListener('click',continueAsGuest);
 function openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
 window.setTimeout(()=>{if($('intro')?.classList.contains('active'))openIntro()},4000);
-loseProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
+function closeProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
 profileToggle?.addEventListener('click',()=>{const opening=profileMenu.hidden;profileMenu.hidden=!opening;profileToggle.setAttribute('aria-expanded',String(opening))});
 document.addEventListener('click',e=>{if(profileMenu&&!e.target.closest('.profile-actions'))closeProfileMenu()});
 
