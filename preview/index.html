@@ -226,7 +226,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 .explore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .explore-card{display:flex;align-items:center;gap:13px;text-align:left;padding:17px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(145deg,#141e2b,#0f1722);color:#f0f5fc;transition:transform .22s,border-color .22s,background .22s;cursor:pointer}
 .explore-card:hover{transform:translateY(-3px);border-color:#4b9eff66;background:#17283b}
-.explore-card-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#1a3858;color:#91c8ff;font-weight:800;font-size:14px}
+.explore-card-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:#1a3858;color:#91c8ff;font-weight:800;font-size:22px}.explore-card{min-height:112px;align-items:flex-start}.explore-card-copy{min-width:0;display:grid;gap:6px}.explore-card-copy b{font-size:13px}.explore-card-copy small{font-size:11px;line-height:1.65;color:#a3b2c5}.explore-arrow{margin-left:auto;align-self:center;flex:0 0 auto}
 .explore-card-copy{display:grid;gap:5px}.explore-card-copy b{font-size:12px}.explore-card-copy small{font-size:10px;line-height:1.5;color:#94a4b8}
 .explore-arrow{margin-left:auto;color:#78baff;font-size:17px}
 .explore-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;padding-top:17px;border-top:1px solid #ffffff12;color:#8190a4;font-size:10px}
@@ -761,19 +761,19 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 </section>
   <section class="screen page-screen" id="explore">
  <div class="page-shell explore-shell">
-  <header class="explore-welcome"><span class="explore-eyebrow">MODO DE EXPLORAÇÃO</span><h1>Conheça o Mylo<br><span>no seu próprio ritmo.</span></h1><p>Navegue pelas áreas da plataforma e entenda para que cada recurso serve. Aqui você pode conhecer tudo sem iniciar missões ou alterar seu progresso.</p></header>
+  <header class="explore-welcome"><span class="explore-eyebrow">VISITA GUIADA · MYLO</span><h1>Explore cada parte<br><span>antes de começar.</span></h1><p>Escolha uma área para entender como ela funciona e em que momento será útil no seu projeto. Esta visita é apenas demonstrativa: não inicia missões, não cria projetos e não altera seu progresso.</p></header>
   <div class="explore-grid">
-      <button class="explore-card" data-tour-open="projects"><span class="explore-card-icon">▦</span><span class="explore-card-copy"><b>Projetos</b><small>Entenda como seus projetos ficam organizados.</small></span><span class="explore-arrow">↗</span></button>
-   <button class="explore-card" data-tour-open="editor"><span class="explore-card-icon">&lt;/&gt;</span><span class="explore-card-copy"><b>Editor</b><small>Veja a área dedicada ao código.</small></span><span class="explore-arrow">↗</span></button>
-   <button class="explore-card" data-tour-open="git"><span class="explore-card-icon">⑂</span><span class="explore-card-copy"><b>Git e repositórios</b><small>Conheça a organização e o versionamento.</small></span><span class="explore-arrow">↗</span></button>
-   <button class="explore-card" data-tour-open="library"><span class="explore-card-icon">▤</span><span class="explore-card-copy"><b>Biblioteca</b><small>Entenda onde ficam materiais e recursos.</small></span><span class="explore-arrow">↗</span></button>
-   <button class="explore-card" data-tour-open="create"><span class="explore-card-icon">＋</span><span class="explore-card-copy"><b>Criar</b><small>Veja como começa a estrutura de um projeto.</small></span><span class="explore-arrow">↗</span></button>
-   <button class="explore-card" data-tour-open="build"><span class="explore-card-icon">◷</span><span class="explore-card-copy"><b>Build e publicação</b><small>Conheça a etapa de preparação e entrega.</small></span><span class="explore-arrow">↗</span></button>
-   <button class="explore-card" data-tour-open="preview"><span class="explore-card-icon">▣</span><span class="explore-card-copy"><b>Pré-visualização</b><small>Veja onde acompanhar a aparência do projeto.</small></span><span class="explore-arrow">↗</span></button>
-   <button class="explore-card" data-tour-open="settings"><span class="explore-card-icon">⚙</span><span class="explore-card-copy"><b>Configurações</b><small>Conheça as opções do seu espaço.</small></span><span class="explore-arrow">↗</span></button>
-   <button class="explore-card" data-tour-open="about"><span class="explore-card-icon">i</span><span class="explore-card-copy"><b>Sobre o Mylo</b><small>Leia sobre a proposta e a experiência.</small></span><span class="explore-arrow">↗</span></button>
+   <button class="explore-card" data-tour-open="projects"><span class="explore-card-icon" aria-hidden="true">📁</span><span class="explore-card-copy"><b>Projetos</b><small>Veja onde seus sites, aplicativos e bots ficam reunidos. É o ponto de partida para retomar um trabalho e acompanhar o que está em andamento.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
+   <button class="explore-card" data-tour-open="editor"><span class="explore-card-icon" aria-hidden="true">💻</span><span class="explore-card-copy"><b>Editor</b><small>Conheça o espaço de trabalho dos arquivos e do código. É nele que a estrutura e o comportamento do projeto são desenvolvidos.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
+   <button class="explore-card" data-tour-open="git"><span class="explore-card-icon" aria-hidden="true">🔀</span><span class="explore-card-copy"><b>Git e repositórios</b><small>Entenda como o Git registra alterações e como um repositório mantém o histórico do projeto para colaborar e recuperar versões.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
+   <button class="explore-card" data-tour-open="library"><span class="explore-card-icon" aria-hidden="true">📚</span><span class="explore-card-copy"><b>Biblioteca</b><small>Conheça o local pensado para reunir arquivos, referências e materiais úteis durante o desenvolvimento.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
+   <button class="explore-card" data-tour-open="create"><span class="explore-card-icon" aria-hidden="true">🧩</span><span class="explore-card-copy"><b>Criar projeto</b><small>Veja como definir o nome, a descrição e o tipo de projeto. Na experiência real, essas informações dão início à organização do trabalho.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
+   <button class="explore-card" data-tour-open="build"><span class="explore-card-icon" aria-hidden="true">🚀</span><span class="explore-card-copy"><b>Build e publicação</b><small>Entenda a etapa que prepara o projeto para execução e disponibilização. Builds, logs e publicação dependem das integrações correspondentes.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
+   <button class="explore-card" data-tour-open="preview"><span class="explore-card-icon" aria-hidden="true">👀</span><span class="explore-card-copy"><b>Pré-visualização</b><small>Saiba onde conferir a interface antes de compartilhar. A prévia real depende de um projeto e de um ambiente de execução conectado.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
+   <button class="explore-card" data-tour-open="settings"><span class="explore-card-icon" aria-hidden="true">⚙️</span><span class="explore-card-copy"><b>Configurações</b><small>Veja onde ficam as preferências do workspace e os dados do perfil, além das opções de gerenciamento disponíveis.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
+   <button class="explore-card" data-tour-open="about"><span class="explore-card-icon" aria-hidden="true">💡</span><span class="explore-card-copy"><b>Sobre o Mylo</b><small>Entenda a proposta da plataforma, os tipos de projeto que ela pretende apoiar e como a jornada orienta o aprendizado.</small></span><span class="explore-arrow" aria-hidden="true">↗</span></button>
   </div>
-  <div class="explore-bottom"><span>Você está apenas conhecendo a plataforma.</span><button type="button" data-exit-tour>Voltar ao login</button></div>
+  <div class="explore-bottom"><span>Visita livre · seu progresso permanece intacto.</span><button type="button" data-exit-tour>Voltar ao login</button></div>
  </div>
 </section>
 <section class="screen studio-screen" id="dashboard">
@@ -1388,15 +1388,15 @@ function addPageNavigation(){
 function openStudioPage(id){if(id==='dashboard')id='journey';if(!document.getElementById(id))return;if(isTourMode&&!tourPages.includes(id)&&id!=='explore'){toast('Esta área não faz parte da visita guiada.');return;}const activeScreen=document.querySelector('.screen.active')?.id;if(activeScreen&&activeScreen!==id)previousScreen=activeScreen;show(id);if(isTourMode&&id!=='explore')addTourGuide(id);if(id==='journey'){history.replaceState(null,'','#journey');updateJourney()}else if(location.hash==='#journey')history.replaceState(null,'',location.pathname+location.search);document.querySelectorAll('[data-open]').forEach(b=>{const targetId=b.dataset.open==='dashboard'?'journey':b.dataset.open;const active=targetId===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings'){$('settings-name').value=currentUser||'';$('settings-email').value='';$('settings-password').value='';syncSettingsAvatar();}syncPageNavigation(id);closeStudioMenu?.();}
 const tourPages=['projects','editor','git','library','create','build','preview','settings','about'];
 const tourCopy={
- projects:['Projetos','Nesta área, a ideia é reunir e organizar os projetos que você estiver desenvolvendo. Durante a exploração, nenhuma alteração será salva.'],
- editor:['Editor de código','O editor é a área destinada a visualizar e trabalhar com os arquivos e o código do projeto.'],
- git:['Git e repositórios','Aqui você encontra os recursos relacionados ao controle de versões e à conexão com repositórios.'],
- library:['Biblioteca','A biblioteca reúne materiais e recursos que podem apoiar o desenvolvimento.'],
- create:['Criar projeto','Esta área apresenta o início do fluxo de criação. No modo de exploração, os controles de criação ficam apenas para demonstração.'],
- build:['Build e publicação','Aqui ficam as etapas relacionadas à preparação, compilação e publicação de um projeto.'],
- preview:['Pré-visualização','A prévia permite acompanhar como o projeto aparece antes de compartilhar ou publicar.'],
- settings:['Configurações','Nesta área ficam as preferências e informações do espaço de trabalho.'],
- about:['Sobre o Mylo','Conheça a proposta da plataforma, a inspiração da jornada e os tipos de projeto que ela pretende apoiar.']
+ projects:['📁 Projetos','Este espaço reúne os trabalhos do usuário. Em um fluxo completo, cada projeto pode ser retomado e acompanhado sem misturar arquivos ou objetivos. Nesta visita, os dados são apenas demonstrativos.'],
+ editor:['💻 Editor de código','O editor é o ambiente para trabalhar nos arquivos do projeto. É onde você escreve, organiza e ajusta o código que define a estrutura, o visual e o comportamento da aplicação.'],
+ git:['🔀 Git e repositórios','Git registra as mudanças feitas no código. Repositórios hospedados permitem manter histórico, compartilhar o trabalho e colaborar com outras pessoas. A conexão real depende de integração.'],
+ library:['📚 Biblioteca','Área destinada a reunir materiais de apoio, arquivos e referências que podem ser consultados durante o desenvolvimento.'],
+ create:['🧩 Criar projeto','Aqui começa a organização de um novo trabalho: nome, descrição e tipo ajudam a definir o que será construído. No modo Explore, o envio e a criação ficam bloqueados.'],
+ build:['🚀 Build e publicação','Build é o processo de preparar o código para execução ou distribuição. Publicação disponibiliza o resultado. A execução real exige configurar um ambiente e conectar um provedor.'],
+ preview:['👀 Pré-visualização','A prévia mostra como o projeto será apresentado antes da entrega. Para exibir o resultado real, é necessário selecionar um projeto e conectar seu ambiente de execução.'],
+ settings:['⚙️ Configurações','Aqui ficam as preferências do workspace e os dados do perfil. Algumas alterações podem depender de autenticação real, que ainda não está conectada nesta demonstração.'],
+ about:['💡 Sobre o Mylo','O Mylo foi pensado para orientar a criação de sites, aplicativos e bots de Discord, dividindo o desenvolvimento em etapas compreensíveis e progressivas.']
 };
 function addTourGuide(id){
  if(!isTourMode||!tourPages.includes(id))return;
