@@ -200,60 +200,39 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 .legal-links{justify-content:center;text-align:center}
 .auth-foot a,.legal-links button{color:#8fc2ff}
 
-/* Sobre Mylo — apresentação editorial */
-#about{overflow-y:auto!important;align-items:flex-start!important;background:#080b10}
-#about::before{background:radial-gradient(ellipse at 78% 12%,#1264c526,transparent 38%),linear-gradient(180deg,#080b10,#0a0e15)!important}
-#about .about-shell{width:min(100%,1060px);padding-top:28px;padding-bottom:56px}
-#about .about-hero{min-height:370px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:24px;padding:46px 44px;margin:8px 0 64px;border:1px solid #ffffff14;border-radius:30px;background:linear-gradient(115deg,#111a28ed,#0d1420e8 62%,#101d30);position:relative;overflow:hidden;box-shadow:0 28px 80px #0005;isolation:isolate}
-#about .about-hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;top:-230px;background:#1687ff18;filter:blur(18px);z-index:-1}
-#about .about-kicker{display:inline-flex;align-items:center;gap:9px;color:#82baff;font-size:9px;font-weight:800;letter-spacing:2px}
-#about .about-kicker i{width:6px;height:6px;border-radius:50%;background:#4da2ff;box-shadow:0 0 13px #4da2ff}
-#about .about-hero h1{font-size:clamp(31px,5vw,53px);line-height:1.12;letter-spacing:-2.5px;margin:22px 0 16px;color:#f5f8ff;font-weight:800}
-#about .about-hero h1 span{color:#75b8ff}
-#about .about-hero-copy>p{max-width:440px;color:#aab7c9;font-size:13px;line-height:1.9;margin:0}
-#about .about-hero-foot{display:flex;align-items:center;gap:10px;margin-top:32px;color:#eaf3ff;font-size:11px;font-weight:800;letter-spacing:1.4px}
-#about .about-hero-foot small{color:#71849d;font-size:8px;letter-spacing:1px}
-#about .about-brand-symbol{width:32px;height:29px;display:grid;place-items:center}
-#about .about-brand-symbol svg{width:100%;height:100%;fill:none;stroke:#5caaff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
-#about .about-visual{height:250px;position:relative;display:grid;place-items:center}
-#about .about-orbit{position:absolute;width:220px;height:220px;border:1px solid #5baaff25;border-radius:50%;animation:aboutOrbit 18s linear infinite}
-#about .orbit-two{width:166px;height:166px;border-style:dashed;border-color:#8ac4ff30;animation-direction:reverse;animation-duration:24s}
-#about .about-visual-core{width:126px;height:126px;border:1px solid #8bc5ff40;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#1c3c60,#101e32);box-shadow:0 0 70px #1687ff35,inset 0 1px #ffffff30;transform:rotate(-8deg);animation:aboutFloat 5s ease-in-out infinite}
-#about .about-visual-core svg{width:92px;height:76px;fill:none;stroke:#83c2ff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 9px #1687ff90)}
-#about .about-float{position:absolute;display:grid;place-items:center;border:1px solid #ffffff22;background:#17273bea;box-shadow:0 12px 30px #0005;color:#a9d4ff}
-#about .float-code{top:30px;right:28px;width:44px;height:44px;border-radius:14px;font-size:14px;font-weight:800;animation:aboutFloat 4s ease-in-out infinite}
-#about .float-star{bottom:24px;left:28px;width:36px;height:36px;border-radius:12px;color:#75b8ff;animation:aboutFloat 4.5s .4s ease-in-out infinite}
-#about .float-dot{top:54px;left:34px;width:13px;height:13px;border:0;background:#4b9dff;border-radius:50%;font-size:0;box-shadow:0 0 20px #4b9dff}
-#about .about-intro-row{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;margin:0 12px 28px}
-#about .about-intro-row h2,#about .about-path-heading h2{font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-1.2px;color:#f1f5fb;margin:13px 0 0}
-#about .about-intro-row>p{font-size:12px;line-height:1.9;color:#9aa8ba;margin:0 0 2px}
-#about .about-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:64px}
-#about .about-feature{padding:24px 22px 25px;border:1px solid #ffffff12;border-radius:19px;background:linear-gradient(145deg,#151d29,#101721);min-height:220px;transition:transform .3s,border-color .3s,background .3s;animation:aboutReveal .7s both}
-#about .about-feature:nth-child(2){animation-delay:.1s}#about .about-feature:nth-child(3){animation-delay:.2s}
-#about .about-feature:hover{transform:translateY(-6px);border-color:#4c9eff65;background:linear-gradient(145deg,#19283b,#111a27)}
-#about .about-feature-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#1a3552;color:#82bdff;margin-bottom:23px}
-#about .about-feature-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#about .about-index{display:block;color:#6484a9;font-size:8px;font-weight:800;letter-spacing:1.6px;margin-bottom:9px}
-#about .about-feature h3,#about .about-path-item h3{font-size:14px;color:#edf4ff;margin:0 0 8px;letter-spacing:-.3px}
-#about .about-feature p,#about .about-path-item p{font-size:10px;line-height:1.8;color:#94a2b5;margin:0}
-#about .about-path-panel{padding:32px;border:1px solid #ffffff13;border-radius:24px;background:linear-gradient(145deg,#111a27,#0d141e);margin-bottom:42px}
-#about .about-path-heading{text-align:center;margin-bottom:23px}#about .about-path-heading>p{font-size:11px;color:#8f9eb1;margin:9px 0 0}
-#about .about-path-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#about .about-path-item{display:flex;align-items:center;gap:12px;padding:15px 13px;border-radius:15px;background:#ffffff06;border:1px solid #ffffff0d;transition:background .25s,border-color .25s}
-#about .about-path-item:hover{background:#18304a;border-color:#4c9eff55}
-#about .about-path-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#183858;color:#8dc5ff;font-size:13px;font-weight:800}
-#about .about-path-item h3{margin-bottom:4px;font-size:12px}#about .about-path-item p{font-size:9px;line-height:1.5}
-#about .about-path-arrow{margin-left:auto;color:#6daeff;font-size:16px}
-#about .about-reference{display:flex;align-items:center;gap:22px;padding:25px 28px;border-left:2px solid #398ce9;border-radius:0 16px 16px 0;background:linear-gradient(90deg,#14263a,#101721);margin-bottom:45px}
-#about .about-reference-mark{font-size:32px;font-weight:800;letter-spacing:-3px;color:#f1f7ff}#about .about-reference-mark span{color:#65adff}
-#about .about-reference h2{font-size:16px;letter-spacing:-.5px;color:#edf4ff;margin:8px 0}
-#about .about-reference p{font-size:10px;line-height:1.8;color:#9aa9bc;margin:0;max-width:700px}
-#about .about-footer{display:flex;align-items:center;gap:13px;padding:20px 4px;border-top:1px solid #ffffff12;color:#dbeaff}
-#about .about-footer>span{font-size:13px;font-weight:800;letter-spacing:1px}#about .about-footer-dot{color:#58a6ff}
-#about .about-footer p{font-size:10px;color:#8292a7;margin:0}#about .about-footer small{margin-left:auto;font-size:9px;color:#65758a}
-@keyframes aboutOrbit{to{transform:rotate(360deg)}}@keyframes aboutFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(-5deg)}}@keyframes aboutReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:700px){#about .about-shell{padding:18px 17px 38px}#about .about-hero{grid-template-columns:1fr;min-height:0;padding:30px 24px 20px;margin-bottom:43px;border-radius:23px}#about .about-hero h1{font-size:35px;letter-spacing:-1.7px}#about .about-hero-copy>p{font-size:12px}#about .about-visual{height:190px;margin-top:0}#about .about-orbit{width:170px;height:170px}#about .orbit-two{width:130px;height:130px}#about .about-visual-core{width:100px;height:100px;border-radius:28px}#about .about-visual-core svg{width:76px;height:64px}#about .about-intro-row{grid-template-columns:1fr;gap:14px;margin:0 3px 23px}#about .about-feature-grid{grid-template-columns:1fr;gap:10px;margin-bottom:42px}#about .about-feature{min-height:0;padding:20px}#about .about-feature-icon{margin-bottom:15px}#about .about-path-panel{padding:23px 17px;border-radius:20px}#about .about-path-list{grid-template-columns:1fr}#about .about-reference{align-items:flex-start;padding:20px 17px;gap:14px}#about .about-footer{flex-wrap:wrap}#about .about-footer small{width:100%;margin-left:0}}
-@media(prefers-reduced-motion:reduce){#about .about-orbit,#about .about-visual-core,#about .about-float,#about .about-feature{animation:none!important;transition:none!important}}
+
+/* Login: provedor logo abaixo da marca */
+#auth .mini-brand{margin-bottom:15px}
+#auth .social-auth{width:min(100%,340px);display:flex;justify-content:center;margin:0 auto 18px}
+#auth .social-button{width:100%;max-width:340px;height:46px}
+#auth .auth-glass{width:min(100%,420px)}
+#auth .guest-continue{position:relative;overflow:hidden}
+#auth .guest-continue.is-entering{animation:exploreTap .42s ease both;border-color:#70b5ff;background:#17375b}
+@keyframes exploreTap{0%{transform:scale(1)}45%{transform:scale(.97);box-shadow:0 0 0 5px #398fff20}100%{transform:scale(1);box-shadow:0 0 25px #1687ff35}}
+
+/* Modo de exploração: visita guiada sem missões ou alterações */
+#explore{align-items:flex-start!important;overflow-y:auto!important;background:#080b10}
+#explore::before{background:radial-gradient(ellipse at 85% 8%,#1264c522,transparent 40%),linear-gradient(180deg,#080b10,#0a0e15)!important}
+.explore-shell{width:min(100%,920px);padding:clamp(28px,6vw,64px) clamp(18px,4vw,40px)}
+.explore-welcome{max-width:650px;margin:0 auto 34px;text-align:center}
+.explore-eyebrow{font-size:9px;font-weight:800;letter-spacing:2px;color:#78baff}
+.explore-welcome h1{font-size:clamp(32px,6vw,52px);line-height:1.12;letter-spacing:-2px;color:#f2f6fc;margin:18px 0 13px}
+.explore-welcome h1 span{color:#76b9ff}
+.explore-welcome p{max-width:560px;margin:0 auto;color:#9baabd;font-size:12px;line-height:1.9}
+.explore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.explore-card{display:flex;align-items:center;gap:13px;text-align:left;padding:17px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(145deg,#141e2b,#0f1722);color:#f0f5fc;transition:transform .22s,border-color .22s,background .22s;cursor:pointer}
+.explore-card:hover{transform:translateY(-3px);border-color:#4b9eff66;background:#17283b}
+.explore-card-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#1a3858;color:#91c8ff;font-weight:800;font-size:14px}
+.explore-card-copy{display:grid;gap:5px}.explore-card-copy b{font-size:12px}.explore-card-copy small{font-size:10px;line-height:1.5;color:#94a4b8}
+.explore-arrow{margin-left:auto;color:#78baff;font-size:17px}
+.explore-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;padding-top:17px;border-top:1px solid #ffffff12;color:#8190a4;font-size:10px}
+.explore-bottom button,.tour-guide-actions button{border:1px solid #ffffff20;border-radius:10px;background:#ffffff08;color:#cfe5ff;padding:9px 13px;font-size:10px;font-weight:700}
+.tour-guide{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 17px;margin:0 0 22px;border:1px solid #398fff40;border-radius:14px;background:linear-gradient(110deg,#142c46,#111b29);box-shadow:0 10px 28px #0003}
+.tour-guide>div:first-child{min-width:0}.tour-guide span{display:block;color:#78baff;font-size:8px;font-weight:800;letter-spacing:1.4px;margin-bottom:6px}.tour-guide b{display:block;color:#eef6ff;font-size:13px}.tour-guide p{margin:5px 0 0;color:#a0b1c5;font-size:10px;line-height:1.6}
+.tour-guide-actions{display:flex;gap:7px;flex-shrink:0}
+#dashboard.tour-mode .mylo-path-chooser{display:none!important}
+@media(max-width:620px){.explore-grid{grid-template-columns:1fr}.explore-shell{padding-top:36px}.explore-bottom{align-items:flex-start;flex-direction:column}.tour-guide{align-items:flex-start;flex-direction:column}.tour-guide-actions{width:100%}.tour-guide-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.explore-card,#auth .guest-continue{transition:none!important;animation:none!important}}
 </style>
 
 <style>
@@ -731,20 +710,21 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 <section class="screen" id="auth">
  <div class="auth-wrap">
   <div class="mini-brand"><svg viewBox="0 0 120 100" fill="none" aria-hidden="true"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#authBrandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="authBrandBlue" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg><span>Mylo</span></div>
-  <div class="auth-glass">
-   <div class="social-auth" aria-label="Entrar com provedor">
+     <div class="social-auth" aria-label="Entrar com provedor">
     <button class="social-button" type="button" data-provider="Google">
      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.72-.06-1.42-.18-2.09H12v3.95h5.38a4.6 4.6 0 0 1-2 3.02v2.47h3.24c1.9-1.75 2.98-4.33 2.98-7.35Z"/><path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.42l-3.24-2.47c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.06v2.55A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.41 13.95a6 6 0 0 1 0-3.9V7.5H3.06a10 10 0 0 0 0 9Z"/><path fill="#EA4335" d="M12 5.93c1.47 0 2.8.5 3.84 1.5l2.88-2.88C16.96 2.98 14.7 2 12 2a10 10 0 0 0-8.94 5.5l3.35 2.55C7.2 7.69 9.4 5.93 12 5.93Z"/></svg>
      <span>Google</span><span class="last-used" hidden>Último uso</span>
     </button>
    </div>
+  <div class="auth-glass">
+
    <form id="auth-form" novalidate>
     <label class="field"><span>Usuário ou e-mail <em class="email-last-used" hidden>Último uso</em></span><input id="username" name="username" autocomplete="username" placeholder="Seu usuário ou e-mail" required></label>
     <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required minlength="6"></label>
     <button class="primary" id="auth-submit" type="submit">Entrar na conta</button><p class="auth-error" id="auth-error" aria-live="polite"></p>
    </form>
-   <button class="guest-continue" id="guest-continue" type="button">Continuar sem conta <span>→</span></button>
-   <p class="guest-note">Explore o Mylo primeiro. Você pode entrar depois.</p>
+   <button class="guest-continue" id="guest-continue" type="button">Explore a Mylo <span>→</span></button>
+   <p class="guest-note">Conheça as áreas e os recursos antes de começar.</p>
   </div>
   <nav class="legal-links" aria-label="Informações"><button type="button" data-page="about">Sobre</button></nav>
  </div>
@@ -770,25 +750,14 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  </div><p class="page-note">Política informativa da versão demonstrativa atual. Se forem adicionados cadastro real, banco de dados, métricas ou integrações, esta página deverá ser atualizada para explicar exatamente quais dados serão tratados, por qual finalidade, por quanto tempo e com quem serão compartilhados.</p></div>
 </section>
 <section class="screen page-screen" id="about">
- <div class="page-shell about-shell">
-  <div class="page-top"><button class="back" data-back>← Voltar</button></div>
-  <header class="about-hero">
-   <div class="about-hero-copy">
-    <span class="about-kicker"><i></i> CONHEÇA O MYLO</span>
-    <h1>Ideias ganham forma.<br><span>Uma etapa de cada vez.</span></h1>
-    <p>Um espaço para aprender, planejar e desenvolver projetos digitais com orientação em cada fase do caminho.</p>
-    <div class="about-hero-foot"><span class="about-brand-symbol" aria-hidden="true"><svg viewBox="0 0 120 100"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45"/></svg></span><span>MYLO <small>· SEU ESPAÇO DE CRIAÇÃO</small></span></div>
-   </div>
-   <div class="about-visual" aria-hidden="true">
-    <div class="about-orbit orbit-one"></div><div class="about-orbit orbit-two"></div>
-    <div class="about-visual-core"><svg viewBox="0 0 120 100"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45"/></svg></div>
-    <span class="about-float float-code">&lt;/&gt;</span><span class="about-float float-star">✳</span><span class="about-float float-dot">●</span>
-   </div>
-  </header>
-  <section class="about-intro-row">
-   <div><span class="about-kicker">NOSSA PROPOSTA</span><h2>Menos confusão.<br>Mais clareza para criar.</h2></div>
-   <p>Desenvolver algo novo pode parecer complicado quando tudo acontece ao mesmo tempo. O Mylo divide esse processo em partes menores, para que você entenda o que está fazendo e saiba qual é o próximo passo.</p>
-  </section>
+ <div class="page-shell"><div class="page-top"><button class="back" data-back>← Voltar</button></div><header class="page-heading"><p class="page-kicker">Conheça o projeto</p><h1>Sobre o Mylo</h1><p>Uma plataforma para transformar ideias em sites, aplicativos e bots de Discord, acompanhando cada etapa do desenvolvimento.</p></header>
+ <div class="glass-grid">
+  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><h2>O que é o Mylo</h2><p>O Mylo organiza o processo de criação de projetos digitais em uma jornada guiada. A proposta é ajudar a sair da ideia inicial, estruturar o projeto, desenvolver, testar e preparar a publicação.</p></article>
+  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div><h2>Referência de experiência</h2><p>Usamos o Duolingo como referência para a organização visual e a dinâmica da jornada: cards, etapas conectadas, progresso e desbloqueio gradual. A referência é de experiência e gamificação; a identidade visual e o conteúdo do Mylo são próprios.</p></article>
+  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div><h2>Como funciona</h2><p>A pessoa escolhe o tipo de projeto — site, aplicativo ou bot de Discord — e segue uma jornada com orientação para planejar, construir, corrigir e validar cada parte.</p></article>
+  <article class="info-card"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg><h2>Em desenvolvimento</h2><p>O Mylo está em evolução. Algumas áreas ainda são demonstrativas e serão ampliadas gradualmente com recursos reais de desenvolvimento, integração e publicação.</p></article>
+ </div><p class="page-note">Mylo · Seu espaço de criação. A experiência de jornada tem como referência a progressão gamificada do Duolingo, sem reproduzir sua marca ou interface.</p></div>
+</section>
   <div class="about-feature-grid">
    <article class="about-feature"><span class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><span class="about-index">01 / APRENDER</span><h3>Conhecimento na prática</h3><p>Conceitos explicados com exemplos e atividades para transformar teoria em habilidade.</p></article>
    <article class="about-feature"><span class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span><span class="about-index">02 / CONSTRUIR</span><h3>Uma jornada organizada</h3><p>Etapas progressivas ajudam a planejar, desenvolver, testar e melhorar seu projeto.</p></article>
@@ -806,6 +775,24 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
    <div class="about-reference-mark">M<span>.</span></div><div><span class="about-kicker">INSPIRAÇÃO E IDENTIDADE</span><h2>Uma experiência feita para acompanhar seu ritmo.</h2><p>A organização da jornada usa como referência a progressão gamificada do Duolingo. O Mylo mantém identidade visual, conteúdo e proposta próprios.</p></div>
   </section>
   <footer class="about-footer"><span>MYLO<span class="about-footer-dot">.</span></span><p>Aprenda. Construa. Evolua.</p><small>Em desenvolvimento contínuo.</small></footer>
+ </div>
+</section>
+<section class="screen page-screen" id="explore">
+ <div class="page-shell explore-shell">
+  <header class="explore-welcome"><span class="explore-eyebrow">MODO DE EXPLORAÇÃO</span><h1>Conheça o Mylo<br><span>no seu próprio ritmo.</span></h1><p>Navegue pelas áreas da plataforma e entenda para que cada recurso serve. Aqui você pode conhecer tudo sem iniciar missões ou alterar seu progresso.</p></header>
+  <div class="explore-grid">
+   <button class="explore-card" data-tour-open="dashboard"><span class="explore-card-icon">⌂</span><span class="explore-card-copy"><b>Visão geral</b><small>Conheça o espaço principal e seus recursos.</small></span><span class="explore-arrow">↗</span></button>
+   <button class="explore-card" data-tour-open="projects"><span class="explore-card-icon">▦</span><span class="explore-card-copy"><b>Projetos</b><small>Entenda como seus projetos ficam organizados.</small></span><span class="explore-arrow">↗</span></button>
+   <button class="explore-card" data-tour-open="editor"><span class="explore-card-icon">&lt;/&gt;</span><span class="explore-card-copy"><b>Editor</b><small>Veja a área dedicada ao código.</small></span><span class="explore-arrow">↗</span></button>
+   <button class="explore-card" data-tour-open="git"><span class="explore-card-icon">⑂</span><span class="explore-card-copy"><b>Git e repositórios</b><small>Conheça a organização e o versionamento.</small></span><span class="explore-arrow">↗</span></button>
+   <button class="explore-card" data-tour-open="library"><span class="explore-card-icon">▤</span><span class="explore-card-copy"><b>Biblioteca</b><small>Entenda onde ficam materiais e recursos.</small></span><span class="explore-arrow">↗</span></button>
+   <button class="explore-card" data-tour-open="create"><span class="explore-card-icon">＋</span><span class="explore-card-copy"><b>Criar</b><small>Veja como começa a estrutura de um projeto.</small></span><span class="explore-arrow">↗</span></button>
+   <button class="explore-card" data-tour-open="build"><span class="explore-card-icon">◷</span><span class="explore-card-copy"><b>Build e publicação</b><small>Conheça a etapa de preparação e entrega.</small></span><span class="explore-arrow">↗</span></button>
+   <button class="explore-card" data-tour-open="preview"><span class="explore-card-icon">▣</span><span class="explore-card-copy"><b>Pré-visualização</b><small>Veja onde acompanhar a aparência do projeto.</small></span><span class="explore-arrow">↗</span></button>
+   <button class="explore-card" data-tour-open="settings"><span class="explore-card-icon">⚙</span><span class="explore-card-copy"><b>Configurações</b><small>Conheça as opções do seu espaço.</small></span><span class="explore-arrow">↗</span></button>
+   <button class="explore-card" data-tour-open="about"><span class="explore-card-icon">i</span><span class="explore-card-copy"><b>Sobre o Mylo</b><small>Leia sobre a proposta e a experiência.</small></span><span class="explore-arrow">↗</span></button>
+  </div>
+  <div class="explore-bottom"><span>Você está apenas conhecendo a plataforma.</span><button type="button" data-exit-tour>Voltar ao login</button></div>
  </div>
 </section>
 <section class="screen studio-screen" id="dashboard">
@@ -1080,7 +1067,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  </div>
 </section>
 <script>
-const screens=[...document.querySelectorAll('.screen')];let authMode='login',previousScreen='auth',currentUser=null,projects=[],isGuest=false;
+const screens=[...document.querySelectorAll('.screen')];let authMode='login',previousScreen='auth',currentUser=null,projects=[],isGuest=false,isTourMode=false;
 const $=id=>document.getElementById(id);
 function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='auth')$('username').focus({preventScroll:true});}
 function page(id){previousScreen=document.querySelector('.screen.active')?.id||'auth';show(id);}
@@ -1088,15 +1075,16 @@ function setMode(){$('auth-submit').textContent='Entrar na conta';$('password').
 
 $('auth-submit').addEventListener('pointerdown',()=>{$('auth-submit').classList.add('is-pressed')});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('auth-submit').addEventListener(ev,()=>$('auth-submit').classList.remove('is-pressed')));
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();page(b.dataset.page)}));
-document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show('dashboard')));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(isTourMode?'explore':'dashboard')));
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function markLastUsed(method){try{localStorage.setItem('mylo-last-auth',method)}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=tag.closest('[data-provider]')?.dataset.provider!==method});document.querySelectorAll('.email-last-used').forEach(tag=>{tag.hidden=method!=='E-mail'});}
 function restoreLastUsed(){let method='';try{method=localStorage.getItem('mylo-last-auth')||''}catch(e){}document.querySelectorAll('.last-used').forEach(tag=>{tag.hidden=!method||tag.closest('[data-provider]')?.dataset.provider!==method});document.querySelectorAll('.email-last-used').forEach(tag=>{tag.hidden=method!=='E-mail'});}
 document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',()=>toast('A entrada com '+button.dataset.provider+' ainda precisa ser conectada.')));
 restoreLastUsed();
 function enter(user){currentUser=user;isGuest=false;markLastUsed('E-mail');$('user-greeting').textContent='Olá, '+user+'. Seu próximo projeto começa com uma ideia.';$('studio-user-name').textContent=user;$('studio-avatar').textContent=(user.trim()[0]||'M').toUpperCase();$('menu-logout').innerHTML='<span>↪</span> Sair da conta';renderProjects();if(location.hash==='#journey'){openStudioPage('journey');}else{openProfileOnboarding();}}
-function continueAsGuest(){isGuest=true;currentUser='Visitante';$('user-greeting').textContent='Você está explorando o Mylo. Escolha o que quer construir.';$('studio-user-name').textContent='Visitante';$('studio-avatar').textContent='V';$('menu-logout').innerHTML='<span>↗</span> Entrar / salvar progresso';renderProjects();if(location.hash==='#journey'){openStudioPage('journey');}else{openProfileOnboarding();}toast('Você entrou como visitante.');}
-$('guest-continue')?.addEventListener('click',continueAsGuest);
+function continueAsGuest(){isGuest=true;isTourMode=true;currentUser='Visitante';$('guest-continue')?.classList.remove('is-entering');show('explore');}
+function startExploreTour(){const button=$('guest-continue');if(button){button.classList.add('is-entering');button.disabled=true;}window.setTimeout(()=>{if(button)button.disabled=false;continueAsGuest()},320);}
+$('guest-continue')?.addEventListener('click',startExploreTour);
 function openIntro(){if(!$('intro').classList.contains('active'))return;show('auth')}
 window.setTimeout(()=>{if($('intro')?.classList.contains('active'))openIntro()},4000);
 function closeProfileMenu(){if(profileMenu){profileMenu.hidden=true;profileToggle?.setAttribute('aria-expanded','false')}}
@@ -1425,7 +1413,45 @@ function addPageNavigation(){
   nav.append(back,next);wrap.append(nav);
  });
 }
-function openStudioPage(id){if(!document.getElementById(id))return;show(id);if(id==='journey'){history.replaceState(null,'','#journey');updateJourney()}else if(location.hash==='#journey')history.replaceState(null,'',location.pathname+location.search);document.querySelectorAll('[data-open]').forEach(b=>{const active=b.dataset.open===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings'){$('settings-name').value=currentUser||'';$('settings-email').value='';$('settings-password').value='';syncSettingsAvatar();}closeStudioMenu?.();}
+function openStudioPage(id){if(!document.getElementById(id))return;if(isTourMode&&!tourPages.includes(id)&&id!=='explore'){toast('Esta área não faz parte da visita guiada.');return;}show(id);if(isTourMode&&id!=='explore')addTourGuide(id);if(id==='journey'){history.replaceState(null,'','#journey');updateJourney()}else if(location.hash==='#journey')history.replaceState(null,'',location.pathname+location.search);document.querySelectorAll('[data-open]').forEach(b=>{const active=b.dataset.open===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings'){$('settings-name').value=currentUser||'';$('settings-email').value='';$('settings-password').value='';syncSettingsAvatar();}closeStudioMenu?.();}
+const tourPages=['dashboard','projects','editor','git','library','create','build','preview','settings','about'];
+const tourCopy={
+ dashboard:['Visão geral','Este é o espaço principal do Mylo. Aqui ficam os acessos às áreas de trabalho e aos recursos da plataforma.'],
+ projects:['Projetos','Nesta área, a ideia é reunir e organizar os projetos que você estiver desenvolvendo. Durante a exploração, nenhuma alteração será salva.'],
+ editor:['Editor de código','O editor é a área destinada a visualizar e trabalhar com os arquivos e o código do projeto.'],
+ git:['Git e repositórios','Aqui você encontra os recursos relacionados ao controle de versões e à conexão com repositórios.'],
+ library:['Biblioteca','A biblioteca reúne materiais e recursos que podem apoiar o desenvolvimento.'],
+ create:['Criar projeto','Esta área apresenta o início do fluxo de criação. No modo de exploração, os controles de criação ficam apenas para demonstração.'],
+ build:['Build e publicação','Aqui ficam as etapas relacionadas à preparação, compilação e publicação de um projeto.'],
+ preview:['Pré-visualização','A prévia permite acompanhar como o projeto aparece antes de compartilhar ou publicar.'],
+ settings:['Configurações','Nesta área ficam as preferências e informações do espaço de trabalho.'],
+ about:['Sobre o Mylo','Conheça a proposta da plataforma, a inspiração da jornada e os tipos de projeto que ela pretende apoiar.']
+};
+function addTourGuide(id){
+ if(!isTourMode||!tourPages.includes(id))return;
+ const screen=$(id);if(!screen)return;
+ screen.querySelector('.tour-guide')?.remove();
+ const target=screen.querySelector('.studio-content')||screen.querySelector('.app-page-wrap')||screen.querySelector('.page-shell')||screen.firstElementChild;
+ if(!target)return;
+ const [heading,description]=tourCopy[id]||['Explorando o Mylo','Conheça esta área da plataforma.'];
+ const guide=document.createElement('aside');guide.className='tour-guide';
+ guide.innerHTML='<div><span>VISITA GUIADA · '+(tourPages.indexOf(id)+1)+' DE '+tourPages.length+'</span><b>'+heading+'</b><p>'+description+'</p></div><div class="tour-guide-actions"><button type="button" data-tour-back>Visão geral</button><button type="button" data-exit-tour>Sair</button></div>';
+ target.prepend(guide);
+ guide.querySelector('[data-tour-back]').addEventListener('click',()=>openStudioPage('explore'));
+ guide.querySelector('[data-exit-tour]').addEventListener('click',exitExploreTour);
+}
+function exitExploreTour(){isTourMode=false;isGuest=false;currentUser=null;document.querySelectorAll('.tour-guide').forEach(el=>el.remove());show('auth');}
+function openTourPage(id){if(!tourPages.includes(id))return;openStudioPage(id);}
+document.querySelectorAll('[data-tour-open]').forEach(b=>b.addEventListener('click',()=>openTourPage(b.dataset.tourOpen)));
+document.querySelectorAll('[data-exit-tour]').forEach(b=>b.addEventListener('click',exitExploreTour));
+document.addEventListener('click',e=>{
+ if(!isTourMode)return;
+ const allowed=e.target.closest('[data-open],[data-tour-open],[data-tour-back],[data-exit-tour],[data-back]');
+ const actionable=e.target.closest('button,a,input,select,textarea,[role="button"]');
+ if(actionable&&!allowed){e.preventDefault();e.stopImmediatePropagation();toast('No modo de exploração, você pode apenas conhecer esta área.');}
+},true);
+document.addEventListener('submit',e=>{if(isTourMode){e.preventDefault();e.stopImmediatePropagation();toast('O modo de exploração não envia nem salva informações.');}},true);
+
 addPageNavigation();
 document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openStudioPage(button.dataset.open)));
 const menuToggle=$('studio-menu-toggle'),menuPanel=$('studio-menu');
