@@ -925,7 +925,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 </section>
 
 <section class="screen studio-screen app-page" id="journey"><div class="app-page-wrap">
- <div class="journey-topline"><button class="secondary-action" type="button" data-open="journey">← Mapa</button><span class="journey-progress-label" id="journey-progress-label">0 de 6 etapas</span><div class="journey-rewards"><span>⚡ <b id="journey-xp">0 XP</b></span><span>🔥 <b id="journey-streak">0 dias</b></span></div></div>
+ <div class="journey-topline"><span class="journey-progress-label" id="journey-progress-label">0 de 6 etapas</span><div class="journey-rewards"><span>⚡ <b id="journey-xp">0 XP</b></span><span>🔥 <b id="journey-streak">0 dias</b></span></div></div>
  <div class="journey-hero"><span class="studio-eyebrow">SUA JORNADA NO MYLO</span><h1 id="journey-title">Vamos construir algo.</h1><p id="journey-description">Siga cada etapa para transformar sua ideia em um projeto pronto.</p><div class="journey-progress"><span id="journey-progress-bar"></span></div></div>
  <div class="journey-map" id="journey-map" aria-label="Trilha de missões"></div>
  <p class="mylo-path-hint">Sua jornada · toque em uma missão para começar</p>
@@ -1035,7 +1035,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 
 <section class="screen studio-screen app-page mylo-lesson-screen" id="mission-screen">
  <div class="mylo-lesson-shell">
-  <header class="mylo-lesson-top"><button type="button" class="mylo-lesson-back" id="lesson-back">← Jornada</button><span id="lesson-progress-label">MISSÃO 1</span></header>
+  <header class="mylo-lesson-top"><button type="button" class="mylo-lesson-back" id="lesson-back">← Mapa</button><span id="lesson-progress-label">MISSÃO 1</span></header>
   <div class="mylo-lesson-progress"><span id="lesson-progress-fill"></span></div>
   <div class="mylo-lesson-content">
    <span class="mylo-lesson-unit" id="lesson-unit-label">UNIDADE 01</span>
@@ -1394,17 +1394,6 @@ function addPageNavigation(){
 }
 function openStudioPage(id){if(id==='dashboard')id='journey';if(!document.getElementById(id))return;if(isTourMode&&!tourPages.includes(id)&&id!=='explore'){toast('Esta área não faz parte da visita guiada.');return;}const activeScreen=document.querySelector('.screen.active')?.id;if(activeScreen&&activeScreen!==id)previousScreen=activeScreen;show(id);if(isTourMode&&id!=='explore')addTourGuide(id);if(id==='journey'){history.replaceState(null,'','#journey');updateJourney()}else if(location.hash==='#journey')history.replaceState(null,'',location.pathname+location.search);document.querySelectorAll('[data-open]').forEach(b=>{const targetId=b.dataset.open==='dashboard'?'journey':b.dataset.open;const active=targetId===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(id==='projects')renderProjectPage();if(id==='settings'){$('settings-name').value=currentUser||'';$('settings-email').value='';$('settings-password').value='';syncSettingsAvatar();}syncPageNavigation(id);closeStudioMenu?.();}
  
-// Navegação inferior do aplicativo: conecta cada aba à sua página correspondente.
-document.getElementById('mylo-app-nav')?.addEventListener('click',event=>{
- const button=event.target.closest('[data-app-tab]');
- if(!button||button.disabled)return;
- const target=button.dataset.appTab;
- const destinations={journey:'journey',projects:'projects',create:'create',library:'library',settings:'settings'};
- if(!destinations[target])return;
- event.preventDefault();
- openStudioPage(destinations[target]);
-});
-
 const tourPages=['projects','editor','git','library','create','build','preview','settings','about'];
 const tourCopy={
  projects:['📁 Projetos','Este espaço reúne os trabalhos do usuário. Em um fluxo completo, cada projeto pode ser retomado e acompanhado sem misturar arquivos ou objetivos. Nesta visita, os dados são apenas demonstrativos.'],
@@ -1535,7 +1524,30 @@ document.addEventListener('click',e=>{
  if(back){e.preventDefault();e.stopImmediatePropagation();if(isTourMode){document.querySelectorAll('.tour-guide').forEach(el=>el.remove());show('explore');history.replaceState(null,'','#explore');}else{const destination=previousScreen&&$(previousScreen)?previousScreen:'auth';show(destination);history.replaceState(null,'',destination==='journey'?'#journey':location.pathname+location.search);}return;}
 },true);
 
-document.querySelectorAll('[data-app-tab]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.appTab;if(target)openStudioPage(target);}));
+
+// Navegação centralizada em captura para que nenhum handler interno interrompa as abas.
+document.addEventListener('click',event=>{
+ const target=event.target instanceof Element?event.target:null;
+ if(!target)return;
+ const tab=target.closest('#mylo-app-nav [data-app-tab]');
+ if(tab){
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if(tab.disabled)return;
+  const destinations={journey:'journey',projects:'projects',create:'create',library:'library',settings:'settings'};
+  const destination=destinations[tab.dataset.appTab];
+  if(destination)openStudioPage(destination);
+  return;
+ }
+ const mapBack=target.closest('#lesson-back');
+ if(mapBack){
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  openStudioPage('journey');
+  updateJourney();
+  history.replaceState(null,'','#journey');
+ }
+},true);
 updateAppNav();
 </script>
 
