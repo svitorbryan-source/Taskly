@@ -237,6 +237,24 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 @media(max-width:560px){.profile-onboarding-screen{padding:12px}.profile-onboarding-shell{min-height:calc(100svh - 24px);padding:23px 19px;border-radius:21px}.profile-question-stage{min-height:0;padding:36px 0;flex:1}.profile-question h1{font-size:27px}.profile-interest-grid{grid-template-columns:1fr}.profile-interest{min-height:54px}.profile-onboarding-footer{gap:8px}.profile-onboarding-footer button{padding:0 13px}.profile-onboarding-footer>span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.profile-question,.profile-progress-track span{animation:none!important;transition:none!important}}
 </style>
+
+/* Mascote Mylo — personagem vetorial leve e contextual */
+.mylo-mascot{position:fixed;right:clamp(14px,3vw,30px);bottom:calc(16px + env(safe-area-inset-bottom));z-index:100;display:flex;align-items:flex-end;gap:10px;max-width:min(360px,calc(100vw - 28px));pointer-events:none}
+.mylo-mascot[hidden]{display:none!important}
+.mylo-mascot-bubble{max-width:230px;padding:11px 14px;border:1px solid #8fc5ff35;border-radius:15px 15px 4px 15px;background:linear-gradient(145deg,#17283aee,#101923f2);box-shadow:0 12px 35px #0008,inset 0 1px #ffffff12;color:#dcecff;font:500 10px/1.6 var(--font);backdrop-filter:blur(18px);opacity:0;transform:translateY(7px) scale(.97);transform-origin:bottom right;transition:opacity .22s,transform .22s;pointer-events:none}
+.mylo-mascot.is-speaking .mylo-mascot-bubble{opacity:1;transform:none}
+.mylo-mascot-button{width:76px;height:82px;flex:0 0 76px;display:grid;place-items:center;padding:0;border:0;background:transparent;pointer-events:auto;filter:drop-shadow(0 10px 18px #0008);transition:transform .2s;touch-action:manipulation}
+.mylo-mascot-button:hover{transform:translateY(-4px) rotate(-3deg)}.mylo-mascot-button:active{transform:scale(.94)}
+.mylo-mascot-button svg{width:100%;height:100%;overflow:visible}
+.mylo-mascot-body{transform-origin:50% 75%;animation:myloMascotFloat 3.6s ease-in-out infinite}
+.mylo-mascot-eye{transform-origin:center;animation:myloMascotBlink 5.5s infinite}
+.mylo-mascot.is-speaking .mylo-mascot-body{animation:myloMascotReact .48s ease-out}
+.mylo-mascot.is-speaking .mylo-mascot-eye{animation:myloMascotBlink .8s 1}
+@keyframes myloMascotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes myloMascotReact{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-9px) scale(1.06)}100%{transform:translateY(0) scale(1)}}
+@keyframes myloMascotBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+@media(max-width:600px){.mylo-mascot{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));gap:6px}.mylo-mascot-button{width:64px;height:70px;flex-basis:64px}.mylo-mascot-bubble{max-width:min(205px,calc(100vw - 100px));font-size:9px;padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.mylo-mascot-body,.mylo-mascot-eye{animation:none!important}.mylo-mascot-button,.mylo-mascot-bubble{transition:none!important}}
 </head>
 <body>
 <main>
@@ -550,10 +568,35 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
   </footer>
  </div>
 </section>
+
+<div class="mylo-mascot" id="mylo-mascot" hidden aria-live="polite">
+ <div class="mylo-mascot-bubble" id="mylo-mascot-message">Vamos começar.</div>
+ <button class="mylo-mascot-button" id="mylo-mascot-button" type="button" aria-label="Interagir com o mascote Mylo" title="Interagir com Mylo">
+  <svg viewBox="0 0 100 108" role="img" aria-label="Mascote azul do Mylo" xmlns="http://www.w3.org/2000/svg">
+   <defs><linearGradient id="myloCreatureGradient" x1="15" y1="5" x2="83" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#C7E7FF"/><stop offset=".38" stop-color="#70B5FF"/><stop offset="1" stop-color="#287ED0"/></linearGradient><linearGradient id="myloCreatureShade" x1="30" y1="25" x2="75" y2="88" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF" stop-opacity=".7"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+   <g class="mylo-mascot-body">
+    <path d="M25 37C17 27 17 17 20 11C29 14 35 20 38 28M75 37C83 27 83 17 80 11C71 14 65 20 62 28" fill="url(#myloCreatureGradient)" stroke="#B9DEFF" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M16 56C16 34 30 21 50 21S84 34 84 56C84 79 70 94 50 94S16 79 16 56Z" fill="url(#myloCreatureGradient)" stroke="#C7E7FF" stroke-width="2.5"/>
+    <path d="M24 46C28 31 39 26 51 26C65 26 76 37 78 50C65 42 43 40 24 46Z" fill="url(#myloCreatureShade)" opacity=".8"/>
+    <path d="M29 58C29 53 33 49 37 49S45 53 45 58" fill="none" stroke="#102B49" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M55 58C55 53 59 49 63 49S71 53 71 58" fill="none" stroke="#102B49" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M43 70Q50 77 57 70" fill="none" stroke="#12385C" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12 71Q5 76 11 83Q17 86 22 78M88 71Q95 76 89 83Q83 86 78 78" fill="none" stroke="#78B9F5" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="31" cy="67" r="3" fill="#F2A9B7" opacity=".7"/><circle cx="69" cy="67" r="3" fill="#F2A9B7" opacity=".7"/>
+    <path d="M50 15V9M46 9H54" stroke="#B9DEFF" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="7" r="3.5" fill="#DDF1FF"/>
+   </g>
+   <ellipse cx="50" cy="101" rx="22" ry="3.5" fill="#000" opacity=".22"/>
+  </svg>
+ </button>
+</div>
 <script>
 const screens=[...document.querySelectorAll('.screen')];let authMode='login',previousScreen='auth',currentUser=null,projects=[],isGuest=false;
 const $=id=>document.getElementById(id);
-function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='auth')$('username').focus({preventScroll:true});}
+const myloMascotLines={intro:[''],auth:['Entre no Mylo para continuar sua criação.'],terms:['Estas são as condições de uso da plataforma.'],privacy:['Aqui você encontra como seus dados são tratados.'],about:['O Mylo foi pensado para orientar cada etapa da criação.'],dashboard:['Escolha o que deseja construir e vamos organizar o trabalho.'],projects:['Seus projetos ficam reunidos nesta área.'],editor:['Aqui é onde a estrutura do projeto ganha forma.'],git:['Organize seu histórico e acompanhe as alterações do projeto.'],library:['Guarde aqui os recursos que fazem parte do seu projeto.'],'profile-onboarding':['Vamos configurar seu perfil passo a passo.'],'path-onboarding':['Defina o ponto de partida e o nível da sua jornada.'],'journey-intro':['Seu percurso está organizado. A primeira unidade inicia o trabalho.'],journey:['Abra a etapa disponível para continuar avançando.'],create:['Descreva o que pretende criar para definir a próxima ação.'],complete:['Revise o resultado desta etapa antes de seguir.'],build:['Acompanhe a preparação dos elementos do projeto.'],preview:['Confira a experiência antes de publicar.'],settings:['Ajuste as preferências da sua experiência.']};
+let myloMascotCurrent='';
+function syncMyloMascot(id,force=false){const root=$('mylo-mascot');if(!root)return;if(id==='intro'){root.hidden=true;return}root.hidden=false;const line=(myloMascotLines[id]||['Vamos avançar uma etapa de cada vez.'])[0];if(force||myloMascotCurrent!==id){myloMascotCurrent=id;$('mylo-mascot-message').textContent=line;root.classList.add('is-speaking');clearTimeout(window.myloMascotTimer);window.myloMascotTimer=setTimeout(()=>root.classList.remove('is-speaking'),4200)}}
+$('mylo-mascot-button')?.addEventListener('click',()=>{const id=document.querySelector('.screen.active')?.id||'dashboard';syncMyloMascot(id,true)});
+function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));syncMyloMascot(id);window.scrollTo({top:0,behavior:'smooth'});if(id==='auth')$('username').focus({preventScroll:true});}
 function page(id){previousScreen=document.querySelector('.screen.active')?.id||'auth';show(id);}
 function setMode(){$('auth-submit').textContent='Entrar na conta';$('password').autocomplete='current-password';$('auth-error').textContent='';$('confirm-password')?.remove();$('confirm-wrap')?.remove();}
 
