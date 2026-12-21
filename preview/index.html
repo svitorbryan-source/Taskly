@@ -343,8 +343,21 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  <div class="app-page-head"><div><span class="studio-eyebrow">RECURSOS / ARQUIVOS</span><h1>Biblioteca</h1><p>Centralize os recursos utilizados nos seus aplicativos.</p></div><button class="secondary-action" data-integration="Upload de arquivos">＋ Adicionar arquivo</button></div>
  <div class="library-drop"><div class="library-icon">▤</div><b>Sua biblioteca está vazia</b><p>Imagens, documentos e outros recursos dos projetos poderão ser organizados aqui.</p><span>O armazenamento de arquivos será conectado em uma próxima etapa.</span></div>
 </div></section>
+<section class="screen studio-screen app-page" id="path-onboarding"><div class="app-page-wrap narrow path-onboarding-wrap">
+ <div class="path-onboarding-top"><button class="secondary-action" type="button" data-open="dashboard">← Voltar</button><span class="studio-eyebrow">CONFIGURAR SUA TRILHA</span></div>
+ <div class="path-onboarding-card"><span class="path-onboarding-icon">✦</span><span class="studio-eyebrow">SEU PRÓXIMO PASSO</span><h1>Vamos personalizar sua jornada.</h1><p>O Mylo vai organizar as lições de acordo com o que você quer alcançar.</p>
+ <div class="path-question"><b>O que você quer fazer?</b><div class="path-choice-grid">
+ <button type="button" data-goal="Construir meu primeiro projeto" class="path-choice selected"><strong>Começar do zero</strong><small>Aprender enquanto construo.</small></button>
+ <button type="button" data-goal="Desenvolver uma ideia que já tenho" class="path-choice"><strong>Tenho uma ideia</strong><small>Transformar uma ideia em projeto.</small></button>
+ <button type="button" data-goal="Melhorar um projeto existente" class="path-choice"><strong>Melhorar um projeto</strong><small>Revisar, corrigir e evoluir.</small></button></div></div>
+ <div class="path-question"><b>Qual é seu nível atual?</b><div class="path-choice-grid path-level-grid">
+ <button type="button" data-level="Iniciante" class="path-choice selected"><strong>Iniciante</strong><small>Quero aprender passo a passo.</small></button>
+ <button type="button" data-level="Intermediário" class="path-choice"><strong>Intermediário</strong><small>Já conheço o básico.</small></button>
+ <button type="button" data-level="Avançado" class="path-choice"><strong>Avançado</strong><small>Quero ir direto à prática.</small></button></div></div>
+ <div class="path-onboarding-footer"><span>Trilha selecionada: <strong id="onboarding-project">seu projeto</strong></span><button class="studio-create-button" id="onboarding-start" type="button">Começar jornada <span>→</span></button></div></div>
+</div></section>
 <section class="screen studio-screen app-page" id="journey"><div class="app-page-wrap">
- <div class="journey-topline"><button class="secondary-action" type="button" data-open="dashboard">← Estúdio</button><span class="journey-progress-label" id="journey-progress-label">0 de 6 etapas</span></div>
+ <div class="journey-topline"><button class="secondary-action" type="button" data-open="dashboard">← Estúdio</button><span class="journey-progress-label" id="journey-progress-label">0 de 6 etapas</span><div class="journey-rewards"><span>⚡ <b id="journey-xp">0 XP</b></span><span>🔥 <b id="journey-streak">0 dias</b></span></div></div>
  <div class="journey-hero"><span class="studio-eyebrow">SUA JORNADA NO MYLO</span><h1 id="journey-title">Vamos construir algo.</h1><p id="journey-description">Siga cada etapa para transformar sua ideia em um projeto pronto.</p><div class="journey-progress"><span id="journey-progress-bar"></span></div></div>
  <div class="journey-map" id="journey-map">
   <article class="journey-step current" data-journey-step="0"><span class="journey-step-number">01</span><div><small>ETAPA 1</small><h3>Planejar a ideia</h3><p>Defina o objetivo, o público e o que o projeto precisa fazer.</p></div><span class="journey-step-state">Começar</span></article>
@@ -453,7 +466,7 @@ const workflowByKind={
 ['Hospedar o bot','Prepare segredos, processo e monitoramento.','Configurar variáveis secretas','Escolher hospedagem e inicialização','Validar conexão e monitoramento']]
 };
 function getWorkflow(){return workflowByKind[selectedProjectKind]||workflowByKind.Aplicativo}
-function saveJourney(){try{journeyState.kind=selectedProjectKind;localStorage.setItem(journeyStoreKey,JSON.stringify(journeyState))}catch{}}
+function saveJourney(){try{journeyState.kind=selectedProjectKind;localStorage.setItem(journeyStoreKey,JSON.stringify(journeyState))}catch{}}function awardJourneyXP(step){journeyState.awarded=journeyState.awarded||[];if(journeyState.awarded.includes(step))return;journeyState.awarded.push(step);journeyState.xp=(journeyState.xp||0)+25;const today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(journeyState.lastActive!==today){journeyState.streak=journeyState.lastActive===yesterday?(journeyState.streak||0)+1:1;journeyState.lastActive=today}toast('+25 XP · Lição concluída');}
 function renderJourneyDetail(){
  const stage=getWorkflow()[journeyStep],key=String(journeyStep),checks=journeyState.checks[key]||[];
  $('journey-detail-title').textContent=stage[0];$('journey-detail-copy').textContent=stage[1];
@@ -466,7 +479,7 @@ function renderJourneyDetail(){
 }
 function updateJourney(){
  journeySteps.forEach((card,i)=>{const done=journeyState.done.includes(i),locked=i>0&&!journeyState.done.includes(i-1);card.classList.toggle('done',done);card.classList.toggle('current',i===journeyStep);card.classList.toggle('locked',locked);const state=card.querySelector('.journey-step-state');state.textContent=done?'✓ Concluída':i===journeyStep?'Etapa atual':locked?'Bloqueada':'Disponível';card.setAttribute('aria-current',i===journeyStep?'step':'false')});
- $('journey-progress-label').textContent=journeyState.done.length+' de 6 etapas';$('journey-progress-bar').style.width=(journeyState.done.length/6*100)+'%';
+ $('journey-progress-label').textContent=journeyState.done.length+' de 6 etapas';$('journey-progress-bar').style.width=(journeyState.done.length/6*100)+'%';$('journey-xp').textContent=(journeyState.xp||0)+' XP';$('journey-streak').textContent=(journeyState.streak||0)+' dias';
  $('journey-next-title').textContent=journeyState.done.length===6?'Jornada concluída':'Etapa '+(journeyStep+1)+' · '+getWorkflow()[journeyStep][0];
  $('journey-next-copy').textContent=journeyState.done.length===6?'Seu roteiro está completo. Registre o projeto no workspace.':'Marque os itens do checklist para liberar a próxima etapa.';
  $('journey-start').innerHTML=journeyState.done.length===6?'Criar projeto no workspace <span>→</span>':'Continuar <span>→</span>';
@@ -474,9 +487,13 @@ function updateJourney(){
 }
 journeySteps.forEach((card,i)=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');const open=()=>{if(i>0&&!journeyState.done.includes(i-1)){toast('Conclua a etapa anterior primeiro.');return}journeyStep=i;updateJourney()};card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
 $('journey-notes')?.addEventListener('input',e=>{journeyState.notes[String(journeyStep)]=e.target.value;saveJourney()});
-$('journey-complete-step')?.addEventListener('click',()=>{if(!journeyState.done.includes(journeyStep)){const tasks=getWorkflow()[journeyStep].slice(2);if(!tasks.every((_,i)=>(journeyState.checks[String(journeyStep)]||[])[i]))return;journeyState.done.push(journeyStep)}if(journeyStep<5)journeyStep++;saveJourney();updateJourney()});
-document.querySelectorAll('[data-project-kind]').forEach(card=>card.addEventListener('click',()=>{selectedProjectKind=card.dataset.projectKind;journeyState={kind:selectedProjectKind,done:[],checks:{},notes:{}};journeyStep=0;saveJourney();$('journey-title').textContent='Vamos criar '+(selectedProjectKind==='Bot do Discord'?'seu bot do Discord':selectedProjectKind==='Site'?'seu site':'seu aplicativo')+'.';$('journey-description').textContent='Uma jornada de desenvolvimento organizada para '+selectedProjectKind.toLowerCase()+'.';updateJourney();openStudioPage('journey')}));
-$('journey-start')?.addEventListener('click',()=>{if(journeyState.done.length===6){const typeSelect=$('new-app-type');if(typeSelect)typeSelect.value=selectedProjectKind==='Site'?'Site':selectedProjectKind==='Bot do Discord'?'Bot do Discord':'Aplicativo web';openStudioPage('create');return}const tasks=getWorkflow()[journeyStep].slice(2);if(!tasks.every((_,i)=>(journeyState.checks[String(journeyStep)]||[])[i])){toast('Conclua os itens desta etapa para continuar.');return}if(!journeyState.done.includes(journeyStep))journeyState.done.push(journeyStep);if(journeyStep<5)journeyStep++;saveJourney();updateJourney()});
+$('journey-complete-step')?.addEventListener('click',()=>{if(!journeyState.done.includes(journeyStep)){const tasks=getWorkflow()[journeyStep].slice(2);if(!tasks.every((_,i)=>(journeyState.checks[String(journeyStep)]||[])[i]))return;journeyState.done.push(journeyStep);awardJourneyXP(journeyStep)}if(journeyStep<5)journeyStep++;saveJourney();updateJourney()});
+let selectedGoal='Construir meu primeiro projeto',selectedLevel='Iniciante';
+document.querySelectorAll('[data-project-kind]').forEach(card=>card.addEventListener('click',()=>{selectedProjectKind=card.dataset.projectKind;journeyState={kind:selectedProjectKind,done:[],checks:{},notes:{},xp:0,awarded:[]};journeyStep=0;saveJourney();$('onboarding-project').textContent=selectedProjectKind==='Bot do Discord'?'um bot do Discord':selectedProjectKind==='Site'?'um site':'um aplicativo';openStudioPage('path-onboarding')}));
+document.querySelectorAll('[data-goal]').forEach(card=>card.addEventListener('click',()=>{selectedGoal=card.dataset.goal;document.querySelectorAll('[data-goal]').forEach(x=>x.classList.toggle('selected',x===card))}));
+document.querySelectorAll('[data-level]').forEach(card=>card.addEventListener('click',()=>{selectedLevel=card.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('selected',x===card))}));
+$('onboarding-start')?.addEventListener('click',()=>{journeyState.goal=selectedGoal;journeyState.level=selectedLevel;saveJourney();$('journey-title').textContent='Vamos construir '+(selectedProjectKind==='Bot do Discord'?'seu bot do Discord':selectedProjectKind==='Site'?'seu site':'seu aplicativo')+'.';$('journey-description').textContent='Sua trilha foi preparada para '+selectedGoal.toLowerCase()+'. Comece pela primeira lição.';updateJourney();openStudioPage('journey')});
+$('journey-start')?.addEventListener('click',()=>{if(journeyState.done.length===6){const typeSelect=$('new-app-type');if(typeSelect)typeSelect.value=selectedProjectKind==='Site'?'Site':selectedProjectKind==='Bot do Discord'?'Bot do Discord':'Aplicativo web';openStudioPage('create');return}const tasks=getWorkflow()[journeyStep].slice(2);if(!tasks.every((_,i)=>(journeyState.checks[String(journeyStep)]||[])[i])){toast('Conclua os itens desta etapa para continuar.');return}if(!journeyState.done.includes(journeyStep)){journeyState.done.push(journeyStep);awardJourneyXP(journeyStep)}if(journeyStep<5)journeyStep++;saveJourney();updateJourney()});
 const studioFlow=['dashboard','journey','create','editor','git','library','projects','build','preview','settings'];
 function addPageNavigation(){
  document.querySelectorAll('.app-page-wrap').forEach(wrap=>{
@@ -626,6 +643,32 @@ $('project-form').addEventListener('submit',e=>{e.preventDefault();const descrip
 .journey-notes-label{display:block;margin:17px 0 8px;color:#9da8b6;font-size:9px;font-weight:700;letter-spacing:.08em}.journey-work-panel textarea{width:100%;resize:vertical;min-height:72px;padding:12px;border:1px solid #ffffff17;border-radius:10px;background:#090d13;color:#e9eff8;font:10px/1.7 var(--font);outline:none}.journey-work-panel textarea:focus{border-color:#398fff88;box-shadow:0 0 0 3px #398fff16}
 .journey-complete-button{margin-top:13px}.journey-complete-button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:650px){.journey-work-panel{padding:17px}.journey-work-heading h2{font-size:15px}}
+</style>
+<style>
+/* Onboarding e progressão gamificada do Mylo */
+.path-onboarding-wrap{max-width:720px!important;padding-top:clamp(28px,7vh,70px)!important}
+.path-onboarding-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.path-onboarding-card{padding:clamp(22px,5vw,38px);border:1px solid #ffffff1b;border-radius:22px;background:radial-gradient(ellipse at 100% 0%,#398fff20,transparent 45%),linear-gradient(145deg,#1a2029,#10141a);box-shadow:0 24px 75px #0006;animation:cardReveal .45s both}
+.path-onboarding-icon{width:44px;height:44px;display:grid;place-items:center;margin-bottom:22px;border:1px solid #398fff55;border-radius:14px;background:#398fff1c;color:#b8d9ff;font-size:22px}
+.path-onboarding-card h1{margin:8px 0;font-size:clamp(25px,5vw,34px);letter-spacing:-1.2px}.path-onboarding-card>p{margin:0;color:#9aa5b3;font-size:11px;line-height:1.7}
+.path-question{margin-top:26px}.path-question>b{display:block;margin-bottom:11px;font-size:12px}
+.path-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.path-choice{display:flex;flex-direction:column;gap:7px;min-height:94px;padding:13px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff06;color:#e8edf5;text-align:left;transition:.2s}
+.path-choice strong{font-size:10px}.path-choice small{color:#8793a2;font-size:9px;line-height:1.55}
+.path-choice:hover{border-color:#398fff66;transform:translateY(-2px)}.path-choice.selected{border-color:#70b5ff;background:#398fff1c;box-shadow:inset 0 0 0 1px #398fff20}
+.path-onboarding-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:27px;padding-top:18px;border-top:1px solid #ffffff12}.path-onboarding-footer>span{color:#8793a2;font-size:9px}.path-onboarding-footer strong{color:#dceaff}
+.journey-rewards{display:flex;gap:8px}.journey-rewards>span{padding:8px 10px;border:1px solid #ffffff16;border-radius:10px;background:#ffffff08;color:#e4ebf4;font-size:10px}.journey-rewards b{font-size:10px}
+.journey-map{gap:18px;padding:8px 0 8px 12px}
+.journey-step{max-width:650px;margin-left:clamp(0px,calc((100% - 650px)/2),90px);grid-template-columns:52px minmax(0,1fr) auto;border-radius:18px;padding:16px 18px}
+.journey-step:nth-child(even){margin-left:clamp(20px,calc((100% - 650px)/2 + 55px),145px)}
+.journey-step:before{content:"";position:absolute;left:36px;top:100%;height:19px;width:2px;background:linear-gradient(#398fff77,#398fff22)}
+.journey-step:last-child:before{display:none}
+.journey-step-number{width:46px;height:46px;border-radius:50%;font-size:13px}
+.journey-step.current{box-shadow:0 0 0 3px #398fff14,0 12px 30px #0004,inset 3px 0 #55a5ff}
+.journey-step.done .journey-step-number{font-size:0}.journey-step.done .journey-step-number:after{content:"✓";font-size:18px}
+.journey-step.locked{filter:saturate(.55)}
+@media(max-width:650px){.path-choice-grid{grid-template-columns:1fr}.path-choice{min-height:0;display:grid;grid-template-columns:1fr;gap:4px;padding:12px}.path-onboarding-footer{align-items:stretch;flex-direction:column}.path-onboarding-footer button{width:100%}.journey-topline{flex-wrap:wrap;gap:9px}.journey-rewards{width:100%;justify-content:flex-end}.journey-map{padding-left:0}.journey-step,.journey-step:nth-child(even){margin-left:0;max-width:none;grid-template-columns:43px minmax(0,1fr);padding:13px}.journey-step-number{width:39px;height:39px}.journey-step-state{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.path-choice{transition:none}}
 </style>
 </body></html>
 <style>
