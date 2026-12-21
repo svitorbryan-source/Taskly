@@ -199,6 +199,61 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 .intro-mark:before{background:radial-gradient(circle,#1687ff35,transparent 68%)}
 .legal-links{justify-content:center;text-align:center}
 .auth-foot a,.legal-links button{color:#8fc2ff}
+
+/* Sobre Mylo — apresentação editorial */
+#about{overflow-y:auto!important;align-items:flex-start!important;background:#080b10}
+#about::before{background:radial-gradient(ellipse at 78% 12%,#1264c526,transparent 38%),linear-gradient(180deg,#080b10,#0a0e15)!important}
+#about .about-shell{width:min(100%,1060px);padding-top:28px;padding-bottom:56px}
+#about .about-hero{min-height:370px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:24px;padding:46px 44px;margin:8px 0 64px;border:1px solid #ffffff14;border-radius:30px;background:linear-gradient(115deg,#111a28ed,#0d1420e8 62%,#101d30);position:relative;overflow:hidden;box-shadow:0 28px 80px #0005;isolation:isolate}
+#about .about-hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;top:-230px;background:#1687ff18;filter:blur(18px);z-index:-1}
+#about .about-kicker{display:inline-flex;align-items:center;gap:9px;color:#82baff;font-size:9px;font-weight:800;letter-spacing:2px}
+#about .about-kicker i{width:6px;height:6px;border-radius:50%;background:#4da2ff;box-shadow:0 0 13px #4da2ff}
+#about .about-hero h1{font-size:clamp(31px,5vw,53px);line-height:1.12;letter-spacing:-2.5px;margin:22px 0 16px;color:#f5f8ff;font-weight:800}
+#about .about-hero h1 span{color:#75b8ff}
+#about .about-hero-copy>p{max-width:440px;color:#aab7c9;font-size:13px;line-height:1.9;margin:0}
+#about .about-hero-foot{display:flex;align-items:center;gap:10px;margin-top:32px;color:#eaf3ff;font-size:11px;font-weight:800;letter-spacing:1.4px}
+#about .about-hero-foot small{color:#71849d;font-size:8px;letter-spacing:1px}
+#about .about-brand-symbol{width:32px;height:29px;display:grid;place-items:center}
+#about .about-brand-symbol svg{width:100%;height:100%;fill:none;stroke:#5caaff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+#about .about-visual{height:250px;position:relative;display:grid;place-items:center}
+#about .about-orbit{position:absolute;width:220px;height:220px;border:1px solid #5baaff25;border-radius:50%;animation:aboutOrbit 18s linear infinite}
+#about .orbit-two{width:166px;height:166px;border-style:dashed;border-color:#8ac4ff30;animation-direction:reverse;animation-duration:24s}
+#about .about-visual-core{width:126px;height:126px;border:1px solid #8bc5ff40;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#1c3c60,#101e32);box-shadow:0 0 70px #1687ff35,inset 0 1px #ffffff30;transform:rotate(-8deg);animation:aboutFloat 5s ease-in-out infinite}
+#about .about-visual-core svg{width:92px;height:76px;fill:none;stroke:#83c2ff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 9px #1687ff90)}
+#about .about-float{position:absolute;display:grid;place-items:center;border:1px solid #ffffff22;background:#17273bea;box-shadow:0 12px 30px #0005;color:#a9d4ff}
+#about .float-code{top:30px;right:28px;width:44px;height:44px;border-radius:14px;font-size:14px;font-weight:800;animation:aboutFloat 4s ease-in-out infinite}
+#about .float-star{bottom:24px;left:28px;width:36px;height:36px;border-radius:12px;color:#75b8ff;animation:aboutFloat 4.5s .4s ease-in-out infinite}
+#about .float-dot{top:54px;left:34px;width:13px;height:13px;border:0;background:#4b9dff;border-radius:50%;font-size:0;box-shadow:0 0 20px #4b9dff}
+#about .about-intro-row{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;margin:0 12px 28px}
+#about .about-intro-row h2,#about .about-path-heading h2{font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-1.2px;color:#f1f5fb;margin:13px 0 0}
+#about .about-intro-row>p{font-size:12px;line-height:1.9;color:#9aa8ba;margin:0 0 2px}
+#about .about-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:64px}
+#about .about-feature{padding:24px 22px 25px;border:1px solid #ffffff12;border-radius:19px;background:linear-gradient(145deg,#151d29,#101721);min-height:220px;transition:transform .3s,border-color .3s,background .3s;animation:aboutReveal .7s both}
+#about .about-feature:nth-child(2){animation-delay:.1s}#about .about-feature:nth-child(3){animation-delay:.2s}
+#about .about-feature:hover{transform:translateY(-6px);border-color:#4c9eff65;background:linear-gradient(145deg,#19283b,#111a27)}
+#about .about-feature-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#1a3552;color:#82bdff;margin-bottom:23px}
+#about .about-feature-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#about .about-index{display:block;color:#6484a9;font-size:8px;font-weight:800;letter-spacing:1.6px;margin-bottom:9px}
+#about .about-feature h3,#about .about-path-item h3{font-size:14px;color:#edf4ff;margin:0 0 8px;letter-spacing:-.3px}
+#about .about-feature p,#about .about-path-item p{font-size:10px;line-height:1.8;color:#94a2b5;margin:0}
+#about .about-path-panel{padding:32px;border:1px solid #ffffff13;border-radius:24px;background:linear-gradient(145deg,#111a27,#0d141e);margin-bottom:42px}
+#about .about-path-heading{text-align:center;margin-bottom:23px}#about .about-path-heading>p{font-size:11px;color:#8f9eb1;margin:9px 0 0}
+#about .about-path-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#about .about-path-item{display:flex;align-items:center;gap:12px;padding:15px 13px;border-radius:15px;background:#ffffff06;border:1px solid #ffffff0d;transition:background .25s,border-color .25s}
+#about .about-path-item:hover{background:#18304a;border-color:#4c9eff55}
+#about .about-path-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#183858;color:#8dc5ff;font-size:13px;font-weight:800}
+#about .about-path-item h3{margin-bottom:4px;font-size:12px}#about .about-path-item p{font-size:9px;line-height:1.5}
+#about .about-path-arrow{margin-left:auto;color:#6daeff;font-size:16px}
+#about .about-reference{display:flex;align-items:center;gap:22px;padding:25px 28px;border-left:2px solid #398ce9;border-radius:0 16px 16px 0;background:linear-gradient(90deg,#14263a,#101721);margin-bottom:45px}
+#about .about-reference-mark{font-size:32px;font-weight:800;letter-spacing:-3px;color:#f1f7ff}#about .about-reference-mark span{color:#65adff}
+#about .about-reference h2{font-size:16px;letter-spacing:-.5px;color:#edf4ff;margin:8px 0}
+#about .about-reference p{font-size:10px;line-height:1.8;color:#9aa9bc;margin:0;max-width:700px}
+#about .about-footer{display:flex;align-items:center;gap:13px;padding:20px 4px;border-top:1px solid #ffffff12;color:#dbeaff}
+#about .about-footer>span{font-size:13px;font-weight:800;letter-spacing:1px}#about .about-footer-dot{color:#58a6ff}
+#about .about-footer p{font-size:10px;color:#8292a7;margin:0}#about .about-footer small{margin-left:auto;font-size:9px;color:#65758a}
+@keyframes aboutOrbit{to{transform:rotate(360deg)}}@keyframes aboutFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(-5deg)}}@keyframes aboutReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){#about .about-shell{padding:18px 17px 38px}#about .about-hero{grid-template-columns:1fr;min-height:0;padding:30px 24px 20px;margin-bottom:43px;border-radius:23px}#about .about-hero h1{font-size:35px;letter-spacing:-1.7px}#about .about-hero-copy>p{font-size:12px}#about .about-visual{height:190px;margin-top:0}#about .about-orbit{width:170px;height:170px}#about .orbit-two{width:130px;height:130px}#about .about-visual-core{width:100px;height:100px;border-radius:28px}#about .about-visual-core svg{width:76px;height:64px}#about .about-intro-row{grid-template-columns:1fr;gap:14px;margin:0 3px 23px}#about .about-feature-grid{grid-template-columns:1fr;gap:10px;margin-bottom:42px}#about .about-feature{min-height:0;padding:20px}#about .about-feature-icon{margin-bottom:15px}#about .about-path-panel{padding:23px 17px;border-radius:20px}#about .about-path-list{grid-template-columns:1fr}#about .about-reference{align-items:flex-start;padding:20px 17px;gap:14px}#about .about-footer{flex-wrap:wrap}#about .about-footer small{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){#about .about-orbit,#about .about-visual-core,#about .about-float,#about .about-feature{animation:none!important;transition:none!important}}
 </style>
 
 <style>
@@ -715,13 +770,43 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  </div><p class="page-note">Política informativa da versão demonstrativa atual. Se forem adicionados cadastro real, banco de dados, métricas ou integrações, esta página deverá ser atualizada para explicar exatamente quais dados serão tratados, por qual finalidade, por quanto tempo e com quem serão compartilhados.</p></div>
 </section>
 <section class="screen page-screen" id="about">
- <div class="page-shell"><div class="page-top"><button class="back" data-back>← Voltar</button></div><header class="page-heading"><p class="page-kicker">Conheça o projeto</p><h1>Sobre o Mylo</h1><p>Uma plataforma para transformar ideias em sites, aplicativos e bots de Discord, acompanhando cada etapa do desenvolvimento.</p></header>
- <div class="glass-grid">
-  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><h2>O que é o Mylo</h2><p>O Mylo organiza o processo de criação de projetos digitais em uma jornada guiada. A proposta é ajudar a sair da ideia inicial, estruturar o projeto, desenvolver, testar e preparar a publicação.</p></article>
-  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div><h2>Referência de experiência</h2><p>Usamos o Duolingo como referência para a organização visual e a dinâmica da jornada: cards, etapas conectadas, progresso e desbloqueio gradual. A referência é de experiência e gamificação; a identidade visual e o conteúdo do Mylo são próprios.</p></article>
-  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div><h2>Como funciona</h2><p>A pessoa escolhe o tipo de projeto — site, aplicativo ou bot de Discord — e segue uma jornada com orientação para planejar, construir, corrigir e validar cada parte.</p></article>
-  <article class="info-card"><div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div><h2>Em desenvolvimento</h2><p>O Mylo está em evolução. Algumas áreas ainda são demonstrativas e serão ampliadas gradualmente com recursos reais de desenvolvimento, integração e publicação.</p></article>
- </div><p class="page-note">Mylo · Seu espaço de criação. A experiência de jornada tem como referência a progressão gamificada do Duolingo, sem reproduzir sua marca ou interface.</p></div>
+ <div class="page-shell about-shell">
+  <div class="page-top"><button class="back" data-back>← Voltar</button></div>
+  <header class="about-hero">
+   <div class="about-hero-copy">
+    <span class="about-kicker"><i></i> CONHEÇA O MYLO</span>
+    <h1>Ideias ganham forma.<br><span>Uma etapa de cada vez.</span></h1>
+    <p>Um espaço para aprender, planejar e desenvolver projetos digitais com orientação em cada fase do caminho.</p>
+    <div class="about-hero-foot"><span class="about-brand-symbol" aria-hidden="true"><svg viewBox="0 0 120 100"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45"/></svg></span><span>MYLO <small>· SEU ESPAÇO DE CRIAÇÃO</small></span></div>
+   </div>
+   <div class="about-visual" aria-hidden="true">
+    <div class="about-orbit orbit-one"></div><div class="about-orbit orbit-two"></div>
+    <div class="about-visual-core"><svg viewBox="0 0 120 100"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45"/></svg></div>
+    <span class="about-float float-code">&lt;/&gt;</span><span class="about-float float-star">✳</span><span class="about-float float-dot">●</span>
+   </div>
+  </header>
+  <section class="about-intro-row">
+   <div><span class="about-kicker">NOSSA PROPOSTA</span><h2>Menos confusão.<br>Mais clareza para criar.</h2></div>
+   <p>Desenvolver algo novo pode parecer complicado quando tudo acontece ao mesmo tempo. O Mylo divide esse processo em partes menores, para que você entenda o que está fazendo e saiba qual é o próximo passo.</p>
+  </section>
+  <div class="about-feature-grid">
+   <article class="about-feature"><span class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><span class="about-index">01 / APRENDER</span><h3>Conhecimento na prática</h3><p>Conceitos explicados com exemplos e atividades para transformar teoria em habilidade.</p></article>
+   <article class="about-feature"><span class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span><span class="about-index">02 / CONSTRUIR</span><h3>Uma jornada organizada</h3><p>Etapas progressivas ajudam a planejar, desenvolver, testar e melhorar seu projeto.</p></article>
+   <article class="about-feature"><span class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="m4 16 5-5 4 3 7-8M14 6h6v6"/></svg></span><span class="about-index">03 / EVOLUIR</span><h3>Progresso visível</h3><p>Acompanhe suas missões e avance conforme conclui as atividades propostas.</p></article>
+  </div>
+  <section class="about-path-panel">
+   <div class="about-path-heading"><span class="about-kicker">ESCOLHA SEU CAMINHO</span><h2>O que você pode criar?</h2><p>Três possibilidades. Uma mesma ideia: aprender fazendo.</p></div>
+   <div class="about-path-list">
+    <div class="about-path-item"><span class="about-path-icon">&lt;/&gt;</span><div><h3>Sites</h3><p>Interfaces, páginas e experiências para a web.</p></div><span class="about-path-arrow">↗</span></div>
+    <div class="about-path-item"><span class="about-path-icon">▣</span><div><h3>Aplicativos</h3><p>Produtos digitais com telas, lógica e dados.</p></div><span class="about-path-arrow">↗</span></div>
+    <div class="about-path-item"><span class="about-path-icon">⌘</span><div><h3>Bots para Discord</h3><p>Automação, comandos e recursos para comunidades.</p></div><span class="about-path-arrow">↗</span></div>
+   </div>
+  </section>
+  <section class="about-reference">
+   <div class="about-reference-mark">M<span>.</span></div><div><span class="about-kicker">INSPIRAÇÃO E IDENTIDADE</span><h2>Uma experiência feita para acompanhar seu ritmo.</h2><p>A organização da jornada usa como referência a progressão gamificada do Duolingo. O Mylo mantém identidade visual, conteúdo e proposta próprios.</p></div>
+  </section>
+  <footer class="about-footer"><span>MYLO<span class="about-footer-dot">.</span></span><p>Aprenda. Construa. Evolua.</p><small>Em desenvolvimento contínuo.</small></footer>
+ </div>
 </section>
 <section class="screen studio-screen" id="dashboard">
  <div class="studio-layout">
