@@ -1234,10 +1234,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
    error.textContent='Senha atualizada. Você já pode entrar com a nova senha.';
   }catch(e){error.textContent=e.message||'Não foi possível atualizar a senha.';}
  });
- const {data:initialSession}=await supabaseClient.auth.getSession();
- if(location.hash.includes('type=recovery') || initialSession?.session){
-  if(location.hash.includes('type=recovery')) $('password-recovery').hidden=false;
- }
+ if(location.hash.includes('type=recovery')) $('password-recovery').hidden=false;
  supabaseClient?.auth.onAuthStateChange((event,session)=>{
   if(event==='PASSWORD_RECOVERY') $('password-recovery').hidden=false;
   if(event==='SIGNED_OUT'){return;}
