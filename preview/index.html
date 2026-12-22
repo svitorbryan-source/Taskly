@@ -955,28 +955,70 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  #journey .mylo-mission-orb,#journey .journey-unit-meter:after{transition:none!important}
 }
 </style>
+
+<style id="mylo-login-app-refresh">
+/* Login principal: experiência de aplicativo, sem aparência de página institucional. */
+#auth{min-height:100svh!important;padding:34px 22px calc(24px + env(safe-area-inset-bottom))!important;background:#050505!important;overflow-y:auto}
+#auth::before,#auth::after{display:none!important}
+#auth .auth-wrap.app-login{width:min(100%,390px);gap:0;align-items:stretch}
+#auth .mini-brand{justify-content:center;gap:8px;margin:0 0 clamp(38px,8vh,68px);font-size:21px;letter-spacing:-1px;color:#f4f6fa}
+#auth .mini-brand svg{width:34px;height:29px}
+#auth .login-heading{margin:0 0 27px;text-align:left}
+#auth .login-eyebrow{margin:0 0 12px;color:#8b9bad;font-size:9px;font-weight:800;letter-spacing:.18em}
+#auth .login-heading h1{margin:0;color:#f5f6f8;font-size:clamp(25px,7vw,30px);font-weight:700;letter-spacing:-1.25px;line-height:1.2}
+#auth .login-heading>p:last-child{margin:9px 0 0;color:#858a94;font-size:12px;line-height:1.6}
+#auth .auth-glass{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;animation:glassEnter .55s both}
+#auth .auth-glass:before,#auth .auth-glass:after{display:none}
+#auth .field{margin:0 0 17px}
+#auth .field span{margin:0 0 8px 2px;color:#c5c9d0;font-size:10px;font-weight:650}
+#auth .field input{height:52px;padding:0 15px;border:1px solid #292c32;border-radius:13px;background:#101114;color:#f6f7f9;font-size:12px}
+#auth .field input:focus{border-color:#6aaeff;box-shadow:0 0 0 3px #398fff20;transform:none}
+#auth .primary{height:52px;margin-top:4px;border:0;border-radius:13px;background:#eaf2ff;color:#101722;font-size:12px;box-shadow:0 5px 20px #dcecff12;transition:transform .18s,background .18s}
+#auth .primary:hover{transform:translateY(-1px);background:#fff;box-shadow:0 8px 24px #dcecff18}
+#auth .login-divider{display:flex;align-items:center;gap:13px;margin:23px 0 17px;color:#747983;font-size:10px}
+#auth .login-divider:before,#auth .login-divider:after{content:"";height:1px;flex:1;background:#24262b}
+#auth .social-auth{display:block;margin:0}
+#auth .social-button{height:50px;border:1px solid #292c32;border-radius:13px;background:#101114;color:#e6e9ee;font-size:11px}
+#auth .social-button:hover{border-color:#4b5563;background:#15171b;transform:none;box-shadow:none}
+#auth .login-footer{margin:24px 0 0;color:#656a73;font-size:9px;line-height:1.7;text-align:center}
+#auth .legal-links{margin-top:12px}
+#auth .legal-links button{min-height:32px;padding:0 10px;border:0;background:transparent;box-shadow:none;color:#858b95;font-size:9px}
+#auth .legal-links button:hover{transform:none;background:transparent;color:#d8e6f8}
+#auth .auth-error{margin:8px 0 0;min-height:14px;font-size:10px}
+@media(max-width:480px){
+ #auth{justify-content:center;padding:28px 25px calc(22px + env(safe-area-inset-bottom))!important}
+ #auth .mini-brand{margin-bottom:clamp(35px,8vh,58px)}
+ #auth .login-heading{margin-bottom:25px}
+}
+@media(prefers-reduced-motion:reduce){#auth .auth-wrap,#auth .auth-glass{animation:none!important}}
+</style>
+
 </head>
-<body><body><main>
+<body><main>
 <section class="screen active" id="auth">
- <div class="auth-wrap">
-  <div class="mini-brand"><svg viewBox="0 0 120 100" fill="none" aria-hidden="true"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#authBrandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="authBrandBlue" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg><span>Mylo</span></div>
-     <div class="social-auth" aria-label="Entrar com provedor">
+ <div class="auth-wrap app-login">
+  <div class="mini-brand"><svg viewBox="0 0 120 100" fill="none" aria-hidden="true"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#authBrandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="authBrandBlue" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg><span>mylo</span></div>
+  <div class="login-heading">
+   <p class="login-eyebrow">SEU ESPAÇO PESSOAL</p>
+   <h1>Bom ter você de volta.</h1>
+   <p>Entre na sua conta para continuar.</p>
+  </div>
+  <div class="auth-glass">
+   <form id="auth-form" novalidate>
+    <label class="field"><span>Usuário ou e-mail</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário ou e-mail" required></label>
+    <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="6"></label>
+    <button class="primary" id="auth-submit" type="submit">Entrar</button><p class="auth-error" id="auth-error" aria-live="polite"></p>
+   </form>
+   <div class="login-divider"><span>ou continue com</span></div>
+   <div class="social-auth" aria-label="Entrar com provedor">
     <button class="social-button" type="button" data-provider="Google">
      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.72-.06-1.42-.18-2.09H12v3.95h5.38a4.6 4.6 0 0 1-2 3.02v2.47h3.24c1.9-1.75 2.98-4.33 2.98-7.35Z"/><path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.42l-3.24-2.47c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.06v2.55A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.41 13.95a6 6 0 0 1 0-3.9V7.5H3.06a10 10 0 0 0 0 9Z"/><path fill="#EA4335" d="M12 5.93c1.47 0 2.8.5 3.84 1.5l2.88-2.88C16.96 2.98 14.7 2 12 2a10 10 0 0 0-8.94 5.5l3.35 2.55C7.2 7.69 9.4 5.93 12 5.93Z"/></svg>
      <span>Google</span><span class="last-used" hidden>Último uso</span>
     </button>
    </div>
-  <div class="auth-glass">
-
-   <form id="auth-form" novalidate>
-    <label class="field"><span>Usuário ou e-mail <em class="email-last-used" hidden>Último uso</em></span><input id="username" name="username" autocomplete="username" placeholder="Seu usuário ou e-mail" required></label>
-    <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required minlength="6"></label>
-    <button class="primary" id="auth-submit" type="submit">Entrar na conta</button><p class="auth-error" id="auth-error" aria-live="polite"></p>
-   </form>
-   <button class="guest-continue" id="guest-continue" type="button"><span class="guest-continue-label">Explorar a Mylo</span><span class="guest-continue-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12h14M13 5.5 19.5 12 13 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-   <p class="guest-note">Conheça as áreas e os recursos antes de começar.</p>
   </div>
-  <nav class="legal-links" aria-label="Informações"><button type="button" data-page="about">Sobre</button></nav>
+  <p class="login-footer">Ao continuar, você concorda com os termos de uso e a política de privacidade.</p>
+  <nav class="legal-links" aria-label="Informações"><button type="button" data-page="about">Sobre a Mylo</button></nav>
  </div>
 </section>
 <section class="screen page-screen" id="about" aria-label="Sobre o Mylo">
