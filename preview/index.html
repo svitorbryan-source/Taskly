@@ -1659,11 +1659,14 @@ body{background:#000!important}
 @keyframes myloReactionPop{0%{transform:scale(.72)}55%{transform:scale(1.28)}100%{transform:scale(1)}}
 @media(hover:none){#home .mylo-chat-message .message-copy,#home .mylo-chat-message .mylo-message-action{opacity:1}}
 @media(prefers-reduced-motion:reduce){#home .mylo-chat-message .mylo-message-action.is-tapped{animation:none}}
-</style>
+\n/* Banner de apresentação no login — arte oficial enviada pelo usuário */\n#auth .auth-wrap.app-login{width:min(100%,420px)}\n#auth .login-banner{width:100%;aspect-ratio:2048/480;max-height:110px;margin:0 0 24px;overflow:hidden;border:1px solid #ffffff18;border-radius:19px;background:#09080e;box-shadow:0 12px 34px #0005;animation:loginBannerIn .65s cubic-bezier(.2,.75,.25,1) both}\n#auth .login-banner img{display:block;width:100%;height:100%;object-fit:cover}\n#auth .mini-brand{display:none!important}\n#auth .login-heading{margin:0 0 20px}\n@keyframes loginBannerIn{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}\n@media(max-width:480px){#auth .login-banner{margin-bottom:21px;border-radius:16px;max-height:94px}#auth .login-heading{margin-bottom:20px}}\n@media(prefers-reduced-motion:reduce){#auth .login-banner{animation:none!important}}\n</style>
 </head>
 <body><main>
 <section class="screen active" id="auth">
  <div class="auth-wrap app-login">
+  <div class="login-banner" aria-label="Mylo — Suas ideias ganham vida">
+   <img src="assets/1797920890700.jpg" alt="Mylo: Suas ideias ganham vida. Seu espaço para criar, organizar e descobrir." fetchpriority="high" decoding="async">
+  </div>
   <div class="mini-brand"><svg viewBox="0 0 120 100" fill="none" aria-hidden="true"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#authBrandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="authBrandBlue" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg><span>mylo</span></div>
   <div class="login-heading" id="login-heading">
    <p class="login-eyebrow">SEU ESPAÇO PESSOAL</p>
