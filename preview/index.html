@@ -2864,36 +2864,47 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
  #home.mylo-app-screen.active .mylo-mascot-stage-bubble .mylo-mascot-image{animation:none!important}
 }
 </style>
-<script id="mylo-mascot-caption-behavior">
+
+
+
+<style id="mylo-clean-chat-header-and-autogrow">
+/* Cabeçalho limpo: sem mascote, bolhas ou título de marca. */
+#home.mylo-app-screen.active .mylo-chat-heading>#mylo-chat-mascot,
+#home.mylo-app-screen.active .mylo-chat-welcome .mylo-mascot,
+#home.mylo-app-screen.active .mylo-mascot-stage{display:none!important}
+#home.mylo-app-screen.active .mylo-chat-heading>div:nth-child(2){display:flex!important;align-items:center!important}
+#home.mylo-app-screen.active .mylo-chat-heading>div:nth-child(2) h1{
+ display:block!important;margin:0!important;font-size:15px!important;
+ line-height:1.25!important;font-weight:600!important;color:#eee!important;
+ letter-spacing:0!important;
+}
+#home.mylo-app-screen.active .mylo-chat-heading>div:nth-child(2) h1:after{content:"Assistente";font-size:15px!important}
+#home.mylo-app-screen.active .mylo-chat-heading>div:nth-child(2) h1{font-size:0!important}
+#home.mylo-app-screen.active .mylo-chat-heading>div:nth-child(2) h1:after{font-size:15px!important}
+#home.mylo-app-screen.active .mylo-chat-compose textarea{
+ overflow-y:hidden!important;overflow-x:hidden!important;
+ scrollbar-width:none!important;-ms-overflow-style:none!important;
+ resize:none!important;white-space:pre-wrap!important;
+}
+#home.mylo-app-screen.active .mylo-chat-compose textarea::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+</style>
+<script id="mylo-chatgpt-textarea-autogrow">
 (()=>{
- const stage=document.getElementById('mylo-chat-stage-mascot');
- const caption=document.getElementById('mylo-mascot-caption');
- const form=document.getElementById('mylo-chat-form');
- const messages=document.getElementById('mylo-chat-messages');
- if(!stage||!caption||!form)return;
- let resetTimer=0;
- const setState=(pose,label,delay=0)=>{
-  stage.dataset.pose=pose;
-  caption.textContent=label;
-  window.clearTimeout(resetTimer);
-  if(delay)resetTimer=window.setTimeout(()=>setState('idle','Oi! Estou aqui para ajudar.'),delay);
+ const input=document.getElementById('mylo-chat-input');
+ if(!input)return;
+ const resize=()=>{
+  input.style.setProperty('height','28px','important');
+  const max=window.matchMedia('(max-width:760px)').matches?120:140;
+  const next=Math.min(input.scrollHeight,max);
+  input.style.setProperty('height',Math.max(28,next)+'px','important');
+  input.style.setProperty('overflow-y','hidden','important');
  };
- form.addEventListener('submit',()=>{
-  const input=document.getElementById('mylo-chat-input');
-  if(input&&input.value.trim())setState('thinking','Estou pensando na melhor resposta…');
- });
- if(messages){
-  const observer=new MutationObserver(()=>{
-   const last=messages.lastElementChild;
-   if(last&&!last.classList.contains('user')&&!last.id?.includes('welcome')){
-    setState('happy','Prontinho! Resposta enviada.',2400);
-   }
-  });
-  observer.observe(messages,{childList:true,subtree:true});
- }
+ input.addEventListener('input',resize);
+ input.addEventListener('change',resize);
+ window.addEventListener('resize',resize,{passive:true});
+ resize();
 })();
 </script>
-
 </body></html>
 <style id="mylo-fullscreen-wallpaper-and-home-removal">
 #home [data-panel="inicio"],#home [data-view="inicio"],#home [data-menu-view="inicio"]{display:none!important}
