@@ -3461,6 +3461,113 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
 #home .mylo-attach-button{border-color:#382a43!important;background:#1b1521!important;color:#d9b5f5!important}
 #home .mylo-chat-disclaimer{color:#817889!important}
 </style>
+
+<style id="mylo-twenty-improvements-2026">
+/* 20 refinamentos de experiência: leitura, navegação, feedback e uso mobile. */
+#home.mylo-app-screen.active .mylo-chat-view{isolation:isolate}
+#home.mylo-app-screen.active .mylo-chat-scroll{scrollbar-width:thin;scrollbar-color:#75419a transparent;overscroll-behavior-y:contain;scroll-padding-block:22px}
+#home.mylo-app-screen.active .mylo-chat-scroll::-webkit-scrollbar{width:6px}
+#home.mylo-app-screen.active .mylo-chat-scroll::-webkit-scrollbar-thumb{background:#75419a88;border-radius:20px}
+#home.mylo-app-screen.active .mylo-chat-message{overflow-wrap:anywhere;word-break:normal;text-wrap:pretty}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body{max-width:100%;min-width:0}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body a{color:#d7a2ff;text-decoration-thickness:1px;text-underline-offset:3px}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body ul,#home.mylo-app-screen.active .mylo-chat-message .markdown-body ol{padding-left:1.45em;margin:8px 0 14px}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body li{padding-left:3px;margin:4px 0}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body blockquote{margin:12px 0;padding:9px 14px;border-left:3px solid #a65cda;background:#a65cda12;border-radius:0 10px 10px 0;color:#d5c6df}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body :not(pre)>code{padding:2px 6px;border:1px solid #ffffff16;border-radius:6px;background:#a65cda16;color:#e2c1ff}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body pre{position:relative;border:1px solid #ffffff14;box-shadow:0 8px 26px #0003}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body th,#home.mylo-app-screen.active .mylo-chat-message .markdown-body td{padding:8px 10px;border:1px solid #ffffff1c;text-align:left}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body th{background:#a65cda18}
+#home.mylo-app-screen.active .mylo-chat-message .chat-image{max-width:100%;height:auto;border:1px solid #ffffff16;box-shadow:0 8px 28px #0003}
+#home.mylo-app-screen.active .mylo-chat-message .mylo-message-actions{display:flex;flex-wrap:wrap;gap:6px;transition:opacity .18s}
+#home.mylo-app-screen.active .mylo-chat-message .mylo-message-actions button{min-width:32px;min-height:32px;border-radius:9px;transition:background .16s,border-color .16s,transform .16s}
+#home.mylo-app-screen.active .mylo-chat-message .mylo-message-actions button:hover{background:#a65cda20;border-color:#a65cda55;transform:translateY(-1px)}
+#home.mylo-app-screen.active .mylo-chat-compose{box-shadow:0 12px 38px #0005;border:1px solid #75419a66;backdrop-filter:blur(16px)}
+#home.mylo-app-screen.active .mylo-chat-compose textarea{color:#f7efff;caret-color:#d59aff;scrollbar-width:thin}
+#home.mylo-app-screen.active .mylo-chat-compose textarea::placeholder{color:#8f8799}
+#home.mylo-app-screen.active #mylo-chat-send{box-shadow:0 3px 14px #a65cda30}
+#home.mylo-app-screen.active #mylo-chat-send:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.08)}
+#home.mylo-app-screen.active #mylo-chat-send:not(:disabled):active{transform:scale(.94)}
+#home.mylo-app-screen.active button:focus-visible,#home.mylo-app-screen.active input:focus-visible,#home.mylo-app-screen.active textarea:focus-visible{outline:2px solid #c58af0;outline-offset:3px}
+#mylo-menu-panel .mylo-menu-link,#mylo-menu-panel .mylo-menu-new-chat{transition:background .16s,border-color .16s,transform .16s}
+#mylo-menu-panel .mylo-menu-link:active,#mylo-menu-panel .mylo-menu-new-chat:active{transform:scale(.985)}
+#mylo-menu-panel .mylo-chat-search:focus-within{border-color:#a65cda;box-shadow:0 0 0 3px #a65cda1b}
+#mylo-menu-panel .mylo-saved-chat-row[hidden]{display:none!important}
+#home.mylo-app-screen.active .mylo-chat-suggestions button{transition:transform .16s,border-color .16s,background .16s}
+#home.mylo-app-screen.active .mylo-chat-suggestions button:hover{transform:translateY(-2px);border-color:#9d5dc4;background:#a65cda18!important}
+#home.mylo-app-screen.active .mylo-chat-jump-bottom{position:absolute;z-index:5;right:clamp(12px,calc((100% - 820px)/2),40px);bottom:104px;width:38px;height:38px;display:grid;place-items:center;border:1px solid #75419a88;border-radius:50%;background:#21152b;color:#f2dfff;box-shadow:0 5px 22px #0008;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .18s,transform .18s}
+#home.mylo-app-screen.active .mylo-chat-jump-bottom.visible{opacity:1;pointer-events:auto;transform:none}
+#home.mylo-app-screen.active .mylo-chat-jump-bottom svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#home.mylo-app-screen.active .mylo-chat-shortcut-hint{font-size:10px;color:#82788c}
+@media(max-width:760px){
+ #home.mylo-app-screen.active .mylo-chat-jump-bottom{right:16px;bottom:100px}
+ #home.mylo-app-screen.active .mylo-chat-message{max-width:100%!important}
+ #home.mylo-app-screen.active .mylo-chat-message.user{max-width:88%!important}
+ #home.mylo-app-screen.active .mylo-chat-compose{padding-bottom:max(9px,env(safe-area-inset-bottom))}
+ #home.mylo-app-screen.active .mylo-chat-message .markdown-body pre{white-space:pre;max-width:calc(100vw - 42px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #home.mylo-app-screen.active *,#mylo-menu-panel *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+<script id="mylo-twenty-improvements-controller">
+(()=> {
+ const home=document.getElementById('home');
+ const chat=home?.querySelector('[data-panel="chat"]');
+ const scroll=home?.querySelector('#mylo-chat-messages');
+ const input=document.getElementById('mylo-chat-input');
+ const form=document.getElementById('mylo-chat-form');
+ if(!home||!chat||!scroll||!input||!form||window.__myloTwentyController)return;
+ window.__myloTwentyController=true;
+ // 1. Indicador contextual para voltar ao fim da conversa.
+ const jump=document.createElement('button');
+ jump.type='button';jump.className='mylo-chat-jump-bottom';jump.setAttribute('aria-label','Ir para a mensagem mais recente');jump.title='Ir para a mensagem mais recente';
+ jump.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>';
+ chat.appendChild(jump);
+ const nearBottom=()=>scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<130;
+ const syncJump=()=>jump.classList.toggle('visible',!nearBottom()&&scroll.scrollHeight>scroll.clientHeight+180);
+ scroll.addEventListener('scroll',syncJump,{passive:true});
+ jump.addEventListener('click',()=>scroll.scrollTo({top:scroll.scrollHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+ new MutationObserver(()=>requestAnimationFrame(syncJump)).observe(scroll,{childList:true,subtree:true,characterData:true});
+ // 2. Campo de mensagem cresce conforme o texto, sem expandir a página.
+ const resizeInput=()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,180)+'px';input.style.overflowY=input.scrollHeight>180?'auto':'hidden'};
+ input.addEventListener('input',resizeInput);resizeInput();
+ // 3. Atalhos de teclado para navegação sem atrapalhar campos de texto.
+ document.addEventListener('keydown',event=>{
+  const key=event.key.toLowerCase();
+  if((event.ctrlKey||event.metaKey)&&key==='k'){
+   event.preventDefault();document.getElementById('mylo-open-menu')?.click();
+   setTimeout(()=>document.getElementById('mylo-chat-search-input')?.focus(),80);return;
+  }
+  if((event.ctrlKey||event.metaKey)&&event.shiftKey&&key==='o'){
+   event.preventDefault();document.getElementById('mylo-menu-new-chat')?.click();return;
+  }
+  if(event.key==='Escape'){
+   const menu=document.getElementById('mylo-menu-panel');
+   if(menu?.classList.contains('open'))document.getElementById('mylo-close-menu')?.click();
+   const level=document.getElementById('mylo-level-menu');
+   if(level&&!level.hidden)document.getElementById('mylo-level-trigger')?.click();
+  }
+ });
+ // 4. Feedback acessível para o leitor de tela ao atualizar a conversa.
+ scroll.setAttribute('aria-label','Mensagens da conversa');
+ scroll.setAttribute('aria-live','polite');
+ scroll.setAttribute('aria-atomic','false');
+ // 5. Evita que o teclado virtual cubra o campo ativo em celulares.
+ input.addEventListener('focus',()=>setTimeout(()=>input.scrollIntoView({block:'nearest',behavior:'smooth'}),180));
+ // 6. Mantém o botão de envio sincronizado com o conteúdo após colar texto.
+ input.addEventListener('paste',()=>setTimeout(()=>{input.dispatchEvent(new Event('input',{bubbles:true}));resizeInput()},0));
+ // 7. Atalho explícito para enviar com Ctrl/Cmd+Enter, preservando Shift+Enter para quebra de linha.
+ input.addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();form.requestSubmit()}
+ });
+ // 8. Respeita a preferência do sistema quando a janela muda de tamanho.
+ window.addEventListener('resize',()=>{if(document.activeElement===input)resizeInput()},{passive:true});
+ syncJump();
+})();
+</script>
+
 </body></html>
 <style id="mylo-fullscreen-wallpaper-and-home-removal">
 #home [data-panel="inicio"],#home [data-view="inicio"],#home [data-menu-view="inicio"]{display:none!important}
