@@ -1941,33 +1941,6 @@ html,body{background:#000!important}
   </aside>
   <main class="mylo-main">
    <header class="mylo-topbar" aria-hidden="true"></header>
-   <section class="mylo-onboarding" data-panel="apresentacao">
-    <div class="mylo-mascot" id="mylo-onboard-mascot" aria-label="Mascote Mylo"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
- <defs>
-  <linearGradient id="myloLilacBody_1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b8ff"/><stop offset=".48" stop-color="#bd8de9"/><stop offset="1" stop-color="#9060ca"/></linearGradient>
-  <linearGradient id="myloLilacArm_1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4c2ff"/><stop offset="1" stop-color="#a777dc"/></linearGradient>
-  <radialGradient id="myloCreamFace_1" cx=".35" cy=".25" r=".8"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f4e9d7"/></radialGradient>
- </defs>
- <g class="mascot-antenna"><path d="M78 28 Q73 16 68 12" fill="none" stroke="#a979dc" stroke-width="8" stroke-linecap="round"/><circle cx="65" cy="10" r="10" fill="url(#myloLilacArm_1)"/></g>
- <g class="mascot-arm-left"><ellipse cx="29" cy="105" rx="13" ry="19" transform="rotate(22 29 105)" fill="url(#myloLilacArm_1)"/></g>
- <g class="mascot-arm-right"><ellipse cx="132" cy="91" rx="13" ry="19" transform="rotate(-24 132 91)" fill="url(#myloLilacArm_1)"/></g>
- <g class="mascot-body">
-  <path d="M42 34 C45 17 65 10 91 13 C122 16 143 39 145 72 L148 116 C149 140 137 151 116 151 L100 151 C91 151 89 139 81 139 C73 139 71 151 61 151 L43 151 C22 151 13 138 15 116 L18 72 C20 54 28 41 42 34Z" fill="url(#myloLilacBody_1)"/>
-  <path d="M49 37 C57 27 77 25 94 29 C116 34 129 51 130 73 C130 94 115 107 93 108 L58 107 C36 106 26 93 29 72 C31 56 38 44 49 37Z" fill="url(#myloCreamFace_1)"/>
-  <g class="mascot-eyes"><ellipse class="mascot-eye" cx="57" cy="72" rx="6.5" ry="9.5" fill="#241d25"/><ellipse class="mascot-eye" cx="99" cy="69" rx="6.5" ry="9.5" fill="#241d25"/><circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/></g>
- </g>
-</svg></div>
-    <div class="mylo-mascot-speech" id="mylo-mascot-speech" aria-live="polite">Oi! Que bom ter você aqui. 👋</div>
-    <h1>Olá. Eu sou a <span>Mylo.</span></h1>
-    <p>Seu assistente pessoal para ideias, planos e ações do dia a dia.</p>
-    <div class="mylo-onboard-grid">
-     <article class="mylo-onboard-item"><span>✳</span><div><strong>Conversas</strong><small>Fale com seu assistente.</small></div></article>
-     <article class="mylo-onboard-item"><span>▤</span><div><strong>Tarefas</strong><small>Organize suas atividades.</small></div></article>
-     <article class="mylo-onboard-item"><span>▦</span><div><strong>Agenda</strong><small>Acompanhe seus compromissos.</small></div></article>
-    </div>
-    <button class="mylo-onboard-continue" id="mylo-start-chat">Entrar no Mylo <span>→</span></button>
-    <span class="mylo-onboard-foot">Alguns recursos ainda estão sendo preparados.</span>
-   </section>
    <section class="mylo-chat-view" data-panel="chat">
     <header class="mylo-chat-heading">
      <div class="mylo-mascot" id="mylo-chat-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
@@ -2241,7 +2214,6 @@ html,body{background:#000!important}
   history.replaceState(null,'',id === 'about' ? '#about' : id === 'home' ? '#home' : location.pathname + location.search);
  };
  $('about-back')?.addEventListener('click',()=>show('auth'));
- $('mylo-start-chat')?.addEventListener('click',()=>{if(currentMyloUser)localStorage.setItem(myloOnboardingKey(currentMyloUser),'done');switchMyloView('chat');$('mylo-chat-input')?.focus({preventScroll:true});});
  const chatInput=$('mylo-chat-input'),chatMessages=$('mylo-chat-messages'),chatForm=$('mylo-chat-form');
  const chatStoreKey=()=> 'mylo-chat-history-v1-'+(currentMyloUser?.id||'guest');
  const myloMemoryKey=()=> 'mylo-memory-v1-'+(currentMyloUser?.id||'guest');
@@ -2484,7 +2456,6 @@ html,body{background:#000!important}
  clearLegacyWallpaper();
  const showToast=message=>{let toast=$('mylo-settings-toast');if(!toast){toast=document.createElement('div');toast.id='mylo-settings-toast';toast.className='mylo-feedback-toast';$('home').appendChild(toast);}toast.textContent=message;toast.classList.add('is-visible');window.clearTimeout(toast._hideTimer);toast._hideTimer=window.setTimeout(()=>toast.classList.remove('is-visible'),2300);};
  // A interface não oferece mais papel de parede; limpeza legada já foi executada acima.
- const myloOnboardingKey=user=>'mylo-onboarding-v1-'+(user?.id||'guest');
  let currentMyloUser=null;
  const openMyloAfterAuth=user=>{currentMyloUser=user||currentMyloUser;loadThreads();renderChat();updateComposer();updateMyloIdentity(user);syncProfileForm();refreshSettingsData();show('home');switchMyloView('chat');if(typeof initWorkspace==='function')initWorkspace();};
  document.querySelectorAll('#home [data-view]').forEach(button=>button.addEventListener('click',()=>switchMyloView(button.dataset.view)));
