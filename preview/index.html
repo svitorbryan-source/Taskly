@@ -1362,6 +1362,31 @@ body{background:#000!important}
 @keyframes myloMascotSleep{0%,100%{transform:translateY(2px) scale(.995)}50%{transform:translateY(5px) scale(1)}}
 @media(prefers-reduced-motion:reduce){#home .mylo-mascot-image{animation:none!important;transition:none!important;transform:none!important}}
 </style>
+
+<style id="mylo-mascot-natural-motion">
+/* Movimento orgânico: sem levitação, com balanço mínimo e respiração suave. */
+#home .mylo-mascot{animation:none!important;transform:none!important;filter:none!important}
+#home .mylo-mascot-image{animation:myloNaturalIdle 5.4s ease-in-out infinite!important;transform-origin:50% 76%;will-change:transform}
+#home .mylo-mascot[data-pose="thinking"] .mylo-mascot-image{animation:myloNaturalThinking 2.8s ease-in-out infinite!important}
+#home .mylo-mascot[data-pose="sleeping"] .mylo-mascot-image{animation:myloNaturalSleep 4.6s ease-in-out infinite!important}
+@keyframes myloNaturalIdle{
+  0%,100%{transform:rotate(-.25deg) scale(1)}
+  28%{transform:rotate(.2deg) scale(1.004)}
+  62%{transform:rotate(.45deg) scale(1.007)}
+}
+@keyframes myloNaturalThinking{
+  0%,100%{transform:rotate(0) scale(1)}
+  50%{transform:rotate(-.65deg) scale(1.006)}
+}
+@keyframes myloNaturalSleep{
+  0%,100%{transform:rotate(0) scale(.998)}
+  50%{transform:rotate(-.4deg) scale(1.003)}
+}
+@media(prefers-reduced-motion:reduce){
+  #home .mylo-mascot,#home .mylo-mascot-image{animation:none!important;transition:none!important;transform:none!important}
+}
+</style>
+
 </head>
 <body><main>
 <section class="screen active" id="auth">
