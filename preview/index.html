@@ -1700,7 +1700,7 @@ body{background:#000!important}
  chatForm?.addEventListener('submit',event=>{event.preventDefault();sendChatMessage()});
  document.querySelectorAll('.mylo-chat-suggestions button').forEach(button=>button.addEventListener('click',()=>{if(chatInput){chatInput.value=button.textContent.trim();updateComposer();sendChatMessage();}}));
  $('mylo-new-chat')?.addEventListener('click',startNewChat);
- loadThreads();renderChat();updateComposer();
+
 
  
  const menuPanel=$('mylo-menu-panel'),menuBackdrop=$('mylo-menu-backdrop');
