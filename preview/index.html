@@ -1431,6 +1431,25 @@ body{background:#000!important}
 #home .mylo-chat-empty-state{margin:auto}
 @media(max-width:760px){#home .mylo-chat-view{height:calc(100dvh - 145px);min-height:430px;padding-bottom:10px}#home .mylo-chat-scroll{padding:18px 2px}#home .mylo-chat-message{max-width:91%;font-size:13px}#home .mylo-chat-compose{bottom:4px;padding:10px}#home .mylo-chat-compose textarea{font-size:16px}#home .mylo-chat-compose-bottom span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#home .mylo-chat-scroll{scroll-behavior:auto}#home .mylo-chat-compose,#home .mylo-chat-compose-bottom button{transition:none}}
+
+#home .mylo-chat-message .markdown-body{font-size:inherit;line-height:1.68;overflow-wrap:anywhere}
+#home .mylo-chat-message .markdown-body>:first-child{margin-top:0}
+#home .mylo-chat-message .markdown-body>:last-child{margin-bottom:0}
+#home .mylo-chat-message .markdown-body p{margin:0 0 10px}
+#home .mylo-chat-message .markdown-body strong{font-weight:800;color:#fff}
+#home .mylo-chat-message .markdown-body em{font-style:italic}
+#home .mylo-chat-message .markdown-body h1,#home .mylo-chat-message .markdown-body h2,#home .mylo-chat-message .markdown-body h3{margin:14px 0 7px;font-size:1.06em;line-height:1.35;font-weight:800;letter-spacing:-.2px}
+#home .mylo-chat-message .markdown-body ul,#home .mylo-chat-message .markdown-body ol{margin:7px 0 11px;padding-left:22px}
+#home .mylo-chat-message .markdown-body li{padding-left:2px;margin:4px 0}
+#home .mylo-chat-message .markdown-body blockquote{margin:10px 0;padding:8px 11px;border-left:3px solid #a78bfa;border-radius:0 8px 8px 0;background:#ffffff08;color:#c8c1d2}
+#home .mylo-chat-message .markdown-body code{padding:2px 5px;border:1px solid #ffffff15;border-radius:5px;background:#08090d;color:#d9c8ff;font: .88em ui-monospace,SFMono-Regular,Consolas,monospace}
+#home .mylo-chat-message .markdown-body pre{max-width:100%;overflow-x:auto;margin:10px 0;padding:12px;border:1px solid #ffffff17;border-radius:10px;background:#08090d}
+#home .mylo-chat-message .markdown-body pre code{padding:0;border:0;background:transparent;color:#e5e7eb;white-space:pre}
+#home .mylo-chat-message .markdown-body a{color:#b9a1ff;text-decoration:underline;text-underline-offset:2px}
+#home .mylo-chat-message .markdown-body hr{border:0;border-top:1px solid #ffffff20;margin:12px 0}
+#home .mylo-chat-message .markdown-body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+#home .mylo-chat-message .markdown-body th,#home .mylo-chat-message .markdown-body td{padding:7px 9px;border:1px solid #ffffff20;text-align:left}
+#home .mylo-chat-message .markdown-body th{font-weight:800;background:#ffffff0a}
 </style><style id="mylo-native-app-refresh">
 #home{--motion:cubic-bezier(.2,.8,.2,1)}
 #home button{ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -1677,6 +1696,8 @@ body{background:#000!important}
  </div>
 </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/lib/marked.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
@@ -1704,6 +1725,17 @@ body{background:#000!important}
  const activeThread=()=>chatThreads.find(t=>t.id===activeThreadId);
  const formatTime=value=>new Date(value).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  const scrollChat=()=>{if(chatMessages)chatMessages.scrollTop=chatMessages.scrollHeight};
+ const renderMessageContent=(target,raw)=>{
+  const source=String(raw??'');
+  if(window.marked?.parse&&window.DOMPurify?.sanitize){
+   const parsed=window.marked.parse(source,{gfm:true,breaks:true});
+   target.innerHTML=window.DOMPurify.sanitize(parsed,{USE_PROFILES:{html:true},FORBID_TAGS:['img','style','iframe','form','input','video','audio']});
+   target.classList.add('markdown-body');
+   target.querySelectorAll('a').forEach(link=>{link.target='_blank';link.rel='noopener noreferrer';});
+  }else{
+   target.textContent=source;
+  }
+ };
  const renderChat=()=>{
   if(!chatMessages)return;
   chatMessages.querySelectorAll('.mylo-chat-message,.mylo-chat-system-note').forEach(node=>node.remove());
@@ -1711,7 +1743,7 @@ body{background:#000!important}
   if(welcome)welcome.hidden=!!thread?.messages?.length;
   (thread?.messages||[]).forEach(message=>{
    const bubble=document.createElement('div');bubble.className='mylo-chat-message '+(message.role==='user'?'user':'');bubble.setAttribute('data-message-id',message.id);
-   const body=document.createElement('div');body.textContent=message.text;bubble.appendChild(body);
+   const body=document.createElement('div');renderMessageContent(body,message.text);bubble.appendChild(body);
    const meta=document.createElement('span');meta.className='message-time';meta.textContent=formatTime(message.createdAt);bubble.appendChild(meta);
    const copy=document.createElement('button');copy.type='button';copy.className='message-copy';copy.textContent='Copiar';copy.setAttribute('aria-label','Copiar mensagem');copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.text);copy.textContent='Copiado';setTimeout(()=>copy.textContent='Copiar',1400)}catch(e){copy.textContent='Indisponível'}});bubble.appendChild(copy);
    chatMessages.appendChild(bubble);
