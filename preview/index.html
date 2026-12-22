@@ -1667,6 +1667,7 @@ body{background:#000!important}
  });
  // O mascote só pensa quando uma mensagem é enviada; digitar não dispara animação.
  $('mylo-chat-form')?.addEventListener('submit',event=>{
+  event.preventDefault();
   const message=$('mylo-chat-input')?.value.trim();
   if(message)showMascotThinking();
  });
