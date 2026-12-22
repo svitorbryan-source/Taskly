@@ -1409,7 +1409,28 @@ body{background:#000!important}
 @keyframes mylo3DSurprise{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
 @media(prefers-reduced-motion:reduce){#home .mylo-mascot-image{animation:none!important;transition:none!important;transform:none!important}}
 </style>
-</head>
+<style id="mylo-chat-upgrade">
+#home .mylo-chat-view{max-width:920px;width:100%;margin:0 auto}
+#home .mylo-chat-scroll{scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#34303d transparent}
+#home .mylo-chat-message{position:relative;max-width:min(82%,680px);font-size:13px;padding:13px 15px 11px;border-radius:17px;overflow-wrap:anywhere}
+#home .mylo-chat-message.user{border-radius:17px 17px 5px 17px;background:#211a2d;border-color:#8b5cf633}
+#home .mylo-chat-message .message-time{display:block;margin-top:7px;color:#85808e;font-size:9px;text-align:right}
+#home .mylo-chat-message .message-copy{display:block;margin:6px 0 0 auto;padding:4px 8px;border:1px solid #ffffff18;border-radius:7px;background:#ffffff08;color:#bdb5cb;font-size:10px}
+#home .mylo-chat-compose{position:sticky;bottom:8px;border-radius:19px;border-color:#343039;background:#101010;transition:border-color .18s,box-shadow .18s}
+#home .mylo-chat-compose:focus-within{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf61c,0 14px 38px #0008}
+#home .mylo-chat-compose textarea{min-height:46px;max-height:180px;resize:none;font-size:14px;line-height:1.55;padding:7px 4px}
+#home .mylo-chat-compose-bottom{gap:12px}
+#home .mylo-chat-compose-bottom .compose-meta{display:flex;align-items:center;gap:10px;min-width:0;color:#777}
+#home .mylo-chat-compose-bottom .compose-counter{font-variant-numeric:tabular-nums}
+#home .mylo-chat-compose-bottom button{flex:0 0 38px;width:38px;height:38px;background:#c4b5fd;color:#171020;transition:transform .15s,opacity .15s}
+#home .mylo-chat-compose-bottom button:disabled{opacity:.35;cursor:not-allowed}
+#home .mylo-chat-suggestions button{font-size:11px;padding:10px 13px;border-color:#302b38;transition:background .18s,border-color .18s,transform .18s}
+#home .mylo-chat-suggestions button:active{transform:scale(.97)}
+#home .mylo-chat-disclaimer{line-height:1.5}
+#home .mylo-chat-empty-state{margin:auto}
+@media(max-width:760px){#home .mylo-chat-view{height:calc(100dvh - 145px);min-height:430px;padding-bottom:10px}#home .mylo-chat-scroll{padding:18px 2px}#home .mylo-chat-message{max-width:91%;font-size:13px}#home .mylo-chat-compose{bottom:4px;padding:10px}#home .mylo-chat-compose textarea{font-size:16px}#home .mylo-chat-compose-bottom span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#home .mylo-chat-scroll{scroll-behavior:auto}#home .mylo-chat-compose,#home .mylo-chat-compose-bottom button{transition:none}}
+</style></head>
 <body><main>
 <section class="screen active" id="auth">
  <div class="auth-wrap app-login">
@@ -1514,7 +1535,7 @@ body{background:#000!important}
      <div><h1>Mylo</h1></div>
      <div class="mylo-chat-actions"><button type="button" id="mylo-new-chat" aria-label="Nova conversa">＋</button><button type="button" id="mylo-chat-menu" aria-label="Menu">☰</button></div>
     </header>
-    <div class="mylo-chat-scroll" id="mylo-chat-messages">
+    <div class="mylo-chat-scroll" id="mylo-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
      <div class="mylo-chat-welcome" id="mylo-chat-welcome">
       <div class="mylo-mascot" id="mylo-chat-welcome-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
  <defs>
@@ -1537,9 +1558,9 @@ body{background:#000!important}
     </div>
     <form class="mylo-chat-compose" id="mylo-chat-form">
      <textarea id="mylo-chat-input" rows="2" placeholder="Converse com a Mylo..." aria-label="Mensagem para Mylo"></textarea>
-     <div class="mylo-chat-compose-bottom"><span>Enter para enviar</span><button type="submit" aria-label="Enviar mensagem">↑</button></div>
+     <div class="mylo-chat-compose-bottom"><div class="compose-meta"><span>Enter envia · Shift + Enter quebra linha</span><span class="compose-counter" id="mylo-chat-counter">0/4000</span></div><button id="mylo-chat-send" type="submit" aria-label="Enviar mensagem" disabled>↑</button></div>
     </form>
-    <p class="mylo-chat-disclaimer">IA ainda não conectada</p>
+    <p class="mylo-chat-disclaimer">As conversas ficam salvas neste dispositivo. A IA ainda não está conectada.</p>
    </section>
    <section class="mylo-view active" data-panel="inicio">
     <div class="mylo-greeting"><div><p class="mylo-eyebrow" id="mylo-greeting-date">SEU ESPAÇO, NO SEU RITMO</p><h1>Olá, <span id="mylo-greeting-name">bem-vindo</span>.</h1><p>Vamos deixar as coisas mais leves hoje?</p></div><div class="mylo-greeting-orb" aria-hidden="true"><span>m</span></div></div>
@@ -1635,24 +1656,51 @@ body{background:#000!important}
  };
  $('about-back')?.addEventListener('click',()=>show('auth'));
  $('mylo-start-chat')?.addEventListener('click',()=>{if(currentMyloUser)localStorage.setItem(myloOnboardingKey(currentMyloUser),'done');switchMyloView('chat');$('mylo-chat-input')?.focus({preventScroll:true});});
- $('mylo-chat-suggestions')?.addEventListener('click',()=>{});
- document.querySelectorAll('.mylo-chat-suggestions button').forEach(button=>button.addEventListener('click',()=>{$('mylo-chat-input').value=button.textContent.trim();$('mylo-chat-input').focus();}));
- $('mylo-chat-form')?.addEventListener('submit',event=>{event.preventDefault();const input=$('mylo-chat-input');const message=input.value.trim();if(!message)return;const welcome=$('mylo-chat-welcome');welcome?.remove();const bubble=document.createElement('div');bubble.className='mylo-chat-message user';bubble.textContent=message;$('mylo-chat-messages').appendChild(bubble);input.value='';const notice=document.createElement('div');notice.className='mylo-chat-message';notice.textContent='Sua mensagem foi adicionada à interface. A integração com a IA ainda está sendo preparada; por enquanto, não consigo responder de verdade.';$('mylo-chat-messages').appendChild(notice);$('mylo-chat-messages').scrollTop=$('mylo-chat-messages').scrollHeight;});
- $('mylo-new-chat')?.addEventListener('click',()=>{$('mylo-chat-messages').innerHTML=`<div class="mylo-chat-welcome" id="mylo-chat-welcome"><div class="mylo-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
- <defs>
-  <linearGradient id="myloLilacBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b8ff"/><stop offset=".48" stop-color="#bd8de9"/><stop offset="1" stop-color="#9060ca"/></linearGradient>
-  <linearGradient id="myloLilacArm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4c2ff"/><stop offset="1" stop-color="#a777dc"/></linearGradient>
-  <radialGradient id="myloCreamFace" cx=".35" cy=".25" r=".8"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f4e9d7"/></radialGradient>
- </defs>
- <g class="mascot-antenna"><path d="M78 28 Q73 16 68 12" fill="none" stroke="#a979dc" stroke-width="8" stroke-linecap="round"/><circle cx="65" cy="10" r="10" fill="url(#myloLilacArm)"/></g>
- <g class="mascot-arm-left"><ellipse cx="29" cy="105" rx="13" ry="19" transform="rotate(22 29 105)" fill="url(#myloLilacArm)"/></g>
- <g class="mascot-arm-right"><ellipse cx="132" cy="91" rx="13" ry="19" transform="rotate(-24 132 91)" fill="url(#myloLilacArm)"/></g>
- <g class="mascot-body">
-  <path d="M42 34 C45 17 65 10 91 13 C122 16 143 39 145 72 L148 116 C149 140 137 151 116 151 L100 151 C91 151 89 139 81 139 C73 139 71 151 61 151 L43 151 C22 151 13 138 15 116 L18 72 C20 54 28 41 42 34Z" fill="url(#myloLilacBody)"/>
-  <path d="M49 37 C57 27 77 25 94 29 C116 34 129 51 130 73 C130 94 115 107 93 108 L58 107 C36 106 26 93 29 72 C31 56 38 44 49 37Z" fill="url(#myloCreamFace)"/>
-  <g class="mascot-eyes"><ellipse class="mascot-eye" cx="57" cy="72" rx="6.5" ry="9.5" fill="#241d25"/><ellipse class="mascot-eye" cx="99" cy="69" rx="6.5" ry="9.5" fill="#241d25"/><circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/></g>
- </g>
-</svg></div><h2>Nova conversa</h2><p>O que você gostaria de fazer agora?</p></div>`;});
+ const chatInput=$('mylo-chat-input'),chatMessages=$('mylo-chat-messages'),chatForm=$('mylo-chat-form');
+ const chatStoreKey=()=> 'mylo-chat-history-v1-'+(currentMyloUser?.id||'guest');
+ let chatThreads=[],activeThreadId=null;
+ const makeThread=()=>({id: 'chat-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title:'Nova conversa',updatedAt:Date.now(),messages:[]});
+ const loadThreads=()=>{try{const saved=JSON.parse(localStorage.getItem(chatStoreKey())||'[]');chatThreads=Array.isArray(saved)?saved:[]}catch(e){chatThreads=[]}if(!chatThreads.length)chatThreads=[makeThread()];activeThreadId=chatThreads[0].id;};
+ const saveThreads=()=>{try{localStorage.setItem(chatStoreKey(),JSON.stringify(chatThreads.slice(0,30)))}catch(e){}};
+ const activeThread=()=>chatThreads.find(t=>t.id===activeThreadId);
+ const formatTime=value=>new Date(value).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ const scrollChat=()=>{if(chatMessages)chatMessages.scrollTop=chatMessages.scrollHeight};
+ const renderChat=()=>{
+  if(!chatMessages)return;
+  chatMessages.querySelectorAll('.mylo-chat-message').forEach(node=>node.remove());
+  const thread=activeThread();const welcome=$('mylo-chat-welcome');
+  if(welcome)welcome.hidden=!!thread?.messages?.length;
+  (thread?.messages||[]).forEach(message=>{
+   const bubble=document.createElement('div');bubble.className='mylo-chat-message '+(message.role==='user'?'user':'');bubble.setAttribute('data-message-id',message.id);
+   const body=document.createElement('div');body.textContent=message.text;bubble.appendChild(body);
+   const meta=document.createElement('span');meta.className='message-time';meta.textContent=formatTime(message.createdAt);bubble.appendChild(meta);
+   const copy=document.createElement('button');copy.type='button';copy.className='message-copy';copy.textContent='Copiar';copy.setAttribute('aria-label','Copiar mensagem');copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.text);copy.textContent='Copiado';setTimeout(()=>copy.textContent='Copiar',1400)}catch(e){copy.textContent='Indisponível'}});bubble.appendChild(copy);
+   chatMessages.appendChild(bubble);
+  });
+  scrollChat();
+ };
+ const updateComposer=()=>{
+  const value=chatInput?.value||'';const send=$('mylo-chat-send');const counter=$('mylo-chat-counter');
+  if(send)send.disabled=!value.trim()||value.length>4000;
+  if(counter)counter.textContent=value.length+'/4000';
+  if(chatInput){chatInput.style.height='auto';chatInput.style.height=Math.min(chatInput.scrollHeight,180)+'px'}
+ };
+ const sendChatMessage=()=>{
+  const text=chatInput?.value.trim();if(!text||text.length>4000)return;
+  const thread=activeThread()||makeThread();if(!activeThread()){chatThreads.unshift(thread);activeThreadId=thread.id}
+  thread.messages.push({id:'msg-'+Date.now(),role:'user',text,createdAt:Date.now()});
+  if(thread.title==='Nova conversa')thread.title=text.slice(0,36)+(text.length>36?'…':'');
+  thread.updatedAt=Date.now();chatInput.value='';updateComposer();saveThreads();renderChat();
+  const notice=document.createElement('p');notice.className='mylo-chat-system-note';notice.textContent='Mensagem salva nesta conversa. A IA ainda não está conectada.';chatMessages.appendChild(notice);scrollChat();
+ };
+ const startNewChat=()=>{const thread=makeThread();chatThreads.unshift(thread);activeThreadId=thread.id;saveThreads();renderChat();chatInput?.focus({preventScroll:true});};
+ chatInput?.addEventListener('input',updateComposer);
+ chatInput?.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMessage()}});
+ chatForm?.addEventListener('submit',event=>{event.preventDefault();sendChatMessage()});
+ document.querySelectorAll('.mylo-chat-suggestions button').forEach(button=>button.addEventListener('click',()=>{if(chatInput){chatInput.value=button.textContent.trim();updateComposer();sendChatMessage();}}));
+ $('mylo-new-chat')?.addEventListener('click',startNewChat);
+ loadThreads();renderChat();updateComposer();
+
  
  const menuPanel=$('mylo-menu-panel'),menuBackdrop=$('mylo-menu-backdrop');
  const setMenu=open=>{menuPanel?.classList.toggle('open',open);menuBackdrop?.classList.toggle('open',open);};
