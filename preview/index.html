@@ -993,20 +993,35 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 @media(prefers-reduced-motion:reduce){#auth .auth-wrap,#auth .auth-glass{animation:none!important}}
 </style>
 
+
+<style id="mylo-auth-register-tabs">
+#auth .auth-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 22px;border:1px solid #25282e;border-radius:12px;background:#0d0e11}
+#auth .auth-mode-tabs button{min-height:38px;border:0;border-radius:9px;background:transparent;color:#858b95;font-size:10px;font-weight:700;transition:background .2s,color .2s,transform .2s}
+#auth .auth-mode-tabs button.active{background:#202329;color:#f2f5fa;box-shadow:inset 0 0 0 1px #ffffff0c}
+#auth .auth-mode-tabs button:active{transform:scale(.98)}
+#auth #confirm-field[hidden]{display:none!important}
+#auth .social-auth{display:flex;justify-content:center}
+#auth .social-button{width:min(100%,230px);margin:0 auto;justify-content:center}
+</style>
 </head>
 <body><main>
 <section class="screen active" id="auth">
  <div class="auth-wrap app-login">
   <div class="mini-brand"><svg viewBox="0 0 120 100" fill="none" aria-hidden="true"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#authBrandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="authBrandBlue" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#1687FF"/><stop offset="1" stop-color="#0755D9"/></linearGradient></defs></svg><span>mylo</span></div>
-  <div class="login-heading">
+  <div class="login-heading" id="login-heading">
    <p class="login-eyebrow">SEU ESPAÇO PESSOAL</p>
    <h1>Bom ter você de volta.</h1>
    <p>Entre na sua conta para continuar.</p>
   </div>
   <div class="auth-glass">
+   <div class="auth-mode-tabs" role="tablist" aria-label="Tipo de acesso">
+    <button class="active" type="button" role="tab" aria-selected="true" data-auth-mode="login">Entrar</button>
+    <button type="button" role="tab" aria-selected="false" data-auth-mode="register">Criar conta</button>
+   </div>
    <form id="auth-form" novalidate>
-    <label class="field"><span>Usuário ou e-mail</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário ou e-mail" required></label>
+    <label class="field"><span id="username-label">Usuário ou e-mail</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário ou e-mail" required></label>
     <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="6"></label>
+    <label class="field" id="confirm-field" hidden><span>Confirmar senha</span><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Digite a senha novamente" minlength="6"></label>
     <button class="primary" id="auth-submit" type="submit">Entrar</button><p class="auth-error" id="auth-error" aria-live="polite"></p>
    </form>
    <div class="login-divider"><span>ou continue com</span></div>
@@ -1042,14 +1057,35 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  $('about-back')?.addEventListener('click',()=>show('auth'));
  document.querySelectorAll('[data-page="about"]').forEach(button=>button.addEventListener('click',()=>show('about')));
  $('guest-continue')?.addEventListener('click',()=>show('about'));
+ let authMode='login';
+ const setAuthMode=mode=>{
+  authMode=mode;
+  const registering=mode==='register';
+  document.querySelectorAll('[data-auth-mode]').forEach(button=>{
+   const active=button.dataset.authMode===mode;
+   button.classList.toggle('active',active);
+   button.setAttribute('aria-selected',String(active));
+  });
+  $('confirm-field').hidden=!registering;
+  $('username-label').textContent=registering?'E-mail':'Usuário ou e-mail';
+  $('username').placeholder=registering?'Digite seu e-mail':'Digite seu usuário ou e-mail';
+  $('username').autocomplete=registering?'email':'username';
+  $('password').autocomplete=registering?'new-password':'current-password';
+  $('auth-submit').textContent=registering?'Criar conta':'Entrar';
+  $('login-heading').querySelector('h1').textContent=registering?'Crie sua conta.':'Bom ter você de volta.';
+  $('login-heading').querySelector('p:last-child').textContent=registering?'Comece a organizar sua rotina com a Mylo.':'Entre na sua conta para continuar.';
+  $('auth-error').textContent='';
+ };
+ document.querySelectorAll('[data-auth-mode]').forEach(button=>button.addEventListener('click',()=>setAuthMode(button.dataset.authMode)));
  $('auth-form')?.addEventListener('submit',event=>{
   event.preventDefault();
   const username=$('username').value.trim();
   const password=$('password').value;
   const error=$('auth-error');
-  if(!username || !password){error.textContent='Preencha seu usuário e sua senha para continuar.';return;}
+  if(!username || !password){error.textContent=authMode==='register'?'Preencha seu e-mail e crie uma senha.':'Preencha seu usuário e sua senha para continuar.';return;}
   if(password.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return;}
-  error.textContent='O ambiente de criação está sendo preparado. O acesso será liberado em breve.';
+  if(authMode==='register' && password!==$('confirm-password').value){error.textContent='As senhas não coincidem. Confira e tente novamente.';return;}
+  error.textContent=authMode==='register'?'A criação de contas ainda não está conectada. Seus dados não foram enviados.':'O acesso ainda não está conectado. Seus dados não foram enviados.';
  });
  $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList.add('is-pressed'));
  ['pointerup','pointercancel','pointerleave'].forEach(type=>$('auth-submit')?.addEventListener(type,()=> $('auth-submit').classList.remove('is-pressed')));
