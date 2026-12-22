@@ -1282,7 +1282,30 @@ body{background:#000!important}
 @media(min-width:761px) and (max-width:1000px){.mylo-app{grid-template-columns:205px minmax(0,1fr)}.mylo-sidebar{width:205px}.mylo-main{padding-left:28px;padding-right:28px}}
 @media(prefers-reduced-motion:reduce){.mylo-view{animation:none!important}.mylo-overview-card,.mylo-nav-item{transition:none!important}}
 </style>
-</head>
+<style id="mylo-mascot-and-navigation-refresh">
+#home .mylo-topbar{height:58px;display:flex;align-items:center;justify-content:flex-start!important;padding:0 2px;border-bottom:1px solid #ffffff0c}
+#home .mylo-mobile-menu-trigger{display:grid!important;width:42px;height:42px;border-radius:13px;background:#111;border-color:#292929;color:#eee;font-size:19px;box-shadow:0 5px 18px #0008}
+#home .mylo-mobile-menu-trigger:active{transform:scale(.94)}
+#home .mylo-top-date,#home .mylo-mobile-profile{display:none!important}
+#home .mylo-bottom-nav{display:none!important}
+#home.mylo-app-screen .mylo-app{padding-bottom:24px!important}
+#home .mylo-main{padding-bottom:24px!important}
+#home .mylo-onboarding{min-height:calc(100svh - 90px)!important;padding-top:clamp(22px,5vh,48px)!important;padding-bottom:32px!important}
+#home .mylo-onboard-grid{grid-template-columns:1fr!important;max-width:560px}
+#home .mylo-onboard-item{display:flex;align-items:center;gap:14px;min-height:72px}
+#home .mylo-onboard-item span{margin:0;width:24px;flex:0 0 24px}
+#home .mylo-onboard-item small{margin-top:3px}
+#home .mylo-mascot-speech{min-height:34px;margin:-12px auto 16px;padding:9px 14px;border:1px solid #ffffff18;border-radius:14px;background:#111;color:#d8c8ff;font-size:11px;line-height:1.4;animation:myloSpeechIn .45s ease both}
+#home .mylo-mascot[role="button"]{cursor:pointer;touch-action:manipulation}
+#home .mylo-mascot .mascot-arm-right{transform-origin:132px 91px;animation:myloWaveHello 3.8s ease-in-out infinite!important}
+#home .mylo-mascot.mascot-greeting .mascot-arm-right{animation:myloWaveBurst .72s ease-in-out 4!important}
+#home .mylo-mascot.mascot-greeting{filter:drop-shadow(0 0 22px #c4a5ff66)!important}
+@keyframes myloWaveHello{0%,68%,100%{transform:rotate(0)}73%{transform:rotate(48deg)}78%{transform:rotate(12deg)}83%{transform:rotate(48deg)}88%{transform:rotate(12deg)}93%{transform:rotate(0)}}
+@keyframes myloWaveBurst{0%,100%{transform:rotate(0)}25%{transform:rotate(58deg)}50%{transform:rotate(14deg)}75%{transform:rotate(58deg)}}
+@keyframes myloSpeechIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:760px){#home .mylo-topbar{height:58px;justify-content:flex-start!important}#home .mylo-onboarding{min-height:calc(100svh - 82px)!important;justify-content:center!important}#home .mylo-mascot-speech{margin-top:-10px}#home .mylo-onboard-grid{margin-top:8px!important}}
+@media(prefers-reduced-motion:reduce){#home .mylo-mascot,#home .mylo-mascot *{animation:none!important}#home .mylo-mascot-speech{animation:none!important}}
+</style></head>
 <body><main>
 <section class="screen active" id="auth">
  <div class="auth-wrap app-login">
@@ -1339,7 +1362,7 @@ body{background:#000!important}
    </div>
   </aside>
   <main class="mylo-main">
-   <header class="mylo-topbar"><div class="mylo-mobile-brand"><span class="mylo-brand-symbol">m</span><b>mylo</b></div><span class="mylo-top-date" id="mylo-date"></span><button class="mylo-mobile-menu-trigger" id="mylo-mobile-menu" aria-label="Abrir menu">☰</button><button class="mylo-mobile-profile" data-view="perfil" aria-label="Meu perfil">◉</button></header>
+   <header class="mylo-topbar"><button class="mylo-mobile-menu-trigger" id="mylo-mobile-menu" aria-label="Abrir menu" type="button">☰</button></header>
    <section class="mylo-onboarding" data-panel="apresentacao">
     <div class="mylo-mascot" id="mylo-onboard-mascot" aria-label="Mascote Mylo"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
  <defs>
@@ -1358,6 +1381,7 @@ body{background:#000!important}
   <circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/>
  </g>
 </svg></div>
+    <div class="mylo-mascot-speech" id="mylo-mascot-speech" aria-live="polite">Oi! Que bom ter você aqui. 👋</div>
     <h1>Olá. Eu sou a <span>Mylo.</span></h1>
     <p>Seu assistente pessoal para conversas, tarefas e agenda.</p>
     <div class="mylo-onboard-grid">
@@ -1440,7 +1464,7 @@ body{background:#000!important}
    <section class="mylo-view" data-panel="assistente"><div class="mylo-page-heading"><p class="mylo-eyebrow">SEU ASSISTENTE PESSOAL</p><h1>Converse com a Mylo</h1><p>Uma conversa natural para transformar pensamentos em próximos passos.</p></div><div class="mylo-empty-state mylo-assistant-empty"><span>✳</span><h2>Estou sendo preparada.</h2><p>A interface está pronta para receber a integração com o modelo de IA. Ainda não envia mensagens para um modelo.</p></div></section>
    <section class="mylo-view" data-panel="perfil"><div class="mylo-page-heading"><p class="mylo-eyebrow">CONTA</p><h1>Meu perfil</h1><p>Informações da sua conta Mylo.</p></div><div class="mylo-profile-card"><span class="mylo-avatar large" id="mylo-profile-avatar">M</span><div><strong id="mylo-profile-email">Conta autenticada</strong><p>Conta conectada pelo Supabase.</p></div></div><button class="mylo-profile-logout" id="profile-logout">Sair da conta</button></section>
   </main>
-  <nav class="mylo-bottom-nav" aria-label="Navegação móvel"><button class="active" data-view="inicio"><span>⌂</span>Início</button><button data-view="tarefas"><span>▤</span>Tarefas</button><button data-view="agenda"><span>▦</span>Agenda</button><button data-view="chat"><span>✳</span>Chat</button><button data-view="perfil"><span>◉</span>Perfil</button></nav>
+  
  </div>
  <div class="mylo-menu-backdrop" id="mylo-menu-backdrop"></div>
  <aside class="mylo-menu-panel" id="mylo-menu-panel" aria-label="Menu principal">
@@ -1544,6 +1568,21 @@ body{background:#000!important}
  $('mylo-menu-logout')?.addEventListener('click',()=>{setMenu(false);signOutMylo();});
 
  const chatMascot=$('mylo-chat-mascot');$('mylo-chat-input')?.addEventListener('input',()=>{chatMascot?.classList.toggle('thinking',!!$('mylo-chat-input').value.trim());});
+ const onboardMascot=$('mylo-onboard-mascot');
+ let mascotGreetingIndex=0;
+ const mascotGreetings=['Oi! Que bom ter você aqui. 👋','Vamos organizar suas ideias juntos? ✨','Pode tocar em mim quando quiser conversar! 💜','Estou aqui para ajudar no que der.'];
+ [onboardMascot,chatMascot].forEach((mascot,index)=>{
+  if(!mascot)return;
+  mascot.setAttribute('role','button');mascot.setAttribute('tabindex','0');mascot.setAttribute('aria-label','Mascote Mylo. Toque para interagir.');
+  const greet=()=>{
+   mascot.classList.remove('mascot-greeting');
+   void mascot.offsetWidth;
+   mascot.classList.add('mascot-greeting');
+   if(index===0&&$('mylo-mascot-speech')){$('mylo-mascot-speech').textContent=mascotGreetings[mascotGreetingIndex%mascotGreetings.length];mascotGreetingIndex++;}
+  };
+  mascot.addEventListener('click',greet);
+  mascot.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();greet();}});
+ });
  const switchMyloView=view=>{document.querySelectorAll('#home [data-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.panel===view));document.querySelectorAll('#home [data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});};
  const myloOnboardingKey=user=>'mylo-onboarding-v1-'+(user?.id||'guest');
  let currentMyloUser=null;
