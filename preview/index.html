@@ -1349,6 +1349,19 @@ body{background:#000!important}
 @keyframes myloPoseSurprise{0%,100%{transform:scale(1)}45%{transform:scale(1.045)}}
 @media(prefers-reduced-motion:reduce){#home .mylo-mascot-image,#home .mylo-mascot-image.is-changing{animation:none!important;transition:none!important;transform:none!important}}
 </style>
+
+<style id="mylo-mascot-behavior-refinement">
+#home .mylo-mascot{cursor:default!important;outline:none!important;-webkit-tap-highlight-color:transparent!important;user-select:none}
+#home .mylo-mascot:focus,#home .mylo-mascot:focus-visible,#home .mylo-mascot:active{outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent!important}
+#home .mylo-mascot-image{animation:myloMascotIdle 5.8s ease-in-out infinite!important;will-change:transform;transition:opacity .28s ease,transform .5s cubic-bezier(.2,.7,.2,1)!important}
+#home .mylo-mascot[data-pose="thinking"] .mylo-mascot-image{animation:myloMascotThink 2.8s ease-in-out infinite!important}
+#home .mylo-mascot[data-pose="sleeping"] .mylo-mascot-image{animation:myloMascotSleep 4.6s ease-in-out infinite!important}
+#home .mylo-mascot[data-pose="happy"] .mylo-mascot-image,#home .mylo-mascot[data-pose="excited"] .mylo-mascot-image,#home .mylo-mascot[data-pose="walking"] .mylo-mascot-image,#home .mylo-mascot[data-pose="waving"] .mylo-mascot-image,#home .mylo-mascot[data-pose="surprised"] .mylo-mascot-image{animation:myloMascotIdle 5.8s ease-in-out infinite!important}
+@keyframes myloMascotIdle{0%,100%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(-3px) rotate(.6deg) scale(1.008)}}
+@keyframes myloMascotThink{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-1deg)}}
+@keyframes myloMascotSleep{0%,100%{transform:translateY(2px) scale(.995)}50%{transform:translateY(5px) scale(1)}}
+@media(prefers-reduced-motion:reduce){#home .mylo-mascot-image{animation:none!important;transition:none!important;transform:none!important}}
+</style>
 </head>
 <body><main>
 <section class="screen active" id="auth">
@@ -1613,45 +1626,69 @@ body{background:#000!important}
   {id:'waving',file:'42829.png',label:'acenando'},
   {id:'surprised',file:'42830.png',label:'surpreso'}
  ];
+ const mascotNodes=[$('mylo-onboard-mascot'),$('mylo-chat-mascot'),$('mylo-chat-welcome-mascot')].filter(Boolean);
  const setMascotPose=(mascot,poseId)=>{
   if(!mascot)return;
   const pose=mascotPoses.find(item=>item.id===poseId)||mascotPoses[0];
   const image=mascot.querySelector('.mylo-mascot-image');
-  if(image){image.classList.add('is-changing');window.setTimeout(()=>{image.src='assets/'+pose.file;image.alt='Mascote Mylo: '+pose.label;image.onload=()=>image.classList.remove('is-changing');},90);}
+  if(image&&image.dataset.pose!==pose.id){
+   image.classList.add('is-changing');
+   const nextSrc='assets/'+pose.file;
+   const finish=()=>image.classList.remove('is-changing');
+   image.onload=finish;
+   image.onerror=finish;
+   image.src=nextSrc;
+   image.dataset.pose=pose.id;
+   if(image.complete)finish();
+  }
   mascot.dataset.pose=pose.id;
-  mascot.setAttribute('aria-label','Mascote Mylo: '+pose.label+'. Toque para mudar a pose.');
-  mascot.classList.toggle('thinking',pose.id==='thinking');
+  mascot.setAttribute('aria-label','Mascote Mylo: '+pose.label);
  };
- const chatMascot=$('mylo-chat-mascot');
- const onboardMascot=$('mylo-onboard-mascot');
- let mascotGreetingIndex=0;
- const mascotGreetings=['Oi! Que bom ter você aqui. 👋','Vamos organizar suas ideias juntos? ✨','Pode tocar em mim quando quiser conversar! 💜','Estou aqui para ajudar no que der.'];
- [onboardMascot,chatMascot,$('mylo-chat-welcome-mascot')].forEach((mascot,index)=>{
-  if(!mascot)return;
+ const setAllMascotsPose=poseId=>mascotNodes.forEach(mascot=>setMascotPose(mascot,poseId));
+ let mascotThinkTimer=null;
+ const showMascotThinking=()=>{
+  window.clearTimeout(mascotThinkTimer);
+  setAllMascotsPose('thinking');
+  mascotThinkTimer=window.setTimeout(()=>setAllMascotsPose('idle'),3200);
+ };
+ mascotNodes.forEach(mascot=>{
   const image=document.createElement('img');
   image.className='mylo-mascot-image';
   image.src='assets/42823.png';
-  image.alt='Mascote Mylo: normal';
+  image.alt='Mascote Mylo';
   image.decoding='async';
   image.draggable=false;
+  image.dataset.pose='idle';
   mascot.querySelector('svg')?.setAttribute('aria-hidden','true');
   mascot.appendChild(image);
   mascot.dataset.pose='idle';
-  mascot.setAttribute('role','button');mascot.setAttribute('tabindex','0');
-  const cyclePose=()=>{
-   const current=mascotPoses.findIndex(item=>item.id===mascot.dataset.pose);
-   const next=mascotPoses[(current+1)%mascotPoses.length];
-   setMascotPose(mascot,next.id);
-   mascot.classList.remove('mascot-greeting');void mascot.offsetWidth;mascot.classList.add('mascot-greeting');
-   if(index===0&&$('mylo-mascot-speech')){$('mylo-mascot-speech').textContent=mascotGreetings[mascotGreetingIndex%mascotGreetings.length];mascotGreetingIndex++;}
-  };
-  mascot.addEventListener('click',cyclePose);
-  mascot.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();cyclePose();}});
+  mascot.removeAttribute('role');
+  mascot.removeAttribute('tabindex');
  });
- $('mylo-chat-input')?.addEventListener('input',()=>{
-  const typing=!!$('mylo-chat-input').value.trim();
-  setMascotPose(chatMascot,typing?'thinking':'idle');
+ // O mascote só pensa quando uma mensagem é enviada; digitar não dispara animação.
+ $('mylo-chat-form')?.addEventListener('submit',event=>{
+  const message=$('mylo-chat-input')?.value.trim();
+  if(message)showMascotThinking();
  });
+ $('mylo-prompt-form')?.addEventListener('submit',event=>{
+  const message=$('mylo-prompt')?.value.trim();
+  if(message)showMascotThinking();
+ });
+ // Se o usuário deixar o app em segundo plano por alguns minutos, o mascote adormece.
+ const mascotAwayKey='mylo-mascot-away-at';
+ const markMascotAway=()=>{try{localStorage.setItem(mascotAwayKey,String(Date.now()));}catch(e){}};
+ const handleMascotReturn=()=>{
+  let awayAt=0;
+  try{awayAt=Number(localStorage.getItem(mascotAwayKey)||0);localStorage.removeItem(mascotAwayKey);}catch(e){}
+  if(awayAt&&Date.now()-awayAt>=120000){
+   window.clearTimeout(mascotThinkTimer);
+   setAllMascotsPose('sleeping');
+   window.setTimeout(()=>{if(!document.hidden)setAllMascotsPose('idle');},6500);
+  }
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)markMascotAway();else handleMascotReturn();});
+ window.addEventListener('pagehide',markMascotAway);
+ window.addEventListener('pageshow',handleMascotReturn);
  const switchMyloView=view=>{document.querySelectorAll('#home [data-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.panel===view));document.querySelectorAll('#home [data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});};
  const myloOnboardingKey=user=>'mylo-onboarding-v1-'+(user?.id||'guest');
  let currentMyloUser=null;
