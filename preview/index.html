@@ -2017,10 +2017,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div class="mylo-menu-section-label account-label">PREFERÊNCIAS</div>
   <button class="mylo-menu-link" data-menu-view="personalizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg><span>Personalizar</span></button>
   <div class="mylo-menu-section-label account-label">CONTA</div>
-  <button class="mylo-menu-link" data-menu-view="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Meu perfil</span></button>
   <button class="mylo-menu-link" data-menu-view="configuracoes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.2-1.7l1.5-1.1-1.5-2.6-1.8.6a7 7 0 0 0-2.9-1.7L13.8 3h-3.1l-.3 2.5a7 7 0 0 0-2.9 1.7l-1.8-.6-1.5 2.6 1.5 1.1a7 7 0 0 0 0 3.4l-1.5 1.1 1.5 2.6 1.8-.6a7 7 0 0 0 2.9 1.7l.3 2.5h3.1l.3-2.5a7 7 0 0 0 2.9-1.7l1.8.6 1.5-2.6-1.5-1.1A7 7 0 0 0 19 12z"/></svg><span>Configurações</span></button>
   
   <div class="mylo-saved-heading">Conversas</div><div class="mylo-saved-chats" id="mylo-saved-chats" aria-label="Conversas salvas"></div>
+  <div class="mylo-menu-account"><button type="button" class="mylo-menu-account-button" data-menu-view="perfil"><span class="mylo-avatar" id="mylo-menu-avatar">M</span><span class="mylo-menu-account-copy"><strong id="mylo-menu-user-name">Minha conta</strong><small id="mylo-menu-user-email">Conta conectada</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
   <div class="mylo-menu-divider"></div>
   <button class="mylo-menu-link" id="mylo-menu-logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Sair da conta</span></button>
  </aside>
@@ -2349,11 +2349,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  const signOutMylo=async()=>{const {error}=await supabaseClient.auth.signOut();if(error){$('auth-error').textContent=error.message;return;}show('auth');};
  $('account-logout')?.addEventListener('click',signOutMylo);$('profile-logout')?.addEventListener('click',signOutMylo);
  $('mylo-prompt-form')?.addEventListener('submit',event=>{event.preventDefault();const prompt=$('mylo-prompt').value.trim();if(!prompt)return;switchMyloView('chat');$('mylo-chat-input').value=prompt;$('mylo-prompt').value='';$('mylo-chat-input').focus();});
- const updateMyloIdentity=user=>{const email=user?.email||'Conta conectada';const name=(user?.user_metadata?.full_name||user?.user_metadata?.name||email.split('@')[0]||'Minha conta').trim();const first=name.split(/[ ._-]/)[0];const initial=(first||'M').charAt(0).toUpperCase();$('mylo-user-name').textContent=name;$('mylo-user-email').textContent=email;$('mylo-greeting-name').textContent=first;$('mylo-avatar').textContent=initial;$('mylo-profile-avatar').textContent=initial;$('mylo-profile-email').textContent=email;const settingsEmail=$('mylo-settings-email');if(settingsEmail)settingsEmail.textContent=email;const profileName=$('mylo-profile-name');if(profileName)profileName.textContent=name;};
+ const updateMyloIdentity=user=>{const email=user?.email||'Conta conectada';const name=(user?.user_metadata?.full_name||user?.user_metadata?.name||email.split('@')[0]||'Minha conta').trim();const first=name.split(/[ ._-]/)[0];const initial=(first||'M').charAt(0).toUpperCase();$('mylo-user-name').textContent=name;$('mylo-user-email').textContent=email;$('mylo-greeting-name').textContent=first;$('mylo-avatar').textContent=initial;$('mylo-profile-avatar').textContent=initial;$('mylo-profile-email').textContent=email;const menuName=$('mylo-menu-user-name'),menuEmail=$('mylo-menu-user-email'),menuAvatar=$('mylo-menu-avatar');if(menuName)menuName.textContent=name;if(menuEmail)menuEmail.textContent=email;if(menuAvatar)menuAvatar.textContent=initial;const settingsEmail=$('mylo-settings-email');if(settingsEmail)settingsEmail.textContent=email;const profileName=$('mylo-profile-name');if(profileName)profileName.textContent=name;};
  // Perfil: metadados no Supabase; avatar local neste navegador.
  const profileFeedback=(message,isError=false)=>{const node=$('mylo-profile-feedback');if(node){node.textContent=message;node.classList.toggle('error',isError)}};
  const avatarKey=()=> 'mylo-profile-avatar-v1-'+(currentMyloUser?.id||'guest');
- const applyProfileAvatar=()=>{let src='';try{src=localStorage.getItem(avatarKey())||''}catch(e){};['mylo-profile-avatar','mylo-avatar'].forEach(id=>{const node=$(id);if(!node)return;if(src){node.style.backgroundImage='url("'+src+'")';node.style.backgroundSize='cover';node.style.backgroundPosition='center';node.textContent=''}else{node.style.backgroundImage='';const name=currentMyloUser?.user_metadata?.full_name||currentMyloUser?.email?.split('@')[0]||'M';node.textContent=name.trim().charAt(0).toUpperCase()||'M'}})};
+ const applyProfileAvatar=()=>{let src='';try{src=localStorage.getItem(avatarKey())||''}catch(e){};['mylo-profile-avatar','mylo-avatar','mylo-menu-avatar'].forEach(id=>{const node=$(id);if(!node)return;if(src){node.style.backgroundImage='url("'+src+'")';node.style.backgroundSize='cover';node.style.backgroundPosition='center';node.textContent=''}else{node.style.backgroundImage='';const name=currentMyloUser?.user_metadata?.full_name||currentMyloUser?.email?.split('@')[0]||'M';node.textContent=name.trim().charAt(0).toUpperCase()||'M'}})};
  const syncProfileForm=()=>{const email=currentMyloUser?.email||'';const name=(currentMyloUser?.user_metadata?.full_name||currentMyloUser?.user_metadata?.name||email.split('@')[0]||'').trim();if($('mylo-profile-name-input'))$('mylo-profile-name-input').value=name;if($('mylo-profile-email-input'))$('mylo-profile-email-input').value=email;if($('mylo-profile-name'))$('mylo-profile-name').textContent=name||'Minha conta';applyProfileAvatar()};
  $('mylo-profile-name-form')?.addEventListener('submit',async event=>{event.preventDefault();const name=$('mylo-profile-name-input').value.trim();if(name.length<2){profileFeedback('Informe um nome com pelo menos 2 caracteres.',true);return}const button=$('mylo-profile-save-name');button.disabled=true;try{const {data,error}=await supabaseClient.auth.updateUser({data:{full_name:name}});if(error)throw error;currentMyloUser=data.user||currentMyloUser;updateMyloIdentity(currentMyloUser);syncProfileForm();profileFeedback('Nome atualizado com sucesso.')}catch(error){profileFeedback(error.message||'Não foi possível atualizar o nome.',true)}finally{button.disabled=false}});
  $('mylo-profile-email-form')?.addEventListener('submit',async event=>{event.preventDefault();const email=$('mylo-profile-email-input').value.trim();if(!email||email===currentMyloUser?.email){profileFeedback('Informe um novo endereço de e-mail.',true);return}const button=event.currentTarget.querySelector('button[type="submit"]');button.disabled=true;try{const {error}=await supabaseClient.auth.updateUser({email});if(error)throw error;profileFeedback('Solicitação enviada. Confirme a alteração pelo link enviado ao novo e-mail.')}catch(error){profileFeedback(error.message||'Não foi possível solicitar a alteração.',true)}finally{button.disabled=false}});
@@ -3031,6 +3031,53 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
 #home[data-mylo-theme="light"] .mylo-personalize-actions button{background:#f3f3f3;color:#222;border-color:#ddd}
 @media(max-width:620px){#home .mylo-profile-view,#home .mylo-settings-view,#home .mylo-personalize-view{padding:18px 15px 35px}#home .mylo-profile-form{grid-template-columns:1fr}#home .mylo-profile-section:last-of-type{grid-column:auto}#home .mylo-personalize-actions{align-items:flex-start;flex-direction:column}#home .mylo-personalize-actions span{text-align:left}}
 </style>
+
+<style id="mylo-chatgpt-sidebar-avatar-v1">
+/* Avatar circular em todas as superfícies da conta. */
+#home .mylo-avatar,
+#home .mylo-profile-avatar-wrap #mylo-profile-avatar{
+ border-radius:50%!important;
+ overflow:hidden!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;
+ background-position:center!important;
+}
+#home .mylo-profile-avatar-wrap #mylo-profile-avatar{width:72px!important;height:72px!important}
+#home .mylo-profile-avatar-wrap{border-radius:50%;overflow:visible}
+#home .mylo-menu-account{margin-top:auto;padding-top:12px;border-top:1px solid #292929}
+#home .mylo-menu-account-button{display:flex;align-items:center;gap:11px;width:100%;min-height:56px;padding:8px;border:0;border-radius:12px;background:transparent;color:#f2f2f2;text-align:left}
+#home .mylo-menu-account-button:hover{background:#1b1b1b}
+#home .mylo-menu-account-button .mylo-avatar{width:36px;height:36px;flex:0 0 36px;font-size:12px}
+#home .mylo-menu-account-copy{display:grid;gap:4px;min-width:0;flex:1}
+#home .mylo-menu-account-copy strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#home .mylo-menu-account-copy small{font-size:10px;color:#858585;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#home .mylo-menu-account-button>svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:#888;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Menu lateral no padrão do ChatGPT: abre pela esquerda e ocupa a altura da tela. */
+#home .mylo-menu-panel{
+ top:0!important;left:0!important;right:auto!important;bottom:0!important;
+ width:min(320px,88vw)!important;height:100dvh!important;max-height:100dvh!important;
+ display:flex!important;flex-direction:column!important;gap:0!important;
+ padding:16px 13px calc(14px + env(safe-area-inset-bottom))!important;
+ border:0!important;border-right:1px solid #292929!important;border-radius:0 18px 18px 0!important;
+ background:#101010!important;overflow:hidden!important;
+ transform:translateX(-102%)!important;transform-origin:left center!important;
+ opacity:1!important;pointer-events:none!important;
+ transition:transform .26s cubic-bezier(.2,.75,.25,1)!important;
+}
+#home .mylo-menu-panel.open{transform:translateX(0)!important;opacity:1!important;pointer-events:auto!important}
+#home .mylo-menu-head{flex:0 0 auto;margin-bottom:10px!important}
+#home .mylo-menu-new-chat,#home .mylo-chat-search,
+#home .mylo-menu-section-label,#home .mylo-menu-link,
+#home .mylo-saved-heading,#home .mylo-menu-divider,
+#home .mylo-menu-account,#home #mylo-menu-logout{flex-shrink:0}
+#home .mylo-saved-chats{min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto}
+#home .mylo-menu-account{margin-top:10px}
+#home #mylo-menu-logout{margin-top:2px}
+#home .mylo-menu-backdrop{z-index:30}
+#home .mylo-menu-panel{z-index:31}
+@media(prefers-reduced-motion:reduce){#home .mylo-menu-panel{transition:none!important}}
+</style>
+
 </body></html>
 <style id="mylo-fullscreen-wallpaper-and-home-removal">
 #home [data-panel="inicio"],#home [data-view="inicio"],#home [data-menu-view="inicio"]{display:none!important}
