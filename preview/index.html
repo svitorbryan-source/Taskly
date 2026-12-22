@@ -2015,25 +2015,80 @@ html,body{background:#000!important}
 </section>
 <section class="mylo-view mylo-plugins-view" data-panel="plugins">
  <button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button>
- <div class="mylo-page-heading"><h1>Plugins</h1><p>Integre serviços externos à Mylo. As conexões serão ativadas conforme cada provedor receber autenticação e permissões.</p></div>
- <div class="mylo-plugins-toolbar"><div><strong>Catálogo de integrações</strong><span>14 serviços</span></div><span class="mylo-plugins-note">Conexões ainda não configuradas</span></div>
- <div class="mylo-plugin-grid">
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon github">GH</div><div class="mylo-plugin-copy"><strong>GitHub</strong><small>Repositórios, issues e pull requests.</small><span>Desenvolvimento</span></div><a href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon supabase">S</div><div class="mylo-plugin-copy"><strong>Supabase</strong><small>Banco de dados, autenticação e storage.</small><span>Desenvolvimento</span></div><a href="https://supabase.com/docs" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon vercel">▲</div><div class="mylo-plugin-copy"><strong>Vercel</strong><small>Deploys, projetos e domínios.</small><span>Desenvolvimento</span></div><a href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon render">R</div><div class="mylo-plugin-copy"><strong>Render</strong><small>Serviços, deploys, logs e bancos.</small><span>Infraestrutura</span></div><a href="https://render.com/docs" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon railway">R</div><div class="mylo-plugin-copy"><strong>Railway</strong><small>Aplicações, variáveis e infraestrutura.</small><span>Infraestrutura</span></div><a href="https://docs.railway.com" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon google">G</div><div class="mylo-plugin-copy"><strong>Google Drive</strong><small>Arquivos, pastas e documentos.</small><span>Produtividade</span></div><a href="https://developers.google.com/drive/api/guides/about-sdk" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon gmail">M</div><div class="mylo-plugin-copy"><strong>Gmail</strong><small>Pesquisar, organizar e enviar e-mails.</small><span>Produtividade</span></div><a href="https://developers.google.com/gmail/api" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon calendar">31</div><div class="mylo-plugin-copy"><strong>Google Calendar</strong><small>Eventos, agenda e lembretes.</small><span>Produtividade</span></div><a href="https://developers.google.com/calendar/api" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon notion">N</div><div class="mylo-plugin-copy"><strong>Notion</strong><small>Páginas, bases de dados e tarefas.</small><span>Produtividade</span></div><a href="https://developers.notion.com" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon slack">#</div><div class="mylo-plugin-copy"><strong>Slack</strong><small>Mensagens, canais e notificações.</small><span>Comunicação</span></div><a href="https://api.slack.com/docs" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon discord">D</div><div class="mylo-plugin-copy"><strong>Discord</strong><small>Servidores, canais e bots.</small><span>Comunicação</span></div><a href="https://discord.com/developers/docs/intro" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon linear">L</div><div class="mylo-plugin-copy"><strong>Linear</strong><small>Projetos, issues e ciclos de trabalho.</small><span>Organização</span></div><a href="https://developers.linear.app/docs" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon trello">T</div><div class="mylo-plugin-copy"><strong>Trello</strong><small>Quadros, cartões e automações.</small><span>Organização</span></div><a href="https://developer.atlassian.com/cloud/trello/" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
-  <article class="mylo-plugin-card"><div class="mylo-plugin-icon spotify">♫</div><div class="mylo-plugin-copy"><strong>Spotify</strong><small>Playlists e controle de reprodução.</small><span>Mídia</span></div><a href="https://developer.spotify.com/documentation/web-api" target="_blank" rel="noopener noreferrer">Documentação ↗</a></article>
- </div>
- <p class="mylo-personalize-foot">A página apresenta os serviços planejados. Nenhuma conta externa foi conectada ainda; cada integração precisa de OAuth, credenciais seguras e permissões específicas antes de executar ações.</p>
+ <header class="mylo-plugins-hero"><div class="mylo-plugins-hero-copy"><span class="mylo-plugins-eyebrow"><i></i> MYLO CONNECT</span><h1>Seus aplicativos.<br><em>Um só espaço.</em></h1><p>Explore serviços que a Mylo poderá usar para conectar seu trabalho, organizar sua rotina e automatizar tarefas.</p><div class="mylo-plugins-hero-meta"><span><b>14</b> integrações no catálogo</span><span class="mylo-plugins-secure">◈ Permissões sob seu controle</span></div></div><div class="mylo-plugins-orbit" aria-hidden="true"><div class="orbit-ring orbit-ring-a"></div><div class="orbit-ring orbit-ring-b"></div><div class="orbit-core">M</div><span class="orbit-node node-g">G</span><span class="orbit-node node-d">D</span><span class="orbit-node node-s">S</span><span class="orbit-node node-v">V</span></div></header>
+ <div class="mylo-plugins-section-head"><div><span class="mylo-plugins-eyebrow">ECOSSISTEMA</span><h2>Descubra integrações</h2><p>Encontre o aplicativo que deseja usar com a Mylo.</p></div><span class="mylo-plugins-count">14 APPS</span></div>
+ <div class="mylo-plugins-controls"><label class="mylo-plugins-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="mylo-plugin-search" type="search" placeholder="Buscar aplicativo..." autocomplete="off"></label><div class="mylo-plugin-filters" role="group" aria-label="Filtrar aplicativos"><button class="active" type="button" data-plugin-filter="all">Todos</button><button type="button" data-plugin-filter="dev">Desenvolvimento</button><button type="button" data-plugin-filter="infra">Infraestrutura</button><button type="button" data-plugin-filter="work">Produtividade</button><button type="button" data-plugin-filter="social">Comunicação</button><button type="button" data-plugin-filter="organize">Organização</button><button type="button" data-plugin-filter="media">Mídia</button></div></div>
+ <div class="mylo-plugin-grid"><article class="mylo-plugin-card" data-category="dev" data-search="github repositórios, issues e pull requests. desenvolvimento">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/github" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>G</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>GitHub</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Repositórios, issues e pull requests.</small><span class="mylo-plugin-category">Desenvolvimento</span></div>
+  <a class="mylo-plugin-open" href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="dev" data-search="supabase banco de dados, autenticação e storage. desenvolvimento">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/supabase" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>S</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Supabase</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Banco de dados, autenticação e storage.</small><span class="mylo-plugin-category">Desenvolvimento</span></div>
+  <a class="mylo-plugin-open" href="https://supabase.com/docs" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="dev" data-search="vercel deploys, projetos e domínios. desenvolvimento">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/vercel" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>V</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Vercel</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Deploys, projetos e domínios.</small><span class="mylo-plugin-category">Desenvolvimento</span></div>
+  <a class="mylo-plugin-open" href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="infra" data-search="render serviços, deploys, logs e bancos. infraestrutura">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/render" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>R</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Render</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Serviços, deploys, logs e bancos.</small><span class="mylo-plugin-category">Infraestrutura</span></div>
+  <a class="mylo-plugin-open" href="https://render.com/docs" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="infra" data-search="railway aplicações, variáveis e infraestrutura. infraestrutura">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/railway" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>R</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Railway</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Aplicações, variáveis e infraestrutura.</small><span class="mylo-plugin-category">Infraestrutura</span></div>
+  <a class="mylo-plugin-open" href="https://docs.railway.com" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="work" data-search="google drive arquivos, pastas e documentos. produtividade">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/googledrive" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>G</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Google Drive</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Arquivos, pastas e documentos.</small><span class="mylo-plugin-category">Produtividade</span></div>
+  <a class="mylo-plugin-open" href="https://developers.google.com/drive/api/guides/about-sdk" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="work" data-search="gmail pesquisar, organizar e enviar e-mails. produtividade">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/gmail" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>G</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Gmail</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Pesquisar, organizar e enviar e-mails.</small><span class="mylo-plugin-category">Produtividade</span></div>
+  <a class="mylo-plugin-open" href="https://developers.google.com/gmail/api" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="work" data-search="google calendar eventos, agenda e lembretes. produtividade">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/googlecalendar" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>G</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Google Calendar</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Eventos, agenda e lembretes.</small><span class="mylo-plugin-category">Produtividade</span></div>
+  <a class="mylo-plugin-open" href="https://developers.google.com/calendar/api" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="work" data-search="notion páginas, bases de dados e tarefas. produtividade">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/notion" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>N</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Notion</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Páginas, bases de dados e tarefas.</small><span class="mylo-plugin-category">Produtividade</span></div>
+  <a class="mylo-plugin-open" href="https://developers.notion.com" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="social" data-search="slack mensagens, canais e notificações. comunicação">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/slack" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>S</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Slack</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Mensagens, canais e notificações.</small><span class="mylo-plugin-category">Comunicação</span></div>
+  <a class="mylo-plugin-open" href="https://api.slack.com/docs" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="social" data-search="discord servidores, canais e bots. comunicação">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/discord" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>D</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Discord</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Servidores, canais e bots.</small><span class="mylo-plugin-category">Comunicação</span></div>
+  <a class="mylo-plugin-open" href="https://discord.com/developers/docs/intro" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="organize" data-search="linear projetos, issues e ciclos de trabalho. organização">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/linear" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>L</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Linear</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Projetos, issues e ciclos de trabalho.</small><span class="mylo-plugin-category">Organização</span></div>
+  <a class="mylo-plugin-open" href="https://developers.linear.app/docs" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="organize" data-search="trello quadros, cartões e automações. organização">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/trello" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>T</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Trello</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Quadros, cartões e automações.</small><span class="mylo-plugin-category">Organização</span></div>
+  <a class="mylo-plugin-open" href="https://developer.atlassian.com/cloud/trello/" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article>
+<article class="mylo-plugin-card" data-category="media" data-search="spotify playlists e controle de reprodução. mídia">
+  <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/spotify" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>S</span></div>
+  <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Spotify</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Playlists e controle de reprodução.</small><span class="mylo-plugin-category">Mídia</span></div>
+  <a class="mylo-plugin-open" href="https://developer.spotify.com/documentation/web-api" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
+ </article></div><div class="mylo-plugins-empty" id="mylo-plugins-empty" hidden>Nenhum aplicativo encontrado. Tente outra busca.</div>
+ <footer class="mylo-plugins-foot"><span class="mylo-plugins-foot-icon">⌘</span><div><strong>Conexões transparentes e seguras</strong><p>Os aplicativos deste catálogo ainda não estão conectados. O botão de cada card abre a documentação oficial; a conexão real será adicionada com autenticação OAuth e permissões explícitas.</p></div></footer>
 </section>
 <section class="mylo-view mylo-memory-view" data-panel="memoria">
  <button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button>
@@ -4515,3 +4570,71 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
 
 
 
+
+<style id="mylo-plugins-premium">
+#home .mylo-plugins-view{width:min(100%,1120px)!important;margin:0 auto!important;padding:22px clamp(16px,3vw,34px) 52px!important}
+#home .mylo-plugins-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;min-height:245px;margin:14px 0 34px;padding:clamp(24px,4vw,42px);overflow:hidden;border:1px solid #ffffff20;border-radius:25px;background:radial-gradient(ellipse at 76% 45%,#6c3a8744,transparent 40%),linear-gradient(115deg,#211a2a 0%,#15121b 52%,#10151b 100%);box-shadow:0 22px 65px #0005,inset 0 1px #ffffff12}
+#home .mylo-plugins-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#ffffff08 50%,transparent 70%);transform:translateX(-100%);animation:myloPluginsShimmer 8s ease-in-out infinite}
+#home .mylo-plugins-hero-copy{max-width:560px;position:relative;z-index:2}
+#home .mylo-plugins-eyebrow{display:flex;align-items:center;gap:8px;color:#c6a3df;font-size:9px;font-weight:800;letter-spacing:.19em}
+#home .mylo-plugins-eyebrow i{width:7px;height:7px;border-radius:50%;background:#8fe0b4;box-shadow:0 0 12px #8fe0b488}
+#home .mylo-plugins-hero h1{margin:15px 0 10px;font-size:clamp(29px,5vw,45px);line-height:1.04;letter-spacing:-1.8px;color:#fff}
+#home .mylo-plugins-hero h1 em{font-style:normal;background:linear-gradient(90deg,#e6c9ff,#a7d9f4 85%);background-clip:text;-webkit-background-clip:text;color:transparent}
+#home .mylo-plugins-hero p{max-width:490px;margin:0;color:#b3aebb;font-size:12px;line-height:1.8}
+#home .mylo-plugins-hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;color:#a9a1b0;font-size:9px}
+#home .mylo-plugins-hero-meta b{color:#f2e8fa;font-size:12px}
+#home .mylo-plugins-secure{color:#a6c9b7}
+#home .mylo-plugins-orbit{position:relative;flex:0 0 220px;width:220px;height:190px;margin:0 20px 0 10px}
+#home .mylo-plugins-orbit .orbit-ring{position:absolute;left:50%;top:50%;border:1px solid #ffffff20;border-radius:50%;transform:translate(-50%,-50%) rotate(-25deg)}
+#home .mylo-plugins-orbit .orbit-ring-a{width:176px;height:112px}
+#home .mylo-plugins-orbit .orbit-ring-b{width:142px;height:176px;transform:translate(-50%,-50%) rotate(45deg);border-color:#c78bf533}
+#home .mylo-plugins-orbit .orbit-core{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:65px;height:65px;transform:translate(-50%,-50%);border:1px solid #e9d7ff66;border-radius:21px;background:linear-gradient(145deg,#e8cfff,#9664c9);box-shadow:0 0 50px #b77be866;color:#21152b;font-size:28px;font-weight:900}
+#home .mylo-plugins-orbit .orbit-node{position:absolute;display:grid;place-items:center;width:35px;height:35px;border:1px solid #ffffff2b;border-radius:12px;background:#292332;box-shadow:0 8px 22px #0006;color:#eee;font-weight:800;font-size:12px;animation:myloPluginFloat 4s ease-in-out infinite}
+#home .mylo-plugins-orbit .node-g{top:5px;left:38px;background:#24262c}
+#home .mylo-plugins-orbit .node-d{top:25px;right:12px;animation-delay:-1s;background:#34304a}
+#home .mylo-plugins-orbit .node-s{bottom:4px;left:28px;animation-delay:-2s;background:#173b32}
+#home .mylo-plugins-orbit .node-v{bottom:15px;right:28px;animation-delay:-3s;background:#25252a}
+#home .mylo-plugins-section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 17px}
+#home .mylo-plugins-section-head h2{margin:7px 0 5px;color:#f4eff8;font-size:20px;letter-spacing:-.6px}
+#home .mylo-plugins-section-head p{margin:0;color:#9993a1;font-size:10px}
+#home .mylo-plugins-count{padding:7px 10px;border:1px solid #ffffff19;border-radius:9px;color:#bdb2c8;font-size:9px;letter-spacing:.12em}
+#home .mylo-plugins-controls{display:grid;gap:13px;margin-bottom:18px}
+#home .mylo-plugins-search{display:flex;align-items:center;gap:10px;max-width:440px;height:43px;padding:0 13px;border:1px solid #ffffff1b;border-radius:13px;background:#121016;transition:border-color .2s,box-shadow .2s}
+#home .mylo-plugins-search:focus-within{border-color:#a77ac7;box-shadow:0 0 0 3px #a77ac71a}
+#home .mylo-plugins-search svg{width:17px;height:17px;fill:none;stroke:#a99bb5;stroke-width:1.8}
+#home .mylo-plugins-search input{width:100%;border:0;outline:0;background:transparent;color:#f4eff8;font-size:11px}
+#home .mylo-plugins-search input::placeholder{color:#77717f}
+#home .mylo-plugin-filters{display:flex;gap:7px;overflow-x:auto;padding:1px 0 5px;scrollbar-width:thin}
+#home .mylo-plugin-filters button{flex:0 0 auto;min-height:33px;padding:0 12px;border:1px solid #ffffff17;border-radius:10px;background:#111016;color:#aaa2b1;font-size:9px;transition:background .2s,border-color .2s,color .2s,transform .2s}
+#home .mylo-plugin-filters button:hover{border-color:#8b6b9d;color:#f2e8fa;transform:translateY(-1px)}
+#home .mylo-plugin-filters button.active{border-color:#a989c5;background:linear-gradient(120deg,#59406b,#30263b);color:#fff;box-shadow:0 5px 18px #0003}
+#home .mylo-plugin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#home .mylo-plugin-card{position:relative;min-width:0;display:grid;grid-template-columns:45px minmax(0,1fr);gap:12px;align-items:center;padding:15px;border:1px solid #ffffff17;border-radius:16px;background:linear-gradient(145deg,#19161e,#111015);transition:transform .24s,border-color .24s,background .24s,box-shadow .24s;animation:myloPluginCardIn .48s both;animation-delay:calc(var(--plugin-index,0)*35ms)}
+#home .mylo-plugin-card:hover{transform:translateY(-3px);border-color:#8b6e9d;background:linear-gradient(145deg,#211a29,#141118);box-shadow:0 13px 28px #0004}
+#home .mylo-plugin-brand{width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff18;border-radius:13px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:inset 0 1px #ffffff12}
+#home .mylo-plugin-brand img{width:23px;height:23px;object-fit:contain;filter:brightness(0) invert(1)}
+#home .mylo-plugin-brand span{color:#e3c9f5;font-size:16px;font-weight:800}
+#home .mylo-plugin-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
+#home .mylo-plugin-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#home .mylo-plugin-title strong{color:#f6f0fa;font-size:12px}
+#home .mylo-plugin-status{display:inline-flex;align-items:center;gap:5px;color:#a9cbb7;font-size:8px}
+#home .mylo-plugin-status i{width:5px;height:5px;border-radius:50%;background:#7ac79c}
+#home .mylo-plugin-copy small{color:#a49ba9;font-size:9px;line-height:1.5}
+#home .mylo-plugin-category{width:max-content;max-width:100%;padding:3px 7px;border:1px solid #ffffff13;border-radius:6px;background:#ffffff08;color:#bcb1c5;font-size:8px}
+#home .mylo-plugin-open{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:7px;margin-top:1px;color:#d4b4ed;font-size:9px;font-weight:700;text-decoration:none;transition:gap .2s,color .2s}
+#home .mylo-plugin-open:hover{gap:11px;color:#fff}
+#home .mylo-plugins-empty{padding:28px;text-align:center;color:#9b91a2;font-size:11px}
+#home .mylo-plugins-foot{display:flex;align-items:flex-start;gap:13px;margin-top:20px;padding:16px;border:1px solid #ffffff15;border-radius:14px;background:#ffffff06}
+#home .mylo-plugins-foot-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:#ffffff0b;color:#d2b0eb}
+#home .mylo-plugins-foot strong{color:#e5d9ec;font-size:10px}
+#home .mylo-plugins-foot p{margin:5px 0 0;color:#938b99;font-size:9px;line-height:1.7}
+@keyframes myloPluginsShimmer{0%,65%,100%{transform:translateX(-100%)}85%{transform:translateX(100%)}}
+@keyframes myloPluginFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes myloPluginCardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){#home .mylo-plugins-orbit{flex-basis:145px;width:145px;height:150px;margin:0 -6px 0 0;transform:scale(.8)}#home .mylo-plugins-hero{min-height:220px;padding:22px 19px}#home .mylo-plugin-grid{grid-template-columns:1fr}#home .mylo-plugins-hero p{max-width:100%;font-size:10px}#home .mylo-plugins-hero-meta{gap:9px}#home .mylo-plugin-card{padding:13px}}
+@media(max-width:480px){#home .mylo-plugins-orbit{display:none}#home .mylo-plugins-hero{min-height:0;margin-bottom:27px}#home .mylo-plugins-hero h1{font-size:34px}#home .mylo-plugins-section-head h2{font-size:18px}#home .mylo-plugins-view{padding:15px 13px 35px!important}}
+@media(prefers-reduced-motion:reduce){#home .mylo-plugins-hero:after,#home .mylo-plugins-orbit .orbit-node,#home .mylo-plugin-card{animation:none!important;transition:none!important}}
+</style>
+<script id="mylo-plugins-controller">
+(()=>{const root=document.querySelector('#home [data-panel="plugins"]');if(!root||root.dataset.pluginsReady)return;root.dataset.pluginsReady='1';let filter='all';const search=root.querySelector('#mylo-plugin-search');const cards=[...root.querySelectorAll('.mylo-plugin-card')];cards.forEach((card,i)=>card.style.setProperty('--plugin-index',i));const apply=()=>{const q=(search?.value||'').trim().toLocaleLowerCase('pt-BR');let shown=0;cards.forEach(card=>{const matchCategory=filter==='all'||card.dataset.category===filter;const matchText=!q||card.dataset.search.includes(q);card.hidden=!(matchCategory&&matchText);if(!card.hidden)shown++});const empty=root.querySelector('#mylo-plugins-empty');if(empty)empty.hidden=shown!==0};root.addEventListener('click',e=>{const btn=e.target.closest('[data-plugin-filter]');if(!btn)return;filter=btn.dataset.pluginFilter;root.querySelectorAll('[data-plugin-filter]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});apply()});search?.addEventListener('input',apply);apply()})();
+</script>
