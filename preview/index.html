@@ -1003,6 +1003,48 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 #auth .social-auth{display:flex;justify-content:center}
 #auth .social-button{width:min(100%,230px);margin:0 auto;justify-content:center}
 </style>
+<style id="mylo-about-page">
+#about{background:#050505!important;color:#f3f5f8}
+#about::before,#about::after{display:none!important}
+#about .about-shell{width:min(100%,790px);padding-bottom:26px}
+#about .page-top{margin-bottom:clamp(35px,7vh,65px)}
+#about .about-brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:-.5px}
+#about .about-brand-mark{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#398fff1b;border:1px solid #398fff55;color:#a8d1ff;font-size:18px;font-weight:800}
+#about .about-hero{max-width:620px;margin:0 0 42px;animation:wordIn .55s both}
+#about .about-kicker,#about .about-section-label{margin:0 0 14px;color:#86bfff;font-size:9px;font-weight:800;letter-spacing:.18em}
+#about .about-hero h1{margin:0;font-size:clamp(38px,8vw,61px);line-height:1.06;letter-spacing:-2.8px;font-weight:750}
+#about .about-hero h1 span{color:#83baff}
+#about .about-hero>p:last-child{max-width:540px;margin:18px 0 0;color:#9ba1ab;font-size:12px;line-height:1.9}
+#about .about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#about .about-card{min-height:205px;padding:19px 17px;border:1px solid #ffffff17;border-radius:17px;background:linear-gradient(145deg,#17191d,#0d0e11);box-shadow:inset 0 1px #ffffff09;transition:transform .22s,border-color .22s}
+#about .about-card:hover{transform:translateY(-3px);border-color:#398fff66}
+#about .about-card-icon{width:34px;height:34px;display:grid;place-items:center;margin-bottom:24px;border:1px solid #398fff35;border-radius:11px;background:#398fff13;color:#a8d1ff;font-size:19px}
+#about .about-card h2{margin:0 0 9px;font-size:12px;line-height:1.5;letter-spacing:-.2px}
+#about .about-card p{margin:0;color:#9298a2;font-size:10px;line-height:1.8}
+#about .about-principles{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start;margin-top:37px;padding:23px 0;border-top:1px solid #ffffff16;border-bottom:1px solid #ffffff16}
+#about .about-principles .about-section-label{margin-bottom:10px}
+#about .about-principles h2{margin:0;font-size:19px;letter-spacing:-.7px}
+#about .about-principles>p{margin:0;color:#999faa;font-size:10px;line-height:1.9}
+#about .about-status{display:flex;align-items:flex-start;gap:12px;margin-top:22px;padding:15px 16px;border:1px solid #ffffff16;border-radius:13px;background:#ffffff07}
+#about .about-status-dot{width:7px;height:7px;flex:0 0 7px;margin-top:4px;border-radius:50%;background:#e5b65e;box-shadow:0 0 10px #e5b65e55}
+#about .about-status strong,#about .about-status small{display:block}
+#about .about-status strong{font-size:10px;color:#e5e8ed}
+#about .about-status small{margin-top:5px;color:#858c97;font-size:9px;line-height:1.6}
+#about .about-footer{display:flex;justify-content:space-between;gap:12px;margin-top:29px;color:#626975;font-size:9px}
+#about .about-footer span:first-child{color:#aab2bf;font-weight:800;letter-spacing:.04em}
+@media(max-width:620px){
+ #about .page-top{margin-bottom:42px}
+ #about .about-hero{margin-bottom:34px}
+ #about .about-hero h1{letter-spacing:-2px}
+ #about .about-grid{grid-template-columns:1fr;gap:9px}
+ #about .about-card{min-height:0;padding:16px;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;align-items:start}
+ #about .about-card-icon{grid-row:span 2;margin:0}
+ #about .about-card h2{align-self:end;margin:0 0 4px}
+ #about .about-card p{grid-column:2}
+ #about .about-principles{grid-template-columns:1fr;gap:12px;margin-top:29px}
+}
+@media(prefers-reduced-motion:reduce){#about .about-card{transition:none}}
+</style>
 </head>
 <body><main>
 <section class="screen active" id="auth">
@@ -1037,8 +1079,43 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  </div>
 </section>
 <section class="screen page-screen" id="about" aria-label="Sobre o Mylo">
- <div class="page-shell">
-  <div class="page-top"><button class="back" id="about-back" type="button">← Voltar</button></div>
+ <div class="page-shell about-shell">
+  <div class="page-top">
+   <button class="back" id="about-back" type="button"><span aria-hidden="true">←</span> Voltar</button>
+   <div class="about-brand"><span class="about-brand-mark">m</span><span>mylo</span></div>
+  </div>
+  <header class="about-hero">
+   <p class="about-kicker">CONHEÇA A MYLO</p>
+   <h1>Mais clareza para<br><span>o que importa.</span></h1>
+   <p>A Mylo está sendo criada para ajudar você a organizar ideias, compromissos e objetivos em um só lugar — com uma experiência simples e pessoal.</p>
+  </header>
+  <div class="about-section-label">NOSSA PROPOSTA</div>
+  <div class="about-grid">
+   <article class="about-card">
+    <div class="about-card-icon">⌁</div>
+    <h2>Organização que acompanha você</h2>
+    <p>Reúna tarefas, planos e lembretes sem transformar sua rotina em mais uma lista difícil de manter.</p>
+   </article>
+   <article class="about-card">
+    <div class="about-card-icon">✳</div>
+    <h2>Uma assistente mais natural</h2>
+    <p>A proposta é permitir que você converse com a Mylo para pensar, planejar e dar forma ao que precisa fazer.</p>
+   </article>
+   <article class="about-card">
+    <div class="about-card-icon">◷</div>
+    <h2>Feita para o dia a dia</h2>
+    <p>Uma interface direta, com informações claras e ferramentas que fazem sentido na sua rotina.</p>
+   </article>
+  </div>
+  <section class="about-principles">
+   <div>
+    <p class="about-section-label">O QUE GUIA O PROJETO</p>
+    <h2>Útil antes de ser complicado.</h2>
+   </div>
+   <p>Privacidade, transparência e simplicidade fazem parte da proposta. A Mylo deve deixar claro o que já funciona, o que ainda está em desenvolvimento e quais dados são utilizados.</p>
+  </section>
+  <div class="about-status"><span class="about-status-dot"></span><div><strong>Em desenvolvimento</strong><small>A Mylo está sendo construída por etapas. Algumas funções ainda não estão disponíveis.</small></div></div>
+  <footer class="about-footer"><span>mylo</span><span>Organize o que importa.</span></footer>
  </div>
 </section>
 </main>
