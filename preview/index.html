@@ -2195,7 +2195,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  document.querySelectorAll('[data-menu-view]').forEach(button=>button.addEventListener('click',()=>{setMenu(false);switchMyloView(button.dataset.menuView);}));
  document.querySelectorAll('[data-back-to-home]').forEach(button=>button.addEventListener('click',()=>switchMyloView('chat')));
  $('mylo-menu-logout')?.addEventListener('click',()=>{setMenu(false);signOutMylo();});
- $('mylo-settings-logout')?.addEventListener('click',signOutMylo);
+ $('mylo-settings-logout')?.addEventListener('click',()=>signOutMylo());
  document.querySelector('[data-settings-profile]')?.addEventListener('click',()=>switchMyloView('perfil'));
 
  const mascotPoses=[
