@@ -2305,7 +2305,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
   const error=$('auth-error');
   if(!supabaseClient){error.textContent='Serviço de autenticação indisponível. Atualize a página.';return;}
   if(!email||!password){error.textContent='Preencha seu e-mail e sua senha.';return;}
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){error.textContent='Digite um endereço de e-mail válido.';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Digite um endereço de e-mail válido.';return;}
   if(password.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return;}
   if(authMode==='register'&&password!==$('confirm-password').value){error.textContent='As senhas não coincidem.';return;}
   error.textContent='';
@@ -2329,37 +2329,29 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 },true);
 $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList.add('is-pressed'));
  ['pointerup','pointercancel','pointerleave'].forEach(type=>$('auth-submit')?.addEventListener(type,()=> $('auth-submit').classList.remove('is-pressed')));
- document.addEventListener('click',async event=>{
-  const button=event.target.closest('[data-provider]');
-  if(!button)return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  if(button.dataset.busy==='true')return;
+ document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',async()=>{
   const error=$('auth-error');
-  if(!supabaseClient){error.textContent='Serviço de autenticação indisponível.';return;}
+  if(!supabaseClient){error.textContent='Serviço de autenticação indisponível. Recarregue a página.';return;}
+  if(button.disabled)return;
   error.textContent='';
-  button.dataset.busy='true';
   button.disabled=true;
   const label=button.querySelector('span:not(.last-used)');
   const originalLabel=label?.textContent||'Google';
-  if(label)label.textContent='Conectando...';
+  if(label)label.textContent='Abrindo Google...';
   try{
-   const {data,error:authError}=await withAuthTimeout(supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/',skipBrowserRedirect:true}}));
+   const {error:authError}=await withAuthTimeout(supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname}}));
    if(authError)throw authError;
-   if(!data?.url)throw new Error('O Google não retornou o endereço de autenticação.');
-   window.location.assign(data.url);
   }catch(e){
    error.textContent=e.message||'Não foi possível iniciar o acesso com Google.';
-   button.dataset.busy='false';
    button.disabled=false;
    if(label)label.textContent=originalLabel;
   }
- },true);
+ }));
  $('forgot-password')?.addEventListener('click',async()=>{
   const email=$('username').value.trim();
   const error=$('auth-error');
   if(!supabaseClient){error.textContent='Serviço de autenticação indisponível.';return;}
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){error.textContent='Digite seu e-mail no campo acima para receber o link de recuperação.';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Digite seu e-mail no campo acima para receber o link de recuperação.';return;}
   error.textContent='';
   try{
    const {error:resetError}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
