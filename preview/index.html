@@ -1045,6 +1045,18 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
 }
 @media(prefers-reduced-motion:reduce){#about .about-card{transition:none}}
 </style>
+
+<style id="mylo-account-screen">
+#home{background:#050505!important;color:#f3f5f8}#home::before,#home::after{display:none!important}
+#home .account-shell{width:min(100%,790px);padding-top:8px}
+#home .account-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(65px,12vh,115px)}
+#home .account-logout{padding:9px 14px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff08;color:#c8d0dc;font-size:10px}
+#home .account-welcome{max-width:620px}#home .account-welcome h1{margin:0;font-size:clamp(35px,7vw,54px);letter-spacing:-2px}#home .account-welcome>p:last-child{margin:12px 0 0;color:#9298a2;font-size:12px;overflow-wrap:anywhere}
+#home .account-status{display:flex;gap:12px;margin-top:35px;padding:17px;border:1px solid #ffffff17;border-radius:14px;background:#ffffff07}
+#home .account-status-dot{width:8px;height:8px;flex:0 0 8px;margin-top:3px;border-radius:50%;background:#69c58f;box-shadow:0 0 12px #69c58f66}
+#home .account-status strong,#home .account-status small{display:block}#home .account-status strong{font-size:11px}#home .account-status small{margin-top:6px;color:#858c97;font-size:10px;line-height:1.7}
+</style>
+
 </head>
 <body><main>
 <section class="screen active" id="auth">
@@ -1082,6 +1094,14 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
   </div>
   <p class="login-footer">Ao continuar, você concorda com os termos de uso e a política de privacidade.</p>
   <nav class="legal-links" aria-label="Informações"><button type="button" data-page="about">Sobre a Mylo</button></nav>
+ </div>
+</section>
+
+<section class="screen page-screen" id="home" aria-label="Conta Mylo">
+ <div class="page-shell account-shell">
+  <header class="account-header"><div class="about-brand"><span class="about-brand-mark">m</span><span>mylo</span></div><button class="account-logout" id="account-logout" type="button">Sair</button></header>
+  <div class="account-welcome"><p class="about-kicker">SUA CONTA</p><h1>Você está conectado.</h1><p id="account-email">Sua sessão Mylo está ativa.</p></div>
+  <div class="account-status"><span class="account-status-dot"></span><div><strong>Login concluído</strong><small>Sua conta foi autenticada com segurança. O espaço de organização da Mylo será disponibilizado nas próximas etapas.</small></div></div>
  </div>
 </section>
 <section class="screen page-screen" id="about" aria-label="Sobre o Mylo">
@@ -1131,14 +1151,18 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  const $ = id => document.getElementById(id);
  const auth = $('auth');
  const about = $('about');
+ const home = $('home');
  const show = id => {
   auth.classList.toggle('active', id === 'auth');
   about.classList.toggle('active', id === 'about');
+  home?.classList.toggle('active', id === 'home');
+  if(id === 'home') history.replaceState(null,'',location.pathname+location.search+'#home');
   window.scrollTo({top:0,behavior:'instant'});
   if(id === 'auth') $('username')?.focus({preventScroll:true});
   history.replaceState(null,'',id === 'about' ? '#about' : location.pathname + location.search);
  };
  $('about-back')?.addEventListener('click',()=>show('auth'));
+ $('account-logout')?.addEventListener('click',async()=>{const {error}=await supabaseClient.auth.signOut();if(error){$('auth-error').textContent=error.message;return;}show('auth');});
  document.querySelectorAll('[data-page="about"]').forEach(button=>button.addEventListener('click',()=>show('about')));
  $('guest-continue')?.addEventListener('click',()=>show('about'));
  let authMode='login';
@@ -1185,9 +1209,8 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
    }else{
     const {data,error:authError}=await supabaseClient.auth.signInWithPassword({email,password});
     if(authError) throw authError;
-    error.textContent='Login realizado. Sua sessão está ativa.';
-    $('login-heading').querySelector('h1').textContent='Acesso confirmado.';
-    $('login-heading').querySelector('p:last-child').textContent='Sua conta Mylo está conectada.';
+    if(data.session?.user){$('account-email').textContent=data.session.user.email||'Sua sessão Mylo está ativa.';show('home');}
+    error.textContent='';
    }
   }catch(e){
    const messages={
@@ -1236,11 +1259,14 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  });
  if(location.hash.includes('type=recovery')) $('password-recovery').hidden=false;
  supabaseClient?.auth.onAuthStateChange((event,session)=>{
-  if(event==='PASSWORD_RECOVERY') $('password-recovery').hidden=false;
-  if(event==='SIGNED_OUT'){return;}
-  if(session?.user && event==='SIGNED_IN') $('auth-error').textContent='Sessão autenticada.';
+  if(event==='PASSWORD_RECOVERY'){$('password-recovery').hidden=false;return;}
+  if(event==='SIGNED_OUT'){show('auth');return;}
+  if(session?.user && (event==='SIGNED_IN'||event==='INITIAL_SESSION')){$('account-email').textContent=session.user.email||'Sua sessão Mylo está ativa.';show('home');}
  });
- if(location.hash==='#about')show('about');else show('auth');
+ if(location.hash==='#about')show('about');
+ else if(location.hash==='#home')show('auth');
+ else show('auth');
+ if(supabaseClient){supabaseClient.auth.getSession().then(({data,error})=>{if(!error&&data.session?.user){$('account-email').textContent=data.session.user.email||'Sua sessão Mylo está ativa.';show('home');}});}
 })();
 </script>
 </body></html>
