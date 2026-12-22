@@ -1865,31 +1865,28 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:480px){.mylo-level-trigger{gap:6px;padding-right:7px}.mylo-level-trigger-copy strong{font-size:9px}.mylo-level-trigger-copy small{font-size:6px}.mylo-level-symbol{width:25px;height:25px}}
 @media(prefers-reduced-motion:reduce){.mylo-level-menu{animation:none!important}.mylo-level-trigger,.mylo-level-chevron,.mylo-level-menu button{transition:none!important}}
 </style><style id="mylo-premium-intro-and-model-picker">
-#intro.intro-screen{min-height:100svh;padding:24px 20px;background:#08090d;color:#f7f4fb;overflow:hidden}
-#intro.intro-screen::before{background:radial-gradient(ellipse at 50% 42%,#342047 0%,#17121f 29%,#0b0b10 67%,#07080b 100%)}
-#intro.intro-screen::after{background:linear-gradient(180deg,#ffffff04,transparent 30%,#0005);pointer-events:none}
-#intro .intro-aura{position:absolute;left:50%;top:43%;width:min(78vw,390px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #cba8f51a;border-radius:50%;box-shadow:0 0 0 28px #cba8f507,0 0 0 58px #cba8f505,0 0 90px #9c64d522;animation:introAura 5s ease-in-out infinite}
-#intro .intro-aura::before,#intro .intro-aura::after{content:"";position:absolute;border:1px solid #d5b6ff20;border-radius:50%;inset:12%}
-#intro .intro-aura::after{inset:25%;border-color:#9cb8ff22}
+#intro.intro-screen{min-height:100svh;padding:24px 20px;background:#050508;color:#f8f5fc;overflow:hidden}
+#intro.intro-screen::before{background:radial-gradient(ellipse at 50% 43%,#281b3e 0%,#100e18 35%,#08080c 72%,#050508 100%)}
+#intro.intro-screen::after{background:linear-gradient(180deg,#ffffff03,transparent 42%,#0005);pointer-events:none}
+#intro .intro-aura{position:absolute;left:50%;top:43%;width:min(72vw,370px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #cba8f51a;border-radius:50%;box-shadow:0 0 0 30px #cba8f506,0 0 0 64px #cba8f504,0 0 100px #9c64d526;animation:introAura 5s ease-in-out infinite}
+#intro .intro-aura::before,#intro .intro-aura::after{content:"";position:absolute;border:1px solid #d5b6ff1b;border-radius:50%;inset:15%}
+#intro .intro-aura::after{inset:29%;border-color:#9cb8ff1b}
 #intro .intro-content{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;margin:auto;position:relative;z-index:1}
-#intro .intro-mark{width:112px;height:112px;display:grid;place-items:center;position:relative;animation:introLogoIn .95s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 16px 42px #a36de65c)}
-#intro .intro-mark svg{width:100%;height:100%;overflow:visible}
-#intro .intro-brand-stroke{stroke-dasharray:260;stroke-dashoffset:260;animation:introDraw 1.25s .18s cubic-bezier(.6,0,.25,1) forwards}
-#intro .intro-wordmark{margin-top:24px;font-size:43px;line-height:1;font-weight:800;letter-spacing:-2.8px;animation:introTextIn .7s .24s both}
-#intro .intro-wordmark span{color:#b98af3}
-#intro .intro-tagline{margin:13px 0 0;color:#aaa4b4;font-size:13px;letter-spacing:.015em;animation:introTextIn .7s .38s both}
-#intro .intro-progress{width:94px;height:3px;margin-top:42px;overflow:hidden;border-radius:99px;background:#ffffff17;animation:introTextIn .7s .5s both}
-#intro .intro-progress span{display:block;width:38%;height:100%;border-radius:99px;background:linear-gradient(90deg,#9e7ce8,#c4a2fa,#8eafff);animation:introProgress 1.55s .35s cubic-bezier(.4,0,.2,1) forwards}
-#intro .intro-skip{position:absolute;z-index:2;right:24px;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #ffffff1a;border-radius:999px;background:#ffffff09;color:#bdb6c7;font-size:11px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .2s,border-color .2s,transform .2s}
-#intro .intro-skip:hover{background:#ffffff13;border-color:#c49af455;transform:translateY(-1px)}
-@keyframes introLogoIn{from{opacity:0;transform:translateY(15px) scale(.82);filter:blur(8px)}to{opacity:1;transform:none;filter:drop-shadow(0 16px 42px #a36de65c)}}
+#intro .intro-mark{width:clamp(116px,31vw,150px);height:clamp(116px,31vw,150px);display:grid;place-items:center;position:relative;animation:introLogoIn 1s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 12px 38px #a36de66b)}
+#intro .intro-mark::before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,#a879f52c,transparent 68%);filter:blur(10px)}
+#intro .intro-mark svg{width:100%;height:100%;overflow:visible;position:relative}
+#intro .intro-brand-stroke{stroke-dasharray:260;stroke-dashoffset:260;animation:introDraw 1.3s .15s cubic-bezier(.6,0,.25,1) forwards}
+#intro .intro-wordmark{margin-top:22px;font-size:clamp(25px,7vw,31px);line-height:1;font-weight:800;letter-spacing:-1.2px;animation:introTextIn .75s .32s both}
+#intro .intro-wordmark span{margin-left:3px;color:#b99af5;font-weight:700}
+#intro .intro-progress{width:58px;height:3px;margin-top:29px;overflow:hidden;border-radius:99px;background:#ffffff17;animation:introTextIn .7s .48s both}
+#intro .intro-progress span{display:block;width:38%;height:100%;border-radius:99px;background:linear-gradient(90deg,#9e7ce8,#d2b6ff,#8eafff);animation:introProgress 1.5s .35s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes introLogoIn{from{opacity:0;transform:translateY(13px) scale(.78);filter:blur(9px)}to{opacity:1;transform:none;filter:drop-shadow(0 12px 38px #a36de66b)}}
 @keyframes introDraw{to{stroke-dashoffset:0}}
-@keyframes introTextIn{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes introAura{0%,100%{opacity:.58;scale:.96}50%{opacity:1;scale:1.04}}
+@keyframes introTextIn{from{opacity:0;transform:translateY(11px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes introAura{0%,100%{opacity:.5;scale:.97}50%{opacity:.95;scale:1.035}}
 @keyframes introProgress{0%{transform:translateX(-120%)}100%{transform:translateX(270%)}}
-@media(max-height:620px){#intro .intro-mark{width:82px;height:82px}#intro .intro-wordmark{font-size:34px;margin-top:15px}#intro .intro-progress{margin-top:24px}}
-@media(prefers-reduced-motion:reduce){#intro .intro-aura,#intro .intro-mark,#intro .intro-brand-stroke,#intro .intro-wordmark,#intro .intro-tagline,#intro .intro-progress,#intro .intro-progress span{animation:none!important}#intro .intro-brand-stroke{stroke-dashoffset:0}}
-/* Seletor compacto no padrão dos seletores de modelo de IA */
+@media(max-height:620px){#intro .intro-mark{width:94px;height:94px}#intro .intro-wordmark{font-size:24px;margin-top:14px}#intro .intro-progress{margin-top:19px}}
+@media(prefers-reduced-motion:reduce){#intro .intro-aura,#intro .intro-mark,#intro .intro-brand-stroke,#intro .intro-wordmark,#intro .intro-progress,#intro .intro-progress span{animation:none!important}#intro .intro-brand-stroke{stroke-dashoffset:0}}
 .mylo-level-trigger{min-height:43px!important;padding:5px 13px 5px 7px!important;gap:9px!important;border:1px solid #ffffff20!important;border-radius:999px!important;background:linear-gradient(135deg,#1d1925,#111116)!important;box-shadow:inset 0 1px #ffffff0a!important}
 .mylo-level-trigger:hover,.mylo-level-picker.open .mylo-level-trigger{border-color:#b99ae866!important;background:linear-gradient(135deg,#292033,#17151d)!important;box-shadow:0 0 0 3px #b99ae814,0 7px 22px #0005!important}
 .mylo-level-symbol{width:30px!important;height:30px!important;flex:0 0 30px!important;border-radius:50%!important;background:#30223d!important;border:1px solid #c9a1ef44!important}
@@ -1902,25 +1899,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 .mylo-level-menu button strong{font-size:11px!important}
 .mylo-level-menu button small{font-size:10px!important}
 @media(max-width:480px){.mylo-level-trigger{min-height:41px!important;padding-right:10px!important}.mylo-level-trigger-copy strong{font-size:10px!important}.mylo-level-symbol{width:28px!important;height:28px!important;flex-basis:28px!important}}
-@media(prefers-reduced-motion:reduce){#intro .intro-skip,.mylo-level-trigger,.mylo-level-chevron,.mylo-level-menu button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.mylo-level-trigger,.mylo-level-chevron,.mylo-level-menu button{transition:none!important}}
 </style></head>
 <body><main>
-<section class="screen intro intro-screen active" id="intro" aria-label="Abertura Mylo">
+<section class="screen intro intro-screen active" id="intro" aria-label="Mylo IA">
  <div class="intro-aura" aria-hidden="true"></div>
  <div class="intro-content">
   <div class="intro-mark" aria-hidden="true">
    <svg viewBox="0 0 120 120" role="presentation">
-    <defs><linearGradient id="myloIntroGradient" x1="18" y1="15" x2="102" y2="105" gradientUnits="userSpaceOnUse"><stop stop-color="#E5C8FF"/><stop offset=".48" stop-color="#B77AF2"/><stop offset="1" stop-color="#6E9BFF"/></linearGradient></defs>
-    <rect x="3" y="3" width="114" height="114" rx="34" fill="#15121C" stroke="#C69AF5" stroke-opacity=".38" stroke-width="1.5"/>
-    <path class="intro-brand-stroke" d="M22 77V43c0-5 6-7 9-3l29 36 29-36c3-4 9-2 9 3v34" fill="none" stroke="url(#myloIntroGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M92 20l3.2 8.1 8.1 3.2-8.1 3.2-3.2 8.1-3.2-8.1-8.1-3.2 8.1-3.2 3.2-8.1Z" fill="#EAD8FF"/>
+    <defs>
+     <linearGradient id="myloIntroGradient" x1="18" y1="16" x2="102" y2="104" gradientUnits="userSpaceOnUse"><stop stop-color="#F0D9FF"/><stop offset=".42" stop-color="#C08AF8"/><stop offset="1" stop-color="#8069F4"/></linearGradient>
+     <linearGradient id="myloIntroHighlight" x1="30" y1="30" x2="88" y2="91" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#DCC6FF" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path class="intro-brand-stroke" d="M17 91V43c0-12 14-17 22-7l21 27 21-27c8-10 22-5 22 7v48" fill="none" stroke="url(#myloIntroGradient)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M25 85V44c0-5 5-7 9-3l26 32 26-32c4-4 9-2 9 3v41" fill="none" stroke="url(#myloIntroHighlight)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+    <circle cx="100" cy="22" r="3" fill="#E8D4FF"/><circle cx="100" cy="22" r="8" fill="#C19AF5" opacity=".13"/>
    </svg>
   </div>
-  <div class="intro-wordmark">mylo<span>.</span></div>
-  <p class="intro-tagline">Sua próxima ideia começa aqui.</p>
+  <div class="intro-wordmark">Mylo <span>IA</span></div>
   <div class="intro-progress" aria-hidden="true"><span></span></div>
  </div>
- <button type="button" class="intro-skip" id="intro-skip">Continuar <span aria-hidden="true">↗</span></button>
 </section>
 <section class="screen" id="auth">
  <div class="auth-wrap app-login">
@@ -2271,6 +2269,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  const about = $('about');
  const home = $('home');
  const show = id => {
+  document.getElementById('intro')?.classList.remove('active');
   auth.classList.toggle('active', id === 'auth');
   about.classList.toggle('active', id === 'about');
   home?.classList.toggle('active', id === 'home');
@@ -2666,7 +2665,8 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
  });
  if(location.hash==='#about')show('about');
  else if(location.hash==='#home')show('auth');
- else show('auth');
+ else if(location.hash.includes('type=recovery'))show('auth');
+ // On a fresh visit, keep the intro visible until its controller advances to authentication.
  if(supabaseClient){supabaseClient.auth.getSession().then(({data,error})=>{if(!error&&data.session?.user){openMyloAfterAuth(data.session.user);}});}
 
  // Workspace local: os dados ficam isolados por conta e neste navegador.
