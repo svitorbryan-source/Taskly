@@ -1159,7 +1159,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
   if(id === 'home') history.replaceState(null,'',location.pathname+location.search+'#home');
   window.scrollTo({top:0,behavior:'instant'});
   if(id === 'auth') $('username')?.focus({preventScroll:true});
-  history.replaceState(null,'',id === 'about' ? '#about' : location.pathname + location.search);
+  history.replaceState(null,'',id === 'about' ? '#about' : id === 'home' ? '#home' : location.pathname + location.search);
  };
  $('about-back')?.addEventListener('click',()=>show('auth'));
  $('account-logout')?.addEventListener('click',async()=>{const {error}=await supabaseClient.auth.signOut();if(error){$('auth-error').textContent=error.message;return;}show('auth');});
@@ -1205,7 +1205,8 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
    if(authMode==='register'){
     const {data,error:authError}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
     if(authError) throw authError;
-    error.textContent=data.session?'Conta criada. Você já pode continuar.':'Conta criada. Confira seu e-mail para confirmar o cadastro.';
+    if(data.session?.user){$('account-email').textContent=data.session.user.email||'Sua sessão Mylo está ativa.';show('home');error.textContent='';}
+    else error.textContent='Conta criada. Confira seu e-mail para confirmar o cadastro.';
    }else{
     const {data,error:authError}=await supabaseClient.auth.signInWithPassword({email,password});
     if(authError) throw authError;
