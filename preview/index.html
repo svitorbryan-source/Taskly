@@ -4148,3 +4148,40 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
 })();
 </script>
 
+
+
+<style id="mylo-chat-level-final-fix">
+/* Fix robusto: nível visível apenas no chat e encostado ao envio com espaçamento. */
+#home .mylo-chat-view #mylo-level-picker{display:none!important;visibility:hidden!important}
+#home .mylo-chat-view.active #mylo-level-picker{display:flex!important;visibility:visible!important;order:3!important;flex:0 0 auto!important;margin:0!important}
+#home .mylo-chat-compose-bottom{display:flex!important;align-items:center!important;gap:10px!important}
+#home .mylo-chat-compose-bottom .mylo-attach-button{order:1!important;flex:0 0 38px!important}
+#home .mylo-chat-compose-bottom .compose-spacer{display:block!important;order:2!important;flex:1 1 auto!important;min-width:8px!important}
+#home .mylo-chat-compose-bottom #mylo-chat-send{order:4!important;flex:0 0 38px!important;margin:0!important}
+#home .mylo-chat-view.active #mylo-level-picker .mylo-level-trigger{white-space:nowrap}
+#home .mylo-ai-level-grid{display:none!important}
+@media(max-width:480px){
+ #home .mylo-chat-compose-bottom{gap:8px!important}
+ #home .mylo-chat-compose-bottom .mylo-attach-button{flex-basis:34px!important}
+ #home .mylo-chat-compose-bottom #mylo-chat-send{flex-basis:36px!important;width:36px!important;height:36px!important}
+ #home .mylo-level-trigger{gap:6px!important;padding:4px 7px!important}
+ #home .mylo-level-trigger-copy strong{font-size:9px!important}
+}
+</style>
+<script id="mylo-page-icons-final-fix">
+(()=>{
+ const icons={
+  biblioteca:'<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8m-8 4h8"/></svg>',
+  memoria:'<svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.75V19h8v-3.25A7 7 0 0 0 12 3Z"/><path d="M9 22h6m-5-6h4m-2-9v5"/></svg>',
+  perfil:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  configuracoes:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 12 2-1-2-4-2 1a7 7 0 0 0-2-1l-.3-2h-5L9 7a7 7 0 0 0-2 1L5 7l-2 4 2 1v2l-2 1 2 4 2-1a7 7 0 0 0 2 1l.7 2h5l.3-2a7 7 0 0 0 2-1l2 1 2-4-2-1z"/></svg>',
+  personalizar:'<svg viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3"/><path d="M2 14h4m4-6h4m4 8h4"/></svg>'
+ };
+ document.querySelectorAll('#home [data-panel]').forEach(panel=>{
+  const h=panel.querySelector('.mylo-page-heading h1');
+  const svg=icons[panel.getAttribute('data-panel')];
+  if(!h||!svg||h.querySelector('.mylo-page-title-icon'))return;
+  const el=document.createElement('span');el.className='mylo-page-title-icon';el.setAttribute('aria-hidden','true');el.innerHTML=svg;h.prepend(el);
+ });
+})();
+</script>
