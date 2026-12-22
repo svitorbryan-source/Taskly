@@ -2233,7 +2233,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  const applyChatWallpaper=value=>{const chatView=document.querySelector('#home .mylo-chat-view');if(!chatView)return;chatView.style.backgroundImage=value?'linear-gradient(180deg,rgba(8,8,8,.76),rgba(8,8,8,.84)),url("'+value+'")':'none';chatView.classList.toggle('has-wallpaper',!!value);};
  const renderWallpaperPreview=()=>{let value='';try{value=localStorage.getItem('mylo-chat-wallpaper-v1')||'';}catch(e){}const preview=$('mylo-wallpaper-preview');if(preview){preview.style.backgroundImage=value?'linear-gradient(180deg,#08080855,#08080888),url("'+value+'")':'linear-gradient(145deg,#202020,#101010)';preview.classList.toggle('has-image',!!value);preview.innerHTML=value?'<span>Seu fundo está aplicado</span>':'<span>Prévia do fundo</span>';}const remove=$('mylo-wallpaper-remove');if(remove)remove.disabled=!value;};
  const showToast=message=>{let toast=$('mylo-settings-toast');if(!toast){toast=document.createElement('div');toast.id='mylo-settings-toast';toast.className='mylo-feedback-toast';$('home').appendChild(toast);}toast.textContent=message;toast.classList.add('is-visible');window.clearTimeout(toast._hideTimer);toast._hideTimer=window.setTimeout(()=>toast.classList.remove('is-visible'),2300);};
- let initialWallpaper='';try{initialWallpaper=localStorage.getItem('mylo-chat-wallpaper-v1')||'';}catch(e){};
+ let initialWallpaper='';try{initialWallpaper=localStorage.getItem('mylo-chat-wallpaper-v1')||'';}catch(e){};applyChatWallpaper(initialWallpaper);renderWallpaperPreview();
  const myloOnboardingKey=user=>'mylo-onboarding-v1-'+(user?.id||'guest');
  let currentMyloUser=null;
  const openMyloAfterAuth=user=>{currentMyloUser=user||currentMyloUser;loadThreads();renderChat();updateComposer();updateMyloIdentity(user);show('home');const seen=localStorage.getItem(myloOnboardingKey(user))==='done';switchMyloView(seen?'chat':'apresentacao');if(typeof initWorkspace==='function')initWorkspace();};
@@ -2670,8 +2670,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 #home .mylo-chat-compose:before,#home .mylo-chat-compose:after{display:none!important}
 #home .mylo-chat-compose textarea{border:0!important;outline:0!important;box-shadow:none!important;background:#151515!important;color:#f4f4f4!important;border-radius:16px!important;padding:13px 15px!important}
 #home .mylo-chat-compose textarea:focus{border:0!important;box-shadow:none!important}
-#home .mylo-chat-compose-bottom{border:0!important}
-#home .mylo-chat-view.has-wallpaper{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-attachment:local!important}
+#home .mylo-chat-compose-bottom{border:0!important}\n#home .mylo-chat-compose-bottom #mylo-chat-send{background:#f1f1f1!important;color:#111!important;border:0!important}\n#home .mylo-chat-compose-bottom .mylo-attach-button{background:#252525!important;color:#eee!important;border:1px solid #414141!important}
+#home .mylo-chat-view.has-wallpaper{background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-attachment:local!important}
 #home .mylo-chat-view.has-wallpaper .mylo-chat-heading{background:linear-gradient(180deg,#090909b8,transparent)!important}
 #home .mylo-chat-view.has-wallpaper .mylo-chat-message{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background-color:#111c!important;border-color:#ffffff20!important}
 #home .mylo-chat-view.has-wallpaper .mylo-chat-message.user{background-color:#252525dc!important;border-color:#ffffff24!important}
