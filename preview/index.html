@@ -3183,7 +3183,115 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
 
 <script id="mylo-custom-profile-controller">
 (()=>{const key='mylo-custom-profile-v1';const ids=['nickname','occupation','about','style','warmth','enthusiasm','format','emojis','instructions'];const defaults={nickname:'',occupation:'',about:'',style:'balanced',warmth:'medium',enthusiasm:'medium',format:'adaptive',emojis:'some',instructions:''};const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){return {...defaults}}};const write=()=>{const data={};ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);data[id]=String(node?.value??defaults[id]).trim().slice(0,id==='about'?1200:id==='instructions'?1800:220)});try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}return data};const fill=()=>{const data=read();ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);if(node)node.value=data[id]??defaults[id]})};window.myloGetCustomProfile=()=>{const d=read();return Object.fromEntries(ids.map(id=>[id,String(d[id]||'').slice(0,id==='about'?1200:id==='instructions'?1800:220)]))};ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);node?.addEventListener('change',write);node?.addEventListener('blur',write)});document.getElementById('mylo-reset-custom-profile')?.addEventListener('click',()=>{if(!confirm('Limpar suas informações e instruções personalizadas?'))return;try{localStorage.removeItem(key)}catch(e){}fill();window.dispatchEvent(new CustomEvent('mylo:custom-profile-updated'))});fill();})();
-</script></body></html>
+</script>
+<style id="mylo-professional-pages-and-keyboard-fix">
+/* Páginas internas: hierarquia curta, menos texto auxiliar e cartões consistentes. */
+#home .mylo-view:not(.mylo-chat-view){padding-top:25px!important}
+#home .mylo-page-heading{margin:0 0 20px!important}
+#home .mylo-page-heading>p:first-child{display:none!important}
+#home .mylo-page-heading>p:last-child{display:none!important}
+#home .mylo-page-heading h1{font-size:clamp(24px,3.4vw,30px)!important;letter-spacing:-1.05px!important;font-weight:650!important}
+#home .mylo-page-back{margin:0 0 17px!important;min-height:34px!important;padding:6px 10px!important;border-radius:9px!important;font-size:11px!important}
+#home .mylo-personalize-view,#home .mylo-memory-view{padding-top:16px!important}
+#home .mylo-personalize-group{padding:17px 0!important}
+#home .mylo-personalize-heading h2,#home .mylo-memory-section-head h2{font-size:14px!important}
+#home .mylo-personalize-heading p,#home .mylo-memory-section-head p{display:none!important}
+#home .mylo-settings-grid{gap:11px!important}
+#home .mylo-settings-card,#home .mylo-profile-section{border-radius:14px!important;box-shadow:none!important}
+#home .mylo-settings-card-head p,#home .mylo-settings-description,
+#home .mylo-profile-section-heading span{display:none!important}
+#home .mylo-settings-card{padding:16px!important}
+#home .mylo-profile-form{gap:10px!important}
+#home .mylo-library-upload small{font-size:10px!important}
+#home .mylo-library-view>.mylo-personalize-foot,
+#home .mylo-memory-view .mylo-memory-note{font-size:10px!important;line-height:1.55!important}
+#home .mylo-chat-disclaimer{font-size:9px!important;color:#777!important;margin:6px 0 0!important}
+
+/* O chat ocupa apenas a área visível. O histórico rola por dentro, nunca a página inteira. */
+#home.mylo-app-screen.active{height:var(--mylo-viewport-height,100dvh)!important;min-height:0!important;overflow:hidden!important}
+#home.mylo-app-screen.active .mylo-app{height:var(--mylo-viewport-height,100dvh)!important;min-height:0!important}
+#home.mylo-app-screen.active .mylo-main:has(.mylo-chat-view.active){
+ display:flex!important;flex-direction:column!important;
+ height:var(--mylo-viewport-height,100dvh)!important;min-height:0!important;
+ max-height:var(--mylo-viewport-height,100dvh)!important;overflow:hidden!important;
+ padding-bottom:0!important;
+}
+#home.mylo-app-screen.active .mylo-main:has(.mylo-chat-view.active)>.mylo-topbar{flex:0 0 56px!important;height:56px!important;min-height:56px!important}
+#home.mylo-app-screen.active .mylo-chat-view.active{
+ display:flex!important;flex:1 1 0!important;min-height:0!important;
+ height:auto!important;max-height:none!important;overflow:hidden!important;
+ padding-top:7px!important;padding-bottom:calc(5px + env(safe-area-inset-bottom))!important;
+}
+#home.mylo-app-screen.active .mylo-chat-scroll{
+ flex:1 1 0!important;min-height:0!important;height:auto!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;overflow-anchor:auto!important;
+ padding-bottom:16px!important;scroll-padding-bottom:18px!important;
+}
+#home.mylo-app-screen.active .mylo-chat-compose{flex:0 0 auto!important;margin-top:5px!important}
+#home.mylo-app-screen.active .mylo-chat-message.user{
+ width:fit-content!important;max-width:min(78%,680px)!important;
+ padding:11px 15px!important;border:1px solid #3b3b3b!important;
+ border-radius:20px 20px 5px 20px!important;
+ background:#292929!important;color:#f2f2f2!important;
+ box-shadow:none!important;font-size:15px!important;line-height:1.6!important;
+ overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+#home.mylo-app-screen.active .mylo-chat-message.user .markdown-body p{margin:0!important}
+#home.mylo-app-screen.active .mylo-chat-message.user .message-time{
+ display:block!important;margin-top:5px!important;color:#aaa!important;
+ font-size:9px!important;text-align:right!important
+}
+#home.mylo-app-screen.active .mylo-chat-message:not(.user){
+ max-width:min(88%,760px)!important;font-size:15px!important;line-height:1.7!important;
+}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body{min-width:0!important;overflow-wrap:anywhere!important}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body pre{max-width:100%;overflow-x:auto}
+#home.mylo-app-screen.active .mylo-chat-compose textarea{max-height:112px!important}
+@media(max-width:760px){
+ #home .mylo-view:not(.mylo-chat-view){padding-top:17px!important}
+ #home .mylo-page-heading{margin-bottom:15px!important}
+ #home .mylo-page-heading h1{font-size:25px!important}
+ #home.mylo-app-screen.active .mylo-main:has(.mylo-chat-view.active)>.mylo-topbar{flex-basis:48px!important;height:48px!important;min-height:48px!important}
+ #home.mylo-app-screen.active .mylo-chat-view.active{padding-left:12px!important;padding-right:12px!important}
+ #home.mylo-app-screen.active .mylo-chat-message.user{max-width:86%!important;padding:10px 14px!important;font-size:15px!important}
+ #home.mylo-app-screen.active .mylo-chat-message:not(.user){max-width:94%!important;font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .mylo-view:not(.mylo-chat-view){animation:none!important}
+}
+</style>
+<script id="mylo-visual-viewport-manager">
+(()=>{
+ const home=document.getElementById('home');
+ if(!home)return;
+ const viewport=window.visualViewport;
+ let lastHeight=0;
+ const syncViewport=()=>{
+  const height=Math.max(240,Math.round(viewport?.height||window.innerHeight||document.documentElement.clientHeight));
+  if(Math.abs(height-lastHeight)>1){
+   lastHeight=height;
+   home.style.setProperty('--mylo-viewport-height',height+'px');
+  }
+ };
+ syncViewport();
+ viewport?.addEventListener('resize',syncViewport,{passive:true});
+ viewport?.addEventListener('scroll',syncViewport,{passive:true});
+ window.addEventListener('resize',syncViewport,{passive:true});
+ const input=document.getElementById('mylo-chat-input');
+ const history=document.getElementById('mylo-chat-messages');
+ input?.addEventListener('focus',()=>{
+  syncViewport();
+  requestAnimationFrame(()=>{if(history)history.scrollTop=history.scrollHeight});
+ });
+ input?.addEventListener('input',()=>{
+  requestAnimationFrame(()=>{if(history&&document.activeElement===input)history.scrollTop=history.scrollHeight});
+ });
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncViewport()});
+})();
+</script>
+
+</body></html>
 <style id="mylo-fullscreen-wallpaper-and-home-removal">
 #home [data-panel="inicio"],#home [data-view="inicio"],#home [data-menu-view="inicio"]{display:none!important}
 #home .mylo-chat-view{position:relative!important;min-height:100%!important;overflow:hidden!important}
