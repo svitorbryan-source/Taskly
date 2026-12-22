@@ -2061,8 +2061,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
      actions.append(makeAction('like','Boa resposta','<path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8 1 1a4 4 0 0 1 0 4l-1 3h6a2 2 0 0 1 2 2l-1 7a2 2 0 0 1-2 2H7"/>'));
      actions.append(makeAction('dislike','Resposta não ajudou','<path d="M7 14V3H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3Zm0 0 5 8 1-1a4 4 0 0 0 0-4l-1-3h6a2 2 0 0 0 2-2l-1-7a2 2 0 0 0-2-2H7"/>'));
      const feedbackToggle=document.createElement('button');feedbackToggle.type='button';feedbackToggle.className='mylo-message-action mylo-feedback-thanks';feedbackToggle.title='Enviar feedback positivo';feedbackToggle.setAttribute('aria-label','Gostei do aplicativo');feedbackToggle.setAttribute('aria-pressed',String(saved?.feedbackThanks===true));feedbackToggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>';
-     const panel=document.createElement('div');panel.className='mylo-feedback-panel';panel.hidden=saved?.feedbackThanks!==true;const done=document.createElement('span');done.className='mylo-feedback-saved';done.textContent='Obrigado pelo feedback! É importante para melhorar a Mylo.';panel.appendChild(done);feedbackToggle.addEventListener('click',()=>{feedbackToggle.setAttribute('aria-pressed','true');panel.hidden=false;try{localStorage.setItem(feedbackKey,JSON.stringify({...(JSON.parse(localStorage.getItem(feedbackKey)||'{}')),feedbackThanks:true,at:Date.now()}))}catch(e){}});
-     actions.append(feedbackToggle);bubble.append(actions,panel);
+     feedbackToggle.setAttribute('aria-pressed','false');feedbackToggle.addEventListener('click',()=>{if(feedbackToggle.dataset.thanked==='true')return;feedbackToggle.dataset.thanked='true';feedbackToggle.setAttribute('aria-pressed','true');try{localStorage.setItem(feedbackKey,JSON.stringify({...(JSON.parse(localStorage.getItem(feedbackKey)||'{}')),feedbackThanks:true,at:Date.now()}))}catch(e){}const toast=document.createElement('div');toast.className='mylo-feedback-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');toast.textContent='Obrigado pelo feedback! É importante para melhorar a Mylo.';document.body.appendChild(toast);requestAnimationFrame(()=>toast.classList.add('is-visible'));setTimeout(()=>{toast.classList.remove('is-visible');setTimeout(()=>toast.remove(),260)},2600)});
+     actions.append(feedbackToggle);bubble.append(actions);
     }else{const actions=document.createElement('div');actions.className='mylo-message-actions';actions.appendChild(copy);bubble.appendChild(actions);}
    }
    chatMessages.appendChild(bubble);
@@ -2349,5 +2349,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  #home .mylo-chat-message .mylo-message-actions{margin-top:6px}
 }
 @media(prefers-reduced-motion:reduce){#home .mylo-chat-message{animation:none!important}}
+</style>
+
+<style id="mylo-chat-touch-and-feedback-fix">
+/* Reações: somente o desenho do polegar fica branco, sem pintar o botão inteiro. */
+#home .mylo-chat-message .mylo-message-action[aria-pressed="true"]:not(.mylo-feedback-thanks){background:transparent!important;color:#fff!important}
+#home .mylo-chat-message .mylo-message-action[aria-pressed="true"]:not(.mylo-feedback-thanks) svg{fill:#fff!important;stroke:#fff!important}
+#home .mylo-chat-message .mylo-message-action[aria-pressed="true"]:not(.mylo-feedback-thanks) svg path{fill:#fff!important;stroke:#fff!important}
+#home .mylo-chat-message .mylo-message-action.mylo-feedback-thanks[aria-pressed="true"] svg{fill:#fff!important;stroke:#fff!important}
+#home .mylo-feedback-toast{position:fixed;z-index:99999;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));width:max-content;max-width:min(90vw,420px);padding:12px 16px;border:1px solid #ffffff20;border-radius:14px;background:#181818;color:#f5f5f5;font:12px/1.5 var(--font);text-align:center;box-shadow:0 12px 36px #0009;opacity:0;transform:translate(-50%,12px) scale(.97);pointer-events:none;transition:opacity .24s ease,transform .24s cubic-bezier(.2,.8,.2,1)}
+#home .mylo-feedback-toast.is-visible{opacity:1;transform:translate(-50%,0) scale(1)}
+#home .mylo-attach-button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;outline:none!important;box-shadow:none!important;background:#171717!important;color:#eee!important;border-color:#303030!important;transition:transform .18s ease,background .18s ease}
+#home .mylo-attach-button:active,#home .mylo-attach-button:focus,#home .mylo-attach-button:focus-visible{background:#222!important;color:#fff!important;outline:none!important;box-shadow:none!important}
+#home .mylo-attach-button:focus-visible{border-color:#555!important}
+#home #mylo-chat-image{accent-color:#fff}
+#home .mylo-chat-compose-bottom label:active{filter:none!important}
+@media(prefers-reduced-motion:reduce){#home .mylo-feedback-toast{transition:none!important;transform:translate(-50%,0)}}
 </style>
 </body></html>
