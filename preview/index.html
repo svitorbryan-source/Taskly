@@ -377,6 +377,19 @@ body{background:#000!important}
 @keyframes myloLilacThink{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
 @keyframes myloLilacThinkBody{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
 @media(prefers-reduced-motion:reduce){#home .mylo-mascot,#home .mylo-mascot *{animation:none!important}}
+
+/* Correção de interação da tela de autenticação */
+#auth{position:relative;isolation:isolate;z-index:2;pointer-events:auto!important;touch-action:pan-y}
+#auth::before,#auth::after{pointer-events:none!important;z-index:0!important}
+#auth>.auth-wrap{position:relative;z-index:2;pointer-events:auto!important}
+#auth .glass,#auth .auth-tabs,#auth #auth-form,#auth #auth-form *,
+#auth [data-auth-mode],#auth [data-provider],#auth #forgot-password,
+#auth .legal-links,#auth .legal-links button,#auth [data-page="about"]{
+ pointer-events:auto!important;touch-action:manipulation
+}
+#auth .glass:before,#auth .glass:after{pointer-events:none!important}
+#auth button{position:relative;z-index:2;-webkit-tap-highlight-color:transparent}
+#auth input{position:relative;z-index:2;pointer-events:auto!important;touch-action:manipulation}
 </style>
 
 <style>
