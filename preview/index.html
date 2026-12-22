@@ -1814,7 +1814,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 #home[data-mylo-theme="light"] .mylo-custom-field,#home[data-mylo-theme="light"] .mylo-custom-grid label{color:#333}
 #home[data-mylo-theme="light"] .mylo-custom-field input,#home[data-mylo-theme="light"] .mylo-custom-field textarea,#home[data-mylo-theme="light"] .mylo-custom-field select,#home[data-mylo-theme="light"] .mylo-custom-grid input,#home[data-mylo-theme="light"] .mylo-custom-grid select{background:#fff;color:#171717;border-color:#ddd}
 @media(max-width:600px){#home .mylo-custom-grid{grid-template-columns:1fr;gap:12px}#home .mylo-personalize-view{padding-left:15px;padding-right:15px}}
-</style></head>
+</style><style id="mylo-mega-evolution-2026">
+#about .about-brand-mark{display:grid;place-items:center;border-radius:9px;background:#24152d;color:#e0b5fd;font-size:19px;font-weight:800}
+#about .about-card{min-height:176px}
+#about .about-card-icon{font-size:18px}
+#about .about-data{margin-top:25px;padding:18px 0;border-bottom:1px solid #ffffff16}
+#about .about-data h2{margin:0 0 9px;font-size:14px}
+#about .about-data p{margin:7px 0;color:#9298a2;font-size:10px;line-height:1.8}
+#home .mylo-ai-level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+#home .mylo-ai-level-card{min-width:0;min-height:126px;padding:13px;border:1px solid #303030;border-radius:13px;background:#101010;color:#eee;text-align:left;display:flex;flex-direction:column;gap:7px;transition:border-color .2s,background .2s,transform .2s}
+#home .mylo-ai-level-card:hover{transform:translateY(-2px);border-color:#666}
+#home .mylo-ai-level-card.selected{border-color:var(--mylo-accent,#c084fc);background:color-mix(in srgb,var(--mylo-accent,#c084fc) 10%,#101010);box-shadow:0 0 0 1px var(--mylo-accent,#c084fc)}
+#home .mylo-ai-level-card>span{font-size:17px;color:var(--mylo-accent,#c084fc)}
+#home .mylo-ai-level-card strong{font-size:11px}
+#home .mylo-ai-level-card small{font-size:9px;line-height:1.55;color:#929292}
+#home .mylo-ai-level-note{margin:10px 0 0;color:#929292;font-size:10px}
+#home[data-mylo-theme="light"] .mylo-ai-level-card{background:#fff;border-color:#ddd;color:#222}
+#home[data-mylo-theme="light"] .mylo-ai-level-card small,#home[data-mylo-theme="light"] .mylo-ai-level-note{color:#666}
+@media(max-width:600px){#home .mylo-ai-level-grid{grid-template-columns:1fr;gap:8px}#home .mylo-ai-level-card{min-height:0;display:grid;grid-template-columns:24px 1fr;column-gap:9px;align-items:center}#home .mylo-ai-level-card>span{grid-row:span 2}#home .mylo-ai-level-card small{grid-column:2}}
+</style>
+</head>
 <body><main>
 <section class="screen active" id="auth">
  <div class="auth-wrap app-login">
@@ -1972,7 +1991,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  <div class="mylo-library-upload"><input id="mylo-library-input" type="file" multiple accept="image/*,.pdf,.txt,.md,.doc,.docx,.csv,.xlsx" hidden><button type="button" id="mylo-library-add"><span>＋</span><strong>Adicionar arquivos</strong><small>PDF, imagens e documentos · até 20 MB por arquivo</small></button></div>
  <div class="mylo-library-toolbar"><strong>Arquivos salvos</strong><span id="mylo-library-count">0 arquivos</span></div>
  <div id="mylo-library-list" class="mylo-library-list" aria-live="polite"><div class="mylo-library-empty">Nenhum arquivo salvo ainda.</div></div>
- <p class="mylo-personalize-foot">Os arquivos ficam armazenados neste navegador e ainda não são enviados automaticamente à IA nem sincronizados entre dispositivos. No momento, o chat aceita anexos de imagem.</p>
+ <p class="mylo-personalize-foot">Os arquivos ficam neste navegador. Use Analisar em arquivos TXT, MD, CSV ou JSON para enviar seu conteúdo ao chat. A sincronização entre dispositivos não está disponível.</p>
 </section>
 <section class="mylo-view mylo-memory-view" data-panel="memoria">
  <button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button>
@@ -2050,6 +2069,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
      </div>
      <label class="mylo-custom-field">Instruções personalizadas<textarea id="mylo-custom-instructions" rows="5" maxlength="1800" placeholder="Ex.: explique assuntos técnicos passo a passo, use português brasileiro e priorize soluções gratuitas..."></textarea><small>As instruções são aplicadas ao contexto da IA em cada conversa.</small></label>
     </div>
+    <div class="mylo-personalize-group" id="mylo-ai-level-settings">
+     <div class="mylo-personalize-heading"><div><h2>Nível da inteligência</h2><p>Escolha como a Mylo equilibra velocidade e profundidade.</p></div></div>
+     <div class="mylo-ai-level-grid" role="group" aria-label="Nível da inteligência da Mylo">
+      <button type="button" class="mylo-ai-level-card" data-mylo-ai-level="essencial"><span>⚡</span><strong>Essencial</strong><small>Respostas rápidas para tarefas e dúvidas do dia a dia.</small></button>
+      <button type="button" class="mylo-ai-level-card" data-mylo-ai-level="equilibrado"><span>✳</span><strong>Equilibrado</strong><small>Mais contexto e análise, mantendo boa velocidade.</small></button>
+      <button type="button" class="mylo-ai-level-card" data-mylo-ai-level="profundo"><span>◈</span><strong>Profundo</strong><small>Maior esforço em problemas complexos e planejamento.</small></button>
+     </div>
+     <p class="mylo-ai-level-note" id="mylo-ai-level-note">Nível atual: Equilibrado.</p>
+    </div>
     <div class="mylo-personalize-group">
      <div class="mylo-personalize-heading"><div><h2>Aparência</h2><p>Escolha como o aplicativo é exibido.</p></div></div>
      <div class="mylo-choice-grid theme-choices">
@@ -2099,44 +2127,35 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
   <button class="mylo-menu-link" id="mylo-menu-logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Sair da conta</span></button>
  </aside>
 </section>
-<section class="screen page-screen" id="about" aria-label="Sobre o Mylo">
+<section class="screen page-screen" id="about" aria-label="Sobre a Mylo">
  <div class="page-shell about-shell">
   <div class="page-top">
    <button class="back" id="about-back" type="button"><span aria-hidden="true">←</span> Voltar</button>
-   <div class="about-brand"><span class="about-brand-mark" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#aboutAppIconGradient)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="aboutAppIconGradient" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs></svg></span><span>mylo</span></div>
+   <div class="about-brand"><span class="about-brand-mark" aria-hidden="true">m</span><span>mylo</span></div>
   </div>
   <header class="about-hero">
-   <p class="about-kicker">CONHEÇA A MYLO</p>
-   <h1>Mais clareza para<br><span>o que importa.</span></h1>
-   <p>A Mylo está sendo criada para ajudar você a organizar ideias, compromissos e objetivos em um só lugar — com uma experiência simples e pessoal.</p>
+   <p class="about-kicker">SOBRE A MYLO</p>
+   <h1>Sua inteligência.<br><span>Seu ritmo.</span></h1>
+   <p>A Mylo é sua assistente pessoal: conversa, ajuda a pensar, organiza sua rotina e transforma pedidos em ações dentro do aplicativo.</p>
   </header>
-  <div class="about-section-label">NOSSA PROPOSTA</div>
+  <div class="about-section-label">O QUE VOCÊ PODE FAZER</div>
   <div class="about-grid">
-   <article class="about-card">
-    <div class="about-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg></div>
-    <h2>Organização que acompanha você</h2>
-    <p>Reúna tarefas, planos e lembretes sem transformar sua rotina em mais uma lista difícil de manter.</p>
-   </article>
-   <article class="about-card">
-    <div class="about-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></div>
-    <h2>Uma assistente mais natural</h2>
-    <p>A proposta é permitir que você converse com a Mylo para pensar, planejar e dar forma ao que precisa fazer.</p>
-   </article>
-   <article class="about-card">
-    <div class="about-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-    <h2>Feita para o dia a dia</h2>
-    <p>Uma interface direta, com informações claras e ferramentas que fazem sentido na sua rotina.</p>
-   </article>
+   <article class="about-card"><div class="about-card-icon" aria-hidden="true">✳</div><h2>Conversar e criar</h2><p>Explore ideias, tire dúvidas, escreva, estude, programe e resolva problemas em uma conversa contínua.</p></article>
+   <article class="about-card"><div class="about-card-icon" aria-hidden="true">✓</div><h2>Organizar sua rotina</h2><p>Peça para a Mylo criar, atualizar, concluir e organizar tarefas e compromissos diretamente no chat.</p></article>
+   <article class="about-card"><div class="about-card-icon" aria-hidden="true">⌁</div><h2>Manter seu contexto</h2><p>Personalize o jeito de responder e controle quais informações a memória pode usar.</p></article>
+   <article class="about-card"><div class="about-card-icon" aria-hidden="true">▤</div><h2>Guardar arquivos</h2><p>Armazene documentos na Biblioteca. Arquivos de texto compatíveis podem ser enviados para análise no chat.</p></article>
   </div>
   <section class="about-principles">
-   <div>
-    <p class="about-section-label">O QUE GUIA O PROJETO</p>
-    <h2>Útil antes de ser complicado.</h2>
-   </div>
-   <p>Privacidade, transparência e simplicidade fazem parte da proposta. A Mylo deve deixar claro o que já funciona, o que ainda está em desenvolvimento e quais dados são utilizados.</p>
+   <div><p class="about-section-label">IDENTIDADE</p><h2>Uma experiência feita em torno da Mylo.</h2></div>
+   <p>A Mylo tem identidade, interface e níveis de inteligência próprios. As opções de capacidade são apresentadas com nomes da Mylo, sem expor nomes de provedores ou modelos.</p>
   </section>
-  <div class="about-status"><span class="about-status-dot"></span><div><strong>Em desenvolvimento</strong><small>A Mylo está sendo construída por etapas. Algumas funções ainda não estão disponíveis.</small></div></div>
-  <footer class="about-footer"><span>mylo</span><span>Organize o que importa.</span></footer>
+  <div class="about-data">
+   <h2>Seus dados e transparência</h2>
+   <p>Conversas, memória, preferências e arquivos ficam armazenados localmente neste navegador. A autenticação e o processamento das mensagens usam serviços de backend protegidos. A sincronização entre dispositivos ainda não está disponível.</p>
+   <p>A Mylo pode cometer erros. Revise informações importantes e evite enviar senhas, tokens ou dados sensíveis.</p>
+  </div>
+  <div class="about-status"><span class="about-status-dot"></span><div><strong>Em evolução contínua</strong><small>Novos recursos e melhorias são adicionados por etapas. A disponibilidade pode variar conforme a função.</small></div></div>
+  <footer class="about-footer"><span>mylo</span><span>Projeto criado por Hz</span></footer>
  </div>
 </section>
 </main>
@@ -2281,7 +2300,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
   setAllMascotsPose('thinking');
   try{
    const {data,error}=await supabaseClient.functions.invoke('mylo-chat',{
-    body:{messages:thread.messages.slice(-8).map((message,index,array)=>({role:message.role,text:(message.text||'').slice(0,2500),image:index===array.length-1&&message.image?{mimeType:message.image.mimeType,data:message.image.dataUrl.split(',')[1]}:undefined})),memory:isMyloMemoryEnabled()?loadMyloMemories().map(row=>row.text):[],personalization:window.myloGetCustomProfile?.()||{},workspace:{tasks:/tarefas?|agenda|compromissos?|organizar|organize|marque|crie|adicione|atualize|planeje|conclua|exclua/i.test(text)?workspaceTasks:[],events:/tarefas?|agenda|compromissos?|organizar|organize|marque|crie|adicione|atualize|planeje|conclua|exclua/i.test(text)?workspaceEvents:[],today:(()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')})()}}
+    body:{messages:(()=>{const rows=thread.messages.slice(-8).map((message,index,array)=>({role:message.role,text:(message.text||'').slice(0,2500),image:index===array.length-1&&message.image?{mimeType:message.image.mimeType,data:message.image.dataUrl.split(',')[1]}:undefined}));const doc=window.myloPendingLibraryContext;if(doc&&rows.length){rows[rows.length-1].text=(rows[rows.length-1].text||'')+'\\n\\nARQUIVO PARA ANÁLISE: '+String(doc.name||'Documento').slice(0,120)+'\\n'+String(doc.text||'').slice(0,16000);window.myloPendingLibraryContext=null;}return rows;})(),aiLevel:(window.myloGetCustomProfile?.()||{}).aiLevel||'equilibrado',memory:isMyloMemoryEnabled()?loadMyloMemories().map(row=>row.text):[],personalization:window.myloGetCustomProfile?.()||{},workspace:{tasks:/tarefas?|agenda|compromissos?|organizar|organize|marque|crie|adicione|atualize|planeje|conclua|exclua/i.test(text)?workspaceTasks:[],events:/tarefas?|agenda|compromissos?|organizar|organize|marque|crie|adicione|atualize|planeje|conclua|exclua/i.test(text)?workspaceEvents:[],today:(()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')})()}}
    });
    if(error)throw error;
    if(!data?.answer)throw new Error(data?.error||'A Mylo não retornou uma resposta.');
@@ -3068,7 +3087,7 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
  const openDb=()=>new Promise((resolve,reject)=>{const req=indexedDB.open(dbName,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('files'))req.result.createObjectStore('files',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
  const transact=async(mode,work)=>{const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction('files',mode),store=tx.objectStore('files');let result;try{result=work(store)}catch(e){db.close();reject(e);return}tx.oncomplete=()=>{db.close();resolve(result)};tx.onerror=()=>{db.close();reject(tx.error)};tx.onabort=()=>{db.close();reject(tx.error)}})};
  const bytes=n=>n<1024? n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
- const render=async()=>{try{const db=await openDb();const rows=await new Promise((resolve,reject)=>{const q=db.transaction('files','readonly').objectStore('files').getAll();q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error)});db.close();count.textContent=rows.length+' arquivo'+(rows.length===1?'':'s');list.replaceChildren();if(!rows.length){const empty=document.createElement('div');empty.className='mylo-library-empty';empty.textContent='Nenhum arquivo salvo ainda.';list.append(empty);return}rows.sort((a,b)=>b.addedAt-a.addedAt).forEach(file=>{const row=document.createElement('div');row.className='mylo-library-item';const icon=document.createElement('span');icon.className='mylo-library-file-icon';icon.textContent=(file.name.split('.').pop()||'FILE').slice(0,4).toUpperCase();const meta=document.createElement('div');meta.className='mylo-library-file-meta';const name=document.createElement('strong');name.textContent=file.name;const info=document.createElement('small');info.textContent=bytes(file.size)+' · '+new Date(file.addedAt).toLocaleDateString('pt-BR');meta.append(name,info);const download=document.createElement('button');download.type='button';download.textContent='↓';download.setAttribute('aria-label','Baixar '+file.name);download.addEventListener('click',()=>{const url=URL.createObjectURL(file.blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)});const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','Excluir '+file.name);del.addEventListener('click',async()=>{await transact('readwrite',store=>store.delete(file.id));render()});row.append(icon,meta,download,del);list.append(row)})}catch(e){list.textContent='Não foi possível abrir a biblioteca neste navegador.'}};
+ const render=async()=>{try{const db=await openDb();const rows=await new Promise((resolve,reject)=>{const q=db.transaction('files','readonly').objectStore('files').getAll();q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error)});db.close();count.textContent=rows.length+' arquivo'+(rows.length===1?'':'s');list.replaceChildren();if(!rows.length){const empty=document.createElement('div');empty.className='mylo-library-empty';empty.textContent='Nenhum arquivo salvo ainda.';list.append(empty);return}rows.sort((a,b)=>b.addedAt-a.addedAt).forEach(file=>{const row=document.createElement('div');row.className='mylo-library-item';const icon=document.createElement('span');icon.className='mylo-library-file-icon';icon.textContent=(file.name.split('.').pop()||'FILE').slice(0,4).toUpperCase();const meta=document.createElement('div');meta.className='mylo-library-file-meta';const name=document.createElement('strong');name.textContent=file.name;const info=document.createElement('small');info.textContent=bytes(file.size)+' · '+new Date(file.addedAt).toLocaleDateString('pt-BR');meta.append(name,info);const analyze=document.createElement('button');analyze.type='button';analyze.textContent='Analisar';analyze.setAttribute('aria-label','Analisar '+file.name+' com a Mylo');analyze.addEventListener('click',async()=>{const ext=(file.name.split('.').pop()||'').toLowerCase();if(!['txt','md','csv','json'].includes(ext)){window.alert('A análise direta está disponível para TXT, MD, CSV e JSON.');return}try{const content=await file.blob.text();if(!content.trim()){window.alert('Este arquivo está vazio.');return}window.myloPendingLibraryContext={name:file.name,text:content.slice(0,16000)};document.querySelector('[data-view="chat"]')?.click();const input=document.getElementById('mylo-chat-input');window.setTimeout(()=>{if(input){input.value='Analise o arquivo anexado, explique os pontos principais e responda com base no conteúdo.';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus({preventScroll:true})}},80)}catch(e){window.alert('Não foi possível ler este arquivo.')}});const download=document.createElement('button');download.type='button';download.textContent='↓';download.setAttribute('aria-label','Baixar '+file.name);download.addEventListener('click',()=>{const url=URL.createObjectURL(file.blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)});const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','Excluir '+file.name);del.addEventListener('click',async()=>{await transact('readwrite',store=>store.delete(file.id));render()});row.append(icon,meta,analyze,download,del);list.append(row)})}catch(e){list.textContent='Não foi possível abrir a biblioteca neste navegador.'}};
  add.addEventListener('click',()=>input.click());
  input.addEventListener('change',async()=>{const files=[...input.files];for(const file of files){if(file.size>20*1024*1024){window.alert(file.name+' excede o limite de 20 MB.');continue}try{await transact('readwrite',store=>store.put({id:'file-'+Date.now()+'-'+Math.random().toString(36).slice(2),name:file.name,type:file.type,size:file.size,addedAt:Date.now(),blob:file}))}catch(e){window.alert('Não foi possível salvar '+file.name+'.')}}input.value='';render()});
  render();
@@ -3182,7 +3201,7 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
 </style>
 
 <script id="mylo-custom-profile-controller">
-(()=>{const key='mylo-custom-profile-v1';const ids=['nickname','occupation','about','style','warmth','enthusiasm','format','emojis','instructions'];const defaults={nickname:'',occupation:'',about:'',style:'balanced',warmth:'medium',enthusiasm:'medium',format:'adaptive',emojis:'some',instructions:''};const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){return {...defaults}}};const write=()=>{const data={};ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);data[id]=String(node?.value??defaults[id]).trim().slice(0,id==='about'?1200:id==='instructions'?1800:220)});try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}return data};const fill=()=>{const data=read();ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);if(node)node.value=data[id]??defaults[id]})};window.myloGetCustomProfile=()=>{const d=read();return Object.fromEntries(ids.map(id=>[id,String(d[id]||'').slice(0,id==='about'?1200:id==='instructions'?1800:220)]))};ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);node?.addEventListener('change',write);node?.addEventListener('blur',write)});document.getElementById('mylo-reset-custom-profile')?.addEventListener('click',()=>{if(!confirm('Limpar suas informações e instruções personalizadas?'))return;try{localStorage.removeItem(key)}catch(e){}fill();window.dispatchEvent(new CustomEvent('mylo:custom-profile-updated'))});fill();})();
+(()=>{const key='mylo-custom-profile-v1';const ids=['nickname','occupation','about','style','warmth','enthusiasm','format','emojis','instructions','aiLevel'];const defaults={nickname:'',occupation:'',about:'',style:'balanced',warmth:'medium',enthusiasm:'medium',format:'adaptive',emojis:'some',instructions:'',aiLevel:'equilibrado'};const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){return {...defaults}}};const write=()=>{const data={};ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);data[id]=String(node?.value??defaults[id]).trim().slice(0,id==='about'?1200:id==='instructions'?1800:220)});try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}return data};const fill=()=>{const data=read();ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);if(node)node.value=data[id]??defaults[id]})};window.myloGetCustomProfile=()=>{const d=read();return {...Object.fromEntries(ids.filter(id=>id!=='aiLevel').map(id=>[id,String(d[id]||'').slice(0,id==='about'?1200:id==='instructions'?1800:220)])),aiLevel:['essencial','equilibrado','profundo'].includes(d.aiLevel)?d.aiLevel:'equilibrado'}};ids.filter(id=>id!=='aiLevel').forEach(id=>{const node=document.getElementById('mylo-custom-'+id);node?.addEventListener('change',write);node?.addEventListener('blur',write)});document.querySelectorAll('[data-mylo-ai-level]').forEach(node=>node.addEventListener('click',()=>{const data=read();data.aiLevel=node.dataset.myloAiLevel;try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}syncLevel()}));const syncLevel=()=>{const level=read().aiLevel;document.querySelectorAll('[data-mylo-ai-level]').forEach(node=>node.classList.toggle('selected',node.dataset.myloAiLevel===level));const note=document.getElementById('mylo-ai-level-note');if(note)note.textContent='Nível atual: '+({essencial:'Essencial',equilibrado:'Equilibrado',profundo:'Profundo'}[level]||'Equilibrado')+'.'};document.getElementById('mylo-reset-custom-profile')?.addEventListener('click',()=>{if(!confirm('Limpar suas informações e instruções personalizadas?'))return;try{localStorage.removeItem(key)}catch(e){}fill();window.dispatchEvent(new CustomEvent('mylo:custom-profile-updated'))});fill();syncLevel();})();
 </script>
 <style id="mylo-professional-pages-and-keyboard-fix">
 /* Páginas internas: hierarquia curta, menos texto auxiliar e cartões consistentes. */
