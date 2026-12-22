@@ -1972,12 +1972,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  <aside class="mylo-menu-panel" id="mylo-menu-panel" aria-label="Menu principal">
   <div class="mylo-menu-head"><div><strong>Menu</strong><small>Seu espaço Mylo</small></div><button type="button" id="mylo-close-menu" aria-label="Fechar menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
    <button class="mylo-menu-new-chat" type="button" id="mylo-menu-new-chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nova conversa</span></button>
+   <label class="mylo-chat-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="mylo-chat-search-input" type="search" placeholder="Buscar conversas" autocomplete="off"></label>
    <div class="mylo-saved-heading">Conversas</div><div class="mylo-saved-chats" id="mylo-saved-chats" aria-label="Conversas salvas"></div>
   <div class="mylo-menu-section-label">NAVEGAÇÃO</div>
   <button class="mylo-menu-link" data-menu-view="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-7.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg><span>Chat</span></button>
   <button class="mylo-menu-link" data-menu-view="tarefas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8m2 2h3m-9 5 1.5 1.5L12 14m2 2h3"/></svg><span>Tarefas</span></button>
   <button class="mylo-menu-link" data-menu-view="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m3 0h2m-7 3h2"/></svg><span>Agenda</span></button>
   <div class="mylo-menu-section-label account-label">CONTA</div>
+  <button class="mylo-menu-link" data-menu-view="configuracoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg><span>Personalizar</span></button>
   <button class="mylo-menu-link" data-menu-view="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Meu perfil</span></button>
   <button class="mylo-menu-link" data-menu-view="configuracoes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.2-1.7l1.5-1.1-1.5-2.6-1.8.6a7 7 0 0 0-2.9-1.7L13.8 3h-3.1l-.3 2.5a7 7 0 0 0-2.9 1.7l-1.8-.6-1.5 2.6 1.5 1.1a7 7 0 0 0 0 3.4l-1.5 1.1 1.5 2.6 1.8-.6a7 7 0 0 0 2.9 1.7l.3 2.5h3.1l.3-2.5a7 7 0 0 0 2.9-1.7l1.8.6 1.5-2.6-1.5-1.1A7 7 0 0 0 19 12z"/></svg><span>Configurações</span></button>
   
@@ -3320,6 +3322,68 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
   new MutationObserver(syncWelcome).observe(messages,{childList:true,subtree:false});
   syncWelcome();
  }
+})();
+</script>
+
+<style id="mylo-chatgpt-final-polish">
+/* Mascote original em PNG: restaura a pose 3D usada anteriormente. */
+#home.mylo-app-screen.active #mylo-chat-mascot{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;flex:0 0 44px!important;width:44px!important;height:46px!important;overflow:visible!important}
+#home.mylo-app-screen.active #mylo-chat-mascot>.mylo-mascot-image{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;filter:drop-shadow(0 3px 7px #b78be955)!important}
+#home.mylo-app-screen.active #mylo-chat-mascot>svg{display:none!important}
+#home.mylo-app-screen.active .mylo-chat-heading>div:nth-child(2) h1{font-size:16px!important;color:#f5f5f5!important}
+#home.mylo-app-screen.active .mylo-chat-heading{gap:9px!important}
+/* Balões seguindo a hierarquia visual do ChatGPT: usuário em cartão à direita,
+   resposta da Mylo sem caixa colorida e ocupando a largura útil. */
+#home.mylo-app-screen.active .mylo-chat-scroll{gap:22px!important;padding:20px 2px 24px!important}
+#home.mylo-app-screen.active .mylo-chat-message{position:relative!important;max-width:min(88%,680px)!important;width:fit-content!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#ececec!important;box-shadow:none!important;font-size:15px!important;line-height:1.72!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#home.mylo-app-screen.active .mylo-chat-message.user{align-self:flex-end!important;width:fit-content!important;max-width:min(82%,600px)!important;padding:10px 16px!important;border:1px solid #333!important;border-radius:22px!important;background:#292929!important;color:#f5f5f5!important}
+#home.mylo-app-screen.active .mylo-chat-message:not(.user){align-self:flex-start!important;width:100%!important;max-width:100%!important}
+#home.mylo-app-screen.active .mylo-chat-message .message-time{display:block!important;margin-top:7px!important;color:#777!important;font-size:10px!important}
+#home.mylo-app-screen.active .mylo-chat-message.user .message-time{color:#aaa!important;text-align:right!important}
+#home.mylo-app-screen.active .mylo-chat-message .mylo-message-actions{margin-top:8px!important;opacity:.82!important}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body p{margin:0 0 12px!important}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body p:last-child{margin-bottom:0!important}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body pre{max-width:100%!important;overflow:auto!important;border-radius:12px!important;background:#171717!important}
+#home.mylo-app-screen.active .mylo-chat-message .markdown-body code{font-size:.9em!important}
+#home.mylo-app-screen.active .mylo-chat-message.user .markdown-body p{margin:0!important}
+/* Menu com busca e itens funcionais, sem inventar áreas que ainda não existem. */
+#home.mylo-app-screen.active~#mylo-menu-panel,
+#home.mylo-app-screen.active .mylo-menu-panel{gap:4px!important}
+#mylo-menu-panel .mylo-chat-search{display:flex!important;align-items:center!important;gap:10px!important;height:43px!important;margin:3px 1px 12px!important;padding:0 12px!important;border:1px solid #303030!important;border-radius:12px!important;background:#191919!important;color:#aaa!important}
+#mylo-menu-panel .mylo-chat-search svg{width:17px!important;height:17px!important;flex:0 0 17px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important}
+#mylo-menu-panel .mylo-chat-search input{width:100%!important;min-width:0!important;border:0!important;outline:0!important;background:transparent!important;color:#eee!important;font:13px/1.3 inherit!important}
+#mylo-menu-panel .mylo-chat-search input::placeholder{color:#858585!important}
+#mylo-menu-panel .mylo-menu-link{min-height:43px!important;padding:10px 12px!important;font-size:13px!important}
+#mylo-menu-panel .mylo-menu-link>svg{width:19px!important;height:19px!important;flex:0 0 19px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#mylo-menu-panel .mylo-menu-section-label{margin:14px 10px 5px!important;color:#777!important;font-size:10px!important;letter-spacing:.08em!important}
+#mylo-menu-panel .mylo-saved-chat-row{display:flex!important;align-items:center!important;gap:4px!important;position:relative!important;width:100%!important}
+#mylo-menu-panel .mylo-saved-chat-row>.mylo-saved-chat{flex:1 1 auto!important;min-width:0!important}
+#mylo-menu-panel .mylo-saved-chat-row>.mylo-thread-more{display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:36px!important;margin:0!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#aaa!important;opacity:1!important}
+#mylo-menu-panel .mylo-saved-chat-row>.mylo-thread-more:hover{background:#292929!important;color:#fff!important}
+#mylo-menu-panel .mylo-thread-context{position:absolute!important;top:calc(100% - 2px)!important;right:2px!important;z-index:200!important;width:190px!important;padding:5px!important;border:1px solid #373737!important;border-radius:12px!important;background:#242424!important;box-shadow:0 12px 32px #000b!important}
+#mylo-menu-panel .mylo-thread-context button{min-height:38px!important;padding:9px 11px!important;font-size:12px!important}
+@media(max-width:760px){
+ #home.mylo-app-screen.active #mylo-chat-mascot{flex-basis:40px!important;width:40px!important;height:43px!important}
+ #home.mylo-app-screen.active .mylo-chat-message{font-size:15px!important;max-width:94%!important}
+ #home.mylo-app-screen.active .mylo-chat-message.user{max-width:86%!important;padding:10px 14px!important}
+ #mylo-menu-panel{width:min(310px,88vw)!important}
+}
+@media(prefers-reduced-motion:reduce){#home.mylo-app-screen.active #mylo-chat-mascot>.mylo-mascot-image{animation:none!important}}
+</style>
+<script id="mylo-chatgpt-menu-search">
+(()=> {
+ const input=document.getElementById('mylo-chat-search-input');
+ const list=document.getElementById('mylo-saved-chats');
+ if(!input||!list)return;
+ input.addEventListener('input',()=>{
+  const term=input.value.trim().toLocaleLowerCase('pt-BR');
+  list.querySelectorAll('.mylo-saved-chat-row').forEach(row=>{
+   const title=row.querySelector('.mylo-saved-chat-title')?.textContent||'';
+   row.hidden=!!term&&!title.toLocaleLowerCase('pt-BR').includes(term);
+  });
+  const empty=list.querySelector('.mylo-saved-empty');
+  if(empty)empty.hidden=!!term;
+ });
 })();
 </script>
 
