@@ -1431,6 +1431,43 @@ body{background:#000!important}
 #home .mylo-chat-empty-state{margin:auto}
 @media(max-width:760px){#home .mylo-chat-view{height:calc(100dvh - 145px);min-height:430px;padding-bottom:10px}#home .mylo-chat-scroll{padding:18px 2px}#home .mylo-chat-message{max-width:91%;font-size:13px}#home .mylo-chat-compose{bottom:4px;padding:10px}#home .mylo-chat-compose textarea{font-size:16px}#home .mylo-chat-compose-bottom span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#home .mylo-chat-scroll{scroll-behavior:auto}#home .mylo-chat-compose,#home .mylo-chat-compose-bottom button{transition:none}}
+</style><style id="mylo-native-app-refresh">
+#home{--motion:cubic-bezier(.2,.8,.2,1)}
+#home button{ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#home button:not(:disabled){transition:transform .2s var(--motion),background .2s,border-color .2s,color .2s,box-shadow .2s}
+#home button:not(:disabled):active{transform:scale(.94)}
+#home .mylo-nav-item{display:flex;align-items:center;gap:12px}
+#home .mylo-nav-item>svg,#home .mylo-menu-link>svg,#home .mylo-mobile-menu-trigger svg,#home .mylo-signout svg,#home #mylo-chat-send svg,#home #mylo-close-menu svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#home .mylo-nav-item>span{width:auto!important;color:inherit!important;font-size:inherit!important}
+#home .mylo-nav-item>svg{color:#aaa}
+#home .mylo-nav-item.active>svg,#home .mylo-nav-item:hover>svg{color:#c4b5fd}
+#home .mylo-menu-backdrop{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);transition:opacity .28s}
+#home .mylo-menu-panel{border-radius:23px;transform:translateY(-10px) scale(.96);transform-origin:top right;transition:transform .28s var(--motion),opacity .24s}
+#home .mylo-menu-link{min-height:47px;gap:13px;border-radius:13px;font-size:13px}
+#home .mylo-menu-link>svg{color:#b9a1f6}
+#home .mylo-menu-link:hover{background:#211a2c;transform:translateX(2px)}
+#home .mylo-menu-head button,#home .mylo-mobile-menu-trigger,#home .mylo-chat-actions button,#home .mylo-signout,#home #mylo-chat-send{display:grid;place-items:center;border-radius:50%!important}
+#home .mylo-menu-head button{width:36px;height:36px;background:#1a1a1a;border:1px solid #303030}
+#home .mylo-mobile-menu-trigger{width:42px;height:42px;border-radius:50%;background:#141414;border:1px solid #303030}
+#home .mylo-chat-actions button{width:40px;height:40px;border-radius:50%;background:#151515;border:1px solid #303030;color:#eee;font-size:18px}
+#home .mylo-chat-actions button:hover,#home .mylo-mobile-menu-trigger:hover{background:#282033;border-color:#8060b6;box-shadow:0 0 0 4px #a78bfa13}
+#home .mylo-chat-compose{position:sticky;bottom:8px;padding:12px 13px 10px;border-radius:28px!important;border:1px solid #343039!important;background:#151515!important;box-shadow:0 8px 35px #0008!important;transition:border-color .22s,box-shadow .22s,transform .22s}
+#home .mylo-chat-compose:focus-within{border-color:#8d6ac2!important;box-shadow:0 0 0 3px #a78bfa19,0 14px 42px #000b!important}
+#home .mylo-chat-compose textarea{min-height:42px;padding:5px 5px 8px;font-size:15px;resize:none}
+#home .mylo-chat-compose-bottom{display:flex;align-items:center;justify-content:flex-end;min-height:40px;margin-top:3px}
+#home .mylo-chat-compose-bottom .compose-spacer{flex:1}
+#home #mylo-chat-send{width:40px;height:40px;flex:0 0 40px;border:0;background:#c4b5fd;color:#171020;font-size:0}
+#home #mylo-chat-send svg{width:21px;height:21px;stroke-width:2.2}
+#home #mylo-chat-send:disabled{opacity:.35;cursor:not-allowed}
+#home #mylo-chat-send:not(:disabled):hover{background:#d7c8ff;box-shadow:0 4px 18px #a78bfa44;transform:translateY(-2px)}
+#home .mylo-chat-heading .mylo-chat-actions button{width:38px;height:38px}
+#home .mylo-nav-item,#home .mylo-menu-link{position:relative;overflow:hidden}
+#home .mylo-nav-item:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,#ffffff0b,transparent);transform:translateX(-120%);transition:transform .55s}
+#home .mylo-nav-item:active:after{transform:translateX(120%)}
+#home [data-panel]{animation:myloPanelIn .32s var(--motion) both}
+@keyframes myloPanelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){#home .mylo-chat-compose{bottom:3px;padding:10px 11px 9px;border-radius:25px!important}#home .mylo-chat-compose textarea{font-size:16px}#home .mylo-mobile-menu-trigger{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){#home [data-panel],#home button,#home .mylo-menu-panel,#home .mylo-menu-backdrop{animation:none!important;transition:none!important}}
 </style></head>
 <body><main>
 <section class="screen active" id="auth">
@@ -1477,18 +1514,18 @@ body{background:#000!important}
    <div class="mylo-app-brand"><span class="mylo-brand-symbol">m</span><span>mylo</span></div>
    <p class="mylo-nav-caption">ESPAÇO PESSOAL</p>
    <nav class="mylo-side-nav" aria-label="Navegação principal">
-    <button class="mylo-nav-item active" data-view="inicio"><span>⌂</span>Início</button>
-    <button class="mylo-nav-item" data-view="chat"><span>✳</span>Conversar</button>
-    <button class="mylo-nav-item" data-view="tarefas"><span>▤</span>Tarefas</button>
-    <button class="mylo-nav-item" data-view="agenda"><span>▦</span>Agenda</button>
+    <button class="mylo-nav-item active" data-view="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+    <button class="mylo-nav-item" data-view="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-7.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg><span>Conversar</span></button>
+    <button class="mylo-nav-item" data-view="tarefas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8m2 2h3m-9 5 1.5 1.5L12 14m2 2h3"/></svg><span>Tarefas</span></button>
+    <button class="mylo-nav-item" data-view="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m3 0h2m-7 3h2"/></svg><span>Agenda</span></button>
    </nav>
    <div class="mylo-sidebar-bottom">
-    <button class="mylo-nav-item" data-view="perfil"><span>◉</span>Meu perfil</button>
-    <div class="mylo-account-mini"><span class="mylo-avatar" id="mylo-avatar">M</span><span class="mylo-account-text"><strong id="mylo-user-name">Minha conta</strong><small id="mylo-user-email">Conta conectada</small></span><button class="mylo-signout" id="account-logout" aria-label="Sair da conta">↗</button></div>
+    <button class="mylo-nav-item" data-view="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Meu perfil</span></button>
+    <div class="mylo-account-mini"><span class="mylo-avatar" id="mylo-avatar">M</span><span class="mylo-account-text"><strong id="mylo-user-name">Minha conta</strong><small id="mylo-user-email">Conta conectada</small></span><button class="mylo-signout" id="account-logout" aria-label="Sair da conta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button></div>
    </div>
   </aside>
   <main class="mylo-main">
-   <header class="mylo-topbar"><button class="mylo-mobile-menu-trigger" id="mylo-mobile-menu" aria-label="Abrir menu" type="button">☰</button></header>
+   <header class="mylo-topbar"><button class="mylo-mobile-menu-trigger" id="mylo-mobile-menu" aria-label="Abrir menu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
    <section class="mylo-onboarding" data-panel="apresentacao">
     <div class="mylo-mascot" id="mylo-onboard-mascot" aria-label="Mascote Mylo"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
  <defs>
@@ -1559,7 +1596,7 @@ body{background:#000!important}
     </div>
     <form class="mylo-chat-compose" id="mylo-chat-form">
      <textarea id="mylo-chat-input" rows="2" placeholder="Converse com a Mylo..." aria-label="Mensagem para Mylo"></textarea>
-     <div class="mylo-chat-compose-bottom"><div class="compose-meta"><span>Enter envia · Shift + Enter quebra linha</span><span class="compose-counter" id="mylo-chat-counter">0/4000</span></div><button id="mylo-chat-send" type="submit" aria-label="Enviar mensagem" disabled>↑</button></div>
+     <div class="mylo-chat-compose-bottom"><span class="compose-spacer" aria-hidden="true"></span><button id="mylo-chat-send" type="submit" aria-label="Enviar mensagem" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
     </form>
     <p class="mylo-chat-disclaimer">As conversas ficam salvas neste dispositivo. A IA ainda não está conectada.</p>
    </section>
@@ -1588,14 +1625,14 @@ body{background:#000!important}
  </div>
  <div class="mylo-menu-backdrop" id="mylo-menu-backdrop"></div>
  <aside class="mylo-menu-panel" id="mylo-menu-panel" aria-label="Menu principal">
-  <div class="mylo-menu-head"><strong>Menu</strong><button type="button" id="mylo-close-menu" aria-label="Fechar menu">×</button></div>
-  <button class="mylo-menu-link" data-menu-view="chat"><span>✳</span>Chat</button>
-  <button class="mylo-menu-link" data-menu-view="inicio"><span>⌂</span>Início</button>
-  <button class="mylo-menu-link" data-menu-view="tarefas"><span>▤</span>Tarefas</button>
-  <button class="mylo-menu-link" data-menu-view="agenda"><span>▦</span>Agenda</button>
-  <button class="mylo-menu-link" data-menu-view="perfil"><span>◉</span>Meu perfil</button>
+  <div class="mylo-menu-head"><strong>Menu</strong><button type="button" id="mylo-close-menu" aria-label="Fechar menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+  <button class="mylo-menu-link" data-menu-view="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-7.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg><span>Chat</span></button>
+  <button class="mylo-menu-link" data-menu-view="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+  <button class="mylo-menu-link" data-menu-view="tarefas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8m2 2h3m-9 5 1.5 1.5L12 14m2 2h3"/></svg><span>Tarefas</span></button>
+  <button class="mylo-menu-link" data-menu-view="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m3 0h2m-7 3h2"/></svg><span>Agenda</span></button>
+  <button class="mylo-menu-link" data-menu-view="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Meu perfil</span></button>
   <div class="mylo-menu-divider"></div>
-  <button class="mylo-menu-link" id="mylo-menu-logout"><span>↗</span>Sair da conta</button>
+  <button class="mylo-menu-link" id="mylo-menu-logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Sair da conta</span></button>
  </aside>
 </section>
 <section class="screen page-screen" id="about" aria-label="Sobre o Mylo">
