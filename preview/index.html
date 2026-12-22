@@ -1800,7 +1800,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 #home[data-mylo-theme="light"] .mylo-memory-form input{background:#fff;color:#171717;border-color:#ddd}
 @media(max-width:600px){#home .mylo-memory-view{padding:18px 15px 35px}#home .mylo-memory-control-card{padding:17px}#home .mylo-memory-form{gap:6px}#home .mylo-memory-form button{padding:0 11px}}
 </style>
-</head>
+<style id="mylo-custom-profile-style">
+#home .mylo-custom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:15px 0}
+#home .mylo-custom-field,#home .mylo-custom-grid label{display:grid;gap:7px;color:#cfcfcf;font-size:11px;font-weight:600}
+#home .mylo-custom-field{margin:14px 0}
+#home .mylo-custom-field input,#home .mylo-custom-field textarea,#home .mylo-custom-field select,#home .mylo-custom-grid input,#home .mylo-custom-grid select{width:100%;min-width:0;box-sizing:border-box;padding:12px 13px;border:1px solid #303030;border-radius:11px;background:#111;color:#eee;font:11px var(--font);outline:none}
+#home .mylo-custom-field textarea{resize:vertical;line-height:1.65;min-height:85px}
+#home .mylo-custom-field input:focus,#home .mylo-custom-field textarea:focus,#home .mylo-custom-field select:focus,#home .mylo-custom-grid input:focus,#home .mylo-custom-grid select:focus{border-color:var(--mylo-accent,#c084fc)}
+#home .mylo-custom-field small{color:#858585;font-size:9px;font-weight:400;line-height:1.6}
+#home .mylo-personalize-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#home .mylo-personalize-actions button{padding:10px 13px;border:1px solid #393939;border-radius:10px;background:#181818;color:#ddd;font-size:10px}
+#home .mylo-personalize-actions span{flex-basis:100%;color:#777;font-size:10px;line-height:1.6}
+#home[data-mylo-theme="light"] .mylo-custom-field,#home[data-mylo-theme="light"] .mylo-custom-grid label{color:#333}
+#home[data-mylo-theme="light"] .mylo-custom-field input,#home[data-mylo-theme="light"] .mylo-custom-field textarea,#home[data-mylo-theme="light"] .mylo-custom-field select,#home[data-mylo-theme="light"] .mylo-custom-grid input,#home[data-mylo-theme="light"] .mylo-custom-grid select{background:#fff;color:#171717;border-color:#ddd}
+@media(max-width:600px){#home .mylo-custom-grid{grid-template-columns:1fr;gap:12px}#home .mylo-personalize-view{padding-left:15px;padding-right:15px}}
+</style></head>
 <body><main>
 <section class="screen active" id="auth">
  <div class="auth-wrap app-login">
@@ -2016,9 +2030,28 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 </section> 
    <section class="mylo-view mylo-personalize-view" data-panel="personalizar">
     <button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button>
-    <div class="mylo-page-heading"><p class="mylo-eyebrow">SUA EXPERIÊNCIA</p><h1>Personalizar</h1><p>Escolha como a Mylo aparece e como você prefere conversar.</p></div>
+    <div class="mylo-page-heading"><p class="mylo-eyebrow">SUA EXPERIÊNCIA</p><h1>Personalizar</h1><p>Configure como a Mylo conversa com você e como o aplicativo aparece.</p></div>
     <div class="mylo-personalize-group">
-     <div class="mylo-personalize-heading"><div><h2>Tema</h2><p>Defina a aparência do aplicativo.</p></div></div>
+     <div class="mylo-personalize-heading"><div><h2>Sobre você</h2><p>Essas informações ajudam a Mylo a adaptar exemplos e respostas.</p></div></div>
+     <div class="mylo-custom-grid">
+      <label>Como a Mylo deve chamar você<input id="mylo-custom-nickname" type="text" maxlength="60" placeholder="Seu apelido"></label>
+      <label>O que você faz?<input id="mylo-custom-occupation" type="text" maxlength="100" placeholder="Ex.: estudante, desenvolvedor..."></label>
+     </div>
+     <label class="mylo-custom-field">O que mais a Mylo deveria saber sobre você?<textarea id="mylo-custom-about" rows="4" maxlength="1200" placeholder="Seus interesses, objetivos, contexto e informações úteis..."></textarea></label>
+    </div>
+    <div class="mylo-personalize-group">
+     <div class="mylo-personalize-heading"><div><h2>Como a Mylo deve responder</h2><p>Defina o estilo padrão das conversas. Você pode pedir outro estilo a qualquer momento.</p></div></div>
+     <label class="mylo-custom-field">Estilo e tom base<select id="mylo-custom-style"><option value="balanced">Padrão — equilibrado e natural</option><option value="professional">Profissional — preciso e formal</option><option value="friendly">Amigável — acolhedor e descontraído</option><option value="candid">Direto — objetivo e franco</option><option value="quirky">Criativo — leve e imaginativo</option><option value="efficient">Eficiente — conciso e prático</option><option value="nerdy">Técnico — detalhado e analítico</option><option value="cynical">Irônico — humor seco e moderado</option></select></label>
+     <div class="mylo-custom-grid">
+      <label>Calor humano<select id="mylo-custom-warmth"><option value="low">Mais objetivo</option><option value="medium" selected>Equilibrado</option><option value="high">Mais acolhedor</option></select></label>
+      <label>Entusiasmo<select id="mylo-custom-enthusiasm"><option value="low">Discreto</option><option value="medium" selected>Moderado</option><option value="high">Animado</option></select></label>
+      <label>Formato das respostas<select id="mylo-custom-format"><option value="adaptive">Adaptável ao assunto</option><option value="concise">Curto e direto</option><option value="detailed">Explicativo e detalhado</option></select></label>
+      <label>Uso de emojis<select id="mylo-custom-emojis"><option value="none">Não usar</option><option value="rare">Raramente</option><option value="some" selected>Quando fizer sentido</option><option value="often">Com frequência</option></select></label>
+     </div>
+     <label class="mylo-custom-field">Instruções personalizadas<textarea id="mylo-custom-instructions" rows="5" maxlength="1800" placeholder="Ex.: explique assuntos técnicos passo a passo, use português brasileiro e priorize soluções gratuitas..."></textarea><small>As instruções são aplicadas ao contexto da IA em cada conversa.</small></label>
+    </div>
+    <div class="mylo-personalize-group">
+     <div class="mylo-personalize-heading"><div><h2>Aparência</h2><p>Escolha como o aplicativo é exibido.</p></div></div>
      <div class="mylo-choice-grid theme-choices">
       <button type="button" class="mylo-choice-card" data-mylo-theme-choice="dark"><span class="mylo-theme-preview dark-preview"><i></i><i></i><i></i></span><strong>Escuro</strong><small>Ideal para ambientes com pouca luz</small></button>
       <button type="button" class="mylo-choice-card" data-mylo-theme-choice="light"><span class="mylo-theme-preview light-preview"><i></i><i></i><i></i></span><strong>Claro</strong><small>Visual claro e de alto contraste</small></button>
@@ -2026,7 +2059,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
      </div>
     </div>
     <div class="mylo-personalize-group">
-     <div class="mylo-personalize-heading"><div><h2>Cor de destaque</h2><p>Personalize os detalhes e os controles.</p></div></div>
+     <div class="mylo-personalize-heading"><div><h2>Cor de destaque</h2><p>Personalize detalhes e controles.</p></div></div>
      <div class="mylo-accent-options" role="group" aria-label="Cor de destaque">
       <button type="button" data-mylo-accent-choice="purple" aria-label="Roxo" title="Roxo"><span style="--swatch:#c084fc"></span><strong>Roxo</strong></button>
       <button type="button" data-mylo-accent-choice="blue" aria-label="Azul" title="Azul"><span style="--swatch:#60a5fa"></span><strong>Azul</strong></button>
@@ -2035,17 +2068,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
      </div>
     </div>
     <div class="mylo-personalize-group">
-     <div class="mylo-personalize-heading"><div><h2>Tamanho do texto</h2><p>Ajuste a leitura das mensagens.</p></div></div>
-     <div class="mylo-text-size-options" role="group" aria-label="Tamanho do texto">
-      <button type="button" data-mylo-text-choice="small">Pequeno</button><button type="button" data-mylo-text-choice="normal">Padrão</button><button type="button" data-mylo-text-choice="large">Grande</button>
-     </div>
+     <div class="mylo-personalize-heading"><div><h2>Leitura e conversa</h2><p>Ajuste o conforto visual do chat.</p></div></div>
+     <div class="mylo-text-size-options" role="group" aria-label="Tamanho do texto"><button type="button" data-mylo-text-choice="small">Pequeno</button><button type="button" data-mylo-text-choice="normal">Padrão</button><button type="button" data-mylo-text-choice="large">Grande</button></div>
+     <label class="mylo-preference-toggle"><span><strong>Reduzir animações</strong><small>Menos movimentos e transições.</small></span><input type="checkbox" id="mylo-pref-reduced-motion"></label>
+     <label class="mylo-preference-toggle"><span><strong>Mensagens compactas</strong><small>Mostra mais conteúdo na tela.</small></span><input type="checkbox" id="mylo-pref-compact"></label>
     </div>
-    <div class="mylo-personalize-group">
-     <div class="mylo-personalize-heading"><div><h2>Experiência de conversa</h2><p>Ajuste o movimento e a densidade visual.</p></div></div>
-     <label class="mylo-preference-toggle"><span><strong>Reduzir animações</strong><small>Menos movimentos e transições na interface.</small></span><input type="checkbox" id="mylo-pref-reduced-motion"></label>
-     <label class="mylo-preference-toggle"><span><strong>Mensagens compactas</strong><small>Balões menores para mostrar mais conteúdo na tela.</small></span><input type="checkbox" id="mylo-pref-compact"></label>
-    </div>
-    <div class="mylo-personalize-actions"><button type="button" id="mylo-reset-personalization">Restaurar padrão</button><span>As alterações são aplicadas imediatamente e salvas neste dispositivo.</span></div>
+    <div class="mylo-personalize-actions"><button type="button" id="mylo-reset-personalization">Restaurar aparência padrão</button><button type="button" id="mylo-reset-custom-profile">Limpar instruções personalizadas</button><span>Preferências salvas neste dispositivo e aplicadas automaticamente às próximas conversas.</span></div>
    </section>
   </main>
   
@@ -2253,7 +2281,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
   setAllMascotsPose('thinking');
   try{
    const {data,error}=await supabaseClient.functions.invoke('mylo-chat',{
-    body:{messages:thread.messages.slice(-8).map((message,index,array)=>({role:message.role,text:(message.text||'').slice(0,2500),image:index===array.length-1&&message.image?{mimeType:message.image.mimeType,data:message.image.dataUrl.split(',')[1]}:undefined})),memory:isMyloMemoryEnabled()?loadMyloMemories().map(row=>row.text):[],workspace:{tasks:/tarefas?|agenda|compromissos?|organizar|organize|marque|crie|adicione|atualize|planeje|conclua|exclua/i.test(text)?workspaceTasks:[],events:/tarefas?|agenda|compromissos?|organizar|organize|marque|crie|adicione|atualize|planeje|conclua|exclua/i.test(text)?workspaceEvents:[],today:(()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')})()}}
+    body:{messages:thread.messages.slice(-8).map((message,index,array)=>({role:message.role,text:(message.text||'').slice(0,2500),image:index===array.length-1&&message.image?{mimeType:message.image.mimeType,data:message.image.dataUrl.split(',')[1]}:undefined})),memory:isMyloMemoryEnabled()?loadMyloMemories().map(row=>row.text):[],personalization:window.myloGetCustomProfile?.()||{},workspace:{tasks:/tarefas?|agenda|compromissos?|organizar|organize|marque|crie|adicione|atualize|planeje|conclua|exclua/i.test(text)?workspaceTasks:[],events:/tarefas?|agenda|compromissos?|organizar|organize|marque|crie|adicione|atualize|planeje|conclua|exclua/i.test(text)?workspaceEvents:[],today:(()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')})()}}
    });
    if(error)throw error;
    if(!data?.answer)throw new Error(data?.error||'A Mylo não retornou uma resposta.');
@@ -3153,7 +3181,9 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
 @media(max-width:600px){#home .mylo-memory-form{align-items:stretch}#home .mylo-memory-form button{padding:0 10px}}
 </style>
 
-</body></html>
+<script id="mylo-custom-profile-controller">
+(()=>{const key='mylo-custom-profile-v1';const ids=['nickname','occupation','about','style','warmth','enthusiasm','format','emojis','instructions'];const defaults={nickname:'',occupation:'',about:'',style:'balanced',warmth:'medium',enthusiasm:'medium',format:'adaptive',emojis:'some',instructions:''};const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){return {...defaults}}};const write=()=>{const data={};ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);data[id]=String(node?.value??defaults[id]).trim().slice(0,id==='about'?1200:id==='instructions'?1800:220)});try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}return data};const fill=()=>{const data=read();ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);if(node)node.value=data[id]??defaults[id]})};window.myloGetCustomProfile=()=>{const d=read();return Object.fromEntries(ids.map(id=>[id,String(d[id]||'').slice(0,id==='about'?1200:id==='instructions'?1800:220)]))};ids.forEach(id=>{const node=document.getElementById('mylo-custom-'+id);node?.addEventListener('change',write);node?.addEventListener('blur',write)});document.getElementById('mylo-reset-custom-profile')?.addEventListener('click',()=>{if(!confirm('Limpar suas informações e instruções personalizadas?'))return;try{localStorage.removeItem(key)}catch(e){}fill();window.dispatchEvent(new CustomEvent('mylo:custom-profile-updated'))});fill();})();
+</script></body></html>
 <style id="mylo-fullscreen-wallpaper-and-home-removal">
 #home [data-panel="inicio"],#home [data-view="inicio"],#home [data-menu-view="inicio"]{display:none!important}
 #home .mylo-chat-view{position:relative!important;min-height:100%!important;overflow:hidden!important}
