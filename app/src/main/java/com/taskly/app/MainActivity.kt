@@ -34,14 +34,14 @@ private val Border = Color(0xFFE9E8EF)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { TasklyApp() }
+        setContent { MyloApp() }
     }
 }
 
 private enum class Screen { Intro, Login, Terms, Privacy, About }
 
 @Composable
-private fun TasklyApp() {
+private fun MyloApp() {
     var screen by remember { mutableStateOf(Screen.Intro) }
     var lastUsedGoogle by remember { mutableStateOf(false) }
     MaterialTheme(
@@ -86,10 +86,10 @@ private fun IntroScreen(onContinue: () -> Unit) {
                 Icon(Icons.Default.TaskAlt, contentDescription = null, tint = Purple, modifier = Modifier.size(58.dp))
             }
             Spacer(Modifier.height(30.dp))
-            Text("Taskly", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = Ink)
+            Text("Mylo", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = Ink)
             Spacer(Modifier.height(10.dp))
             Text(
-                "Suas tarefas, organizadas em um só lugar.",
+                "Seu assistente pessoal, em um só lugar.",
                 color = Muted, fontSize = 16.sp, textAlign = TextAlign.Center
             )
         }
@@ -100,7 +100,7 @@ private fun IntroScreen(onContinue: () -> Unit) {
                 shape = RoundedCornerShape(16.dp)
             ) { Text("Continuar", fontWeight = FontWeight.SemiBold) }
             Spacer(Modifier.height(12.dp))
-            Text("Organização pessoal.", color = Muted, fontSize = 12.sp, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            Text("Seu assistente pessoal.", color = Muted, fontSize = 12.sp, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         }
     }
 }
@@ -122,12 +122,13 @@ private fun LoginScreen(
             Icon(Icons.Default.TaskAlt, contentDescription = null, tint = Purple, modifier = Modifier.size(40.dp))
         }
         Spacer(Modifier.height(24.dp))
-        Text("Entrar no Taskly", fontSize = 27.sp, fontWeight = FontWeight.Bold, color = Ink)
+        Text("Entrar no Mylo", fontSize = 27.sp, fontWeight = FontWeight.Bold, color = Ink)
         Spacer(Modifier.height(8.dp))
-        Text("Acesse sua conta para continuar.", color = Muted, fontSize = 14.sp)
+        Text("A autenticação da conta será conectada ao serviço Mylo.", color = Muted, fontSize = 14.sp)
         Spacer(Modifier.height(38.dp))
         OutlinedButton(
             onClick = onGoogle,
+            enabled = false,
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(15.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = Ink),
@@ -135,7 +136,7 @@ private fun LoginScreen(
         ) {
             Text("G", color = Color(0xFF4285F4), fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.width(12.dp))
-            Text("Continuar com Google", fontWeight = FontWeight.SemiBold)
+            Text("Google — integração em preparação", fontWeight = FontWeight.SemiBold)
         }
         if (lastUsedGoogle) {
             Spacer(Modifier.height(10.dp))
@@ -181,41 +182,41 @@ private fun AboutScreen(onBack: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(Icons.Default.TaskAlt, contentDescription = null, tint = Purple, modifier = Modifier.size(54.dp))
             Spacer(Modifier.height(16.dp))
-            Text("Taskly", color = Ink, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+            Text("Mylo", color = Ink, fontSize = 25.sp, fontWeight = FontWeight.Bold)
             Text("Versão 1.0.0", color = Muted, fontSize = 13.sp)
             Spacer(Modifier.height(24.dp))
             Text(
-                "Aplicativo de organização pessoal para criar, acompanhar e concluir tarefas.",
+                "Assistente pessoal com inteligência artificial e integrações nativas com o Android.",
                 color = Muted, fontSize = 14.sp, lineHeight = 22.sp, textAlign = TextAlign.Center
             )
         }
     }
 }
 
-private const val TERMS = """Termos de Uso — Taskly
+private const val TERMS = """Termos de Uso — Mylo
 
-O Taskly é um aplicativo de organização pessoal. Ao utilizar o aplicativo, você concorda em usá-lo de forma lícita e responsável.
+O Mylo é um aplicativo de organização pessoal. Ao utilizar o aplicativo, você concorda em usá-lo de forma lícita e responsável.
 
 Conta
 O acesso é realizado por autenticação com Google. Você é responsável por manter a segurança da sua conta Google.
 
 Uso do aplicativo
-Não utilize o Taskly para atividades ilegais ou para interferir no funcionamento do serviço.
+Não utilize o Mylo para atividades ilegais ou para interferir no funcionamento do serviço.
 
 Disponibilidade
 O aplicativo é fornecido como está. Recursos e condições podem ser atualizados em versões futuras.
 
 Contato
 Informações de contato e suporte serão disponibilizadas nesta página antes da publicação pública."""
-private const val PRIVACY = """Política de Privacidade — Taskly
+private const val PRIVACY = """Política de Privacidade — Mylo
 
-Esta versão inicial do Taskly utiliza autenticação Google como método de acesso.
+Esta versão inicial do Mylo utiliza autenticação Google como método de acesso.
 
 Dados
 Os dados de conta necessários à autenticação podem incluir identificador da conta, nome e endereço de e-mail fornecidos pelo Google. As tarefas e demais informações pessoais serão tratadas conforme a infraestrutura de armazenamento configurada para o aplicativo.
 
 Uso
-Os dados são utilizados para autenticar o usuário e fornecer as funcionalidades do Taskly. Não vendemos dados pessoais.
+Os dados são utilizados para autenticar o usuário e fornecer as funcionalidades do Mylo. Não vendemos dados pessoais.
 
 Segurança
 São adotadas medidas técnicas razoáveis para proteger as informações. Nenhum sistema oferece segurança absoluta.
