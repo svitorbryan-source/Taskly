@@ -1324,7 +1324,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
    }else{
     const {data,error:authError}=await supabaseClient.auth.signInWithPassword({email,password});
     if(authError) throw authError;
-    if(data.session?.user){$('account-email').textContent=data.session.user.email||'Sua sessão Mylo está ativa.';show('home');}
+    if(data.session?.user){updateMyloIdentity(data.session.user);show('home');switchMyloView('inicio');}
     error.textContent='';
    }
   }catch(e){
@@ -1381,7 +1381,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  if(location.hash==='#about')show('about');
  else if(location.hash==='#home')show('auth');
  else show('auth');
- if(supabaseClient){supabaseClient.auth.getSession().then(({data,error})=>{if(!error&&data.session?.user){$('account-email').textContent=data.session.user.email||'Sua sessão Mylo está ativa.';show('home');}});}
+ if(supabaseClient){supabaseClient.auth.getSession().then(({data,error})=>{if(!error&&data.session?.user){updateMyloIdentity(data.session.user);show('home');switchMyloView('inicio');}});}
 })();
 </script>
 </body></html>
