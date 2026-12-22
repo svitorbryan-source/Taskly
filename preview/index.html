@@ -1598,7 +1598,7 @@ body{background:#000!important}
      <textarea id="mylo-chat-input" rows="2" placeholder="Converse com a Mylo..." aria-label="Mensagem para Mylo"></textarea>
      <div class="mylo-chat-compose-bottom"><span class="compose-spacer" aria-hidden="true"></span><button id="mylo-chat-send" type="submit" aria-label="Enviar mensagem" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
     </form>
-    <p class="mylo-chat-disclaimer">As conversas ficam salvas neste dispositivo. A IA ainda não está conectada.</p>
+    <p class="mylo-chat-disclaimer">As conversas ficam salvas neste dispositivo. A Mylo pode cometer erros; evite compartilhar dados sensíveis.</p>
    </section>
    <section class="mylo-view active" data-panel="inicio">
     <div class="mylo-greeting"><div><p class="mylo-eyebrow" id="mylo-greeting-date">SEU ESPAÇO, NO SEU RITMO</p><h1>Olá, <span id="mylo-greeting-name">bem-vindo</span>.</h1><p>Vamos deixar as coisas mais leves hoje?</p></div><div class="mylo-greeting-orb" aria-hidden="true"><span>m</span></div></div>
@@ -1720,17 +1720,41 @@ body{background:#000!important}
  };
  const updateComposer=()=>{
   const value=chatInput?.value||'';const send=$('mylo-chat-send');const counter=$('mylo-chat-counter');
-  if(send)send.disabled=!value.trim()||value.length>4000;
+  if(send)send.disabled=isSending||!value.trim()||value.length>4000;
   if(counter)counter.textContent=value.length+'/4000';
   if(chatInput){chatInput.style.height='auto';chatInput.style.height=Math.min(chatInput.scrollHeight,180)+'px'}
  };
- const sendChatMessage=()=>{
-  const text=chatInput?.value.trim();if(!text||text.length>4000)return;
-  const thread=activeThread()||makeThread();if(!activeThread()){chatThreads.unshift(thread);activeThreadId=thread.id}
+ let isSending=false;
+ const sendChatMessage=async()=>{
+  const text=chatInput?.value.trim();if(!text||text.length>4000||isSending||!supabaseClient)return;
+  let thread=activeThread();if(!thread){thread=makeThread();chatThreads.unshift(thread);activeThreadId=thread.id}
+  const threadId=thread.id;
   thread.messages.push({id:'msg-'+Date.now(),role:'user',text,createdAt:Date.now()});
   if(thread.title==='Nova conversa')thread.title=text.slice(0,36)+(text.length>36?'…':'');
-  thread.updatedAt=Date.now();chatInput.value='';updateComposer();saveThreads();renderChat();
-  const notice=document.createElement('p');notice.className='mylo-chat-system-note';notice.textContent='Mensagem salva nesta conversa. A IA ainda não está conectada.';chatMessages.appendChild(notice);scrollChat();
+  thread.updatedAt=Date.now();chatInput.value='';isSending=true;updateComposer();saveThreads();renderChat();
+  const notice=document.createElement('p');notice.className='mylo-chat-system-note';notice.textContent='Mylo está pensando…';notice.setAttribute('aria-live','polite');chatMessages.appendChild(notice);scrollChat();
+  setAllMascotsPose('thinking');
+  try{
+   const {data,error}=await supabaseClient.functions.invoke('mylo-chat',{
+    body:{messages:thread.messages.slice(-20).map(message=>({role:message.role,text:message.text}))}
+   });
+   if(error)throw error;
+   if(!data?.answer)throw new Error(data?.error||'A Mylo não retornou uma resposta.');
+   thread.messages.push({id:'msg-'+Date.now()+'-assistant',role:'assistant',text:data.answer,createdAt:Date.now()});
+   thread.updatedAt=Date.now();saveThreads();
+   if(activeThreadId===threadId)renderChat();
+  }catch(error){
+   console.error('Mylo chat:',error);
+   notice.textContent=error?.message?.includes('GEMINI_API_KEY')
+    ?'A chave da IA ainda não foi configurada no servidor.'
+    :'Não consegui responder agora. Verifique sua conexão e tente novamente.';
+   notice.classList.add('is-error');
+  }finally{
+   isSending=false;updateComposer();
+   window.clearTimeout(mascotThinkTimer);
+   setAllMascotsPose('idle');
+   if(activeThreadId===threadId)scrollChat();
+  }
  };
  const startNewChat=()=>{const thread=makeThread();chatThreads.unshift(thread);activeThreadId=thread.id;saveThreads();renderChat();chatInput?.focus({preventScroll:true});};
  chatInput?.addEventListener('input',updateComposer);
