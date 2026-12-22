@@ -1410,6 +1410,7 @@ body{background:#000!important}
 @media(prefers-reduced-motion:reduce){#home .mylo-mascot-image{animation:none!important;transition:none!important;transform:none!important}}
 </style>
 <style id="mylo-chat-upgrade">
+#home .mylo-chat-system-note{align-self:center;max-width:92%;margin:0;padding:6px 10px;border:1px solid #29252f;border-radius:9px;color:#817b89;font-size:10px;text-align:center}
 #home .mylo-chat-view{max-width:920px;width:100%;margin:0 auto}
 #home .mylo-chat-scroll{scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#34303d transparent}
 #home .mylo-chat-message{position:relative;max-width:min(82%,680px);font-size:13px;padding:13px 15px 11px;border-radius:17px;overflow-wrap:anywhere}
@@ -1667,7 +1668,7 @@ body{background:#000!important}
  const scrollChat=()=>{if(chatMessages)chatMessages.scrollTop=chatMessages.scrollHeight};
  const renderChat=()=>{
   if(!chatMessages)return;
-  chatMessages.querySelectorAll('.mylo-chat-message').forEach(node=>node.remove());
+  chatMessages.querySelectorAll('.mylo-chat-message,.mylo-chat-system-note').forEach(node=>node.remove());
   const thread=activeThread();const welcome=$('mylo-chat-welcome');
   if(welcome)welcome.hidden=!!thread?.messages?.length;
   (thread?.messages||[]).forEach(message=>{
@@ -1793,7 +1794,7 @@ body{background:#000!important}
  const switchMyloView=view=>{document.querySelectorAll('#home [data-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.panel===view));document.querySelectorAll('#home [data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});};
  const myloOnboardingKey=user=>'mylo-onboarding-v1-'+(user?.id||'guest');
  let currentMyloUser=null;
- const openMyloAfterAuth=user=>{currentMyloUser=user||currentMyloUser;updateMyloIdentity(user);show('home');const seen=localStorage.getItem(myloOnboardingKey(user))==='done';switchMyloView(seen?'chat':'apresentacao');};
+ const openMyloAfterAuth=user=>{currentMyloUser=user||currentMyloUser;loadThreads();renderChat();updateComposer();updateMyloIdentity(user);show('home');const seen=localStorage.getItem(myloOnboardingKey(user))==='done';switchMyloView(seen?'chat':'apresentacao');};
  document.querySelectorAll('#home [data-view]').forEach(button=>button.addEventListener('click',()=>switchMyloView(button.dataset.view)));
  const signOutMylo=async()=>{const {error}=await supabaseClient.auth.signOut();if(error){$('auth-error').textContent=error.message;return;}show('auth');};
  $('account-logout')?.addEventListener('click',signOutMylo);$('profile-logout')?.addEventListener('click',signOutMylo);
