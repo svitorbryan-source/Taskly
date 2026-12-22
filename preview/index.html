@@ -1516,7 +1516,7 @@ body{background:#000!important}
  $('mylo-chat-suggestions')?.addEventListener('click',()=>{});
  document.querySelectorAll('.mylo-chat-suggestions button').forEach(button=>button.addEventListener('click',()=>{$('mylo-chat-input').value=button.textContent.trim();$('mylo-chat-input').focus();}));
  $('mylo-chat-form')?.addEventListener('submit',event=>{event.preventDefault();const input=$('mylo-chat-input');const message=input.value.trim();if(!message)return;const welcome=$('mylo-chat-welcome');welcome?.remove();const bubble=document.createElement('div');bubble.className='mylo-chat-message user';bubble.textContent=message;$('mylo-chat-messages').appendChild(bubble);input.value='';const notice=document.createElement('div');notice.className='mylo-chat-message';notice.textContent='Sua mensagem foi adicionada à interface. A integração com a IA ainda está sendo preparada; por enquanto, não consigo responder de verdade.';$('mylo-chat-messages').appendChild(notice);$('mylo-chat-messages').scrollTop=$('mylo-chat-messages').scrollHeight;});
- $('mylo-new-chat')?.addEventListener('click',()=>{$('mylo-chat-messages').innerHTML='<div class="mylo-chat-welcome" id="mylo-chat-welcome"><div class="mylo-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
+ $('mylo-new-chat')?.addEventListener('click',()=>{$('mylo-chat-messages').innerHTML=`<div class="mylo-chat-welcome" id="mylo-chat-welcome"><div class="mylo-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
  <defs>
   <linearGradient id="myloLilacBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b8ff"/><stop offset=".48" stop-color="#bd8de9"/><stop offset="1" stop-color="#9060ca"/></linearGradient>
   <linearGradient id="myloLilacArm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4c2ff"/><stop offset="1" stop-color="#a777dc"/></linearGradient>
@@ -1532,7 +1532,7 @@ body{background:#000!important}
   <ellipse class="mascot-eye" cx="99" cy="69" rx="6.5" ry="9.5" fill="#241d25"/>
   <circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/>
  </g>
-</svg></div><h2>Nova conversa</h2><p>O que você gostaria de fazer agora?</p></div>';});
+</svg></div><h2>Nova conversa</h2><p>O que você gostaria de fazer agora?</p></div>`;});
  
  const menuPanel=$('mylo-menu-panel'),menuBackdrop=$('mylo-menu-backdrop');
  const setMenu=open=>{menuPanel?.classList.toggle('open',open);menuBackdrop?.classList.toggle('open',open);};
