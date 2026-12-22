@@ -1119,6 +1119,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  </div>
 </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
  const $ = id => document.getElementById(id);
@@ -1154,21 +1155,59 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
   $('auth-error').textContent='';
  };
  document.querySelectorAll('[data-auth-mode]').forEach(button=>button.addEventListener('click',()=>setAuthMode(button.dataset.authMode)));
- $('auth-form')?.addEventListener('submit',event=>{
+ const SUPABASE_URL='https://frtzetxvfqyydmtmmxzs.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_EccVHIjlzUwfZQZ9JxaBqw_mHpPAChZ';
+ const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const setAuthBusy=busy=>{ $('auth-submit').disabled=busy; $('auth-submit').textContent=busy?'Aguarde...':(authMode==='register'?'Criar conta':'Entrar'); };
+ $('auth-form')?.addEventListener('submit',async event=>{
   event.preventDefault();
-  const username=$('username').value.trim();
+  const email=$('username').value.trim();
   const password=$('password').value;
   const error=$('auth-error');
-  if(!username || !password){error.textContent=authMode==='register'?'Preencha seu e-mail e crie uma senha.':'Preencha seu usuário e sua senha para continuar.';return;}
+  if(!supabaseClient){error.textContent='Não foi possível iniciar o serviço de autenticação. Atualize a página e tente novamente.';return;}
+  if(!email || !password){error.textContent='Preencha seu e-mail e sua senha.';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Digite um endereço de e-mail válido.';return;}
   if(password.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return;}
   if(authMode==='register' && password!==$('confirm-password').value){error.textContent='As senhas não coincidem. Confira e tente novamente.';return;}
-  error.textContent=authMode==='register'?'A criação de contas ainda não está conectada. Seus dados não foram enviados.':'O acesso ainda não está conectado. Seus dados não foram enviados.';
+  error.textContent='';
+  setAuthBusy(true);
+  try{
+   if(authMode==='register'){
+    const {data,error:authError}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
+    if(authError) throw authError;
+    error.textContent=data.session?'Conta criada. Você já pode continuar.':'Conta criada. Confira seu e-mail para confirmar o cadastro.';
+   }else{
+    const {data,error:authError}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(authError) throw authError;
+    error.textContent='Login realizado. Sua sessão está ativa.';
+    $('login-heading').querySelector('h1').textContent='Acesso confirmado.';
+    $('login-heading').querySelector('p:last-child').textContent='Sua conta Mylo está conectada.';
+   }
+  }catch(e){
+   const messages={
+    'Invalid login credentials':'E-mail ou senha incorretos.',
+    'Email not confirmed':'Confirme seu e-mail antes de entrar.',
+    'User already registered':'Este e-mail já possui uma conta.',
+    'Password should be at least 6 characters':'A senha precisa ter pelo menos 6 caracteres.'
+   };
+   error.textContent=messages[e.message]||e.message||'Não foi possível concluir a operação.';
+  }finally{setAuthBusy(false);}
  });
  $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList.add('is-pressed'));
  ['pointerup','pointercancel','pointerleave'].forEach(type=>$('auth-submit')?.addEventListener(type,()=> $('auth-submit').classList.remove('is-pressed')));
- document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',()=>{
-  $('auth-error').textContent='A entrada com Google ainda não está conectada.';
+ document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',async()=>{
+  const error=$('auth-error');
+  if(!supabaseClient){error.textContent='Serviço de autenticação indisponível.';return;}
+  error.textContent='';
+  try{
+   const {error:authError}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin}});
+   if(authError) throw authError;
+  }catch(e){error.textContent=e.message||'Não foi possível iniciar o acesso com Google.';}
  }));
+ supabaseClient?.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'){return;}
+  if(session?.user && event==='SIGNED_IN') $('auth-error').textContent='Sessão autenticada.';
+ });
  if(location.hash==='#about')show('about');else show('auth');
 })();
 </script>
