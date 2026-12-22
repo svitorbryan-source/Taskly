@@ -2989,3 +2989,81 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
 }
 @media(prefers-reduced-motion:reduce){#home.mylo-app-screen.active .mylo-chat-compose,#home.mylo-app-screen.active .mylo-chat-compose *{transition:none!important}}
 </style>
+
+<style id="mylo-chatgpt-composer-and-persistent-mascot">
+/* Mascote permanece como companheiro fixo no cabeçalho durante toda a conversa. */
+#home.mylo-app-screen.active .mylo-chat-heading{
+ flex:0 0 58px!important;min-height:58px!important;align-items:center!important;
+ padding:3px 2px 9px!important;gap:10px!important;
+}
+#home.mylo-app-screen.active .mylo-chat-heading>#mylo-chat-mascot{
+ display:grid!important;place-items:center!important;position:relative!important;
+ flex:0 0 48px!important;width:48px!important;height:48px!important;
+ margin:0!important;padding:5px!important;overflow:hidden!important;
+ border:1px solid #e7e7e7!important;border-radius:50%!important;
+ background:#fff!important;box-shadow:0 2px 12px #0003!important;
+ animation:myloCompanionFloat 4s ease-in-out infinite!important;
+}
+#home.mylo-app-screen.active #mylo-chat-mascot svg{
+ display:block!important;width:100%!important;height:100%!important;
+ filter:drop-shadow(0 2px 2px #0002)!important;
+ transform-origin:50% 70%;animation:myloCompanionReact 5s ease-in-out infinite!important;
+}
+#home.mylo-app-screen.active .mylo-chat-heading>div:nth-child(2){display:flex!important;align-items:center!important}
+#home.mylo-app-screen.active .mylo-chat-heading>div:nth-child(2) h1{
+ display:block!important;margin:0!important;font-size:15px!important;
+ line-height:1.2!important;font-weight:650!important;color:#f4f4f4!important;
+}
+@keyframes myloCompanionFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes myloCompanionReact{0%,100%{transform:rotate(0) scale(1)}18%{transform:rotate(-3deg) scale(1.025)}34%{transform:rotate(2deg) scale(1.02)}52%{transform:rotate(0) scale(1)}}
+#home.mylo-app-screen.active .mylo-chat-welcome .mylo-mascot{display:none!important}
+/* Composer em uma única linha, compacto como o campo do ChatGPT. */
+#home.mylo-app-screen.active .mylo-chat-compose{
+ display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px!important;
+ grid-template-rows:minmax(42px,auto)!important;align-items:center!important;
+ column-gap:7px!important;row-gap:0!important;
+ width:min(100%,760px)!important;min-height:58px!important;
+ padding:7px 9px!important;border:1px solid #414141!important;
+ border-radius:28px!important;background:#242424!important;
+ box-shadow:0 2px 12px #0003!important;
+}
+#home.mylo-app-screen.active .mylo-chat-compose .mylo-image-preview{
+ grid-column:1/-1!important;grid-row:1!important;margin:0 0 6px!important;
+}
+#home.mylo-app-screen.active .mylo-chat-compose textarea{
+ grid-column:2!important;grid-row:1!important;align-self:center!important;
+ width:100%!important;height:28px!important;min-height:28px!important;
+ max-height:140px!important;margin:0!important;padding:5px 1px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:#f5f5f5!important;font-size:15px!important;line-height:1.45!important;
+ resize:none!important;outline:0!important;box-shadow:none!important;
+}
+#home.mylo-app-screen.active .mylo-chat-compose textarea::placeholder{color:#aaa!important}
+#home.mylo-app-screen.active .mylo-chat-compose-bottom{display:contents!important}
+#home.mylo-app-screen.active .mylo-chat-compose-bottom .mylo-attach-button{
+ grid-column:1!important;grid-row:1!important;display:grid!important;place-items:center!important;
+ width:32px!important;height:32px!important;margin:0!important;
+ border:0!important;border-radius:50%!important;background:#363636!important;color:#eee!important;
+}
+#home.mylo-app-screen.active .mylo-chat-compose-bottom .mylo-attach-button svg{width:19px!important;height:19px!important}
+#home.mylo-app-screen.active .mylo-chat-compose-bottom .compose-spacer{display:none!important}
+#home.mylo-app-screen.active .mylo-chat-compose-bottom #mylo-chat-send{
+ grid-column:3!important;grid-row:1!important;display:grid!important;place-items:center!important;
+ width:34px!important;height:34px!important;margin:0!important;
+ border:0!important;border-radius:50%!important;background:#f4f4f4!important;color:#111!important;
+}
+#home.mylo-app-screen.active .mylo-chat-compose-bottom #mylo-chat-send svg{width:18px!important;height:18px!important}
+#home.mylo-app-screen.active .mylo-chat-compose-bottom #mylo-chat-send:disabled{opacity:.38!important}
+@media(max-width:760px){
+ #home.mylo-app-screen.active .mylo-chat-heading{flex-basis:52px!important;min-height:52px!important}
+ #home.mylo-app-screen.active .mylo-chat-heading>#mylo-chat-mascot{width:43px!important;height:43px!important;flex-basis:43px!important}
+ #home.mylo-app-screen.active .mylo-chat-compose{width:100%!important;min-height:54px!important;padding:6px 8px!important;grid-template-columns:32px minmax(0,1fr) 33px!important;border-radius:27px!important}
+ #home.mylo-app-screen.active .mylo-chat-compose textarea{font-size:16px!important;min-height:28px!important;height:28px!important}
+ #home.mylo-app-screen.active .mylo-chat-compose-bottom .mylo-attach-button{width:30px!important;height:30px!important}
+ #home.mylo-app-screen.active .mylo-chat-compose-bottom #mylo-chat-send{width:32px!important;height:32px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home.mylo-app-screen.active #mylo-chat-mascot,
+ #home.mylo-app-screen.active #mylo-chat-mascot svg{animation:none!important}
+}
+</style>
