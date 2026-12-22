@@ -1652,7 +1652,7 @@ body{background:#000!important}
   {id:'waving',file:'42829.png',label:'acenando'},
   {id:'surprised',file:'42830.png',label:'surpreso'}
  ];
- const mascotNodes=[$('mylo-onboard-mascot'),$('mylo-chat-mascot'),$('mylo-chat-welcome-mascot')].filter(Boolean);
+ const getMascotNodes=()=>Array.from(document.querySelectorAll('#home .mylo-mascot'));
  const setMascotPose=(mascot,poseId)=>{
   if(!mascot)return;
   const pose=mascotPoses.find(item=>item.id===poseId)||mascotPoses[0];
@@ -1670,14 +1670,14 @@ body{background:#000!important}
   mascot.dataset.pose=pose.id;
   mascot.setAttribute('aria-label','Mascote Mylo: '+pose.label);
  };
- const setAllMascotsPose=poseId=>mascotNodes.forEach(mascot=>setMascotPose(mascot,poseId));
+ const setAllMascotsPose=poseId=>getMascotNodes().forEach(mascot=>setMascotPose(mascot,poseId));
  let mascotThinkTimer=null;
  const showMascotThinking=()=>{
   window.clearTimeout(mascotThinkTimer);
   setAllMascotsPose('thinking');
   mascotThinkTimer=window.setTimeout(()=>setAllMascotsPose('idle'),3200);
  };
- mascotNodes.forEach(mascot=>{
+ getMascotNodes().forEach(mascot=>{
   mascot.dataset.pose='idle';
   mascot.querySelector('svg')?.removeAttribute('aria-hidden');
   mascot.removeAttribute('role');
