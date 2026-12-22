@@ -1364,27 +1364,28 @@ body{background:#000!important}
 </style>
 
 <style id="mylo-mascot-natural-motion">
-/* Movimento orgânico: sem levitação, com balanço mínimo e respiração suave. */
+/* Mascote vetorial articulado: braços independentes, respiração e piscadas. */
 #home .mylo-mascot{animation:none!important;transform:none!important;filter:none!important}
-#home .mylo-mascot-image{animation:myloNaturalIdle 5.4s ease-in-out infinite!important;transform-origin:50% 76%;will-change:transform}
-#home .mylo-mascot[data-pose="thinking"] .mylo-mascot-image{animation:myloNaturalThinking 2.8s ease-in-out infinite!important}
-#home .mylo-mascot[data-pose="sleeping"] .mylo-mascot-image{animation:myloNaturalSleep 4.6s ease-in-out infinite!important}
-@keyframes myloNaturalIdle{
-  0%,100%{transform:rotate(-.25deg) scale(1)}
-  28%{transform:rotate(.2deg) scale(1.004)}
-  62%{transform:rotate(.45deg) scale(1.007)}
-}
-@keyframes myloNaturalThinking{
-  0%,100%{transform:rotate(0) scale(1)}
-  50%{transform:rotate(-.65deg) scale(1.006)}
-}
-@keyframes myloNaturalSleep{
-  0%,100%{transform:rotate(0) scale(.998)}
-  50%{transform:rotate(-.4deg) scale(1.003)}
-}
-@media(prefers-reduced-motion:reduce){
-  #home .mylo-mascot,#home .mylo-mascot-image{animation:none!important;transition:none!important;transform:none!important}
-}
+#home .mylo-mascot>svg{display:block!important;width:100%;height:100%;overflow:visible}
+#home .mylo-mascot .mascot-body{transform-box:view-box;transform-origin:80px 92px;animation:myloBodyBreath 4.8s ease-in-out infinite!important}
+#home .mylo-mascot .mascot-arm-left{transform-box:view-box;transform-origin:34px 88px;animation:myloLeftArm 5.2s ease-in-out infinite!important}
+#home .mylo-mascot .mascot-arm-right{transform-box:view-box;transform-origin:127px 84px;animation:myloRightArm 5.7s ease-in-out infinite!important}
+#home .mylo-mascot .mascot-antenna{transform-box:view-box;transform-origin:70px 28px;animation:myloAntenna 4.8s ease-in-out infinite}
+#home .mylo-mascot .mascot-eye{transform-box:fill-box;transform-origin:center;animation:myloBlink 5.8s ease-in-out infinite}
+#home .mylo-mascot[data-pose="thinking"] .mascot-arm-right{animation:myloThinkArm 1.8s ease-in-out infinite!important}
+#home .mylo-mascot[data-pose="happy"] .mascot-arm-left,#home .mylo-mascot[data-pose="excited"] .mascot-arm-left{animation:myloHappyArm 1.25s ease-in-out infinite!important}
+#home .mylo-mascot[data-pose="waving"] .mascot-arm-right{animation:myloWaveArm 1.05s ease-in-out infinite!important}
+#home .mylo-mascot[data-pose="sleeping"] .mascot-body{animation:myloSleepBody 4.5s ease-in-out infinite!important}
+@keyframes myloBodyBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.018)}}
+@keyframes myloLeftArm{0%,100%{transform:rotate(-2deg)}48%{transform:rotate(7deg)}72%{transform:rotate(2deg)}}
+@keyframes myloRightArm{0%,100%{transform:rotate(2deg)}42%{transform:rotate(-7deg)}70%{transform:rotate(-1deg)}}
+@keyframes myloAntenna{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+@keyframes myloBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
+@keyframes myloThinkArm{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-34deg)}}
+@keyframes myloHappyArm{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-24deg)}}
+@keyframes myloWaveArm{0%,100%{transform:rotate(2deg)}25%{transform:rotate(-28deg)}55%{transform:rotate(-8deg)}80%{transform:rotate(-30deg)}}
+@keyframes myloSleepBody{0%,100%{transform:scale(1)}50%{transform:scale(1.008,1.012)}}
+@media(prefers-reduced-motion:reduce){#home .mylo-mascot,#home .mylo-mascot *{animation:none!important;transition:none!important;transform:none!important}}
 </style>
 
 </head>
@@ -1677,16 +1678,8 @@ body{background:#000!important}
   mascotThinkTimer=window.setTimeout(()=>setAllMascotsPose('idle'),3200);
  };
  mascotNodes.forEach(mascot=>{
-  const image=document.createElement('img');
-  image.className='mylo-mascot-image';
-  image.src='assets/42823.png';
-  image.alt='Mascote Mylo';
-  image.decoding='async';
-  image.draggable=false;
-  image.dataset.pose='idle';
-  mascot.querySelector('svg')?.setAttribute('aria-hidden','true');
-  mascot.appendChild(image);
   mascot.dataset.pose='idle';
+  mascot.querySelector('svg')?.removeAttribute('aria-hidden');
   mascot.removeAttribute('role');
   mascot.removeAttribute('tabindex');
  });
