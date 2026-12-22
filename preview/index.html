@@ -352,6 +352,31 @@ body{background:#000!important}
 @media(max-width:760px){.mylo-mobile-menu-trigger{display:grid}.mylo-topbar{justify-content:space-between}.mylo-chat-view{padding-top:16px}}
 @media(prefers-reduced-motion:reduce){.mylo-mascot,.mylo-mascot *{animation:none!important}}
 
+
+/* Ajustes de interface e mascote roxo */
+#home .mylo-mobile-brand,#home .mylo-sidebar-brand,#home .mylo-brand,#home .mylo-chat-heading>div:nth-child(2){display:none!important}
+#home .mylo-overview-grid{display:none!important}
+#home .mylo-section-head{display:none!important}
+#home .mylo-chat-heading{justify-content:flex-end!important}
+#home .mylo-chat-heading .mylo-mascot{display:none!important}
+#home .mylo-mascot{--mascot-size:clamp(118px,19vw,176px);width:var(--mascot-size)!important;height:var(--mascot-size)!important;margin:0 auto 25px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 15px 15px #8d5fc833);animation:myloLilacFloat 4.2s ease-in-out infinite!important;overflow:visible!important}
+#home .mylo-mascot svg{width:100%;height:100%;overflow:visible}
+#home .mylo-mascot .mascot-body{transform-origin:50% 75%;animation:myloLilacBody 4.2s ease-in-out infinite}
+#home .mylo-mascot .mascot-arm-left{transform-origin:29px 105px;animation:myloLilacWave 3.4s ease-in-out infinite}
+#home .mylo-mascot .mascot-arm-right{transform-origin:132px 91px;animation:myloLilacWaveRight 3.4s ease-in-out infinite}
+#home .mylo-mascot .mascot-antenna{transform-origin:75px 28px;animation:myloLilacAntenna 3s ease-in-out infinite}
+#home .mylo-mascot .mascot-eye{transform-box:fill-box;transform-origin:center;animation:myloLilacBlink 5.2s infinite}
+#home .mylo-mascot.thinking .mascot-arm-right{animation:myloLilacThink 1.15s ease-in-out infinite}
+#home .mylo-mascot.thinking .mascot-body{animation:myloLilacThinkBody 1.15s ease-in-out infinite}
+@keyframes myloLilacFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+@keyframes myloLilacBody{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes myloLilacWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-13deg)}}
+@keyframes myloLilacWaveRight{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}
+@keyframes myloLilacAntenna{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
+@keyframes myloLilacBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@keyframes myloLilacThink{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+@keyframes myloLilacThinkBody{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){#home .mylo-mascot,#home .mylo-mascot *{animation:none!important}}
 </style>
 
 <style>
@@ -1303,7 +1328,23 @@ body{background:#000!important}
   <main class="mylo-main">
    <header class="mylo-topbar"><div class="mylo-mobile-brand"><span class="mylo-brand-symbol">m</span><b>mylo</b></div><span class="mylo-top-date" id="mylo-date"></span><button class="mylo-mobile-menu-trigger" id="mylo-mobile-menu" aria-label="Abrir menu">☰</button><button class="mylo-mobile-profile" data-view="perfil" aria-label="Meu perfil">◉</button></header>
    <section class="mylo-onboarding" data-panel="apresentacao">
-    <div class="mylo-mascot" id="mylo-onboard-mascot" aria-label="Mascote Mylo"><svg viewBox="0 0 120 120" role="img" aria-label="Mascote Mylo"><defs><linearGradient id="myloBot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4f5"/><stop offset="1" stop-color="#a1a1aa"/></linearGradient></defs><g class="mascot-arm-left"><path d="M37 67 Q18 70 19 89 Q20 97 27 94 Q32 91 32 83 L43 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-arm-right"><path d="M83 67 Q102 70 101 89 Q100 97 93 94 Q88 91 88 83 L77 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-body"><rect x="29" y="23" width="62" height="73" rx="25" fill="url(#myloBot)" stroke="#fff" stroke-width="2"/><rect x="36" y="31" width="48" height="43" rx="18" fill="#171717"/><ellipse class="mascot-eye" cx="50" cy="51" rx="4" ry="6" fill="#f5f3ff"/><ellipse class="mascot-eye" cx="70" cy="51" rx="4" ry="6" fill="#f5f3ff"/><path d="M52 62 Q60 69 68 62" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/><rect x="48" y="81" width="24" height="5" rx="2.5" fill="#85858b"/></g></svg></div>
+    <div class="mylo-mascot" id="mylo-onboard-mascot" aria-label="Mascote Mylo"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
+ <defs>
+  <linearGradient id="myloLilacBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b8ff"/><stop offset=".48" stop-color="#bd8de9"/><stop offset="1" stop-color="#9060ca"/></linearGradient>
+  <linearGradient id="myloLilacArm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4c2ff"/><stop offset="1" stop-color="#a777dc"/></linearGradient>
+  <radialGradient id="myloCreamFace" cx=".35" cy=".25" r=".8"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f4e9d7"/></radialGradient>
+ </defs>
+ <g class="mascot-antenna"><path d="M78 28 Q73 16 68 12" fill="none" stroke="#a979dc" stroke-width="8" stroke-linecap="round"/><circle cx="65" cy="10" r="10" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-arm-left"><ellipse cx="29" cy="105" rx="13" ry="19" transform="rotate(22 29 105)" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-arm-right"><ellipse cx="132" cy="91" rx="13" ry="19" transform="rotate(-24 132 91)" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-body">
+  <path d="M42 34 C45 17 65 10 91 13 C122 16 143 39 145 72 L148 116 C149 140 137 151 116 151 L100 151 C91 151 89 139 81 139 C73 139 71 151 61 151 L43 151 C22 151 13 138 15 116 L18 72 C20 54 28 41 42 34Z" fill="url(#myloLilacBody)"/>
+  <path d="M49 37 C57 27 77 25 94 29 C116 34 129 51 130 73 C130 94 115 107 93 108 L58 107 C36 106 26 93 29 72 C31 56 38 44 49 37Z" fill="url(#myloCreamFace)"/>
+  <ellipse class="mascot-eye" cx="57" cy="72" rx="6.5" ry="9.5" fill="#241d25"/>
+  <ellipse class="mascot-eye" cx="99" cy="69" rx="6.5" ry="9.5" fill="#241d25"/>
+  <circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/>
+ </g>
+</svg></div>
     <h1>Olá. Eu sou a <span>Mylo.</span></h1>
     <p>Seu assistente pessoal para conversas, tarefas e agenda.</p>
     <div class="mylo-onboard-grid">
@@ -1316,13 +1357,45 @@ body{background:#000!important}
    </section>
    <section class="mylo-chat-view" data-panel="chat">
     <header class="mylo-chat-heading">
-     <div class="mylo-mascot" id="mylo-chat-mascot"><svg viewBox="0 0 120 120" role="img" aria-label="Mascote Mylo"><defs><linearGradient id="myloBot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4f5"/><stop offset="1" stop-color="#a1a1aa"/></linearGradient></defs><g class="mascot-arm-left"><path d="M37 67 Q18 70 19 89 Q20 97 27 94 Q32 91 32 83 L43 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-arm-right"><path d="M83 67 Q102 70 101 89 Q100 97 93 94 Q88 91 88 83 L77 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-body"><rect x="29" y="23" width="62" height="73" rx="25" fill="url(#myloBot)" stroke="#fff" stroke-width="2"/><rect x="36" y="31" width="48" height="43" rx="18" fill="#171717"/><ellipse class="mascot-eye" cx="50" cy="51" rx="4" ry="6" fill="#f5f3ff"/><ellipse class="mascot-eye" cx="70" cy="51" rx="4" ry="6" fill="#f5f3ff"/><path d="M52 62 Q60 69 68 62" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/><rect x="48" y="81" width="24" height="5" rx="2.5" fill="#85858b"/></g></svg></div>
+     <div class="mylo-mascot" id="mylo-chat-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
+ <defs>
+  <linearGradient id="myloLilacBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b8ff"/><stop offset=".48" stop-color="#bd8de9"/><stop offset="1" stop-color="#9060ca"/></linearGradient>
+  <linearGradient id="myloLilacArm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4c2ff"/><stop offset="1" stop-color="#a777dc"/></linearGradient>
+  <radialGradient id="myloCreamFace" cx=".35" cy=".25" r=".8"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f4e9d7"/></radialGradient>
+ </defs>
+ <g class="mascot-antenna"><path d="M78 28 Q73 16 68 12" fill="none" stroke="#a979dc" stroke-width="8" stroke-linecap="round"/><circle cx="65" cy="10" r="10" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-arm-left"><ellipse cx="29" cy="105" rx="13" ry="19" transform="rotate(22 29 105)" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-arm-right"><ellipse cx="132" cy="91" rx="13" ry="19" transform="rotate(-24 132 91)" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-body">
+  <path d="M42 34 C45 17 65 10 91 13 C122 16 143 39 145 72 L148 116 C149 140 137 151 116 151 L100 151 C91 151 89 139 81 139 C73 139 71 151 61 151 L43 151 C22 151 13 138 15 116 L18 72 C20 54 28 41 42 34Z" fill="url(#myloLilacBody)"/>
+  <path d="M49 37 C57 27 77 25 94 29 C116 34 129 51 130 73 C130 94 115 107 93 108 L58 107 C36 106 26 93 29 72 C31 56 38 44 49 37Z" fill="url(#myloCreamFace)"/>
+  <ellipse class="mascot-eye" cx="57" cy="72" rx="6.5" ry="9.5" fill="#241d25"/>
+  <ellipse class="mascot-eye" cx="99" cy="69" rx="6.5" ry="9.5" fill="#241d25"/>
+  <circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/>
+ </g>
+</svg></div>
      <div><h1>Mylo</h1></div>
      <div class="mylo-chat-actions"><button type="button" id="mylo-new-chat" aria-label="Nova conversa">＋</button><button type="button" id="mylo-chat-menu" aria-label="Menu">☰</button></div>
     </header>
     <div class="mylo-chat-scroll" id="mylo-chat-messages">
      <div class="mylo-chat-welcome" id="mylo-chat-welcome">
-      <div class="mylo-mascot" id="mylo-chat-welcome-mascot"><svg viewBox="0 0 120 120" role="img" aria-label="Mascote Mylo"><defs><linearGradient id="myloBot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4f5"/><stop offset="1" stop-color="#a1a1aa"/></linearGradient></defs><g class="mascot-arm-left"><path d="M37 67 Q18 70 19 89 Q20 97 27 94 Q32 91 32 83 L43 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-arm-right"><path d="M83 67 Q102 70 101 89 Q100 97 93 94 Q88 91 88 83 L77 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-body"><rect x="29" y="23" width="62" height="73" rx="25" fill="url(#myloBot)" stroke="#fff" stroke-width="2"/><rect x="36" y="31" width="48" height="43" rx="18" fill="#171717"/><ellipse class="mascot-eye" cx="50" cy="51" rx="4" ry="6" fill="#f5f3ff"/><ellipse class="mascot-eye" cx="70" cy="51" rx="4" ry="6" fill="#f5f3ff"/><path d="M52 62 Q60 69 68 62" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/><rect x="48" y="81" width="24" height="5" rx="2.5" fill="#85858b"/></g></svg></div>
+      <div class="mylo-mascot" id="mylo-chat-welcome-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
+ <defs>
+  <linearGradient id="myloLilacBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b8ff"/><stop offset=".48" stop-color="#bd8de9"/><stop offset="1" stop-color="#9060ca"/></linearGradient>
+  <linearGradient id="myloLilacArm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4c2ff"/><stop offset="1" stop-color="#a777dc"/></linearGradient>
+  <radialGradient id="myloCreamFace" cx=".35" cy=".25" r=".8"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f4e9d7"/></radialGradient>
+ </defs>
+ <g class="mascot-antenna"><path d="M78 28 Q73 16 68 12" fill="none" stroke="#a979dc" stroke-width="8" stroke-linecap="round"/><circle cx="65" cy="10" r="10" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-arm-left"><ellipse cx="29" cy="105" rx="13" ry="19" transform="rotate(22 29 105)" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-arm-right"><ellipse cx="132" cy="91" rx="13" ry="19" transform="rotate(-24 132 91)" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-body">
+  <path d="M42 34 C45 17 65 10 91 13 C122 16 143 39 145 72 L148 116 C149 140 137 151 116 151 L100 151 C91 151 89 139 81 139 C73 139 71 151 61 151 L43 151 C22 151 13 138 15 116 L18 72 C20 54 28 41 42 34Z" fill="url(#myloLilacBody)"/>
+  <path d="M49 37 C57 27 77 25 94 29 C116 34 129 51 130 73 C130 94 115 107 93 108 L58 107 C36 106 26 93 29 72 C31 56 38 44 49 37Z" fill="url(#myloCreamFace)"/>
+  <ellipse class="mascot-eye" cx="57" cy="72" rx="6.5" ry="9.5" fill="#241d25"/>
+  <ellipse class="mascot-eye" cx="99" cy="69" rx="6.5" ry="9.5" fill="#241d25"/>
+  <circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/>
+ </g>
+</svg></div>
       <h2>Como posso ajudar?</h2>
       <div class="mylo-chat-suggestions"><button type="button">Organizar meu dia</button><button type="button">Criar uma tarefa</button><button type="button">Planejar minha semana</button></div>
      </div>
@@ -1430,7 +1503,23 @@ body{background:#000!important}
  $('mylo-chat-suggestions')?.addEventListener('click',()=>{});
  document.querySelectorAll('.mylo-chat-suggestions button').forEach(button=>button.addEventListener('click',()=>{$('mylo-chat-input').value=button.textContent.trim();$('mylo-chat-input').focus();}));
  $('mylo-chat-form')?.addEventListener('submit',event=>{event.preventDefault();const input=$('mylo-chat-input');const message=input.value.trim();if(!message)return;const welcome=$('mylo-chat-welcome');welcome?.remove();const bubble=document.createElement('div');bubble.className='mylo-chat-message user';bubble.textContent=message;$('mylo-chat-messages').appendChild(bubble);input.value='';const notice=document.createElement('div');notice.className='mylo-chat-message';notice.textContent='Sua mensagem foi adicionada à interface. A integração com a IA ainda está sendo preparada; por enquanto, não consigo responder de verdade.';$('mylo-chat-messages').appendChild(notice);$('mylo-chat-messages').scrollTop=$('mylo-chat-messages').scrollHeight;});
- $('mylo-new-chat')?.addEventListener('click',()=>{$('mylo-chat-messages').innerHTML='<div class="mylo-chat-welcome" id="mylo-chat-welcome"><div class="mylo-mascot"><svg viewBox="0 0 120 120" role="img" aria-label="Mascote Mylo"><defs><linearGradient id="myloBot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4f5"/><stop offset="1" stop-color="#a1a1aa"/></linearGradient></defs><g class="mascot-arm-left"><path d="M37 67 Q18 70 19 89 Q20 97 27 94 Q32 91 32 83 L43 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-arm-right"><path d="M83 67 Q102 70 101 89 Q100 97 93 94 Q88 91 88 83 L77 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-body"><rect x="29" y="23" width="62" height="73" rx="25" fill="url(#myloBot)" stroke="#fff" stroke-width="2"/><rect x="36" y="31" width="48" height="43" rx="18" fill="#171717"/><ellipse class="mascot-eye" cx="50" cy="51" rx="4" ry="6" fill="#f5f3ff"/><ellipse class="mascot-eye" cx="70" cy="51" rx="4" ry="6" fill="#f5f3ff"/><path d="M52 62 Q60 69 68 62" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/><rect x="48" y="81" width="24" height="5" rx="2.5" fill="#85858b"/></g></svg></div><h2>Nova conversa</h2><p>O que você gostaria de fazer agora?</p></div>';});
+ $('mylo-new-chat')?.addEventListener('click',()=>{$('mylo-chat-messages').innerHTML='<div class="mylo-chat-welcome" id="mylo-chat-welcome"><div class="mylo-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
+ <defs>
+  <linearGradient id="myloLilacBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b8ff"/><stop offset=".48" stop-color="#bd8de9"/><stop offset="1" stop-color="#9060ca"/></linearGradient>
+  <linearGradient id="myloLilacArm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4c2ff"/><stop offset="1" stop-color="#a777dc"/></linearGradient>
+  <radialGradient id="myloCreamFace" cx=".35" cy=".25" r=".8"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f4e9d7"/></radialGradient>
+ </defs>
+ <g class="mascot-antenna"><path d="M78 28 Q73 16 68 12" fill="none" stroke="#a979dc" stroke-width="8" stroke-linecap="round"/><circle cx="65" cy="10" r="10" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-arm-left"><ellipse cx="29" cy="105" rx="13" ry="19" transform="rotate(22 29 105)" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-arm-right"><ellipse cx="132" cy="91" rx="13" ry="19" transform="rotate(-24 132 91)" fill="url(#myloLilacArm)"/></g>
+ <g class="mascot-body">
+  <path d="M42 34 C45 17 65 10 91 13 C122 16 143 39 145 72 L148 116 C149 140 137 151 116 151 L100 151 C91 151 89 139 81 139 C73 139 71 151 61 151 L43 151 C22 151 13 138 15 116 L18 72 C20 54 28 41 42 34Z" fill="url(#myloLilacBody)"/>
+  <path d="M49 37 C57 27 77 25 94 29 C116 34 129 51 130 73 C130 94 115 107 93 108 L58 107 C36 106 26 93 29 72 C31 56 38 44 49 37Z" fill="url(#myloCreamFace)"/>
+  <ellipse class="mascot-eye" cx="57" cy="72" rx="6.5" ry="9.5" fill="#241d25"/>
+  <ellipse class="mascot-eye" cx="99" cy="69" rx="6.5" ry="9.5" fill="#241d25"/>
+  <circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/>
+ </g>
+</svg></div><h2>Nova conversa</h2><p>O que você gostaria de fazer agora?</p></div>';});
  
  const menuPanel=$('mylo-menu-panel'),menuBackdrop=$('mylo-menu-backdrop');
  const setMenu=open=>{menuPanel?.classList.toggle('open',open);menuBackdrop?.classList.toggle('open',open);};
