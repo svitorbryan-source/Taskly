@@ -1911,19 +1911,32 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
      <div class="mylo-assistant-top"><span class="mylo-ai-mark">✳</span><span class="mylo-ai-label">MYLO ASSISTENTE</span><span class="mylo-online-dot"></span></div>
      <h2>O que está na sua cabeça?</h2><p>Ideias, planos ou tarefas. Comece por aqui.</p>
      <form id="mylo-prompt-form" class="mylo-prompt-box"><textarea id="mylo-prompt" rows="2" placeholder="Me ajude a organizar meu dia..." aria-label="Escreva para a Mylo"></textarea><button type="submit" aria-label="Enviar mensagem">↑</button></form>
-     <div class="mylo-prompt-hint">A conversa com a IA será ativada na próxima etapa.</div>
+     <div class="mylo-prompt-hint">A Mylo está pronta para conversar com você.</div>
     </section>
     <div class="mylo-section-head"><div><p class="mylo-eyebrow">VISÃO GERAL</p><h2>Seu dia em foco</h2></div><span class="mylo-section-date" id="mylo-short-date"></span></div>
     <div class="mylo-overview-grid">
-     <button class="mylo-overview-card" data-view="tarefas"><span class="mylo-overview-icon">▤</span><strong>Tarefas</strong><b>0</b><small>Atividades por organizar</small><span class="mylo-card-arrow">↗</span></button>
-     <button class="mylo-overview-card" data-view="agenda"><span class="mylo-overview-icon">▦</span><strong>Agenda</strong><b>0</b><small>Compromissos próximos</small><span class="mylo-card-arrow">↗</span></button>
+     <button class="mylo-overview-card" data-view="tarefas"><span class="mylo-overview-icon">▤</span><strong>Tarefas</strong><b id="home-task-count">0</b><small>Atividades pendentes</small><span class="mylo-card-arrow">↗</span></button>
+     <button class="mylo-overview-card" data-view="agenda"><span class="mylo-overview-icon">▦</span><strong>Agenda</strong><b id="home-event-count">0</b><small>Compromissos próximos</small><span class="mylo-card-arrow">↗</span></button>
      <button class="mylo-overview-card" data-view="assistente"><span class="mylo-overview-icon">✳</span><strong>Assistente</strong><b>—</b><small>Converse com a Mylo</small><span class="mylo-card-arrow">↗</span></button>
     </div>
     <section class="mylo-bottom-note"><span>✦</span><div><strong>Um passo de cada vez.</strong><p>Você não precisa organizar tudo agora. Comece pelo que importa.</p></div></section>
    </section>
-   <section class="mylo-view" data-panel="tarefas"><div class="mylo-page-heading"><p class="mylo-eyebrow">ORGANIZAÇÃO</p><h1>Suas tarefas</h1><p>Coloque suas prioridades em ordem, sem complicar.</p></div><div class="mylo-empty-state"><span>▤</span><h2>Seu espaço está livre.</h2><p>A criação e o acompanhamento de tarefas serão implementados nesta etapa do desenvolvimento.</p></div></section>
-   <section class="mylo-view" data-panel="agenda"><div class="mylo-page-heading"><p class="mylo-eyebrow">PLANEJAMENTO</p><h1>Sua agenda</h1><p>Tenha seus compromissos em um só lugar.</p></div><div class="mylo-empty-state"><span>▦</span><h2>Sua agenda começa aqui.</h2><p>O calendário e os lembretes serão conectados em uma próxima etapa.</p></div></section>
-   <section class="mylo-view" data-panel="assistente"><div class="mylo-page-heading"><p class="mylo-eyebrow">SEU ASSISTENTE PESSOAL</p><h1>Converse com a Mylo</h1><p>Uma conversa natural para transformar pensamentos em próximos passos.</p></div><div class="mylo-empty-state mylo-assistant-empty"><span>✳</span><h2>Estou sendo preparada.</h2><p>A interface está pronta para receber a integração com o modelo de IA. Ainda não envia mensagens para um modelo.</p></div></section>
+   <section class="mylo-view" data-panel="tarefas">
+ <div class="mylo-page-heading"><p class="mylo-eyebrow">ORGANIZAÇÃO</p><h1>Suas tarefas</h1><p>Organize prioridades e acompanhe seu progresso.</p></div>
+ <div class="workspace-stats"><article><span>Pendentes</span><strong id="task-pending-count">0</strong></article><article><span>Concluídas</span><strong id="task-done-count">0</strong></article><article><span>Progresso</span><strong id="task-progress">0%</strong></article></div>
+ <form id="task-form" class="workspace-form"><input id="task-title" maxlength="120" required placeholder="O que você precisa fazer?" aria-label="Título da tarefa"><div class="workspace-form-row"><select id="task-priority" aria-label="Prioridade"><option value="normal">Prioridade normal</option><option value="high">Alta prioridade</option><option value="low">Baixa prioridade</option></select><select id="task-category" aria-label="Categoria"><option>Geral</option><option>Estudos</option><option>Trabalho</option><option>Pessoal</option><option>Saúde</option></select><input id="task-date" type="date" aria-label="Prazo"></div><button class="workspace-primary" type="submit" id="task-submit">Adicionar tarefa</button><button class="workspace-cancel" type="button" id="task-cancel" hidden>Cancelar edição</button></form>
+ <div class="workspace-toolbar"><input id="task-search" type="search" placeholder="Buscar tarefas..." aria-label="Buscar tarefas"><select id="task-filter" aria-label="Filtrar tarefas"><option value="all">Todas</option><option value="open">Pendentes</option><option value="done">Concluídas</option><option value="overdue">Atrasadas</option></select><select id="task-sort" aria-label="Ordenar tarefas"><option value="date">Prazo</option><option value="priority">Prioridade</option><option value="created">Mais recentes</option><option value="title">Nome</option></select></div>
+ <div class="workspace-list-head"><strong>Lista de tarefas</strong><button type="button" id="task-clear-done">Limpar concluídas</button></div><div id="task-list" class="workspace-list" aria-live="polite"></div>
+ </section>
+   <section class="mylo-view" data-panel="agenda">
+ <div class="mylo-page-heading"><p class="mylo-eyebrow">PLANEJAMENTO</p><h1>Sua agenda</h1><p>Seus compromissos organizados por dia.</p></div>
+ <div class="workspace-stats"><article><span>Hoje</span><strong id="event-today-count">0</strong></article><article><span>Próximos</span><strong id="event-upcoming-count">0</strong></article><article><span>Total</span><strong id="event-total-count">0</strong></article></div>
+ <form id="event-form" class="workspace-form"><input id="event-title" maxlength="120" required placeholder="Nome do compromisso" aria-label="Nome do compromisso"><div class="workspace-form-row"><input id="event-date" type="date" required aria-label="Data"><input id="event-time" type="time" aria-label="Horário"><select id="event-category" aria-label="Categoria"><option>Geral</option><option>Estudos</option><option>Trabalho</option><option>Pessoal</option><option>Saúde</option></select></div><input id="event-notes" maxlength="240" placeholder="Observações (opcional)" aria-label="Observações"><button class="workspace-primary" id="event-submit" type="submit">Adicionar compromisso</button><button class="workspace-cancel" type="button" id="event-cancel" hidden>Cancelar edição</button></form>
+ <div class="workspace-calendar"><div class="calendar-head"><button type="button" id="calendar-prev" aria-label="Mês anterior">‹</button><strong id="calendar-month"></strong><button type="button" id="calendar-next" aria-label="Próximo mês">›</button><button type="button" id="calendar-today">Hoje</button></div><div class="calendar-grid" id="calendar-grid"></div></div>
+ <div class="workspace-toolbar"><input id="event-search" type="search" placeholder="Buscar compromissos..." aria-label="Buscar compromissos"><select id="event-filter" aria-label="Filtrar compromissos"><option value="all">Todos</option><option value="upcoming">Próximos</option><option value="past">Anteriores</option></select></div>
+ <div class="workspace-list-head"><strong id="event-list-heading">Compromissos</strong><span id="event-selected-date"></span></div><div id="event-list" class="workspace-list" aria-live="polite"></div>
+ </section>
+   <section class="mylo-view" data-panel="assistente"><div class="mylo-page-heading"><p class="mylo-eyebrow">SEU ASSISTENTE PESSOAL</p><h1>Converse com a Mylo</h1><p>Uma conversa natural para transformar pensamentos em próximos passos.</p></div><button type="button" class="workspace-primary" id="assistant-open-chat">Abrir conversa</button></section>
    <section class="mylo-view" data-panel="perfil"><div class="mylo-page-heading"><p class="mylo-eyebrow">CONTA</p><h1>Meu perfil</h1><p>Informações da sua conta Mylo.</p></div><div class="mylo-profile-card"><span class="mylo-avatar large" id="mylo-profile-avatar">M</span><div><strong id="mylo-profile-email">Conta autenticada</strong><p>Conta conectada pelo Supabase.</p></div></div><button class="mylo-profile-logout" id="profile-logout">Sair da conta</button></section>
   </main>
   
@@ -2323,6 +2336,69 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  else if(location.hash==='#home')show('auth');
  else show('auth');
  if(supabaseClient){supabaseClient.auth.getSession().then(({data,error})=>{if(!error&&data.session?.user){openMyloAfterAuth(data.session.user);}});}
+
+ // Workspace local: os dados ficam isolados por conta e neste navegador.
+ const workspaceKey=kind=>'mylo-'+kind+'-v1-'+(currentMyloUser?.id||'guest');
+ const readWorkspace=kind=>{try{const value=JSON.parse(localStorage.getItem(workspaceKey(kind))||'[]');return Array.isArray(value)?value:[]}catch{return []}};
+ const writeWorkspace=(kind,items)=>{try{localStorage.setItem(workspaceKey(kind),JSON.stringify(items));return true}catch{notifyWorkspace('Armazenamento cheio. Remova alguns itens e tente novamente.');return false}};
+ const notifyWorkspace=message=>{let node=$('mylo-workspace-toast');if(!node){node=document.createElement('div');node.id='mylo-workspace-toast';node.className='mylo-feedback-toast';node.setAttribute('role','status');$('home')?.append(node)}node.textContent=message;node.classList.add('is-visible');clearTimeout(window.__myloWorkspaceToast);window.__myloWorkspaceToast=setTimeout(()=>node.classList.remove('is-visible'),2400)};
+ let workspaceTasks=[],workspaceEvents=[],editingTaskId=null,editingEventId=null,calendarCursor=new Date(),selectedCalendarDate=new Date();
+ const isoDate=d=>{const x=new Date(d);return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-')};
+ const dateLabel=value=>value?new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(value+'T12:00:00')):'Sem prazo';
+ const safeText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const taskFormReset=()=>{editingTaskId=null;$('task-form')?.reset();$('task-submit').textContent='Adicionar tarefa';$('task-cancel').hidden=true};
+ const eventFormReset=()=>{editingEventId=null;$('event-form')?.reset();$('event-date').value=isoDate(selectedCalendarDate);$('event-submit').textContent='Adicionar compromisso';$('event-cancel').hidden=true};
+ const renderTasks=()=>{
+  const today=isoDate(new Date()),pending=workspaceTasks.filter(x=>!x.done),done=workspaceTasks.filter(x=>x.done),overdue=pending.filter(x=>x.date&&x.date<today);
+  $('task-pending-count').textContent=pending.length;$('task-done-count').textContent=done.length;$('task-progress').textContent=(workspaceTasks.length?Math.round(done.length/workspaceTasks.length*100):0)+'%';$('home-task-count').textContent=pending.length;
+  const q=$('task-search').value.trim().toLocaleLowerCase('pt-BR'),filter=$('task-filter').value,sort=$('task-sort').value;
+  let list=workspaceTasks.filter(x=>x.title.toLocaleLowerCase('pt-BR').includes(q)||x.category.toLocaleLowerCase('pt-BR').includes(q));
+  if(filter==='open')list=list.filter(x=>!x.done);if(filter==='done')list=list.filter(x=>x.done);if(filter==='overdue')list=list.filter(x=>!x.done&&x.date&&x.date<today);
+  list.sort((a,b)=>sort==='priority'?({high:0,normal:1,low:2}[a.priority]-{high:0,normal:1,low:2}[b.priority]):sort==='created'?b.createdAt-a.createdAt:sort==='title'?a.title.localeCompare(b.title,'pt-BR'):(a.date||'9999').localeCompare(b.date||'9999'));
+  const root=$('task-list');root.replaceChildren();
+  if(!list.length){const empty=document.createElement('div');empty.className='workspace-empty';empty.textContent=q?'Nenhuma tarefa corresponde à busca.':filter==='done'?'Nenhuma tarefa concluída ainda.':'Nenhuma tarefa por aqui. Adicione a primeira acima.';root.append(empty);return}
+  list.forEach(task=>{const row=document.createElement('article');row.className='workspace-item'+(task.done?' done':'')+(!task.done&&task.date&&task.date<today?' overdue':'');row.innerHTML='<input class="workspace-check" type="checkbox" aria-label="Marcar como concluída" '+(task.done?'checked':'')+'><div class="workspace-item-main"><span class="workspace-item-title">'+safeText(task.title)+'</span><div class="workspace-item-meta"><span class="workspace-tag '+(task.priority==='high'?'high':'')+'">'+({high:'Prioridade alta',normal:'Normal',low:'Baixa'}[task.priority]||'Normal')+'</span><span class="workspace-tag">'+safeText(task.category)+'</span><span>'+dateLabel(task.date)+'</span></div></div><div class="workspace-item-actions"><button type="button" data-edit aria-label="Editar tarefa">✎</button><button type="button" data-delete aria-label="Excluir tarefa">×</button></div>';
+   row.querySelector('input').addEventListener('change',e=>{task.done=e.target.checked;writeWorkspace('tasks',workspaceTasks);renderTasks()});
+   row.querySelector('[data-edit]').addEventListener('click',()=>{editingTaskId=task.id;$('task-title').value=task.title;$('task-priority').value=task.priority;$('task-category').value=task.category;$('task-date').value=task.date||'';$('task-submit').textContent='Salvar alterações';$('task-cancel').hidden=false;$('task-title').focus()});
+   row.querySelector('[data-delete]').addEventListener('click',()=>{if(!confirm('Excluir esta tarefa?'))return;workspaceTasks=workspaceTasks.filter(x=>x.id!==task.id);writeWorkspace('tasks',workspaceTasks);renderTasks();notifyWorkspace('Tarefa excluída.')});
+   root.append(row);
+  });
+ };
+ const renderEvents=()=>{
+  const today=isoDate(new Date()),upcoming=workspaceEvents.filter(x=>x.date>=today);
+  $('event-today-count').textContent=workspaceEvents.filter(x=>x.date===today).length;$('event-upcoming-count').textContent=upcoming.length;$('event-total-count').textContent=workspaceEvents.length;$('home-event-count').textContent=upcoming.length;
+  const q=$('event-search').value.trim().toLocaleLowerCase('pt-BR'),filter=$('event-filter').value;
+  let list=workspaceEvents.filter(x=>x.title.toLocaleLowerCase('pt-BR').includes(q)||x.category.toLocaleLowerCase('pt-BR').includes(q)||String(x.notes||'').toLocaleLowerCase('pt-BR').includes(q));
+  if(filter==='upcoming')list=list.filter(x=>x.date>=today);if(filter==='past')list=list.filter(x=>x.date<today);
+  list.sort((a,b)=>(a.date+'T'+(a.time||'23:59')).localeCompare(b.date+'T'+(b.time||'23:59')));
+  $('event-selected-date').textContent='';$('event-list-heading').textContent=filter==='past'?'Compromissos anteriores':filter==='upcoming'?'Próximos compromissos':'Todos os compromissos';
+  const root=$('event-list');root.replaceChildren();
+  if(!list.length){const empty=document.createElement('div');empty.className='workspace-empty';empty.textContent=q?'Nenhum compromisso encontrado.':'Nenhum compromisso cadastrado. Adicione um acima.';root.append(empty);return}
+  list.forEach(event=>{const row=document.createElement('article');row.className='workspace-item';row.innerHTML='<div class="workspace-item-main" style="grid-column:1/3"><span class="workspace-item-title">'+safeText(event.title)+'</span><div class="workspace-item-meta"><span>'+dateLabel(event.date)+'</span><span>'+(event.time?safeText(event.time):'Horário não definido')+'</span><span class="workspace-tag">'+safeText(event.category)+'</span></div>'+(event.notes?'<span class="workspace-item-meta">'+safeText(event.notes)+'</span>':'')+'</div><div class="workspace-item-actions"><button type="button" data-edit aria-label="Editar compromisso">✎</button><button type="button" data-delete aria-label="Excluir compromisso">×</button></div>';
+   row.querySelector('[data-edit]').addEventListener('click',()=>{editingEventId=event.id;$('event-title').value=event.title;$('event-date').value=event.date;$('event-time').value=event.time||'';$('event-category').value=event.category;$('event-notes').value=event.notes||'';$('event-submit').textContent='Salvar alterações';$('event-cancel').hidden=false;$('event-title').focus()});
+   row.querySelector('[data-delete]').addEventListener('click',()=>{if(!confirm('Excluir este compromisso?'))return;workspaceEvents=workspaceEvents.filter(x=>x.id!==event.id);writeWorkspace('events',workspaceEvents);renderWorkspace();notifyWorkspace('Compromisso excluído.')});
+   root.append(row);
+  });
+ };
+ const renderCalendar=()=>{
+  const year=calendarCursor.getFullYear(),month=calendarCursor.getMonth(),first=new Date(year,month,1),start=new Date(year,month,1-first.getDay()),today=isoDate(new Date()),selected=isoDate(selectedCalendarDate);
+  $('calendar-month').textContent=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(calendarCursor);
+  const root=$('calendar-grid');root.replaceChildren();['D','S','T','Q','Q','S','S'].forEach(label=>{const n=document.createElement('span');n.className='calendar-day-label';n.textContent=label;root.append(n)});
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=isoDate(d),has=workspaceEvents.some(e=>e.date===key),button=document.createElement('button');button.type='button';button.className='calendar-day'+(d.getMonth()!==month?' muted':'')+(key===today?' today':'')+(key===selected?' selected':'')+(has?' has-events':'');button.textContent=d.getDate();button.setAttribute('aria-label',dateLabel(key)+(has?', possui compromissos':''));button.addEventListener('click',()=>{selectedCalendarDate=d;renderCalendar();$('event-date').value=key;$('event-selected-date').textContent=dateLabel(key);const dayEvents=workspaceEvents.filter(e=>e.date===key);if(dayEvents.length){$('event-list-heading').textContent='Compromissos de '+dateLabel(key);renderEventsForDate(key)}else{$('event-list-heading').textContent='Nenhum compromisso em '+dateLabel(key);$('event-list').innerHTML='<div class="workspace-empty">Dia livre. Você pode adicionar um compromisso para esta data.</div>'}});root.append(button)}
+ };
+ const renderEventsForDate=key=>{const root=$('event-list');root.replaceChildren();workspaceEvents.filter(e=>e.date===key).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).forEach(event=>{const row=document.createElement('article');row.className='workspace-item';row.innerHTML='<div class="workspace-item-main" style="grid-column:1/3"><span class="workspace-item-title">'+safeText(event.title)+'</span><div class="workspace-item-meta"><span>'+(event.time?safeText(event.time):'Horário não definido')+'</span><span class="workspace-tag">'+safeText(event.category)+'</span></div></div><div class="workspace-item-actions"><button type="button" data-edit aria-label="Editar">✎</button><button type="button" data-delete aria-label="Excluir">×</button></div>';row.querySelector('[data-edit]').onclick=()=>{editingEventId=event.id;$('event-title').value=event.title;$('event-date').value=event.date;$('event-time').value=event.time||'';$('event-category').value=event.category;$('event-notes').value=event.notes||'';$('event-submit').textContent='Salvar alterações';$('event-cancel').hidden=false};row.querySelector('[data-delete]').onclick=()=>{if(!confirm('Excluir este compromisso?'))return;workspaceEvents=workspaceEvents.filter(x=>x.id!==event.id);writeWorkspace('events',workspaceEvents);renderWorkspace()};root.append(row)})};
+ const renderWorkspace=()=>{renderTasks();renderEvents();renderCalendar()};
+ const initWorkspace=()=>{workspaceTasks=readWorkspace('tasks');workspaceEvents=readWorkspace('events');renderWorkspace();eventFormReset();};
+ $('task-form')?.addEventListener('submit',e=>{e.preventDefault();const title=$('task-title').value.trim();if(!title)return;const data={id:editingTaskId||'task-'+Date.now(),title,priority:$('task-priority').value,category:$('task-category').value,date:$('task-date').value,done:editingTaskId?(workspaceTasks.find(x=>x.id===editingTaskId)?.done||false):false,createdAt:editingTaskId?(workspaceTasks.find(x=>x.id===editingTaskId)?.createdAt||Date.now()):Date.now()};if(editingTaskId)workspaceTasks=workspaceTasks.map(x=>x.id===editingTaskId?data:x);else workspaceTasks.unshift(data);if(writeWorkspace('tasks',workspaceTasks)){taskFormReset();renderTasks();notifyWorkspace(editingTaskId?'Tarefa atualizada.':'Tarefa adicionada.')}});
+ $('task-cancel')?.addEventListener('click',taskFormReset);['task-search','task-filter','task-sort'].forEach(id=>$(id)?.addEventListener(id==='task-search'?'input':'change',renderTasks));
+ $('task-clear-done')?.addEventListener('click',()=>{const n=workspaceTasks.filter(x=>x.done).length;if(!n){notifyWorkspace('Não há tarefas concluídas.');return}if(!confirm('Remover '+n+' tarefa(s) concluída(s)?'))return;workspaceTasks=workspaceTasks.filter(x=>!x.done);writeWorkspace('tasks',workspaceTasks);renderTasks();notifyWorkspace('Tarefas concluídas removidas.')});
+ $('event-form')?.addEventListener('submit',e=>{e.preventDefault();const title=$('event-title').value.trim(),date=$('event-date').value;if(!title||!date)return;const data={id:editingEventId||'event-'+Date.now(),title,date,time:$('event-time').value,category:$('event-category').value,notes:$('event-notes').value.trim()};if(editingEventId)workspaceEvents=workspaceEvents.map(x=>x.id===editingEventId?data:x);else workspaceEvents.push(data);if(writeWorkspace('events',workspaceEvents)){eventFormReset();renderWorkspace();notifyWorkspace(editingEventId?'Compromisso atualizado.':'Compromisso adicionado.')}});
+ $('event-cancel')?.addEventListener('click',eventFormReset);['event-search','event-filter'].forEach(id=>$(id)?.addEventListener(id==='event-search'?'input':'change',renderEvents));
+ $('calendar-prev')?.addEventListener('click',()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()});$('calendar-next')?.addEventListener('click',()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar()});$('calendar-today')?.addEventListener('click',()=>{calendarCursor=new Date();selectedCalendarDate=new Date();$('event-date').value=isoDate(new Date());renderCalendar();renderEvents()});
+ $('assistant-open-chat')?.addEventListener('click',()=>{switchMyloView('chat');$('mylo-chat-input')?.focus()});
+ const previousOpenMyloAfterAuth=openMyloAfterAuth;
+ openMyloAfterAuth=user=>{previousOpenMyloAfterAuth(user);initWorkspace()};
+
 })();
 </script>
 
@@ -2394,5 +2470,49 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 #home .mylo-menu-divider{margin:12px 3px;background:#252525}
 @media(max-width:760px){#home .mylo-menu-panel{top:8px;right:8px;width:min(350px,calc(100vw - 16px));max-height:calc(100svh - 16px);border-radius:20px}}
 @media(prefers-reduced-motion:reduce){#home .mylo-feedback-toast{transition:none!important}}
+</style>
+
+<style id="mylo-workspace-v1">
+#home .workspace-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+#home .workspace-stats article{padding:14px 15px;border:1px solid #252525;border-radius:14px;background:#111;display:grid;gap:7px}
+#home .workspace-stats span{font-size:10px;color:#858585}#home .workspace-stats strong{font-size:22px;letter-spacing:-.8px;color:#f4f4f4}
+#home .workspace-form{display:grid;gap:10px;padding:16px;border:1px solid #292929;border-radius:16px;background:#101010}
+#home .workspace-form input,#home .workspace-form select,#home .workspace-toolbar input,#home .workspace-toolbar select{min-width:0;width:100%;height:43px;padding:0 12px;border:1px solid #303030;border-radius:10px;background:#0a0a0a;color:#eee;font:11px var(--font);outline:none}
+#home .workspace-form input:focus,#home .workspace-form select:focus,#home .workspace-toolbar input:focus,#home .workspace-toolbar select:focus{border-color:#777;box-shadow:0 0 0 2px #ffffff0d}
+#home .workspace-form-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#home .workspace-primary{min-height:43px;padding:0 15px;border:1px solid #eee;border-radius:11px;background:#eee;color:#111;font:700 11px var(--font);transition:transform .18s,background .18s}
+#home .workspace-primary:active{transform:scale(.985);background:#d7d7d7}
+#home .workspace-cancel{min-height:36px;border:1px solid #303030;border-radius:10px;background:#151515;color:#bbb;font:600 10px var(--font)}
+#home .workspace-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 150px 145px;gap:8px;margin:16px 0}
+#home .workspace-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 10px}
+#home .workspace-list-head strong{font-size:12px}#home .workspace-list-head button{border:0;background:transparent;color:#999;font:10px var(--font)}
+#home .workspace-list{display:grid;gap:8px}
+#home .workspace-item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px;border:1px solid #252525;border-radius:13px;background:#101010;min-width:0}
+#home .workspace-check{width:19px;height:19px;accent-color:#eee}
+#home .workspace-item-main{min-width:0;display:grid;gap:5px}
+#home .workspace-item-title{font-size:11px;font-weight:650;overflow-wrap:anywhere;color:#eee}
+#home .workspace-item-meta{display:flex;flex-wrap:wrap;gap:7px;color:#858585;font-size:9px}
+#home .workspace-item.done .workspace-item-title{text-decoration:line-through;color:#777}
+#home .workspace-item.overdue{border-color:#704343}
+#home .workspace-tag{padding:3px 6px;border:1px solid #333;border-radius:6px;color:#aaa;font-size:8px}
+#home .workspace-tag.high{border-color:#754646;color:#e3aaaa}
+#home .workspace-item-actions{display:flex;gap:4px}
+#home .workspace-item-actions button{width:29px;height:29px;border:1px solid #292929;border-radius:8px;background:#171717;color:#aaa;font-size:12px}
+#home .workspace-empty{padding:27px 15px;border:1px dashed #303030;border-radius:13px;text-align:center;color:#858585;font-size:10px;line-height:1.7}
+#home .workspace-calendar{margin:16px 0;padding:15px;border:1px solid #292929;border-radius:15px;background:#101010}
+#home .calendar-head{display:flex;align-items:center;gap:8px;margin-bottom:13px}
+#home .calendar-head strong{flex:1;text-align:center;font-size:12px}
+#home .calendar-head button{width:30px;height:30px;border:1px solid #303030;border-radius:8px;background:#171717;color:#ddd}
+#home .calendar-head #calendar-today{width:auto;padding:0 9px;font-size:9px}
+#home .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#home .calendar-day-label{text-align:center;color:#777;font-size:8px;padding:5px 0}
+#home .calendar-day{position:relative;min-height:36px;border:1px solid transparent;border-radius:8px;background:transparent;color:#bbb;font:10px var(--font)}
+#home .calendar-day.muted{opacity:.25}#home .calendar-day.selected{background:#eee;color:#111;font-weight:800}
+#home .calendar-day.today:not(.selected){border-color:#777;color:#fff}
+#home .calendar-day.has-events:after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;border-radius:50%;background:#bbb;transform:translateX(-50%)}
+#home .calendar-day.selected.has-events:after{background:#111}
+#home #event-selected-date{font-size:9px;color:#888}
+@media(max-width:600px){#home .workspace-stats{gap:7px}#home .workspace-stats article{padding:11px 10px}#home .workspace-stats strong{font-size:19px}#home .workspace-form{padding:12px}#home .workspace-form-row{grid-template-columns:1fr 1fr}#home .workspace-form-row>*:last-child{grid-column:1/-1}#home .workspace-toolbar{grid-template-columns:minmax(0,1fr) 115px}#home #task-sort{grid-column:1/-1}#home .workspace-item{padding:11px;gap:8px}#home .workspace-item-actions button{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){#home .workspace-primary{transition:none}}
 </style>
 </body></html>
