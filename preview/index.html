@@ -2030,6 +2030,30 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
+ // Diagnóstico leve de erros do navegador para autenticação.
+ const reportAuthRuntimeError = message => {
+  const output = document.getElementById('auth-error');
+  if (output && document.getElementById('auth')?.classList.contains('active')) {
+   output.textContent = 'Erro interno do aplicativo: ' + String(message || 'falha desconhecida').slice(0, 220);
+  }
+ };
+ window.addEventListener('error', event => {
+  reportAuthRuntimeError(event.message || event.error?.message || 'Erro de execução');
+ });
+ window.addEventListener('unhandledrejection', event => {
+  reportAuthRuntimeError(event.reason?.message || event.reason || 'Falha em operação assíncrona');
+ });
+ document.addEventListener('click', event => {
+  const button = event.target.closest('#auth-submit, #auth .social-button[data-provider]');
+  if (!button) return;
+  const label = document.getElementById('auth-error');
+  window.setTimeout(() => {
+   if (!label || !document.getElementById('auth')?.classList.contains('active')) return;
+   if (button.disabled || button.getAttribute('aria-busy') === 'true') return;
+   if (label.textContent.trim()) return;
+   label.textContent = 'O toque foi recebido, mas a autenticação não iniciou. Atualize a página e tente novamente; se persistir, envie esta mensagem.';
+  }, 1400);
+ }, true);
  const $ = id => document.getElementById(id);
  const auth = $('auth');
  const about = $('about');
