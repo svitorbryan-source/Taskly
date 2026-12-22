@@ -1914,10 +1914,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
      <form id="mylo-prompt-form" class="mylo-prompt-box"><textarea id="mylo-prompt" rows="2" placeholder="Me ajude a organizar meu dia..." aria-label="Escreva para a Mylo"></textarea><button type="submit" aria-label="Enviar mensagem">↑</button></form>
      <div class="mylo-prompt-hint">A Mylo está pronta para conversar com você.</div>
     </section>
-    <div class="mylo-section-head"><div><p class="mylo-eyebrow">VISÃO GERAL</p><h2>Seu dia em foco</h2></div><span class="mylo-section-date" id="mylo-short-date"></span></div>
-    <div class="mylo-overview-grid">
-<button class="mylo-overview-card" data-view="agenda"><span class="mylo-overview-icon">▦</span><strong>Agenda</strong><b id="home-event-count">0</b><small>Compromissos próximos</small><span class="mylo-card-arrow">↗</span></button>
-</div>
+    <div class="mylo-section-head"><div><p class="mylo-eyebrow">SEU ASSISTENTE</p><h2>Deixe a organização com a Mylo</h2></div><span class="mylo-section-date" id="mylo-short-date"></span></div>
+    <section class="mylo-bottom-note mylo-autopilot-note"><span>✳</span><div><strong>Tarefas e compromissos, direto na conversa.</strong><p>Peça para a Mylo criar lembretes, organizar prioridades, atualizar tarefas e planejar sua semana. Sem precisar abrir outras páginas.</p></div></section>
     <section class="mylo-bottom-note"><span>✦</span><div><strong>Um passo de cada vez.</strong><p>Você não precisa organizar tudo agora. Comece pelo que importa.</p></div></section>
    </section>
    
@@ -1925,11 +1923,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
    
    <section class="mylo-view mylo-library-view" data-panel="biblioteca">
  <button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button>
- <div class="mylo-page-heading"><p class="mylo-eyebrow">SEUS ARQUIVOS</p><h1>Biblioteca</h1><p>Guarde arquivos importantes neste dispositivo e anexe-os à conversa quando quiser que a Mylo analise o conteúdo.</p></div>
+ <div class="mylo-page-heading"><p class="mylo-eyebrow">SEUS ARQUIVOS</p><h1>Biblioteca</h1><p>Guarde seus arquivos neste dispositivo e mantenha tudo organizado em um só lugar.</p></div>
  <div class="mylo-library-upload"><input id="mylo-library-input" type="file" multiple accept="image/*,.pdf,.txt,.md,.doc,.docx,.csv,.xlsx" hidden><button type="button" id="mylo-library-add"><span>＋</span><strong>Adicionar arquivos</strong><small>PDF, imagens e documentos · até 20 MB por arquivo</small></button></div>
  <div class="mylo-library-toolbar"><strong>Arquivos salvos</strong><span id="mylo-library-count">0 arquivos</span></div>
  <div id="mylo-library-list" class="mylo-library-list" aria-live="polite"><div class="mylo-library-empty">Nenhum arquivo salvo ainda.</div></div>
- <p class="mylo-personalize-foot">Os arquivos ficam neste navegador. Para análise pela IA, anexe o arquivo diretamente no chat. A biblioteca ainda não sincroniza entre dispositivos.</p>
+ <p class="mylo-personalize-foot">Os arquivos ficam armazenados neste navegador e ainda não são enviados automaticamente à IA nem sincronizados entre dispositivos. No momento, o chat aceita anexos de imagem.</p>
 </section>
 <section class="mylo-view" data-panel="perfil"><button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button><div class="mylo-page-heading"><p class="mylo-eyebrow">CONTA</p><h1>Meu perfil</h1><p>Informações da sua conta Mylo.</p></div><div class="mylo-profile-card"><span class="mylo-avatar large" id="mylo-profile-avatar">M</span><div><strong id="mylo-profile-email">Conta autenticada</strong><p>Conta conectada pelo Supabase.</p></div></div><button class="mylo-profile-logout" id="profile-logout">Sair da conta</button></section>
    <section class="mylo-view mylo-settings-view" data-panel="configuracoes">
@@ -2960,6 +2958,13 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
  render();
 })();
 </script>
+<style id="mylo-autopilot-note">
+#home .mylo-autopilot-note{margin-top:18px;border:1px solid #2b2530;background:linear-gradient(115deg,#17121b,#111)}
+#home .mylo-autopilot-note>span{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border-radius:10px;background:#b039ff18;color:var(--mylo-accent,#c084fc);font-size:17px}
+#home .mylo-autopilot-note strong{font-size:12px}
+#home .mylo-autopilot-note p{line-height:1.7}
+#home[data-mylo-theme="light"] .mylo-autopilot-note{background:#fff;border-color:#ddd}
+</style>
 </body></html>
 <style id="mylo-fullscreen-wallpaper-and-home-removal">
 #home [data-panel="inicio"],#home [data-view="inicio"],#home [data-menu-view="inicio"]{display:none!important}
