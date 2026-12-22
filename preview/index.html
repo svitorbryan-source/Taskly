@@ -2104,7 +2104,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
   setAllMascotsPose('thinking');
   try{
    const {data,error}=await supabaseClient.functions.invoke('mylo-chat',{
-    body:{messages:thread.messages.slice(-20).map(message=>({role:message.role,text:message.text,image:message.image?{mimeType:message.image.mimeType,data:message.image.dataUrl.split(',')[1]}:undefined})),workspace:{tasks:workspaceTasks,events:workspaceEvents}}
+    body:{messages:thread.messages.slice(-20).map(message=>({role:message.role,text:message.text,image:message.image?{mimeType:message.image.mimeType,data:message.image.dataUrl.split(',')[1]}:undefined})),workspace:{tasks:workspaceTasks,events:workspaceEvents,today:(()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')})()}}
    });
    if(error)throw error;
    if(!data?.answer)throw new Error(data?.error||'A Mylo não retornou uma resposta.');
@@ -2392,7 +2392,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  const applyAiWorkspaceActions=actions=>{
   if(!Array.isArray(actions)||!actions.length)return '';
   let changed=false,done=[];
-  const validDate=value=>typeof value==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value);
   for(const action of actions.slice(0,12)){
    if(!action||typeof action!=='object')continue;
    const type=String(action.type||'');
@@ -2410,10 +2410,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
     workspaceTasks=workspaceTasks.filter(x=>x.id!==item.id);done.push('tarefa excluída');changed=true;
    }else if(type==='event_create'){
     const title=String(action.title||'').trim().slice(0,120);if(!title||!validDate(action.date))continue;
-    workspaceEvents.push({id:'event-ai-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,date:action.date,time:/^([01]\\d|2[0-3]):[0-5]\\d$/.test(action.time||'')?action.time:'',category:String(action.category||'Geral').slice(0,32),notes:String(action.notes||'').slice(0,240)});done.push('compromisso criado');changed=true;
+    workspaceEvents.push({id:'event-ai-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,date:action.date,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(action.time||'')?action.time:'',category:String(action.category||'Geral').slice(0,32),notes:String(action.notes||'').slice(0,240)});done.push('compromisso criado');changed=true;
    }else if(type==='event_update'){
     const item=workspaceEvents.find(x=>x.id===action.id);if(!item)continue;
-    if(typeof action.title==='string')item.title=action.title.trim().slice(0,120)||item.title;if(validDate(action.date))item.date=action.date;if(action.time===''||/^([01]\\d|2[0-3]):[0-5]\\d$/.test(action.time||''))item.time=action.time;if(typeof action.category==='string')item.category=action.category.slice(0,32);if(typeof action.notes==='string')item.notes=action.notes.slice(0,240);done.push('compromisso atualizado');changed=true;
+    if(typeof action.title==='string')item.title=action.title.trim().slice(0,120)||item.title;if(validDate(action.date))item.date=action.date;if(action.time===''||/^([01]\d|2[0-3]):[0-5]\d$/.test(action.time||''))item.time=action.time;if(typeof action.category==='string')item.category=action.category.slice(0,32);if(typeof action.notes==='string')item.notes=action.notes.slice(0,240);done.push('compromisso atualizado');changed=true;
    }else if(type==='event_delete'){
     const item=workspaceEvents.find(x=>x.id===action.id);if(!item)continue;
     if(!confirm('A Mylo quer excluir o compromisso “'+item.title+'”. Confirmar?'))continue;
