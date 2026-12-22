@@ -2257,7 +2257,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  const clearLegacyWallpaper=()=>{try{localStorage.removeItem('mylo-chat-wallpaper-v1');}catch(e){}try{const request=indexedDB.open('mylo-settings-db',1);request.onsuccess=()=>{const db=request.result;if(db.objectStoreNames.contains('assets')){const tx=db.transaction('assets','readwrite');tx.objectStore('assets').delete('chat-wallpaper');tx.oncomplete=()=>db.close();tx.onerror=()=>db.close();}else db.close();};}catch(e){}document.querySelector('#home .mylo-chat-wallpaper-layer')?.remove();document.querySelector('#home .mylo-chat-view')?.classList.remove('has-wallpaper');};
  clearLegacyWallpaper();
  const showToast=message=>{let toast=$('mylo-settings-toast');if(!toast){toast=document.createElement('div');toast.id='mylo-settings-toast';toast.className='mylo-feedback-toast';$('home').appendChild(toast);}toast.textContent=message;toast.classList.add('is-visible');window.clearTimeout(toast._hideTimer);toast._hideTimer=window.setTimeout(()=>toast.classList.remove('is-visible'),2300);};
- loadWallpaper().then(value=>{applyChatWallpaper(value);renderWallpaperPreview();});
+ // A interface não oferece mais papel de parede; limpeza legada já foi executada acima.
  const myloOnboardingKey=user=>'mylo-onboarding-v1-'+(user?.id||'guest');
  let currentMyloUser=null;
  const openMyloAfterAuth=user=>{currentMyloUser=user||currentMyloUser;loadThreads();renderChat();updateComposer();updateMyloIdentity(user);show('home');switchMyloView('chat');if(typeof initWorkspace==='function')initWorkspace();};
