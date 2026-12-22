@@ -1791,7 +1791,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
     <label class="field"><span id="username-label">Usuário ou e-mail</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário ou e-mail" required></label>
     <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="6"></label>
     <label class="field" id="confirm-field" hidden><span>Confirmar senha</span><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Digite a senha novamente" minlength="6"></label>
-    <button class="primary" id="auth-submit" type="submit">Entrar</button><p class="auth-error" id="auth-error" aria-live="polite"></p>
+    <button class="primary" id="auth-submit" type="submit">Entrar</button><p class="auth-error" id="auth-error" aria-live="polite"></p><button id="resend-confirmation" type="button" hidden style="display:block;margin:10px auto 0;padding:7px 10px;border:1px solid #315a91;border-radius:9px;background:#10233b;color:#83baff;font-size:10px;font-weight:700">Reenviar confirmação</button>
    </form>
    <button id="forgot-password" type="button" style="display:block;margin:12px 0 0 auto;padding:5px 0;border:0;background:transparent;color:#d79bff;font-size:10px">Esqueci minha senha</button>
    <section id="password-recovery" hidden style="margin-top:16px;padding-top:16px;border-top:1px solid #25282e">
@@ -2311,7 +2311,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
   $('auth-submit').textContent=registering?'Criar conta':'Entrar';
   $('login-heading').querySelector('h1').textContent=registering?'Crie sua conta.':'Bom ter você de volta.';
   $('login-heading').querySelector('p:last-child').textContent=registering?'Comece a organizar sua rotina com a Mylo.':'Entre na sua conta para continuar.';
-  $('auth-error').textContent='';
+  $('auth-error').textContent='';$('auth-error').classList.remove('is-success','is-error');$('resend-confirmation').hidden=true;
  };
  document.querySelectorAll('[data-auth-mode]').forEach(button=>button.addEventListener('click',()=>setAuthMode(button.dataset.authMode)));
  const SUPABASE_URL='https://frtzetxvfqyydmtmmxzs.supabase.co';
@@ -2320,6 +2320,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  let authBusy=false;
   const setAuthBusy=busy=>{authBusy=busy;const button=$('auth-submit');if(!button)return;button.disabled=busy;button.setAttribute('aria-busy',String(busy));button.textContent=busy?'Conectando...':(authMode==='register'?'Criar conta':'Entrar');};
   const withAuthTimeout=promise=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('A conexão demorou mais que o esperado. Verifique sua internet e tente novamente.')),18000);Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value);},reason=>{clearTimeout(timer);reject(reason);});});
+  const setAuthMessage=(message,type='error')=>{const output=$('auth-error');output.textContent=message;output.classList.toggle('is-success',type==='success');output.classList.toggle('is-error',type==='error');};
  document.addEventListener('submit',async event=>{
   if(event.target?.id!=='auth-form')return;
   event.preventDefault();
@@ -2333,14 +2334,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Digite um endereço de e-mail válido.';return;}
   if(password.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return;}
   if(authMode==='register'&&password!==$('confirm-password').value){error.textContent='As senhas não coincidem.';return;}
-  error.textContent='';
+  setAuthMessage('');$('resend-confirmation').hidden=true;
   setAuthBusy(true);
   try{
    if(authMode==='register'){
     const {data,error:authError}=await withAuthTimeout(supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+'/'}}));
     if(authError)throw authError;
     if(data.session?.user){openMyloAfterAuth(data.session.user);}
-    else error.textContent='Cadastro iniciado. Confira seu e-mail para confirmar a conta.';
+    else{setAuthMessage('Conta criada. Enviamos um link de confirmação para seu e-mail. Confira também a pasta de spam.','success');$('resend-confirmation').hidden=false;}
    }else{
     const {data,error:authError}=await withAuthTimeout(supabaseClient.auth.signInWithPassword({email,password}));
     if(authError)throw authError;
@@ -2349,9 +2350,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
    }
   }catch(e){
    const messages={'Invalid login credentials':'E-mail ou senha incorretos.','Email not confirmed':'Confirme seu e-mail antes de entrar.','User already registered':'Este e-mail já possui uma conta.','Password should be at least 6 characters':'A senha precisa ter pelo menos 6 caracteres.'};
-   error.textContent=messages[e.message]||e.message||'Não foi possível concluir a operação.';
+   setAuthMessage(messages[e.message]||e.message||'Não foi possível concluir a operação.','error');
   }finally{setAuthBusy(false);}
 },true);
+$('resend-confirmation')?.addEventListener('click',async()=>{const email=$('username').value.trim();const button=$('resend-confirmation');if(!supabaseClient){setAuthMessage('Serviço de autenticação indisponível.','error');return;}if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setAuthMessage('Digite seu e-mail novamente para reenviar a confirmação.','error');return;}button.disabled=true;const old=button.textContent;button.textContent='Enviando...';try{const {error:resendError}=await withAuthTimeout(supabaseClient.auth.resend({type:'signup',email,options:{emailRedirectTo:window.location.origin+'/'}}));if(resendError)throw resendError;setAuthMessage('Novo e-mail de confirmação enviado. Verifique sua caixa de entrada.','success');}catch(e){setAuthMessage(e.message||'Não foi possível reenviar a confirmação. Aguarde um pouco e tente novamente.','error');}finally{button.disabled=false;button.textContent=old;}});
 $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList.add('is-pressed'));
  ['pointerup','pointercancel','pointerleave'].forEach(type=>$('auth-submit')?.addEventListener(type,()=> $('auth-submit').classList.remove('is-pressed')));
  document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',async()=>{
@@ -2381,7 +2383,7 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
   try{
    const {error:resetError}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
    if(resetError) throw resetError;
-   error.textContent='Se esse e-mail estiver cadastrado, você receberá um link para redefinir a senha.';
+   setAuthMessage('Se esse e-mail estiver cadastrado, você receberá um link para redefinir a senha.','success');
   }catch(e){error.textContent=e.message||'Não foi possível enviar o e-mail de recuperação.';}
  });
  $('save-new-password')?.addEventListener('click',async()=>{
@@ -2393,7 +2395,7 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
    if(updateError) throw updateError;
    $('password-recovery').hidden=true;
    $('new-password').value='';
-   error.textContent='Senha atualizada. Você já pode entrar com a nova senha.';
+   setAuthMessage('Senha atualizada. Você já pode entrar com a nova senha.','success');
   }catch(e){error.textContent=e.message||'Não foi possível atualizar a senha.';}
  });
  if(location.hash.includes('type=recovery')) $('password-recovery').hidden=false;
@@ -2918,3 +2920,29 @@ html:has(#home.active) body{position:fixed;inset:0;width:100%;touch-action:pan-x
 }
 </style>
 
+
+<style id="mylo-chat-lock-and-mascot-motion">
+/* A janela do app não se move: apenas o conteúdo interno do chat recebe gesto vertical. */
+html:has(#home.active),html:has(#home.active) body{height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;overscroll-behavior:none!important}
+html:has(#home.active) body{position:fixed!important;inset:0!important;width:100%!important;touch-action:none!important}
+#home.mylo-app-screen.active{touch-action:none!important;overscroll-behavior:none!important}
+#home.mylo-app-screen.active .mylo-app,
+#home.mylo-app-screen.active .mylo-main,
+#home.mylo-app-screen.active .mylo-chat-view.active{overscroll-behavior:none!important;touch-action:none!important}
+#home.mylo-app-screen.active .mylo-sidebar{overflow:hidden!important}
+#home.mylo-app-screen.active .mylo-chat-scroll,
+#home.mylo-app-screen.active .mylo-view.active{touch-action:pan-y!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+#home.mylo-app-screen.active .mylo-chat-scroll{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-gutter:stable}
+#home.mylo-app-screen.active .mylo-chat-welcome .mylo-mascot{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;overflow:visible!important;isolation:isolate!important}
+#home.mylo-app-screen.active .mylo-chat-welcome .mylo-mascot:before,
+#home.mylo-app-screen.active .mylo-chat-welcome .mylo-mascot:after{display:none!important}
+#home.mylo-app-screen.active .mylo-chat-welcome .mylo-mascot-image{inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 12px 16px #0009)!important;transform-origin:50% 72%;animation:myloMascotNaturalIdle 4.8s ease-in-out infinite!important;will-change:transform}
+@keyframes myloMascotNaturalIdle{0%,100%{transform:translate3d(0,0,0) rotate(-1deg) scale(1)}25%{transform:translate3d(0,-4px,0) rotate(.6deg) scale(1.008)}55%{transform:translate3d(0,-7px,0) rotate(1.2deg) scale(1.012)}78%{transform:translate3d(0,-2px,0) rotate(-.4deg) scale(1.004)}}
+#auth .auth-error{color:#ff777f!important}
+#auth .auth-error.is-error{color:#ff777f!important}
+#auth .auth-error.is-success{color:#69b5ff!important}
+#auth #resend-confirmation[hidden]{display:none!important}
+#auth #resend-confirmation:not([hidden]){display:block!important}
+#auth #resend-confirmation:disabled{opacity:.55;cursor:wait}
+@media(prefers-reduced-motion:reduce){#home.mylo-app-screen.active .mylo-chat-welcome .mylo-mascot-image{animation:none!important}}
+</style>
