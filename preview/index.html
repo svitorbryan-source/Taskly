@@ -1877,6 +1877,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
      <div><h1>Mylo</h1></div>
      <div class="mylo-chat-actions"><button type="button" id="mylo-chat-menu" aria-label="Abrir menu">☰</button></div>
     </header>
+    <section class="mylo-mascot-stage" id="mylo-mascot-stage" aria-live="polite">
+     <div class="mylo-mascot mylo-mascot-stage-bubble" id="mylo-chat-stage-mascot" aria-label="Mascote Mylo">
+      <img class="mylo-mascot-image" src="assets/42823.png" alt="Mascote Mylo" draggable="false" decoding="async"/>
+     </div>
+     <p class="mylo-mascot-caption" id="mylo-mascot-caption">Oi! Estou aqui para ajudar.</p>
+    </section>
     <div class="mylo-chat-scroll" id="mylo-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
      <div class="mylo-chat-welcome" id="mylo-chat-welcome">
       <div class="mylo-mascot" id="mylo-chat-welcome-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
@@ -2804,6 +2810,89 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
 @media(max-width:600px){#home .mylo-chat-compose{padding:6px!important}#home .mylo-chat-compose textarea{font-size:16px!important;min-height:42px!important}#home .mylo-wallpaper-preview{height:clamp(230px,42vh,340px)!important;min-height:230px!important}#home .mylo-page-back{min-height:40px}}
 @media(prefers-reduced-motion:reduce){#home .mylo-page-back{transition:none!important}}
 </style>
+
+
+<style id="mylo-muse-centered-mascot-stage">
+/* Mascote central como personagem do chat, com legenda contextual logo abaixo. */
+#home.mylo-app-screen.active .mylo-chat-heading>#mylo-chat-mascot{display:none!important}
+#home.mylo-app-screen.active .mylo-chat-heading{flex:0 0 42px!important;min-height:42px!important;padding:2px 2px 5px!important}
+#home.mylo-app-screen.active .mylo-mascot-stage{
+ flex:0 0 226px!important;min-height:226px!important;width:100%!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:13px!important;padding:5px 12px 8px!important;
+ text-align:center!important;overflow:visible!important;
+}
+#home.mylo-app-screen.active .mylo-mascot-stage-bubble{
+ display:grid!important;place-items:center!important;position:relative!important;
+ width:clamp(150px,36vw,188px)!important;height:clamp(150px,36vw,188px)!important;
+ flex:0 0 auto!important;margin:0!important;padding:13px!important;
+ border:1px solid #eee!important;border-radius:50%!important;background:#fff!important;
+ box-shadow:0 7px 30px #0005,0 0 0 8px #ffffff08,inset 0 2px 12px #fff!important;
+ animation:myloStageFloat 4.2s ease-in-out infinite!important;overflow:hidden!important;
+}
+#home.mylo-app-screen.active .mylo-mascot-stage-bubble:before,
+#home.mylo-app-screen.active .mylo-mascot-stage-bubble:after{display:none!important}
+#home.mylo-app-screen.active .mylo-mascot-stage-bubble .mylo-mascot-image{
+ position:absolute!important;inset:8px!important;width:calc(100% - 16px)!important;
+ height:calc(100% - 16px)!important;object-fit:contain!important;
+ filter:drop-shadow(0 7px 8px #5b3a6a30)!important;
+}
+#home.mylo-app-screen.active .mylo-mascot-caption{
+ min-height:20px!important;margin:0!important;padding:0 10px!important;
+ color:#c9c9c9!important;font-size:13px!important;line-height:1.4!important;
+ font-weight:500!important;letter-spacing:.05px!important;
+ transition:opacity .2s ease,transform .2s ease!important;
+}
+#home.mylo-app-screen.active .mylo-chat-scroll{
+ flex:1 1 0!important;min-height:0!important;padding:8px 0 12px!important;
+}
+#home.mylo-app-screen.active .mylo-chat-welcome{display:none!important}
+@keyframes myloStageFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#home.mylo-app-screen.active .mylo-mascot-stage-bubble[data-pose="thinking"] .mylo-mascot-image{animation:myloStageThink 1.8s ease-in-out infinite!important}
+@keyframes myloStageThink{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-3deg) translateY(-5px)}}
+@media(max-width:760px){
+ #home.mylo-app-screen.active .mylo-mascot-stage{flex-basis:205px!important;min-height:205px!important;gap:10px!important}
+ #home.mylo-app-screen.active .mylo-mascot-stage-bubble{width:clamp(148px,43vw,176px)!important;height:clamp(148px,43vw,176px)!important}
+ #home.mylo-app-screen.active .mylo-mascot-caption{font-size:12px!important}
+}
+@media(max-height:650px){
+ #home.mylo-app-screen.active .mylo-mascot-stage{flex-basis:160px!important;min-height:160px!important;gap:6px!important}
+ #home.mylo-app-screen.active .mylo-mascot-stage-bubble{width:128px!important;height:128px!important;padding:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home.mylo-app-screen.active .mylo-mascot-stage-bubble,
+ #home.mylo-app-screen.active .mylo-mascot-stage-bubble .mylo-mascot-image{animation:none!important}
+}
+</style>
+<script id="mylo-mascot-caption-behavior">
+(()=>{
+ const stage=document.getElementById('mylo-chat-stage-mascot');
+ const caption=document.getElementById('mylo-mascot-caption');
+ const form=document.getElementById('mylo-chat-form');
+ const messages=document.getElementById('mylo-chat-messages');
+ if(!stage||!caption||!form)return;
+ let resetTimer=0;
+ const setState=(pose,label,delay=0)=>{
+  stage.dataset.pose=pose;
+  caption.textContent=label;
+  window.clearTimeout(resetTimer);
+  if(delay)resetTimer=window.setTimeout(()=>setState('idle','Oi! Estou aqui para ajudar.'),delay);
+ };
+ form.addEventListener('submit',()=>{
+  const input=document.getElementById('mylo-chat-input');
+  if(input&&input.value.trim())setState('thinking','Estou pensando na melhor resposta…');
+ });
+ if(messages){
+  const observer=new MutationObserver(()=>{
+   const last=messages.lastElementChild;
+   if(last&&!last.classList.contains('user')&&!last.id?.includes('welcome')){
+    setState('happy','Prontinho! Resposta enviada.',2400);
+   }
+  });
+  observer.observe(messages,{childList:true,subtree:true});
+ }
+})();
+</script>
 
 </body></html>
 <style id="mylo-fullscreen-wallpaper-and-home-removal">
