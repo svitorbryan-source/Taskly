@@ -165,12 +165,13 @@ class MainActivity : ComponentActivity() {
                 const style = document.createElement('style');
                 style.id = 'mylo-native-app-polish';
                 style.textContent = `
-                  html.mylo-native-app,html.mylo-native-app body {
+                  html.mylo-native-app.mylo-home-active,
+                  html.mylo-native-app.mylo-home-active body {
                     width:100%!important;height:100%!important;min-height:0!important;
                     overflow:hidden!important;overscroll-behavior:none!important;
                     background:#050505!important;touch-action:pan-x pan-y;
                   }
-                  html.mylo-native-app body { position:fixed!important;inset:0!important; }
+                  html.mylo-native-app.mylo-home-active body { position:fixed!important;inset:0!important; }
                   html.mylo-native-app #home.mylo-app-screen.active {
                     display:block!important;width:100%!important;height:100dvh!important;
                     min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
@@ -295,6 +296,8 @@ class MainActivity : ComponentActivity() {
                 document.head.appendChild(style);
               }
               const setWelcomeBrand = () => {
+                const home = document.querySelector('#home.mylo-app-screen.active');
+                document.documentElement.classList.toggle('mylo-home-active', !!home);
                 const welcome = document.querySelector('#home #mylo-chat-welcome');
                 if (!welcome) return;
                 const heading = welcome.querySelector('h2');
