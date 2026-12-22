@@ -1468,33 +1468,7 @@ body{background:#000!important}
 @keyframes myloPanelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){#home .mylo-chat-compose{bottom:3px;padding:10px 11px 9px;border-radius:25px!important}#home .mylo-chat-compose textarea{font-size:16px}#home .mylo-mobile-menu-trigger{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){#home [data-panel],#home button,#home .mylo-menu-panel,#home .mylo-menu-backdrop{animation:none!important;transition:none!important}}
-</style><style id="mylo-compact-locked-app">
-/* Mylo — viewport fix e composer compacto */
-@supports (height:100dvh){
- body:has(#home.active){height:100dvh;min-height:100dvh;overflow:hidden;overscroll-behavior:none}
- #home.mylo-app-screen.active{position:fixed!important;inset:0!important;width:100%;height:100dvh;min-height:0!important;overflow:hidden!important;overscroll-behavior:none}
- #home .mylo-app{height:100dvh!important;min-height:0!important;overflow:hidden!important}
- #home .mylo-main{height:calc(100dvh - 58px)!important;min-height:0!important;overflow:hidden!important;padding-bottom:0!important}
- #home .mylo-chat-view{height:calc(100dvh - 58px)!important;min-height:0!important;max-height:calc(100dvh - 58px)!important;padding-top:8px!important;padding-bottom:5px!important;overflow:hidden!important}
-}
-body:has(#home.active){overflow:hidden;overscroll-behavior:none}
-#home.mylo-app-screen.active{overflow:hidden!important;touch-action:pan-y}
-#home .mylo-chat-view{gap:0!important}
-#home .mylo-chat-scroll{padding:8px 0!important;gap:10px!important;overscroll-behavior:contain;touch-action:pan-y}
-#home .mylo-chat-compose{flex:0 0 auto!important;position:relative!important;bottom:auto!important;padding:6px 10px!important;border-radius:24px!important;margin:0!important}
-#home .mylo-chat-compose textarea{min-height:27px!important;max-height:96px!important;padding:3px 4px!important;line-height:1.4!important}
-#home .mylo-chat-compose-bottom{min-height:30px!important;margin-top:0!important}
-#home #mylo-chat-send{width:32px!important;height:32px!important;flex-basis:32px!important}
-#home .mylo-chat-disclaimer{display:none!important}
-#home .mylo-chat-scroll{margin-bottom:5px!important}
-@media(max-width:760px){
- #home .mylo-chat-view{height:calc(100dvh - 58px)!important;min-height:0!important;padding-top:7px!important;padding-bottom:4px!important}
- #home .mylo-chat-scroll{padding:7px 1px!important}
- #home .mylo-chat-compose{padding:5px 9px!important}
- #home .mylo-chat-compose textarea{min-height:26px!important;font-size:16px!important}
-}
-</style>
-</head>
+</style></head>
 <body><main>
 <section class="screen active" id="auth">
  <div class="auth-wrap app-login">
