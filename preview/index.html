@@ -1066,6 +1066,12 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
     <label class="field" id="confirm-field" hidden><span>Confirmar senha</span><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Digite a senha novamente" minlength="6"></label>
     <button class="primary" id="auth-submit" type="submit">Entrar</button><p class="auth-error" id="auth-error" aria-live="polite"></p>
    </form>
+   <button id="forgot-password" type="button" style="display:block;margin:12px 0 0 auto;padding:5px 0;border:0;background:transparent;color:#9bcaff;font-size:10px">Esqueci minha senha</button>
+   <section id="password-recovery" hidden style="margin-top:16px;padding-top:16px;border-top:1px solid #25282e">
+    <p style="margin:0 0 12px;color:#c5c9d0;font-size:11px">Defina uma nova senha</p>
+    <label class="field"><span>Nova senha</span><input id="new-password" type="password" autocomplete="new-password" minlength="6" placeholder="Digite a nova senha"></label>
+    <button id="save-new-password" class="primary" type="button">Salvar nova senha</button>
+   </section>
    <div class="login-divider"><span>ou continue com</span></div>
    <div class="social-auth" aria-label="Entrar com provedor">
     <button class="social-button" type="button" data-provider="Google">
@@ -1204,7 +1210,36 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
    if(authError) throw authError;
   }catch(e){error.textContent=e.message||'Não foi possível iniciar o acesso com Google.';}
  }));
+ $('forgot-password')?.addEventListener('click',async()=>{
+  const email=$('username').value.trim();
+  const error=$('auth-error');
+  if(!supabaseClient){error.textContent='Serviço de autenticação indisponível.';return;}
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){error.textContent='Digite seu e-mail no campo acima para receber o link de recuperação.';return;}
+  error.textContent='';
+  try{
+   const {error:resetError}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+   if(resetError) throw resetError;
+   error.textContent='Se esse e-mail estiver cadastrado, você receberá um link para redefinir a senha.';
+  }catch(e){error.textContent=e.message||'Não foi possível enviar o e-mail de recuperação.';}
+ });
+ $('save-new-password')?.addEventListener('click',async()=>{
+  const password=$('new-password').value;
+  const error=$('auth-error');
+  if(password.length<6){error.textContent='A nova senha precisa ter pelo menos 6 caracteres.';return;}
+  try{
+   const {error:updateError}=await supabaseClient.auth.updateUser({password});
+   if(updateError) throw updateError;
+   $('password-recovery').hidden=true;
+   $('new-password').value='';
+   error.textContent='Senha atualizada. Você já pode entrar com a nova senha.';
+  }catch(e){error.textContent=e.message||'Não foi possível atualizar a senha.';}
+ });
+ const {data:initialSession}=await supabaseClient.auth.getSession();
+ if(location.hash.includes('type=recovery') || initialSession?.session){
+  if(location.hash.includes('type=recovery')) $('password-recovery').hidden=false;
+ }
  supabaseClient?.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY') $('password-recovery').hidden=false;
   if(event==='SIGNED_OUT'){return;}
   if(session?.user && event==='SIGNED_IN') $('auth-error').textContent='Sessão autenticada.';
  });
