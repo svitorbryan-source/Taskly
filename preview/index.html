@@ -2292,7 +2292,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  const SUPABASE_URL='https://frtzetxvfqyydmtmmxzs.supabase.co';
  const SUPABASE_PUBLISHABLE_KEY='sb_publishable_EccVHIjlzUwfZQZ9JxaBqw_mHpPAChZ';
  const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
- const setAuthBusy=busy=>{ $('auth-submit').disabled=busy; $('auth-submit').textContent=busy?'Aguarde...':(authMode==='register'?'Criar conta':'Entrar'); };
+ let authBusy=false;
+  const setAuthBusy=busy=>{authBusy=busy;const button=$('auth-submit');if(!button)return;button.disabled=busy;button.setAttribute('aria-busy',String(busy));button.textContent=busy?'Conectando...':(authMode==='register'?'Criar conta':'Entrar');};
+  const withAuthTimeout=promise=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('A conexão demorou mais que o esperado. Verifique sua internet e tente novamente.')),18000);Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value);},reason=>{clearTimeout(timer);reject(reason);});});
  $('auth-form')?.addEventListener('submit',async event=>{
   event.preventDefault();
   const email=$('username').value.trim();
@@ -2307,12 +2309,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
   setAuthBusy(true);
   try{
    if(authMode==='register'){
-    const {data,error:authError}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
+    const {data,error:authError}=await withAuthTimeout(supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}}));
     if(authError) throw authError;
     if(data.session?.user){updateMyloIdentity(data.session.user);show('home');switchMyloView('inicio');error.textContent='';}
     else error.textContent='Conta criada. Confira seu e-mail para confirmar o cadastro.';
    }else{
-    const {data,error:authError}=await supabaseClient.auth.signInWithPassword({email,password});
+    const {data,error:authError}=await withAuthTimeout(supabaseClient.auth.signInWithPassword({email,password}));
     if(authError) throw authError;
     if(data.session?.user){openMyloAfterAuth(data.session.user);}
     error.textContent='';
@@ -2810,4 +2812,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 #home .mylo-chat-wallpaper-layer{display:none!important}
 #home .mylo-chat-view.has-wallpaper{background-image:none!important;background:#0b0b0b!important}
 #home .mylo-wallpaper-preview,#home .mylo-wallpaper-actions,#home #mylo-wallpaper-file,#home #mylo-wallpaper-remove{display:none!important}
+</style>
+
+<style id="mylo-auth-button-interaction-fix">
+#auth,#auth .auth-wrap,#auth .auth-glass,#auth #auth-form{pointer-events:auto!important}
+#auth #auth-submit{display:block!important;position:relative!important;z-index:20!important;width:100%!important;min-height:50px!important;pointer-events:auto!important;touch-action:manipulation!important;-webkit-appearance:none;appearance:none}
+#auth #auth-submit:disabled{opacity:.72!important;cursor:wait!important}
+#auth #auth-form{position:relative!important;z-index:5!important}
+#auth .auth-error{position:relative;z-index:5;overflow-wrap:anywhere}
 </style>
