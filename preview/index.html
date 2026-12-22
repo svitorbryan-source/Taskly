@@ -1659,7 +1659,19 @@ body{background:#000!important}
 @keyframes myloReactionPop{0%{transform:scale(.72)}55%{transform:scale(1.28)}100%{transform:scale(1)}}
 @media(hover:none){#home .mylo-chat-message .message-copy,#home .mylo-chat-message .mylo-message-action{opacity:1}}
 @media(prefers-reduced-motion:reduce){#home .mylo-chat-message .mylo-message-action.is-tapped{animation:none}}
-\n/* Banner de apresentação no login — arte oficial enviada pelo usuário */\n#auth .auth-wrap.app-login{width:min(100%,420px)}\n#auth .login-banner{display:block;position:relative;width:100%;height:92px;min-height:92px;max-height:92px;flex:0 0 92px;aspect-ratio:auto;margin:0 0 20px;overflow:hidden;border:1px solid #ffffff18;border-radius:16px;background:#09080e;box-shadow:0 12px 34px #0005;animation:loginBannerIn .65s cubic-bezier(.2,.75,.25,1) both}\n#auth .login-banner img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center}\n#auth .mini-brand{display:none!important}\n#auth .login-heading{margin:0 0 20px}\n@keyframes loginBannerIn{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}\n@media(max-width:480px){#auth .login-banner{height:76px;min-height:76px;max-height:76px;flex-basis:76px;margin-bottom:18px;border-radius:14px}#auth .login-heading{margin-bottom:18px}}\n@media(prefers-reduced-motion:reduce){#auth .login-banner{animation:none!important}}\n</style>
+n</style>
+
+<style id="mylo-login-banner-sizing-fix">
+/* Banner compacto: dimensões explícitas impedem que a imagem use seu tamanho natural. */
+#auth .auth-wrap.app-login{width:min(100%,390px)!important;min-width:0!important;align-items:stretch!important}
+#auth .login-banner{display:block!important;position:relative!important;width:100%!important;height:88px!important;min-height:88px!important;max-height:88px!important;flex:0 0 88px!important;aspect-ratio:auto!important;margin:0 0 22px!important;overflow:hidden!important;border:1px solid #ffffff18!important;border-radius:15px!important;background:#09090d!important}
+#auth .login-banner img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
+#auth .mini-brand{display:none!important}
+@media(max-width:480px){
+ #auth .login-banner{height:72px!important;min-height:72px!important;max-height:72px!important;flex-basis:72px!important;margin-bottom:19px!important;border-radius:13px!important}
+}
+@media(prefers-reduced-motion:reduce){#auth .login-banner{animation:none!important}}
+</style>
 </head>
 <body><main>
 <section class="screen active" id="auth">
