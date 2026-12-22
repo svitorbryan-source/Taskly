@@ -2224,7 +2224,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  const switchMyloView=view=>{document.querySelectorAll('#home [data-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.panel===view));document.querySelectorAll('#home [data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});};
  const myloOnboardingKey=user=>'mylo-onboarding-v1-'+(user?.id||'guest');
  let currentMyloUser=null;
- const openMyloAfterAuth=user=>{currentMyloUser=user||currentMyloUser;loadThreads();renderChat();updateComposer();updateMyloIdentity(user);show('home');const seen=localStorage.getItem(myloOnboardingKey(user))==='done';switchMyloView(seen?'chat':'apresentacao');};
+ const openMyloAfterAuth=user=>{currentMyloUser=user||currentMyloUser;loadThreads();renderChat();updateComposer();updateMyloIdentity(user);show('home');const seen=localStorage.getItem(myloOnboardingKey(user))==='done';switchMyloView(seen?'chat':'apresentacao');if(typeof initWorkspace==='function')initWorkspace();};
  document.querySelectorAll('#home [data-view]').forEach(button=>button.addEventListener('click',()=>switchMyloView(button.dataset.view)));
  const signOutMylo=async()=>{const {error}=await supabaseClient.auth.signOut();if(error){$('auth-error').textContent=error.message;return;}show('auth');};
  $('account-logout')?.addEventListener('click',signOutMylo);$('profile-logout')?.addEventListener('click',signOutMylo);
@@ -2396,8 +2396,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
  $('event-cancel')?.addEventListener('click',eventFormReset);['event-search','event-filter'].forEach(id=>$(id)?.addEventListener(id==='event-search'?'input':'change',renderEvents));
  $('calendar-prev')?.addEventListener('click',()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()});$('calendar-next')?.addEventListener('click',()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar()});$('calendar-today')?.addEventListener('click',()=>{calendarCursor=new Date();selectedCalendarDate=new Date();$('event-date').value=isoDate(new Date());renderCalendar();renderEvents()});
  $('assistant-open-chat')?.addEventListener('click',()=>{switchMyloView('chat');$('mylo-chat-input')?.focus()});
- const previousOpenMyloAfterAuth=openMyloAfterAuth;
- openMyloAfterAuth=user=>{previousOpenMyloAfterAuth(user);initWorkspace()};
 
 })();
 </script>
