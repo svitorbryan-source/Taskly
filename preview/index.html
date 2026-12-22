@@ -2100,7 +2100,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
   if(thread.title==='Nova conversa')thread.title=(text||'Imagem enviada').slice(0,36)+(text.length>36?'…':'');
   thread.updatedAt=Date.now();chatInput.value='';clearSelectedImage();isSending=true;updateComposer();saveThreads();renderChat();
   const notice=document.createElement('div');notice.className='mylo-chat-system-note';notice.setAttribute('aria-live','polite');
-  const typing=document.createElement('div');typing.className='mylo-typing-copy';typing.append('Mylo está digitando');const dots=document.createElement('span');dots.className='mylo-typing-dots';dots.innerHTML='<i></i><i></i><i></i>';typing.appendChild(dots);notice.appendChild(typing);chatMessages.appendChild(notice);scrollChat();
+  const typing=document.createElement('div');typing.className='mylo-typing-copy';const statusText=document.createElement('span');statusText.textContent=image?'Mylo está analisando a imagem':/organize|organizar|agenda|tarefa|compromisso|marque|crie|adicione|atualize/i.test(text)?'Mylo está organizando tudo':'Mylo está pensando';typing.appendChild(statusText);const dots=document.createElement('span');dots.className='mylo-typing-dots';dots.innerHTML='<i></i><i></i><i></i>';typing.appendChild(dots);notice.appendChild(typing);chatMessages.appendChild(notice);scrollChat();const thinkingStages=image?['Mylo está analisando a imagem','Mylo está entendendo os detalhes','Mylo está preparando a resposta']:['Mylo está pensando','Mylo está preparando uma resposta','Mylo está trabalhando nisso'];let thinkingStage=0;const thinkingTimer=window.setInterval(()=>{if(!statusText.isConnected)return;thinkingStage=(thinkingStage+1)%thinkingStages.length;statusText.textContent=thinkingStages[thinkingStage]},1900);
   setAllMascotsPose('thinking');
   try{
    const {data,error}=await supabaseClient.functions.invoke('mylo-chat',{
@@ -2121,7 +2121,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
    notice.classList.add('is-error');
   }finally{
    isSending=false;updateComposer();
-   window.clearTimeout(mascotThinkTimer);
+   window.clearInterval(thinkingTimer);window.clearTimeout(mascotThinkTimer);
    setAllMascotsPose('idle');
    if(activeThreadId===threadId)scrollChat();
   }
@@ -2619,4 +2619,34 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(prefers-reduced-motion:reduce){#home .workspace-item,#home .workspace-create .workspace-form{animation:none!important}#home .workspace-stats article,#home .workspace-item,#home .workspace-create,#home .calendar-day{transition:none!important}}
 </style>
 
+<style id="mylo-chat-polish-2026">
+/* Chat mais fluido, sem linha divisória e com área de leitura confortável. */
+#home .mylo-chat-heading{border-bottom:0!important;box-shadow:none!important;padding-bottom:8px!important}
+#home .mylo-chat-view{border:0!important}
+#home .mylo-chat-scroll{padding:22px clamp(10px,3vw,28px) 24px!important;gap:21px!important;scroll-behavior:smooth;overscroll-behavior:contain}
+#home .mylo-chat-message,#home .mylo-chat-message.user{box-sizing:border-box;min-width:0;max-width:min(88%,760px)!important;padding:14px 17px!important;font-size:13px!important;line-height:1.78!important;letter-spacing:0!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:normal!important;hyphens:none!important}
+#home .mylo-chat-message p{margin:0 0 10px!important;max-width:100%;overflow-wrap:anywhere}
+#home .mylo-chat-message p:last-child{margin-bottom:0!important}
+#home .mylo-chat-message pre,#home .mylo-chat-message code{max-width:100%;white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal}
+#home .mylo-chat-message ul,#home .mylo-chat-message ol{padding-left:22px;margin:8px 0}
+#home .mylo-chat-message li{padding-left:2px;margin:4px 0}
+#home .mylo-chat-message img{max-width:100%;height:auto}
+#home .mylo-chat-compose{width:min(100%,940px)!important;padding:13px 15px!important;border-radius:20px!important}
+#home .mylo-chat-compose textarea{min-width:0;width:100%;min-height:52px;max-height:180px;line-height:1.65!important;overflow-wrap:anywhere!important;word-break:normal!important;resize:none!important}
+#home .mylo-chat-system-note{padding:10px 14px!important;min-height:34px}
+#home .mylo-typing-copy{gap:9px;color:#bdbdbd;font-size:12px;line-height:1.5}
+#home .mylo-typing-dots i{background:#ddd!important}
+#home .mylo-menu-link{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;white-space:nowrap!important;min-width:0}
+#home .mylo-menu-link>span:not(.mylo-menu-spacer){display:inline!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;flex:1 1 auto!important;min-width:0}
+#home .mylo-menu-link>svg{flex:0 0 18px!important}
+#home .mylo-menu-link.logout-link,#home .mylo-menu-link[data-action="logout"]{white-space:nowrap!important}
+#home .mylo-menu-panel button{min-width:0}
+@media(max-width:760px){
+ #home .mylo-chat-scroll{padding:16px 7px 20px!important;gap:17px!important}
+ #home .mylo-chat-message,#home .mylo-chat-message.user{max-width:96%!important;padding:13px 14px!important;font-size:13px!important;line-height:1.75!important}
+ #home .mylo-chat-compose{padding:10px 12px!important}
+ #home .mylo-chat-compose textarea{min-height:48px;font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .mylo-chat-scroll{scroll-behavior:auto}}
+</style>
 </body></html>
