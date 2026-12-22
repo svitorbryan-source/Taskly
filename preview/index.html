@@ -286,6 +286,72 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  .mylo-chat-heading .mylo-mascot{--mascot-size:39px;width:39px;height:39px}
 }
 
+
+/* Mylo visual refresh: pure black, restrained accent colors */
+:root{--bg:#000!important;--purple:#a78bfa!important;--purple2:#7c3aed!important}
+html,body{background:#000!important}
+body{background:#000!important}
+.mylo-app-screen,.mylo-app,.mylo-main,.mylo-chat-view,.mylo-onboarding{background:#000!important}
+.mylo-app{background:#000!important}
+.mylo-sidebar{background:#050505!important;border-color:#191919!important}
+.mylo-topbar{background:#000!important;border-color:#191919!important}
+.mylo-nav-item.active{background:#171717!important;box-shadow:inset 2px 0 #a78bfa!important;border-color:#242424!important}
+.mylo-nav-item:hover{background:#111!important}
+.mylo-assistant-card,.mylo-overview-card,.mylo-empty-state,.mylo-profile-card,.mylo-chat-compose,.mylo-onboard-item{background:#0b0b0b!important;border-color:#222!important;box-shadow:none!important}
+.mylo-brand-symbol{background:#f4f4f5!important;color:#090909!important;box-shadow:none!important}
+.mylo-assistant-card:after{display:none}
+.mylo-greeting h1 span,.mylo-eyebrow,.mylo-overview-icon,.mylo-empty-state>span{color:#c4b5fd!important}
+.mylo-overview-icon{background:#171321!important;border-color:#302344!important}
+.mylo-prompt-box button,.mylo-chat-compose-bottom button{background:#c4b5fd!important;color:#100b18!important}
+.mylo-onboard-continue{background:#c4b5fd!important;color:#100b18!important;box-shadow:none!important}
+.mylo-chat-suggestions button{background:#111!important;border-color:#292929!important}
+.mylo-chat-message.user{background:#241b35!important;border-color:#49346c!important}
+.mylo-mascot{background:transparent!important;border-radius:0!important;box-shadow:none!important;animation:mascotIdle 4.2s ease-in-out infinite!important}
+.mylo-mascot:before,.mylo-mascot:after{display:none!important}
+.mylo-mascot svg{width:100%;height:100%;overflow:visible}
+.mylo-mascot .mascot-body{transform-origin:50% 58%;animation:mascotBody 3.8s ease-in-out infinite}
+.mylo-mascot .mascot-arm-left{transform-origin:36px 65px;animation:mascotArmLeft 3.8s ease-in-out infinite}
+.mylo-mascot .mascot-arm-right{transform-origin:84px 65px;animation:mascotArmRight 3.8s ease-in-out infinite}
+.mylo-mascot.thinking .mascot-arm-right{animation:mascotThink 1s ease-in-out infinite}
+.mylo-mascot .mascot-eye{transform-box:fill-box;transform-origin:center;animation:mascotBlink 5s infinite}
+@keyframes mascotIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes mascotBody{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes mascotArmLeft{0%,100%{transform:rotate(0)}50%{transform:rotate(-13deg)}}
+@keyframes mascotArmRight{0%,100%{transform:rotate(0)}50%{transform:rotate(13deg)}}
+@keyframes mascotThink{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}
+@keyframes mascotBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+.mylo-chat-heading .mylo-mascot{width:48px!important;height:48px!important}
+.mylo-chat-welcome .mylo-mascot{width:104px!important;height:104px!important}
+.mylo-onboarding .mylo-mascot{width:130px!important;height:130px!important}
+.mylo-onboarding{gap:0!important}
+.mylo-onboarding .mylo-eyebrow{display:none}
+.mylo-onboarding h1{font-size:clamp(28px,4vw,40px)!important;color:#f5f5f5!important}
+.mylo-onboarding h1 span{color:#c4b5fd!important}
+.mylo-onboarding>p{margin:10px auto 24px!important;color:#929292!important}
+.mylo-onboard-grid{gap:9px!important;margin:0 0 22px!important}
+.mylo-onboard-item{padding:13px!important}
+.mylo-onboard-item small{color:#858585!important}
+.mylo-onboard-foot{display:none}
+.mylo-chat-heading p{display:none}
+.mylo-chat-welcome p{color:#858585!important}
+.mylo-chat-welcome h2{font-size:20px!important}
+.mylo-chat-disclaimer{font-size:8px!important;color:#696969!important}
+.mylo-chat-actions button{background:#111!important;border-color:#292929!important;color:#ddd!important}
+.mylo-chat-actions #mylo-open-menu{background:#c4b5fd!important;color:#100b18!important;border-color:#c4b5fd!important}
+.mylo-menu-backdrop{position:fixed;inset:0;z-index:30;background:#000a;opacity:0;pointer-events:none;transition:opacity .2s}
+.mylo-menu-backdrop.open{opacity:1;pointer-events:auto}
+.mylo-menu-panel{position:fixed;z-index:31;top:14px;right:14px;width:min(310px,calc(100vw - 28px));padding:12px;border:1px solid #292929;border-radius:18px;background:#101010;box-shadow:0 24px 80px #000d;transform:translateY(-8px) scale(.98);opacity:0;pointer-events:none;transition:transform .22s,opacity .22s}
+.mylo-menu-panel.open{transform:none;opacity:1;pointer-events:auto}
+.mylo-menu-head{display:flex;align-items:center;justify-content:space-between;padding:7px 8px 13px;border-bottom:1px solid #242424;margin-bottom:8px}
+.mylo-menu-head strong{font-size:13px}.mylo-menu-head button{border:0;background:transparent;color:#aaa;font-size:20px}
+.mylo-menu-link{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:11px;background:transparent;color:#ddd;text-align:left;font-size:11px}
+.mylo-menu-link:hover{background:#1d1d1d}.mylo-menu-link span{width:20px;color:#c4b5fd;font-size:16px}
+.mylo-menu-divider{height:1px;background:#242424;margin:7px 2px}
+.mylo-mobile-menu-trigger{display:none;width:36px;height:36px;place-items:center;border:1px solid #292929;border-radius:11px;background:#111;color:#eee;font-size:17px}
+.mylo-chat-heading .mylo-chat-actions #mylo-chat-menu{display:none}
+@media(max-width:760px){.mylo-mobile-menu-trigger{display:grid}.mylo-topbar{justify-content:space-between}.mylo-chat-view{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){.mylo-mascot,.mylo-mascot *{animation:none!important}}
+
 </style>
 
 <style>
@@ -1228,7 +1294,6 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
     <button class="mylo-nav-item" data-view="chat"><span>✳</span>Conversar</button>
     <button class="mylo-nav-item" data-view="tarefas"><span>▤</span>Tarefas</button>
     <button class="mylo-nav-item" data-view="agenda"><span>▦</span>Agenda</button>
-    <button class="mylo-nav-item" data-view="chat"><span>✳</span>Assistente</button>
    </nav>
    <div class="mylo-sidebar-bottom">
     <button class="mylo-nav-item" data-view="perfil"><span>◉</span>Meu perfil</button>
@@ -1236,38 +1301,37 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
    </div>
   </aside>
   <main class="mylo-main">
-   <header class="mylo-topbar"><div class="mylo-mobile-brand"><span class="mylo-brand-symbol">m</span><b>mylo</b></div><span class="mylo-top-date" id="mylo-date"></span><button class="mylo-mobile-profile" data-view="perfil" aria-label="Meu perfil">◉</button></header>
+   <header class="mylo-topbar"><div class="mylo-mobile-brand"><span class="mylo-brand-symbol">m</span><b>mylo</b></div><span class="mylo-top-date" id="mylo-date"></span><button class="mylo-mobile-menu-trigger" id="mylo-mobile-menu" aria-label="Abrir menu">☰</button><button class="mylo-mobile-profile" data-view="perfil" aria-label="Meu perfil">◉</button></header>
    <section class="mylo-onboarding" data-panel="apresentacao">
-    <div class="mylo-mascot" id="mylo-onboard-mascot" aria-label="Mascote Mylo"><div class="mylo-mascot-face"><i class="mylo-mascot-eye"></i><i class="mylo-mascot-eye"></i><b class="mylo-mascot-smile"></b></div></div>
-    <p class="mylo-eyebrow">PRAZER, EU SOU A MYLO</p>
-    <h1>Seu espaço para <span>pensar, planejar e fazer.</span></h1>
-    <p>Converse comigo, organize sua rotina e acompanhe o que importa. Tudo em um só lugar, no seu ritmo.</p>
+    <div class="mylo-mascot" id="mylo-onboard-mascot" aria-label="Mascote Mylo"><svg viewBox="0 0 120 120" role="img" aria-label="Mascote Mylo"><defs><linearGradient id="myloBot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4f5"/><stop offset="1" stop-color="#a1a1aa"/></linearGradient></defs><g class="mascot-arm-left"><path d="M37 67 Q18 70 19 89 Q20 97 27 94 Q32 91 32 83 L43 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-arm-right"><path d="M83 67 Q102 70 101 89 Q100 97 93 94 Q88 91 88 83 L77 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-body"><rect x="29" y="23" width="62" height="73" rx="25" fill="url(#myloBot)" stroke="#fff" stroke-width="2"/><rect x="36" y="31" width="48" height="43" rx="18" fill="#171717"/><ellipse class="mascot-eye" cx="50" cy="51" rx="4" ry="6" fill="#f5f3ff"/><ellipse class="mascot-eye" cx="70" cy="51" rx="4" ry="6" fill="#f5f3ff"/><path d="M52 62 Q60 69 68 62" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/><rect x="48" y="81" width="24" height="5" rx="2.5" fill="#85858b"/></g></svg></div>
+    <h1>Olá. Eu sou a <span>Mylo.</span></h1>
+    <p>Seu assistente pessoal para conversas, tarefas e agenda.</p>
     <div class="mylo-onboard-grid">
-     <article class="mylo-onboard-item"><span>✳</span><div><strong>Converse naturalmente</strong><small>Transforme ideias em planos com o assistente.</small></div></article>
-     <article class="mylo-onboard-item"><span>▤</span><div><strong>Organize sua rotina</strong><small>Consulte tarefas, agenda e objetivos.</small></div></article>
-     <article class="mylo-onboard-item"><span>⌁</span><div><strong>Continue de onde parou</strong><small>Tenha suas conversas e informações reunidas.</small></div></article>
+     <article class="mylo-onboard-item"><span>✳</span><div><strong>Conversas</strong><small>Fale com seu assistente.</small></div></article>
+     <article class="mylo-onboard-item"><span>▤</span><div><strong>Tarefas</strong><small>Organize suas atividades.</small></div></article>
+     <article class="mylo-onboard-item"><span>▦</span><div><strong>Agenda</strong><small>Acompanhe seus compromissos.</small></div></article>
     </div>
-    <button class="mylo-onboard-continue" id="mylo-start-chat">Começar a conversar <span>→</span></button>
+    <button class="mylo-onboard-continue" id="mylo-start-chat">Entrar no Mylo <span>→</span></button>
     <span class="mylo-onboard-foot">Alguns recursos ainda estão sendo preparados.</span>
    </section>
    <section class="mylo-chat-view" data-panel="chat">
     <header class="mylo-chat-heading">
-     <div class="mylo-mascot" id="mylo-chat-mascot"><div class="mylo-mascot-face"><i class="mylo-mascot-eye"></i><i class="mylo-mascot-eye"></i><b class="mylo-mascot-smile"></b></div></div>
-     <div><h1>Mylo</h1><p>Seu assistente pessoal · Prévia</p></div>
-     <div class="mylo-chat-actions"><button type="button" id="mylo-new-chat" aria-label="Nova conversa">＋</button><button type="button" id="mylo-chat-menu" aria-label="Abrir tarefas">☷</button></div>
+     <div class="mylo-mascot" id="mylo-chat-mascot"><svg viewBox="0 0 120 120" role="img" aria-label="Mascote Mylo"><defs><linearGradient id="myloBot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4f5"/><stop offset="1" stop-color="#a1a1aa"/></linearGradient></defs><g class="mascot-arm-left"><path d="M37 67 Q18 70 19 89 Q20 97 27 94 Q32 91 32 83 L43 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-arm-right"><path d="M83 67 Q102 70 101 89 Q100 97 93 94 Q88 91 88 83 L77 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-body"><rect x="29" y="23" width="62" height="73" rx="25" fill="url(#myloBot)" stroke="#fff" stroke-width="2"/><rect x="36" y="31" width="48" height="43" rx="18" fill="#171717"/><ellipse class="mascot-eye" cx="50" cy="51" rx="4" ry="6" fill="#f5f3ff"/><ellipse class="mascot-eye" cx="70" cy="51" rx="4" ry="6" fill="#f5f3ff"/><path d="M52 62 Q60 69 68 62" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/><rect x="48" y="81" width="24" height="5" rx="2.5" fill="#85858b"/></g></svg></div>
+     <div><h1>Mylo</h1></div>
+     <div class="mylo-chat-actions"><button type="button" id="mylo-new-chat" aria-label="Nova conversa">＋</button><button type="button" id="mylo-chat-menu" aria-label="Menu">☰</button></div>
     </header>
     <div class="mylo-chat-scroll" id="mylo-chat-messages">
      <div class="mylo-chat-welcome" id="mylo-chat-welcome">
-      <div class="mylo-mascot" id="mylo-chat-welcome-mascot"><div class="mylo-mascot-face"><i class="mylo-mascot-eye"></i><i class="mylo-mascot-eye"></i><b class="mylo-mascot-smile"></b></div></div>
-      <h2>O que vamos organizar hoje?</h2><p>Você pode começar com uma ideia, uma dúvida ou algo que precisa fazer.</p>
+      <div class="mylo-mascot" id="mylo-chat-welcome-mascot"><svg viewBox="0 0 120 120" role="img" aria-label="Mascote Mylo"><defs><linearGradient id="myloBot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4f5"/><stop offset="1" stop-color="#a1a1aa"/></linearGradient></defs><g class="mascot-arm-left"><path d="M37 67 Q18 70 19 89 Q20 97 27 94 Q32 91 32 83 L43 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-arm-right"><path d="M83 67 Q102 70 101 89 Q100 97 93 94 Q88 91 88 83 L77 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-body"><rect x="29" y="23" width="62" height="73" rx="25" fill="url(#myloBot)" stroke="#fff" stroke-width="2"/><rect x="36" y="31" width="48" height="43" rx="18" fill="#171717"/><ellipse class="mascot-eye" cx="50" cy="51" rx="4" ry="6" fill="#f5f3ff"/><ellipse class="mascot-eye" cx="70" cy="51" rx="4" ry="6" fill="#f5f3ff"/><path d="M52 62 Q60 69 68 62" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/><rect x="48" y="81" width="24" height="5" rx="2.5" fill="#85858b"/></g></svg></div>
+      <h2>Como posso ajudar?</h2>
       <div class="mylo-chat-suggestions"><button type="button">Organizar meu dia</button><button type="button">Criar uma tarefa</button><button type="button">Planejar minha semana</button></div>
      </div>
     </div>
     <form class="mylo-chat-compose" id="mylo-chat-form">
      <textarea id="mylo-chat-input" rows="2" placeholder="Converse com a Mylo..." aria-label="Mensagem para Mylo"></textarea>
-     <div class="mylo-chat-compose-bottom"><span>↳ Enter para enviar · Shift + Enter para nova linha</span><button type="submit" aria-label="Enviar mensagem">↑</button></div>
+     <div class="mylo-chat-compose-bottom"><span>Enter para enviar</span><button type="submit" aria-label="Enviar mensagem">↑</button></div>
     </form>
-    <p class="mylo-chat-disclaimer">A conexão com o modelo de IA será ativada em uma próxima etapa. Suas mensagens ainda não são processadas por uma IA.</p>
+    <p class="mylo-chat-disclaimer">IA ainda não conectada</p>
    </section>
    <section class="mylo-view active" data-panel="inicio">
     <div class="mylo-greeting"><div><p class="mylo-eyebrow" id="mylo-greeting-date">SEU ESPAÇO, NO SEU RITMO</p><h1>Olá, <span id="mylo-greeting-name">bem-vindo</span>.</h1><p>Vamos deixar as coisas mais leves hoje?</p></div><div class="mylo-greeting-orb" aria-hidden="true"><span>m</span></div></div>
@@ -1292,6 +1356,17 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
   </main>
   <nav class="mylo-bottom-nav" aria-label="Navegação móvel"><button class="active" data-view="inicio"><span>⌂</span>Início</button><button data-view="tarefas"><span>▤</span>Tarefas</button><button data-view="agenda"><span>▦</span>Agenda</button><button data-view="chat"><span>✳</span>Chat</button><button data-view="perfil"><span>◉</span>Perfil</button></nav>
  </div>
+ <div class="mylo-menu-backdrop" id="mylo-menu-backdrop"></div>
+ <aside class="mylo-menu-panel" id="mylo-menu-panel" aria-label="Menu principal">
+  <div class="mylo-menu-head"><strong>Menu</strong><button type="button" id="mylo-close-menu" aria-label="Fechar menu">×</button></div>
+  <button class="mylo-menu-link" data-menu-view="chat"><span>✳</span>Chat</button>
+  <button class="mylo-menu-link" data-menu-view="inicio"><span>⌂</span>Início</button>
+  <button class="mylo-menu-link" data-menu-view="tarefas"><span>▤</span>Tarefas</button>
+  <button class="mylo-menu-link" data-menu-view="agenda"><span>▦</span>Agenda</button>
+  <button class="mylo-menu-link" data-menu-view="perfil"><span>◉</span>Meu perfil</button>
+  <div class="mylo-menu-divider"></div>
+  <button class="mylo-menu-link" id="mylo-menu-logout"><span>↗</span>Sair da conta</button>
+ </aside>
 </section>
 <section class="screen page-screen" id="about" aria-label="Sobre o Mylo">
  <div class="page-shell about-shell">
@@ -1355,8 +1430,17 @@ body{background:radial-gradient(ellipse at 50% -18%,#0b2d55 0,transparent 48%),r
  $('mylo-chat-suggestions')?.addEventListener('click',()=>{});
  document.querySelectorAll('.mylo-chat-suggestions button').forEach(button=>button.addEventListener('click',()=>{$('mylo-chat-input').value=button.textContent.trim();$('mylo-chat-input').focus();}));
  $('mylo-chat-form')?.addEventListener('submit',event=>{event.preventDefault();const input=$('mylo-chat-input');const message=input.value.trim();if(!message)return;const welcome=$('mylo-chat-welcome');welcome?.remove();const bubble=document.createElement('div');bubble.className='mylo-chat-message user';bubble.textContent=message;$('mylo-chat-messages').appendChild(bubble);input.value='';const notice=document.createElement('div');notice.className='mylo-chat-message';notice.textContent='Sua mensagem foi adicionada à interface. A integração com a IA ainda está sendo preparada; por enquanto, não consigo responder de verdade.';$('mylo-chat-messages').appendChild(notice);$('mylo-chat-messages').scrollTop=$('mylo-chat-messages').scrollHeight;});
- $('mylo-new-chat')?.addEventListener('click',()=>{$('mylo-chat-messages').innerHTML='<div class="mylo-chat-welcome" id="mylo-chat-welcome"><div class="mylo-mascot"><div class="mylo-mascot-face"><i class="mylo-mascot-eye"></i><i class="mylo-mascot-eye"></i><b class="mylo-mascot-smile"></b></div></div><h2>Nova conversa</h2><p>O que você gostaria de fazer agora?</p></div>';});
- $('mylo-chat-menu')?.addEventListener('click',()=>switchMyloView('tarefas'));
+ $('mylo-new-chat')?.addEventListener('click',()=>{$('mylo-chat-messages').innerHTML='<div class="mylo-chat-welcome" id="mylo-chat-welcome"><div class="mylo-mascot"><svg viewBox="0 0 120 120" role="img" aria-label="Mascote Mylo"><defs><linearGradient id="myloBot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4f5"/><stop offset="1" stop-color="#a1a1aa"/></linearGradient></defs><g class="mascot-arm-left"><path d="M37 67 Q18 70 19 89 Q20 97 27 94 Q32 91 32 83 L43 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-arm-right"><path d="M83 67 Q102 70 101 89 Q100 97 93 94 Q88 91 88 83 L77 78" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round"/></g><g class="mascot-body"><rect x="29" y="23" width="62" height="73" rx="25" fill="url(#myloBot)" stroke="#fff" stroke-width="2"/><rect x="36" y="31" width="48" height="43" rx="18" fill="#171717"/><ellipse class="mascot-eye" cx="50" cy="51" rx="4" ry="6" fill="#f5f3ff"/><ellipse class="mascot-eye" cx="70" cy="51" rx="4" ry="6" fill="#f5f3ff"/><path d="M52 62 Q60 69 68 62" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/><rect x="48" y="81" width="24" height="5" rx="2.5" fill="#85858b"/></g></svg></div><h2>Nova conversa</h2><p>O que você gostaria de fazer agora?</p></div>';});
+ 
+ const menuPanel=$('mylo-menu-panel'),menuBackdrop=$('mylo-menu-backdrop');
+ const setMenu=open=>{menuPanel?.classList.toggle('open',open);menuBackdrop?.classList.toggle('open',open);};
+ $('mylo-chat-menu')?.addEventListener('click',()=>setMenu(true));
+ $('mylo-mobile-menu')?.addEventListener('click',()=>setMenu(true));
+ $('mylo-close-menu')?.addEventListener('click',()=>setMenu(false));
+ menuBackdrop?.addEventListener('click',()=>setMenu(false));
+ document.querySelectorAll('[data-menu-view]').forEach(button=>button.addEventListener('click',()=>{setMenu(false);switchMyloView(button.dataset.menuView);}));
+ $('mylo-menu-logout')?.addEventListener('click',()=>{setMenu(false);signOutMylo();});
+
  const chatMascot=$('mylo-chat-mascot');$('mylo-chat-input')?.addEventListener('input',()=>{chatMascot?.classList.toggle('thinking',!!$('mylo-chat-input').value.trim());});
  const switchMyloView=view=>{document.querySelectorAll('#home [data-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.panel===view));document.querySelectorAll('#home [data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});};
  const myloOnboardingKey=user=>'mylo-onboarding-v1-'+(user?.id||'guest');
