@@ -31,12 +31,9 @@ class MyloHTMLAudit(HTMLParser):
         self.scripts = []
         self.inline_styles = 0
         self.inline_scripts = 0
-        self.in_main_nav = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "nav" and attrs.get("aria-label") == "Navegação principal":
-            self.in_main_nav = True
         element_id = attrs.get("id")
         if element_id:
             if element_id in self.ids:
@@ -44,8 +41,10 @@ class MyloHTMLAudit(HTMLParser):
             self.ids.add(element_id)
         if attrs.get("data-panel"):
             self.panels.add(attrs["data-panel"])
-        if self.in_main_nav and attrs.get("data-view"):
+        if attrs.get("data-view"):
             self.views.add(attrs["data-view"])
+        if attrs.get("data-menu-view"):
+            self.views.add(attrs["data-menu-view"])
         if tag == "style":
             self.inline_styles += 1
         if tag == "script":
@@ -57,9 +56,6 @@ class MyloHTMLAudit(HTMLParser):
         if tag == "link" and "stylesheet" in attrs.get("rel", "").split():
             self.stylesheets.append(attrs.get("href", ""))
 
-    def handle_endtag(self, tag):
-        if tag == "nav" and self.in_main_nav:
-            self.in_main_nav = False
 
 def fail(message):
     print(f"FAIL: {message}")
