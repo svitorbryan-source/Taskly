@@ -1233,7 +1233,6 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
 .login-about .about-footer{display:flex;justify-content:space-between;gap:12px;margin-top:29px;color:#626975;font-size:9px}
 .login-about .about-footer span:first-child{color:#b7aabf;font-weight:800;letter-spacing:.04em}
 @media(max-width:620px){
- .login-about .page-top{margin-bottom:42px}
  .login-about .about-hero{margin-bottom:34px}
  .login-about .about-hero h1{letter-spacing:-2px}
  .login-about .about-grid{grid-template-columns:1fr;gap:9px}
