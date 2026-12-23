@@ -31,8 +31,8 @@
  const home = $('home');
  const show = id => {
   document.getElementById('intro')?.classList.remove('active');
-  auth.classList.toggle('active', id === 'auth');
-  about.classList.toggle('active', id === 'about');
+  auth.classList.toggle('active', id === 'auth' || id === 'home');
+  // A tela Sobre foi removida nesta versão minimalista.
   home?.classList.toggle('active', id === 'home');
   if(id === 'home') history.replaceState(null,'',location.pathname+location.search+'#home');
   window.scrollTo({top:0,behavior:'instant'});
