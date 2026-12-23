@@ -5465,19 +5465,24 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
    input.focus();
   },true);
  }
- // Exportação JSON sem incluir o e-mail da conta; aviso sobre o arquivo local.
+ // Exportação JSON: recupera apenas o histórico do usuário autenticado, sem incluir o e-mail.
  const exportButton=$('mylo-export-threads');
  if(exportButton){
-  document.addEventListener('click',event=>{
+  document.addEventListener('click',async event=>{
    if(event.target!==exportButton&&!exportButton.contains(event.target))return;
    event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
    try{
-    const threads=JSON.parse(localStorage.getItem('mylo-chat-threads-v1')||'null');
-    const source=Array.isArray(threads)?threads:(window.chatThreads||[]);
-    const payload={exportedAt:new Date().toISOString(),format:'Mylo conversation export v1',conversations:source};
+    let userId='guest';
+    for(let i=0;i<localStorage.length;i++){
+     const key=localStorage.key(i);if(!key||!key.endsWith('-auth-token'))continue;
+     try{const auth=JSON.parse(localStorage.getItem(key)||'{}');if(auth.user?.id){userId=auth.user.id;break}}catch(e){}
+    }
+    const raw=localStorage.getItem('mylo-chat-history-v1-'+userId)||'[]';
+    const conversations=JSON.parse(raw);
+    const payload={exportedAt:new Date().toISOString(),format:'Mylo conversation export v1',conversations:Array.isArray(conversations)?conversations:[]};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mylo-conversas.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
-    const toast=document.createElement('div');toast.className='mylo-export-notice';toast.textContent='Arquivo JSON baixado neste dispositivo. Ele contém suas conversas; mantenha-o privado.';document.body.append(toast);setTimeout(()=>toast.remove(),6000);
+    const toast=document.createElement('div');toast.className='mylo-export-notice';toast.textContent='Arquivo JSON baixado neste dispositivo. Não é protegido por senha e contém suas conversas; mantenha-o privado.';document.body.append(toast);setTimeout(()=>toast.remove(),7000);
    }catch(e){alert('Não foi possível exportar as conversas.')}
   },true);
  }
