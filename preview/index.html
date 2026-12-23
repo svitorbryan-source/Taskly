@@ -4736,3 +4736,137 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
  #home .mylo-page-banner{animation:none!important;transition:none!important}
 }
 </style>
+
+
+<style id="mylo-pages-polish-v2">
+/* Banners: dimensões consistentes, sem deformar a arte e com corte responsivo controlado. */
+#home .mylo-page-banner,
+#home .mylo-page-banner-wrap .mylo-page-banner{
+ display:block!important;width:100%!important;height:clamp(142px,21vw,218px)!important;
+ min-height:0!important;max-height:218px!important;aspect-ratio:auto!important;
+ object-fit:cover!important;object-position:center 50%!important;
+ border:0!important;outline:0!important;border-radius:16px!important;
+ margin:0 0 25px!important;box-shadow:0 8px 26px #0004!important;
+}
+#home .mylo-page-banner-wrap{height:clamp(142px,21vw,218px)!important;aspect-ratio:auto!important;overflow:hidden!important;border-radius:16px!important;margin:0 0 25px!important}
+#home .mylo-page-banner-wrap .mylo-page-banner{height:100%!important;margin:0!important}
+#home [data-panel="plugins"] .mylo-page-banner-wrap{height:clamp(142px,21vw,218px)!important}
+#home [data-panel="plugins"] .mylo-page-banner{height:100%!important}
+#home [data-panel="inicio"] .mylo-home-banner{height:clamp(150px,23vw,230px)!important;max-height:230px!important}
+@media(max-width:650px){
+ #home .mylo-page-banner,#home .mylo-page-banner-wrap{height:clamp(112px,31vw,160px)!important;max-height:160px!important;border-radius:13px!important;margin-bottom:18px!important}
+ #home .mylo-page-banner-wrap .mylo-page-banner{height:100%!important}
+ #home [data-panel="inicio"] .mylo-home-banner{height:clamp(125px,36vw,175px)!important;max-height:175px!important}
+}
+/* Pesquisa sem caixa separada: integração visual semelhante ao campo de mensagem. */
+#home .mylo-chat-search,
+#home .mylo-plugins-search{
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;outline:0!important;
+}
+#home .mylo-chat-search{border-bottom:1px solid #343434!important;padding:0 9px 9px!important}
+#home .mylo-chat-search:focus-within{border-color:#777!important;box-shadow:none!important;background:transparent!important}
+#home .mylo-plugins-search{max-width:100%!important;width:100%!important;height:48px!important;
+ padding:0 3px!important;border-bottom:1px solid #343434!important;gap:12px!important}
+#home .mylo-plugins-search:focus-within{border-color:#777!important;box-shadow:none!important}
+#home .mylo-plugins-search input{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
+#home .mylo-chat-search input{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
+#home .mylo-chat-search:focus-within input,#home .mylo-plugins-search:focus-within input{outline:0!important;box-shadow:none!important}
+/* Personalização: hierarquia, espaçamento e controles com comportamento visual claro. */
+#home .mylo-personalize-view{max-width:900px!important;padding-top:24px!important}
+#home .mylo-personalize-view .mylo-page-heading:not(.mylo-visually-hidden){display:block!important}
+#home .mylo-personalize-view .mylo-personalize-group{
+ margin:0 0 16px!important;padding:21px!important;
+ border:1px solid #303030!important;border-radius:16px!important;
+ background:#171717!important;box-shadow:none!important;
+}
+#home .mylo-personalize-view .mylo-personalize-heading{margin:0 0 17px!important}
+#home .mylo-personalize-view .mylo-personalize-heading h2{font-size:15px!important;font-weight:650!important;letter-spacing:-.25px!important;color:#f2f2f2!important}
+#home .mylo-personalize-view .mylo-personalize-heading p{font-size:11px!important;line-height:1.65!important;color:#a1a1a1!important}
+#home .mylo-personalize-view .mylo-choice-grid{gap:10px!important}
+#home .mylo-personalize-view .mylo-choice-card{
+ min-height:142px!important;padding:13px!important;display:flex!important;
+ flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
+ gap:8px!important;text-align:left!important;border:1px solid #383838!important;
+ border-radius:13px!important;background:#202020!important;color:#eee!important;
+ cursor:pointer!important;box-shadow:none!important;
+}
+#home .mylo-personalize-view .mylo-choice-card:hover{
+ transform:translateY(-2px)!important;background:#262626!important;border-color:#666!important;
+}
+#home .mylo-personalize-view .mylo-choice-card.selected{
+ border-color:var(--mylo-accent,#c084fc)!important;
+ background:color-mix(in srgb,var(--mylo-accent,#c084fc) 10%,#202020)!important;
+ box-shadow:inset 0 0 0 1px var(--mylo-accent,#c084fc)!important;
+}
+#home .mylo-personalize-view .mylo-choice-card:focus-visible,
+#home .mylo-personalize-view .mylo-accent-options button:focus-visible,
+#home .mylo-personalize-view .mylo-text-size-options button:focus-visible,
+#home .mylo-personalize-view .mylo-personalize-actions button:focus-visible{
+ outline:2px solid var(--mylo-accent,#c084fc)!important;outline-offset:3px!important;
+}
+#home .mylo-personalize-view .mylo-theme-preview{width:100%!important;height:76px!important;flex:0 0 76px!important}
+#home .mylo-personalize-view .mylo-choice-card strong{font-size:11px!important;color:#f3f3f3!important}
+#home .mylo-personalize-view .mylo-choice-card small{font-size:9px!important;line-height:1.45!important;color:#a3a3a3!important}
+#home .mylo-personalize-view .mylo-accent-options button,
+#home .mylo-personalize-view .mylo-text-size-options button{
+ min-height:42px!important;padding:8px 13px!important;border:1px solid #3a3a3a!important;
+ border-radius:11px!important;background:#222!important;color:#e8e8e8!important;
+ cursor:pointer!important;transition:background .18s,border-color .18s,transform .18s!important;
+}
+#home .mylo-personalize-view .mylo-accent-options button:hover,
+#home .mylo-personalize-view .mylo-text-size-options button:hover{
+ background:#2d2d2d!important;border-color:#666!important;transform:translateY(-1px)!important;
+}
+#home .mylo-personalize-view .mylo-accent-options button.selected,
+#home .mylo-personalize-view .mylo-text-size-options button.selected{
+ border-color:var(--mylo-accent,#c084fc)!important;background:#29232e!important;color:#fff!important;
+}
+#home .mylo-personalize-view :is(input,textarea,select){
+ min-height:44px!important;border:1px solid #3a3a3a!important;border-radius:11px!important;
+ background:#202020!important;color:#f1f1f1!important;padding:11px 13px!important;
+}
+#home .mylo-personalize-view :is(input,textarea,select):focus{
+ border-color:#777!important;box-shadow:0 0 0 2px #ffffff12!important;outline:0!important;
+}
+#home .mylo-personalize-view .mylo-personalize-actions{
+ display:flex!important;align-items:center!important;gap:10px!important;margin-top:18px!important;
+}
+#home .mylo-personalize-view .mylo-personalize-actions button{
+ min-height:40px!important;padding:0 15px!important;border:1px solid #454545!important;
+ border-radius:10px!important;background:#292929!important;color:#f3f3f3!important;
+ font-size:11px!important;font-weight:650!important;cursor:pointer!important;
+}
+#home .mylo-personalize-view .mylo-personalize-actions button:hover{background:#353535!important;border-color:#666!important}
+#home .mylo-personalize-view .mylo-personalize-actions button:active,
+#home .mylo-personalize-view .mylo-choice-card:active{transform:scale(.985)!important}
+@media(max-width:620px){
+ #home .mylo-personalize-view .mylo-personalize-group{padding:16px!important}
+ #home .mylo-personalize-view .mylo-choice-card{min-height:128px!important}
+ #home .mylo-personalize-view .mylo-theme-preview{height:65px!important;flex-basis:65px!important}
+}
+/* Plugins: cards e ações com alvos de toque maiores e estado interativo explícito. */
+#home .mylo-plugins-view{max-width:1120px!important}
+#home .mylo-plugin-grid{gap:12px!important}
+#home .mylo-plugin-card{grid-template-columns:46px minmax(0,1fr)!important;gap:12px!important;
+ padding:17px!important;border:1px solid #333!important;border-radius:15px!important;
+ background:#171717!important;box-shadow:none!important}
+#home .mylo-plugin-card:hover{transform:translateY(-2px)!important;background:#1d1d1d!important;
+ border-color:#555!important;box-shadow:0 8px 22px #0004!important}
+#home .mylo-plugin-brand{width:44px!important;height:44px!important;border:1px solid #3a3a3a!important;
+ border-radius:12px!important;background:#242424!important}
+#home .mylo-plugin-open{
+ min-height:34px!important;margin-top:5px!important;padding:0 11px!important;
+ border:1px solid #414141!important;border-radius:9px!important;background:#252525!important;
+ color:#eee!important;font-size:10px!important;text-decoration:none!important;gap:8px!important;
+}
+#home .mylo-plugin-open:hover{background:#343434!important;border-color:#666!important;color:#fff!important;gap:10px!important}
+#home .mylo-plugin-open:focus-visible{outline:2px solid #aaa!important;outline-offset:3px!important}
+#home .mylo-plugin-filters button{min-height:36px!important;padding:0 14px!important;border-radius:9px!important}
+#home .mylo-plugin-filters button.active{border-color:#666!important;background:#333!important;color:#fff!important;box-shadow:none!important}
+#home .mylo-plugin-filters button:focus-visible{outline:2px solid #aaa!important;outline-offset:2px!important}
+@media(prefers-reduced-motion:reduce){
+ #home .mylo-page-banner,#home .mylo-plugin-card,#home .mylo-choice-card,
+ #home .mylo-plugin-open{animation:none!important;transition:none!important}
+}
+</style>
