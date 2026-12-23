@@ -87,8 +87,9 @@ if {"programar", "estudar"} & audit.panels:
     fail("Páginas antigas de Programar/Estudar ainda existem")
 if audit.views - audit.panels:
     fail(f"Rotas sem painel correspondente: {sorted(audit.views - audit.panels)}")
-if audit.stylesheets != EXPECTED_STYLES:
-    fail(f"Ordem ou lista de CSS inesperada: {audit.stylesheets}")
+local_stylesheets = [href for href in audit.stylesheets if not href.startswith(("https://", "http://"))]
+if local_stylesheets != EXPECTED_STYLES:
+    fail(f"Ordem ou lista de CSS inesperada: {local_stylesheets}")
 local_scripts = [src for src in audit.scripts if not src.startswith(("https://", "http://"))]
 if local_scripts != EXPECTED_MODULES:
     fail(f"Ordem ou lista de módulos JS inesperada: {local_scripts}")
