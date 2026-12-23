@@ -468,9 +468,9 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
 #home.mylo-app-screen.active #mylo-chat-menu svg{display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 #home.mylo-app-screen.active .mylo-chat-heading .mylo-chat-actions{display:none!important}
 /* Sidebar lateral em tela cheia, padrão de navegação do ChatGPT. */
-#home #mylo-menu-panel .mylo-menu-backdrop,
+#home #mylo-menu-backdrop,
 #home.mylo-app-screen.active .mylo-menu-backdrop{z-index:100!important}
-#home #mylo-menu-panel .mylo-menu-panel,
+#home #mylo-menu-panel,
 #home.mylo-app-screen.active .mylo-menu-panel{
  position:fixed!important;z-index:101!important;top:0!important;left:0!important;right:auto!important;
  width:min(310px,86vw)!important;height:100dvh!important;max-height:100dvh!important;
@@ -481,9 +481,9 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
  overflow-y:auto!important;overscroll-behavior:contain!important;
  transition:transform .24s cubic-bezier(.2,.75,.25,1)!important;
 }
-#home #mylo-menu-panel .mylo-menu-panel.open,
+#home #mylo-menu-panel.open,
 #home.mylo-app-screen.active .mylo-menu-panel.open{transform:translateX(0)!important;pointer-events:auto!important}
-#home #mylo-menu-panel .mylo-menu-backdrop.open,
+#home #mylo-menu-backdrop.open,
 #home.mylo-app-screen.active .mylo-menu-backdrop.open{opacity:1!important;pointer-events:auto!important}
 #home.mylo-app-screen.active .mylo-menu-head{padding:8px 7px 14px!important}
 #home.mylo-app-screen.active .mylo-menu-new-chat{margin:5px 0 8px!important;background:#1b1b1b!important;border-color:#303030!important}
