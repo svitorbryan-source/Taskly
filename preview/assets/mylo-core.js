@@ -72,7 +72,7 @@
   ordered.slice(0,30).forEach(thread=>{
    const row=document.createElement('div');row.className='mylo-saved-chat-row';
    const item=document.createElement('button');item.type='button';item.className='mylo-saved-chat'+(thread.id===activeThreadId?' active':'');item.dataset.threadId=thread.id;
-   const title=document.createElement('span');title.className='mylo-saved-chat-title';title.textContent=thread.title||'Nova conversa';
+   const title=document.createElement('span');title.className='mylo-saved-chat-title';title.textContent=String(thread.title||'Nova conversa').replace(/[\"'“”‘’，,]+$/u,'').trim()||'Nova conversa';
    item.append(title);
    const more=document.createElement('button');more.type='button';more.className='mylo-thread-more';more.setAttribute('aria-label','Opções da conversa');more.title='Opções';more.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1" fill="currentColor" stroke="none"/></svg>';
    more.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();activeThreadId=thread.id;renderThreadList();const currentItem=Array.from(list.querySelectorAll('.mylo-saved-chat[data-thread-id]')).find(node=>node.dataset.threadId===thread.id);const currentRow=currentItem?.parentElement;const currentMore=currentRow?.querySelector('.mylo-thread-more');const rename=document.createElement('button');rename.type='button';rename.textContent='Renomear conversa';const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='Excluir conversa';const context=document.createElement('div');context.className='mylo-thread-context';context.append(rename,del);currentRow?.appendChild(context);rename.addEventListener('click',()=>{context.remove();document.dispatchEvent(new CustomEvent('mylo:rename-active-thread'));});del.addEventListener('click',()=>{context.remove();document.dispatchEvent(new CustomEvent('mylo:delete-active-thread'));});const close=e=>{if(!context.contains(e.target)&&e.target!==currentMore){context.remove();document.removeEventListener('pointerdown',close,true)}};setTimeout(()=>document.addEventListener('pointerdown',close,true),0);});
@@ -100,13 +100,26 @@
   (thread?.messages||[]).forEach(message=>{
    const bubble=document.createElement('div');bubble.className='mylo-chat-message '+(message.role==='user'?'user':'');bubble.setAttribute('data-message-id',message.id);
    if(message.image?.dataUrl){const image=document.createElement('img');image.className='chat-image';image.src=message.image.dataUrl;image.alt='Imagem enviada na conversa';bubble.appendChild(image);}
-   if(message.text){const body=document.createElement('div');renderMessageContent(body,message.text);bubble.appendChild(body);}
+   if(message.text){
+     const body=document.createElement('div');renderMessageContent(body,message.text);
+     if(message.role==='assistant'){
+      body.querySelectorAll('pre').forEach(pre=>{
+       if(pre.querySelector('.mylo-code-copy'))return;
+       const code=pre.querySelector('code')?.innerText||pre.innerText||'';
+       const button=document.createElement('button');button.type='button';button.className='mylo-code-copy';button.setAttribute('aria-label','Copiar código');button.title='Copiar código';
+       button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copiar</span>';
+       button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code);button.classList.add('copied');button.querySelector('span').textContent='Copiado';button.setAttribute('aria-label','Código copiado');setTimeout(()=>{button.classList.remove('copied');button.querySelector('span').textContent='Copiar';button.setAttribute('aria-label','Copiar código')},1400)}catch(e){button.querySelector('span').textContent='Falha ao copiar'}});
+       pre.appendChild(button);
+      });
+     }
+     bubble.appendChild(body);
+    }
    const meta=document.createElement('span');meta.className='message-time';meta.textContent=formatTime(message.createdAt);bubble.appendChild(meta);
    if(message.text){
     const copy=document.createElement('button');copy.type='button';copy.className='message-copy';copy.setAttribute('aria-label','Copiar mensagem');copy.title='Copiar';copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>';
     copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.text);copy.title='Copiado';copy.setAttribute('aria-label','Copiado');copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>';setTimeout(()=>{copy.title='Copiar';copy.setAttribute('aria-label','Copiar mensagem');copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>'},1400)}catch(e){copy.title='Não foi possível copiar'}});
     if(message.role==='assistant'){
-     const actions=document.createElement('div');actions.className='mylo-message-actions';actions.appendChild(copy);
+     const actions=document.createElement('div');actions.className='mylo-message-actions';
      const feedbackKey='mylo-feedback-'+message.id;let saved=null;try{saved=JSON.parse(localStorage.getItem(feedbackKey)||'null')}catch(e){}
      const makeAction=(kind,label,path)=>{const button=document.createElement('button');button.type='button';button.className='mylo-message-action';button.setAttribute('aria-label',label);button.title=label;button.setAttribute('aria-pressed',String(saved?.reaction===kind));button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';button.addEventListener('click',()=>{const current=button.getAttribute('aria-pressed')==='true';actions.querySelectorAll('.mylo-message-action').forEach(item=>item.setAttribute('aria-pressed','false'));if(!current){button.setAttribute('aria-pressed','true');button.classList.remove('is-tapped');void button.offsetWidth;button.classList.add('is-tapped');try{localStorage.setItem(feedbackKey,JSON.stringify({reaction:kind,at:Date.now()}))}catch(e){}}else{try{localStorage.removeItem(feedbackKey)}catch(e){}}});return button};
      actions.append(makeAction('like','Boa resposta','<path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8 1 1a4 4 0 0 1 0 4l-1 3h6a2 2 0 0 1 2 2l-1 7a2 2 0 0 1-2 2H7"/>'));
@@ -133,7 +146,7 @@
   let thread=activeThread();if(!thread){thread=makeThread();chatThreads.unshift(thread);activeThreadId=thread.id}
   const threadId=thread.id;
   thread.messages.push({id:'msg-'+Date.now(),role:'user',text,image,createdAt:Date.now()});
-  if(thread.title==='Nova conversa')thread.title=(text||'Imagem enviada').slice(0,36)+(text.length>36?'…':'');
+  if(thread.title==='Nova conversa')thread.title=(text||'Imagem enviada').slice(0,36).replace(/[\"'“”‘’，,]+$/u,'').trim()+(text.length>36?'…':'');
   thread.updatedAt=Date.now();chatInput.value='';clearSelectedImage();isSending=true;updateComposer();saveThreads();renderChat();
   const notice=document.createElement('div');notice.className='mylo-chat-system-note';notice.setAttribute('aria-live','polite');
   const typing=document.createElement('div');typing.className='mylo-typing-copy';const statusText=document.createElement('span');statusText.textContent='Mylo está digitando';typing.appendChild(statusText);const dots=document.createElement('span');dots.className='mylo-typing-dots';dots.innerHTML='<i></i><i></i><i></i>';typing.appendChild(dots);notice.appendChild(typing);chatMessages.appendChild(notice);scrollChat();
