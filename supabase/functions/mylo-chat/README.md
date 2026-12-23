@@ -2,6 +2,14 @@
 
 The `mylo-chat` Edge Function uses a unified conversational interface with internal intent routing. Users do not choose a specialist or model.
 
+## Source files
+
+- `index.ts`: authenticated Edge Function, context assembly, Google Workspace integration, structured response validation and model fallback loop.
+- `intent-router.mjs`: intent classification, specialist instructions and model-tier selection.
+- `intent-router.test.mjs`: Node.js built-in tests for intent classification and model fallback selection.
+
+Run the routing tests from this directory with `node --test intent-router.test.mjs`.
+
 ## Runtime routing
 
 | Intent | Specialist guidance | Model order |
