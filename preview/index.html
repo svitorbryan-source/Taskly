@@ -5422,12 +5422,17 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
  }
  // Remove e-mail da visão geral e do menu; continua disponível em Gerenciar perfil.
  const hideAccountEmail=()=>{
-  const settingsEmail=$('mylo-settings-email');if(settingsEmail)settingsEmail.textContent=$('mylo-user-name')?.textContent||'Conta conectada';
-  const menuEmail=$('mylo-menu-user-email');if(menuEmail)menuEmail.textContent='Gerenciar conta';
+  const userName=$('mylo-user-name')?.textContent?.trim()||'Conta conectada';
+  const settingsEmail=$('mylo-settings-email');
+  if(settingsEmail&&settingsEmail.textContent!==userName)settingsEmail.textContent=userName;
+  const menuEmail=$('mylo-menu-user-email');
+  if(menuEmail&&menuEmail.textContent!=='Gerenciar conta')menuEmail.textContent='Gerenciar conta';
  };
  hideAccountEmail();
+ // Observe somente a fonte do nome. Observar os destinos causava um ciclo de MutationObserver.
  const identityObserver=new MutationObserver(hideAccountEmail);
- ['mylo-settings-email','mylo-menu-user-email','mylo-user-name'].forEach(id=>{const n=$(id);if(n)identityObserver.observe(n,{childList:true,characterData:true,subtree:true});});
+ const identitySource=$('mylo-user-name');
+ if(identitySource)identityObserver.observe(identitySource,{childList:true,characterData:true,subtree:true});
  // Texto inequívoco para armazenamento local.
  const privacy=home.querySelector('[data-panel="configuracoes"] .mylo-settings-grid .mylo-settings-card:nth-child(2) .mylo-settings-value-row strong');
  if(privacy)privacy.textContent='Só neste celular';
