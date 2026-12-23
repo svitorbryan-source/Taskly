@@ -81,8 +81,14 @@
  };
  const formatTime=value=>new Date(value).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  const scrollChat=()=>{if(chatMessages)chatMessages.scrollTop=chatMessages.scrollHeight};
- const renderMessageContent=(target,raw)=>{
-  const source=String(raw??'');
+ const renderMessageContent=(target,raw,role='assistant')=>{
+  let source=String(raw??'');
+  if(role==='assistant'){
+   source=source.split(/(```[\\s\\S]*?```)/g).map((part,index)=>{
+    if(index%2===1)return part;
+    return part.split('\\n').map(line=>line.replace(/(\\S)\\s+[\\p{Extended_Pictographic}\\uFE0F\\u200D]+\\s+(\\S)/gu,'$1 $2')).join('\\n');
+   }).join('');
+  }
   if(window.marked?.parse&&window.DOMPurify?.sanitize){
    const parsed=window.marked.parse(source,{gfm:true,breaks:true});
    target.innerHTML=window.DOMPurify.sanitize(parsed,{USE_PROFILES:{html:true},FORBID_TAGS:['img','style','iframe','form','input','video','audio']});
@@ -101,7 +107,7 @@
    const bubble=document.createElement('div');bubble.className='mylo-chat-message '+(message.role==='user'?'user':'');bubble.setAttribute('data-message-id',message.id);
    if(message.image?.dataUrl){const image=document.createElement('img');image.className='chat-image';image.src=message.image.dataUrl;image.alt='Imagem enviada na conversa';bubble.appendChild(image);}
    if(message.text){
-     const body=document.createElement('div');renderMessageContent(body,message.text);
+     const body=document.createElement('div');renderMessageContent(body,message.text,message.role);
      if(message.role==='assistant'){
       body.querySelectorAll('pre').forEach(pre=>{
        if(pre.querySelector('.mylo-code-copy'))return;
