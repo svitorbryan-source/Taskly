@@ -5266,3 +5266,92 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
 @media(prefers-reduced-motion:reduce){#home .mylo-workspace-view .mylo-how-card{animation:none!important;transition:none!important}}
 #home[data-mylo-reduced-motion="true"] .mylo-workspace-view .mylo-how-card{animation:none!important;transition:none!important}
 </style>
+<style id="mylo-mobile-navigation-and-composer-repair">
+/* Correções de navegação, drawer e composer mobile */
+#home .mylo-menu-backdrop{position:fixed!important;inset:0!important;z-index:80!important;background:rgba(0,0,0,.62)!important;backdrop-filter:blur(3px)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .22s ease,visibility .22s ease!important}
+#home .mylo-menu-backdrop.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+#home .mylo-menu-panel{position:fixed!important;z-index:81!important;inset:0 auto 0 0!important;width:min(330px,88vw)!important;max-width:calc(100vw - 48px)!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;transform:translateX(-105%)!important;visibility:hidden!important;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s!important;border-radius:0 18px 18px 0!important;padding-bottom:env(safe-area-inset-bottom)!important}
+#home .mylo-menu-panel.open{transform:translateX(0)!important;visibility:visible!important}
+#home .mylo-menu-head{min-height:62px!important;flex:0 0 auto!important}
+#home #mylo-close-menu{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;display:grid!important;place-items:center!important;border-radius:12px!important}
+#home #mylo-close-menu svg{width:20px!important;height:20px!important}
+#home .mylo-menu-primary{flex:0 0 auto!important}
+#home .mylo-menu-history{min-height:0!important;flex:1 1 auto!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#home .mylo-menu-new-chat{min-height:48px!important;justify-content:flex-start!important;gap:11px!important}
+#home .mylo-menu-new-chat>span{display:inline!important;visibility:visible!important;opacity:1!important;font-size:12px!important;line-height:1.2!important}
+#home .mylo-menu-link,#home .mylo-menu-account-button,#home .mylo-menu-settings{min-height:44px!important}
+#home .mylo-menu-chevron{transition:transform .2s ease!important}
+#home .mylo-menu-explore-toggle[aria-expanded="true"] .mylo-menu-chevron{transform:rotate(180deg)!important}
+#home .mylo-chat-compose{padding:10px 12px calc(9px + env(safe-area-inset-bottom))!important;margin-bottom:env(safe-area-inset-bottom)!important}
+#home .mylo-chat-compose textarea{padding:10px 8px!important;min-height:44px!important;line-height:1.5!important}
+#home .mylo-chat-compose-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-height:44px!important}
+#home .mylo-chat-compose-bottom .mylo-attach-button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;position:relative!important;inset:auto!important;margin:0!important}
+#home #mylo-chat-send{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important}
+#home .mylo-mobile-menu-trigger,#home #mylo-chat-menu,#home .mylo-chat-heading .mylo-chat-actions button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+#home .mylo-chat-welcome{min-height:min(58vh,560px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:22px 12px!important}
+#home .mylo-chat-welcome .mylo-mascot{width:clamp(150px,25vw,220px)!important;height:clamp(150px,25vw,220px)!important;margin:0 auto 18px!important}
+#home .mylo-chat-welcome .mylo-mascot-image{width:100%!important;height:100%!important;object-fit:contain!important}
+#home .mylo-chat-welcome h2{font-size:clamp(24px,4vw,32px)!important;letter-spacing:-.8px!important}
+#home .mylo-chat-suggestions{justify-content:center!important;flex-wrap:wrap!important;gap:8px!important}
+#home [data-panel][aria-hidden="true"]{display:none!important}
+@media(max-width:760px){
+ #home .mylo-menu-panel{width:min(330px,88vw)!important;max-width:calc(100vw - 48px)!important}
+ #home .mylo-chat-welcome{min-height:calc(100dvh - 245px)!important}
+ #home .mylo-chat-welcome .mylo-mascot{width:clamp(148px,42vw,190px)!important;height:clamp(148px,42vw,190px)!important}
+ #home .mylo-chat-compose{margin-bottom:calc(4px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){#home .mylo-menu-panel,#home .mylo-menu-backdrop,#home .mylo-menu-chevron{transition:none!important}}
+</style>
+<script id="mylo-navigation-delegation-recovery">
+(()=> {
+ const root=document.getElementById('home');if(!root||root.dataset.navigationRecovery==='1')return;
+ root.dataset.navigationRecovery='1';
+ const panelFor=value=>{
+  const aliases={home:'chat',inicio:'inicio',projects:'projetos',settings:'configuracoes',personalization:'personalizar'};
+  const key=aliases[value]||value;
+  return [...root.querySelectorAll('[data-panel]')].find(node=>node.dataset.panel===key);
+ };
+ const closeMenu=()=>{
+  document.getElementById('mylo-menu-panel')?.classList.remove('open');
+  document.getElementById('mylo-menu-backdrop')?.classList.remove('open');
+  const trigger=document.getElementById('mylo-chat-menu');trigger?.setAttribute('aria-expanded','false');
+ };
+ const navigate=value=>{
+  const target=panelFor(value);if(!target){console.warn('Mylo: painel inexistente para',value);return false;}
+  root.querySelectorAll('[data-panel]').forEach(panel=>{
+   const active=panel===target;panel.classList.toggle('active',active);panel.setAttribute('aria-hidden',String(!active));
+  });
+  root.querySelectorAll('[data-view],[data-menu-view]').forEach(button=>{
+   const selected=(button.dataset.view||button.dataset.menuView)===target.dataset.panel;
+   button.classList.toggle('active',selected);
+   if(button.matches('[aria-current]')){if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');}
+  });
+  root.dataset.currentView=target.dataset.panel;
+  const scroller=target.querySelector('.mylo-page-scroll');if(scroller)scroller.scrollTop=0;
+  if(target.dataset.panel!=='chat'){const chatScroll=root.querySelector('.mylo-chat-scroll');if(chatScroll)chatScroll.scrollTop=0;}
+  if(target.dataset.panel==='perfil'&&typeof window.syncProfileForm==='function')window.syncProfileForm();
+  if(target.dataset.panel==='configuracoes')document.dispatchEvent(new CustomEvent('mylo:settings-opened'));
+  return true;
+ };
+ root.addEventListener('click',event=>{
+  const menuButton=event.target.closest('#mylo-chat-menu');
+  if(menuButton){event.preventDefault();event.stopImmediatePropagation();const panel=document.getElementById('mylo-menu-panel'),open=!panel?.classList.contains('open');panel?.classList.toggle('open',open);document.getElementById('mylo-menu-backdrop')?.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open));return;}
+  const closeButton=event.target.closest('#mylo-close-menu');
+  if(closeButton){event.preventDefault();event.stopImmediatePropagation();closeMenu();return;}
+  const nav=event.target.closest('button[data-menu-view],button[data-view]');
+  if(!nav||!root.contains(nav))return;
+  const value=nav.dataset.menuView||nav.dataset.view;
+  if(!value)return;
+  if(nav.id==='mylo-menu-explore-toggle')return;
+  event.preventDefault();event.stopImmediatePropagation();
+  if(navigate(value))closeMenu();
+ },true);
+ document.getElementById('mylo-menu-backdrop')?.addEventListener('click',closeMenu,true);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
+ document.getElementById('mylo-menu-explore-toggle')?.addEventListener('click',event=>{
+  const button=event.currentTarget,list=document.getElementById('mylo-menu-explore-list');
+  const expanded=button.getAttribute('aria-expanded')==='true';
+  button.setAttribute('aria-expanded',String(!expanded));if(list)list.hidden=expanded;
+ },true);
+})();
+</script>
