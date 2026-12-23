@@ -5355,3 +5355,7 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
  },true);
 })();
 </script>
+
+<script id="mylo-explore-toggle-capture-fix">
+(()=>{const root=document.getElementById('home');if(!root||root.dataset.exploreCaptureFix==='1')return;root.dataset.exploreCaptureFix='1';root.addEventListener('click',event=>{const button=event.target.closest('#mylo-menu-explore-toggle');if(!button)return;event.preventDefault();event.stopImmediatePropagation();const list=document.getElementById('mylo-menu-explore-list');const expanded=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!expanded));if(list)list.hidden=expanded;},true);})();
+</script>
