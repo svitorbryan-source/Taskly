@@ -1,4 +1,4 @@
-name: Mylo Preview Quality Checks
+name: Mylo Quality Checks
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - "**"
     paths:
       - "preview/**"
+      - "supabase/functions/mylo-chat/**"
       - ".github/workflows/mylo-quality.yml"
   pull_request:
     branches:
@@ -32,6 +33,9 @@ jobs:
           for file in preview/assets/mylo-core.js preview/assets/mylo-storage.js preview/assets/mylo-interface.js preview/assets/mylo-chat.js preview/assets/mylo-navigation.js preview/assets/mylo-audit.js; do
             node --check "$file"
           done
+
+      - name: Validate Mylo intelligence routing
+        run: node --test supabase/functions/mylo-chat/intent-router.test.mjs
 
       - name: Validate HTML structure and local assets
         run: python3 preview/tests/validate_structure.py
