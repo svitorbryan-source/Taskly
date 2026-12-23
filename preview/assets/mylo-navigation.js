@@ -77,7 +77,10 @@
   if(!value)return;
   if(nav.id==='mylo-menu-explore-toggle')return;
   event.preventDefault();event.stopImmediatePropagation();
-  if(navigate(value))closeMenu();
+  if(navigate(value)){
+   if(nav.closest('#mylo-explore-list')){const toggle=document.getElementById('mylo-explore-toggle'),list=document.getElementById('mylo-explore-list');toggle?.setAttribute('aria-expanded','false');if(list)list.hidden=true;}
+   closeMenu();
+  }
  },true);
  document.getElementById('mylo-menu-backdrop')?.addEventListener('click',closeMenu,true);
  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
