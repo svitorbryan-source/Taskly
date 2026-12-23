@@ -355,6 +355,7 @@
  $('mylo-avatar-file')?.addEventListener('change',event=>{const file=event.target.files?.[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>2*1024*1024){profileFeedback('Escolha PNG, JPG ou WebP de até 2 MB.',true);event.target.value='';return}const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem(avatarKey(),reader.result);applyProfileAvatar();profileFeedback('Foto atualizada neste dispositivo.')}catch(e){profileFeedback('Não foi possível salvar a foto neste navegador.',true)}};reader.onerror=()=>profileFeedback('Não foi possível abrir essa imagem.',true);reader.readAsDataURL(file);event.target.value=''});
  document.querySelector('[data-settings-password]')?.addEventListener('click',()=>{switchMyloView('perfil');setTimeout(()=>$('mylo-profile-password-input')?.focus(),80)});
  const refreshSettingsData=()=>{const node=$('mylo-settings-thread-count');if(node)node.textContent=chatThreads.filter(t=>(t.messages||[]).length).length+' conversas'};
+ document.addEventListener('mylo:page-opened',event=>{const view=event.detail?.view;if(view==='perfil')syncProfileForm();if(view==='configuracoes')refreshSettingsData();});
  renderMyloMemories();
  $('mylo-export-threads')?.addEventListener('click',()=>{try{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),account:currentMyloUser?.email||null,conversations:chatThreads},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mylo-conversas.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);showToast('Exportação preparada.')}catch(e){showToast('Não foi possível exportar o histórico.')}});
  $('mylo-clear-threads')?.addEventListener('click',()=>{if(!confirm('Apagar todas as conversas salvas neste navegador? Essa ação não pode ser desfeita.'))return;chatThreads=[makeThread()];activeThreadId=chatThreads[0].id;saveThreads();renderChat();refreshSettingsData();showToast('Histórico local apagado.')});
@@ -924,7 +925,7 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
   root.dataset.currentView=target.dataset.panel;
   const scroller=target.querySelector('.mylo-page-scroll');if(scroller)scroller.scrollTop=0;
   if(target.dataset.panel!=='chat'){const chatScroll=root.querySelector('.mylo-chat-scroll');if(chatScroll)chatScroll.scrollTop=0;}
-  if(target.dataset.panel==='perfil'&&typeof window.syncProfileForm==='function')window.syncProfileForm();
+  document.dispatchEvent(new CustomEvent('mylo:page-opened',{detail:{view:target.dataset.panel}}));
   if(target.dataset.panel==='configuracoes')document.dispatchEvent(new CustomEvent('mylo:settings-opened'));
   return true;
  };
