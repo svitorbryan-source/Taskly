@@ -97,7 +97,7 @@
  const normalizeNewChat=()=>{
   const button=document.getElementById('mylo-menu-new-chat');if(!button)return;
   const label=button.querySelector('span');
-  if(label)label.textContent='Nova conversa';
+  if(label&&label.textContent!=='Nova conversa')label.textContent='Nova conversa';
   [...button.childNodes].forEach(node=>{
    if(node.nodeType===Node.TEXT_NODE&&node.textContent.trim())node.remove();
   });
