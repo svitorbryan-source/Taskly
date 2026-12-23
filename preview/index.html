@@ -1869,6 +1869,10 @@ html,body{background:#000!important}
 @keyframes myloMuseDraw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#intro .intro-brand-stroke{stroke-dashoffset:0!important}}
 </style>
+
+<style>
+.mylo-plugin-connect{grid-column:1/-1;justify-self:start;margin-top:4px;border:1px solid #ffffff24;border-radius:11px;background:#ffffff0b;color:var(--text);padding:9px 13px;font:600 12px var(--font);transition:background .2s,border-color .2s,transform .2s}.mylo-plugin-connect:hover{background:#a855f722;border-color:#b879e866;transform:translateY(-1px)}.mylo-plugin-connect[data-connected="true"]{background:#1d9b6420;border-color:#36b37a66;color:#a5edc7}.mylo-plugin-connect:disabled{opacity:.65;cursor:wait;transform:none}
+</style>
 </head>
 <body><main>
 <section class="screen intro intro-screen active" id="intro" aria-label="Mylo IA">
@@ -2046,16 +2050,19 @@ html,body{background:#000!important}
 <article class="mylo-plugin-card" data-category="work" data-search="google drive arquivos, pastas e documentos. produtividade">
   <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/googledrive" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>G</span></div>
   <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Google Drive</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Arquivos, pastas e documentos.</small><span class="mylo-plugin-category">Produtividade</span></div>
+  <button class="mylo-plugin-connect" type="button" data-google-workspace-connect>Conectar conta</button>
   <a class="mylo-plugin-open" href="https://developers.google.com/drive/api/guides/about-sdk" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
  </article>
 <article class="mylo-plugin-card" data-category="work" data-search="gmail pesquisar, organizar e enviar e-mails. produtividade">
   <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/gmail" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>G</span></div>
   <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Gmail</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Pesquisar, organizar e enviar e-mails.</small><span class="mylo-plugin-category">Produtividade</span></div>
+  <button class="mylo-plugin-connect" type="button" data-google-workspace-connect>Conectar conta</button>
   <a class="mylo-plugin-open" href="https://developers.google.com/gmail/api" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
  </article>
 <article class="mylo-plugin-card" data-category="work" data-search="google calendar eventos, agenda e lembretes. produtividade">
   <div class="mylo-plugin-brand"><img src="https://cdn.simpleicons.org/googlecalendar" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span hidden>G</span></div>
   <div class="mylo-plugin-copy"><div class="mylo-plugin-title"><strong>Google Calendar</strong><span class="mylo-plugin-status"><i></i> Disponível</span></div><small>Eventos, agenda e lembretes.</small><span class="mylo-plugin-category">Produtividade</span></div>
+  <button class="mylo-plugin-connect" type="button" data-google-workspace-connect>Conectar conta</button>
   <a class="mylo-plugin-open" href="https://developers.google.com/calendar/api" target="_blank" rel="noopener noreferrer">Ver aplicativo <span aria-hidden="true">↗</span></a>
  </article>
 <article class="mylo-plugin-card" data-category="work" data-search="notion páginas, bases de dados e tarefas. produtividade">
@@ -2535,7 +2542,8 @@ html,body{background:#000!important}
  const showToast=message=>{let toast=$('mylo-settings-toast');if(!toast){toast=document.createElement('div');toast.id='mylo-settings-toast';toast.className='mylo-feedback-toast';$('home').appendChild(toast);}toast.textContent=message;toast.classList.add('is-visible');window.clearTimeout(toast._hideTimer);toast._hideTimer=window.setTimeout(()=>toast.classList.remove('is-visible'),2300);};
  // A interface não oferece mais papel de parede; limpeza legada já foi executada acima.
  let currentMyloUser=null;
- const openMyloAfterAuth=user=>{currentMyloUser=user||currentMyloUser;loadThreads();renderChat();updateComposer();updateMyloIdentity(user);syncProfileForm();refreshSettingsData();show('home');switchMyloView('chat');if(typeof initWorkspace==='function')initWorkspace();};
+ const openMyloAfterAuth=user=>{currentMyloUser=user||currentMyloUser;loadThreads();renderChat();updateComposer();updateMyloIdentity(user);syncProfileForm();refreshSettingsData();show('home');switchMyloView('chat');if(typeof initWorkspace==='function')initWorkspace();if(typeof refreshGoogleWorkspaceAfterAuth==='function')refreshGoogleWorkspaceAfterAuth();};
+ const refreshGoogleWorkspaceAfterAuth=()=>{if(typeof refreshGoogleWorkspaceStatus==='function')refreshGoogleWorkspaceStatus();};
  document.querySelectorAll('#home [data-view]').forEach(button=>button.addEventListener('click',()=>switchMyloView(button.dataset.view)));
  const signOutMylo=async()=>{const {error}=await supabaseClient.auth.signOut();if(error){$('auth-error').textContent=error.message;return;}show('auth');};
  $('account-logout')?.addEventListener('click',signOutMylo);$('profile-logout')?.addEventListener('click',signOutMylo);
@@ -2586,6 +2594,64 @@ html,body{background:#000!important}
  const SUPABASE_URL='https://frtzetxvfqyydmtmmxzs.supabase.co';
  const SUPABASE_PUBLISHABLE_KEY='sb_publishable_EccVHIjlzUwfZQZ9JxaBqw_mHpPAChZ';
  const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const GOOGLE_WORKSPACE_FUNCTION=SUPABASE_URL+'/functions/v1/google-workspace';
+ const googleWorkspaceButtons=[...document.querySelectorAll('[data-google-workspace-connect]')];
+ let googleWorkspaceBusy=false;
+ const setGoogleWorkspaceButtons=(connected,email='')=>{
+  googleWorkspaceButtons.forEach(button=>{
+   button.dataset.connected=String(connected);
+   button.textContent=connected?'Conectado'+(email?' · '+email:''):'Conectar conta';
+   button.setAttribute('aria-label',connected?'Conta Google conectada. Clique para atualizar o status ou desconectar.':'Conectar conta Google Workspace');
+  });
+ };
+ const googleWorkspaceRequest=async action=>{
+  if(!supabaseClient)throw new Error('Serviço de autenticação indisponível.');
+  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError||!session?.access_token)throw new Error('Entre na sua conta Mylo antes de conectar o Google.');
+  const response=await fetch(GOOGLE_WORKSPACE_FUNCTION,{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token,'apikey':SUPABASE_PUBLISHABLE_KEY},
+   body:JSON.stringify({action})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||'Não foi possível comunicar com o Google Workspace.');
+  return result;
+ };
+ const refreshGoogleWorkspaceStatus=async()=>{
+  if(!currentMyloUser)return;
+  try{const result=await googleWorkspaceRequest('status');setGoogleWorkspaceButtons(!!result.connected,result.connection?.email||'');}
+  catch(error){console.warn('Google Workspace status:',error.message);}
+ };
+ googleWorkspaceButtons.forEach(button=>button.addEventListener('click',async()=>{
+  if(googleWorkspaceBusy)return;
+  googleWorkspaceBusy=true;
+  const original=button.textContent;
+  googleWorkspaceButtons.forEach(item=>{item.disabled=true;item.textContent='Verificando...';});
+  try{
+   const status=await googleWorkspaceRequest('status');
+   if(status.connected){
+    const confirmed=window.confirm('A conta '+(status.connection?.email||'Google')+' já está conectada. Deseja desconectar?');
+    if(confirmed){await googleWorkspaceRequest('disconnect');setGoogleWorkspaceButtons(false);if(typeof notifyWorkspace==='function')notifyWorkspace('Conta Google desconectada.');}
+    else setGoogleWorkspaceButtons(true,status.connection?.email||'');
+   }else{
+    const result=await googleWorkspaceRequest('start');
+    if(!result.authUrl)throw new Error('O Google não retornou o endereço de autorização.');
+    window.location.assign(result.authUrl);
+   }
+  }catch(error){
+   googleWorkspaceButtons.forEach(item=>{item.textContent=original;});
+   if(typeof notifyWorkspace==='function')notifyWorkspace(error.message);else alert(error.message);
+  }finally{googleWorkspaceBusy=false;googleWorkspaceButtons.forEach(item=>item.disabled=false);}
+ }));
+ const googleWorkspaceReturn=new URLSearchParams(location.search).get('google_workspace');
+ if(googleWorkspaceReturn){
+  const messages={connected:'Conta Google conectada com sucesso.',error:'O Google recusou a autorização.',setup_required:'A configuração OAuth está incompleta.',invalid_state:'A autorização expirou ou não é válida. Tente novamente.',token_exchange_failed:'Não foi possível concluir a autorização com o Google.',profile_failed:'Não foi possível consultar o perfil Google.',save_failed:'A conta foi autorizada, mas não foi possível salvar a conexão.'};
+  if(messages[googleWorkspaceReturn])sessionStorage.setItem('mylo-google-workspace-notice',messages[googleWorkspaceReturn]);
+  const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('google_workspace');history.replaceState(null,'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
+ }
+ const googleWorkspaceNotice=sessionStorage.getItem('mylo-google-workspace-notice');
+ if(googleWorkspaceNotice){sessionStorage.removeItem('mylo-google-workspace-notice');setTimeout(()=>{if(typeof notifyWorkspace==='function')notifyWorkspace(googleWorkspaceNotice);else console.info(googleWorkspaceNotice);},500);}
+
  let authBusy=false;
   const setAuthBusy=busy=>{authBusy=busy;const button=$('auth-submit');if(!button)return;button.disabled=busy;button.setAttribute('aria-busy',String(busy));button.textContent=busy?'Conectando...':(authMode==='register'?'Criar conta':'Entrar');};
   const withAuthTimeout=promise=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('A conexão demorou mais que o esperado. Verifique sua internet e tente novamente.')),18000);Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value);},reason=>{clearTimeout(timer);reject(reason);});});
