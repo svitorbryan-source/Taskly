@@ -1187,7 +1187,7 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
  min-height:28px!important;padding:5px 9px!important;border:1px solid #ffffff24!important;
  border-radius:8px!important;background:#292929!important;color:#e8e8e8!important;
- font:600 10px/1 inherit!important;cursor:pointer!important;
+ font-family:inherit!important;font-size:10px!important;font-weight:600!important;line-height:1!important;cursor:pointer!important;
 }
 #home.mylo-app-screen.active .mylo-chat-message .mylo-code-copy svg{
  width:13px!important;height:13px!important;fill:none!important;stroke:currentColor!important;
