@@ -27,7 +27,7 @@
  }, true);
  const $ = id => document.getElementById(id);
  const auth = $('auth');
- const about = $('about');
+ const about = null;
  const home = $('home');
  const show = id => {
   document.getElementById('intro')?.classList.remove('active');
