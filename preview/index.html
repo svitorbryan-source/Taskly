@@ -2510,7 +2510,7 @@ html,body{background:#000!important}
   if(!button||!menuPanel.contains(button))return;
   event.preventDefault();event.stopPropagation();
   const view=button.dataset.menuView;
-  if(switchMyloView(view)){setMenu(false);if(view==='perfil')syncProfileForm?.();if(view==='configuracoes')refreshSettingsData?.();}
+  if(switchMyloView(view)){setMenu(false);}
  });
  document.querySelectorAll('[data-back-to-home]').forEach(button=>button.addEventListener('click',()=>switchMyloView('chat')));
  $('mylo-menu-logout')?.addEventListener('click',()=>{setMenu(false);signOutMylo();});
