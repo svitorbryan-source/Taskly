@@ -31,13 +31,12 @@
  const home = $('home');
  const show = id => {
   document.getElementById('intro')?.classList.remove('active');
-  auth.classList.toggle('active', id === 'auth' || id === 'home');
-  // A tela Sobre foi removida nesta versão minimalista.
+  auth.classList.toggle('active', id === 'auth' || id === 'home' || id === 'about');
   home?.classList.toggle('active', id === 'home');
   if(id === 'home') history.replaceState(null,'',location.pathname+location.search+'#home');
   window.scrollTo({top:0,behavior:'instant'});
   if(id === 'auth') $('username')?.focus({preventScroll:true});
-  history.replaceState(null,'',id === 'about' ? '#about' : id === 'home' ? '#home' : location.pathname + location.search);
+  history.replaceState(null,'',id === 'home' ? '#home' : location.pathname + location.search);
  };
  let aboutReturnTarget='auth';
  const openAbout=()=>{aboutReturnTarget=home?.classList.contains('active')?'home':'auth';document.getElementById('mylo-close-menu')?.click();show('about');};
