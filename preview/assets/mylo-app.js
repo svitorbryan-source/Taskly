@@ -772,83 +772,6 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
 })();
 
 
-/* ===== 08: mylo-navigation-cleanup-v1-js ===== */
-(()=>{
- const root=document.getElementById('home');
- if(!root||root.dataset.navigationCleanupV1==='true')return;
- root.dataset.navigationCleanupV1='true';
- const nav=root.querySelector('.mylo-side-nav');
- const explore=root.querySelector('#mylo-explore-list');
- const exploreToggle=root.querySelector('#mylo-explore-toggle');
- const sidebarBottom=root.querySelector('.mylo-sidebar-bottom');
- if(!nav||!explore||!sidebarBottom)return;
- const find=(selector)=>root.querySelector(selector);
- const chat=find('[data-view="chat"]');
- const create=find('[data-view="criar"]');
- const projects=find('[data-view="projetos"]');
- const library=find('[data-view="biblioteca"]');
- const legacy=[...root.querySelectorAll('[data-view="programar"],[data-view="estudar"]')];
- legacy.forEach(node=>node.remove());
- if(chat){chat.querySelector('span:last-child').textContent='Conversar';nav.prepend(chat);}
- if(create){create.querySelector('span:last-child').textContent='Criar';nav.append(create);}
- if(projects){projects.querySelector('span:last-child').textContent='Projetos';nav.append(projects);}
- if(exploreToggle){exploreToggle.querySelector('span').textContent='Explorar';nav.append(exploreToggle);}
- explore.replaceChildren();
- if(library){library.querySelector('span:last-child').textContent='Biblioteca';explore.append(library);}
- const personalize=document.createElement('button');
- personalize.type='button';
- personalize.className='mylo-nav-item';
- personalize.dataset.view='personalizar';
- personalize.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg><span>Personalizar</span>';
- const profile=find('[data-view="perfil"]');
- if(profile)sidebarBottom.insertBefore(personalize,profile);else sidebarBottom.prepend(personalize);
- personalize.addEventListener('click',()=>{if(typeof window.myloSwitchView==='function')window.myloSwitchView('personalizar');else{const panel=root.querySelector('[data-panel="personalizar"]');if(!panel)return;root.querySelectorAll('[data-panel]').forEach(p=>{p.classList.toggle('active',p===panel);p.setAttribute('aria-hidden',String(p!==panel));});root.dataset.currentView='personalizar';}});
- // A área Criar fica dedicada a artefatos; estudo, escrita e aconselhamento continuam no chat central.
- const createPanel=root.querySelector('[data-panel="criar"]');
- if(createPanel){
-  const heading=createPanel.querySelector('.mylo-page-heading p:last-child');
-  if(heading)heading.textContent='Desenvolva sites, aplicativos e experiências visuais conversando com a Mylo. Ela entende sua ideia e conduz o trabalho por etapas.';
-  const heroTitle=createPanel.querySelector('.mylo-feature-hero h2');
-  if(heroTitle)heroTitle.textContent='O que vamos construir?';
-  const heroText=createPanel.querySelector('.mylo-feature-hero p');
-  if(heroText)heroText.textContent='Descreva o resultado que deseja. A Mylo ajuda a planejar, desenvolver e revisar cada etapa.';
-  const cards=[...createPanel.querySelectorAll('.mylo-workspace-card')];
-  const presets=[
-   {title:'Criar um site',desc:'Páginas, identidade visual e funcionalidades.',prompt:'Quero criar um site. Faça as perguntas essenciais sobre objetivo, público e recursos; depois planeje e desenvolva comigo por etapas.'},
-   {title:'Criar um aplicativo',desc:'Aplicativos Android, iOS e experiências web.',prompt:'Quero criar um aplicativo. Ajude-me a definir a ideia, funcionalidades, arquitetura e interface; depois vamos implementar e testar por etapas.'},
-   {title:'Criar imagens e visuais',desc:'Conceitos visuais, identidade e direção de arte.',prompt:'Quero criar uma imagem ou identidade visual. Entenda o objetivo e desenvolva comigo o conceito, estilo, composição e resultado visual.'}
-  ];
-  cards.forEach((card,index)=>{
-   const preset=presets[index];if(!preset)return;
-   const title=card.querySelector('strong'),desc=card.querySelector('small');
-   if(title)title.textContent=preset.title;
-   if(desc)desc.textContent=preset.desc;
-   card.dataset.myloPrompt=preset.prompt;
-   const action=card.querySelector('.mylo-card-link');if(action)action.firstChild.textContent=index===0?'Desenvolver ':index===1?'Planejar ':'Criar ';
-  });
-  const footnote=createPanel.querySelector('.mylo-page-footnote');
-  if(footnote)footnote.textContent='A Mylo só deve afirmar que criou, publicou ou exportou um artefato quando a ação tiver sido realmente executada e confirmada.';
- }
- // Cards de Criar iniciam o fluxo no chat central, preservando o contexto do pedido.
- createPanel?.querySelectorAll('[data-mylo-prompt]').forEach(card=>{
-  card.addEventListener('click',()=>{
-   const prompt=card.dataset.myloPrompt;
-   const input=document.getElementById('mylo-chat-input');
-   const chatPanel=root.querySelector('[data-panel="chat"]');
-   if(!prompt||!input||!chatPanel)return;
-   root.querySelectorAll('[data-panel]').forEach(p=>{p.classList.toggle('active',p===chatPanel);p.setAttribute('aria-hidden',String(p!==chatPanel));});
-   root.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='chat'));
-   root.dataset.currentView='chat';
-   input.value=prompt;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();
-  });
- });
- // Atualiza acessibilidade e estado visual da navegação sem duplicar listeners existentes.
- nav.querySelectorAll('button[data-view]').forEach(button=>{
-  button.setAttribute('aria-label',button.querySelector('span:last-child')?.textContent?.trim()||'Abrir página');
- });
-})();
-
-
 /* ===== 09: mylo-chatgpt-textarea-autogrow ===== */
 (()=>{
  const input=document.getElementById('mylo-chat-input');
@@ -1037,11 +960,7 @@ $('auth-submit')?.addEventListener('pointerdown',()=> $('auth-submit').classList
  const $=(id)=>document.getElementById(id);
  const home=$('home');if(!home)return;
  // Padroniza os retornos das páginas.
- document.querySelectorAll('#home [data-back-to-home] span:last-child').forEach(n=>n.textContent='Voltar');
- // Renomeia Programar para Desenvolver sem alterar o identificador interno da rota.
- document.querySelectorAll('#home [data-panel="programar"] h1').forEach(n=>n.textContent='Desenvolver');
- document.querySelectorAll('#home [data-menu-view="programar"],#home [data-view="programar"]').forEach(n=>{if(n.textContent.trim())n.childNodes.forEach(c=>{if(c.nodeType===3&&c.textContent.trim())c.textContent=c.textContent.replace('Programar','Desenvolver')});});
- // Projetos: deixa explícito que ainda é planejamento em conversa, não um workspace persistente.
+ document.querySelectorAll('#home [data-back-to-home] span:last-child').forEach(n=>n.textContent='Voltar'); // Projetos: deixa explícito que ainda é planejamento em conversa, não um workspace persistente.
  const projects=home.querySelector('[data-panel="projetos"]');
  if(projects){
   const note=projects.querySelector('.mylo-page-footnote');
