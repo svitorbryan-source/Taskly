@@ -84,7 +84,7 @@
  const renderMessageContent=(target,raw,role='assistant')=>{
   let source=String(raw??'');
   if(role==='assistant'){
-   source=source.split(/(```[\\s\\S]*?```)/g).map((part,index)=>{
+   source=source.split(/(```[\s\S]*?```)/g).map((part,index)=>{
     if(index%2===1)return part;
     return part.split('\\n').map(line=>line.replace(/(\\S)\\s+[\\p{Extended_Pictographic}\\uFE0F\\u200D]+\\s+(\\S)/gu,'$1 $2')).join('\\n');
    }).join('');
