@@ -1986,7 +1986,7 @@ html,body{background:#000!important}
     <form class="mylo-chat-compose" id="mylo-chat-form">
      <div class="mylo-image-preview" id="mylo-image-preview" hidden><img id="mylo-image-preview-img" alt="Imagem selecionada"><span id="mylo-image-preview-name"></span><button type="button" id="mylo-image-remove" aria-label="Remover imagem">×</button></div>
      <textarea id="mylo-chat-input" rows="2" placeholder="Converse com a Mylo..." aria-label="Mensagem para Mylo"></textarea>
-     <div class="mylo-chat-compose-bottom"><div class="mylo-level-picker" id="mylo-level-picker"><button type="button" class="mylo-level-trigger" id="mylo-level-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="mylo-level-menu"><span class="mylo-level-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-5.7 1.3A3.5 3.5 0 0 0 4 12a3.5 3.5 0 0 0 2.2 6.3A3 3 0 0 0 12 17V7a3 3 0 0 0-3-2.5ZM15 4.5a3 3 0 0 1 5.7 1.3A3.5 3.5 0 0 1 20 12a3.5 3.5 0 0 1-2.2 6.3A3 3 0 0 1 12 17V7a3 3 0 0 1 3-2.5ZM8 9h4m4 0h-4M8 14h4m4 0h-4"/></svg></span><span class="mylo-level-trigger-copy"><small>INTELIGÊNCIA</small><strong id="mylo-level-current-name">Mylo Equilibrada</strong></span><svg class="mylo-level-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><div class="mylo-level-menu" id="mylo-level-menu" role="listbox" aria-label="Nível de inteligência da Mylo" hidden><button type="button" role="option" data-mylo-level="essencial"><span class="mylo-level-option-icon">⚡</span><span><strong>Mylo Rápida</strong><small>Respostas diretas e ágeis</small></span><span class="mylo-level-check">✓</span></button><button type="button" role="option" data-mylo-level="equilibrado"><span class="mylo-level-option-icon">✳</span><span><strong>Mylo Equilibrada</strong><small>Velocidade e análise na medida</small></span><span class="mylo-level-check">✓</span></button><button type="button" role="option" data-mylo-level="profundo"><span class="mylo-level-option-icon">◈</span><span><strong>Mylo Profunda</strong><small>Mais esforço em desafios complexos</small></span><span class="mylo-level-check">✓</span></button></div></div><label class="mylo-attach-button" for="mylo-chat-image" aria-label="Adicionar imagem" title="Adicionar imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></label><input id="mylo-chat-image" type="file" accept="image/png,image/jpeg,image/webp" hidden><span class="compose-spacer" aria-hidden="true"></span><button id="mylo-chat-send" type="submit" aria-label="Enviar mensagem" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
+     <div class="mylo-chat-compose-bottom"><label class="mylo-attach-button" for="mylo-chat-image" aria-label="Adicionar imagem" title="Adicionar imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></label><input id="mylo-chat-image" type="file" accept="image/png,image/jpeg,image/webp" hidden><span class="compose-spacer" aria-hidden="true"></span><button id="mylo-chat-send" type="submit" aria-label="Enviar mensagem" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
     </form>
     <p class="mylo-chat-disclaimer">As conversas ficam salvas neste dispositivo. A Mylo pode cometer erros; evite compartilhar dados sensíveis.</p>
    </section>
@@ -4659,4 +4659,80 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
 #home .mylo-plugins-hero.mylo-plugins-hero-clean{min-height:210px}
 #home .mylo-plugins-hero.mylo-plugins-hero-clean .mylo-plugins-hero-copy{max-width:760px}
 @media(max-width:480px){#home .mylo-plugins-hero.mylo-plugins-hero-clean{min-height:0}}
+</style>
+
+<style id="mylo-chatgpt-neutral-pages-and-banner-motion">
+/* Remove o seletor de inteligência do composer; o HTML também não contém mais o controle. */
+#home #mylo-level-picker,#home #mylo-level-menu{display:none!important}
+/* Banners: acabamento limpo, sem contorno pontilhado ou brilho branco nas bordas. */
+#home .mylo-page-banner{
+ display:block!important;width:100%!important;height:auto!important;aspect-ratio:3.25/1!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;outline:0!important;
+ border-radius:18px!important;margin:0 0 24px!important;
+ box-shadow:0 10px 32px #0005!important;overflow:hidden!important;
+ transform:translateZ(0);backface-visibility:hidden;
+ animation:myloBannerReveal .65s cubic-bezier(.2,.75,.25,1) both!important;
+ transition:transform .35s ease,filter .35s ease,box-shadow .35s ease!important;
+}
+#home .mylo-page-banner:hover{transform:scale(1.006)!important;filter:saturate(1.06) brightness(1.035);box-shadow:0 15px 38px #0007!important}
+#home .mylo-home-banner{margin:4px 0 26px!important}
+#home .mylo-page-banner-wrap{width:100%;margin:0 0 24px;overflow:hidden;border-radius:18px}
+#home .mylo-page-banner-wrap .mylo-page-banner{margin:0!important}
+#home .mylo-view.active .mylo-page-banner{animation:myloBannerReveal .65s cubic-bezier(.2,.75,.25,1) both!important}
+@keyframes myloBannerReveal{0%{opacity:0;transform:translate3d(0,12px,0) scale(.985);filter:blur(3px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+/* Linguagem visual neutra inspirada no ChatGPT: cinzas, superfícies discretas e hierarquia simples. */
+#home .mylo-view:not(.mylo-chat-view) .mylo-settings-card,
+#home .mylo-view:not(.mylo-chat-view) .mylo-profile-card,
+#home .mylo-view:not(.mylo-chat-view) .mylo-empty-state,
+#home .mylo-view:not(.mylo-chat-view) .mylo-choice-card,
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugin-card,
+#home .mylo-view:not(.mylo-chat-view) .mylo-memory-card{
+ border:1px solid #303030!important;border-radius:16px!important;
+ background:#171717!important;box-shadow:none!important;color:#e7e7e7!important;
+}
+#home .mylo-view:not(.mylo-chat-view) .mylo-settings-card:hover,
+#home .mylo-view:not(.mylo-chat-view) .mylo-profile-card:hover,
+#home .mylo-view:not(.mylo-chat-view) .mylo-choice-card:hover,
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugin-card:hover{
+ border-color:#4a4a4a!important;background:#1c1c1c!important;box-shadow:0 8px 22px #0003!important;
+}
+#home .mylo-view:not(.mylo-chat-view) .mylo-page-heading h1,
+#home .mylo-view:not(.mylo-chat-view) .mylo-settings-card strong,
+#home .mylo-view:not(.mylo-chat-view) .mylo-profile-card strong,
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugin-title strong{color:#f2f2f2!important}
+#home .mylo-view:not(.mylo-chat-view) .mylo-page-heading p,
+#home .mylo-view:not(.mylo-chat-view) .mylo-settings-card p,
+#home .mylo-view:not(.mylo-chat-view) .mylo-profile-card p,
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugin-copy small{color:#a1a1a1!important}
+#home .mylo-view:not(.mylo-chat-view) .mylo-page-back{
+ color:#bdbdbd!important;background:transparent!important;border-color:transparent!important;
+}
+#home .mylo-view:not(.mylo-chat-view) .mylo-page-back:hover{background:#242424!important;color:#fff!important}
+#home .mylo-view:not(.mylo-chat-view) .mylo-settings-icon,
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugin-brand{
+ border-color:#383838!important;background:#242424!important;color:#d4d4d4!important;
+}
+#home .mylo-view:not(.mylo-chat-view) button:not(.mylo-page-back),
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugin-open{
+ transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease!important;
+}
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugins-section-head h2{color:#eee!important}
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugins-eyebrow,
+#home .mylo-view:not(.mylo-chat-view) .mylo-eyebrow{color:#aaa!important}
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugins-search,
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugin-filters button,
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugin-category{
+ border-color:#353535!important;background:#1b1b1b!important;color:#c7c7c7!important;
+}
+#home .mylo-view:not(.mylo-chat-view) .mylo-plugin-filters button.active{
+ border-color:#555!important;background:#303030!important;color:#fff!important;box-shadow:none!important;
+}
+@media(max-width:760px){
+ #home .mylo-page-banner{aspect-ratio:2.8/1!important;border-radius:14px!important;margin-bottom:18px!important}
+ #home .mylo-home-banner{margin:2px 0 20px!important}
+ #home .mylo-page-banner-wrap{border-radius:14px;margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .mylo-page-banner{animation:none!important;transition:none!important}
+}
 </style>
