@@ -88,3 +88,31 @@
  // Atalhos da tela vazia: deixam explícito que enviam a mensagem imediatamente.
  document.querySelectorAll('.mylo-chat-suggestions button').forEach(button=>{button.title='Envia esta sugestão diretamente para a Mylo';button.setAttribute('aria-label',button.textContent.trim()+' — enviar mensagem');});
 })();
+
+
+/* Controller: mylo-final-menu-and-message-normalization */
+(()=>{
+ const home=document.getElementById('home');if(!home||home.dataset.finalUiCorrections==='1')return;
+ home.dataset.finalUiCorrections='1';
+ const normalizeNewChat=()=>{
+  const button=document.getElementById('mylo-menu-new-chat');if(!button)return;
+  const label=button.querySelector('span');
+  if(label)label.textContent='Nova conversa';
+  [...button.childNodes].forEach(node=>{
+   if(node.nodeType===Node.TEXT_NODE&&node.textContent.trim())node.remove();
+  });
+ };
+ normalizeNewChat();
+ const menu=document.getElementById('mylo-menu-panel');
+ if(menu)new MutationObserver(normalizeNewChat).observe(menu,{childList:true,subtree:true,characterData:true});
+ const messages=document.getElementById('mylo-chat-messages');
+ if(messages){
+  const normalizeCodeButtons=()=>{
+   messages.querySelectorAll('.mylo-chat-message:not(.user) .markdown-body pre').forEach(pre=>{
+    const button=pre.querySelector('.mylo-code-copy');if(button)button.setAttribute('aria-label',button.classList.contains('copied')?'Código copiado':'Copiar código');
+   });
+  };
+  new MutationObserver(normalizeCodeButtons).observe(messages,{childList:true,subtree:true});
+  normalizeCodeButtons();
+ }
+})();
