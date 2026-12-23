@@ -322,11 +322,9 @@
  let currentMyloUser=null;
  const openMyloAfterAuth=user=>{currentMyloUser=user||currentMyloUser;loadThreads();renderChat();updateComposer();updateMyloIdentity(user);syncProfileForm();refreshSettingsData();show('home');switchMyloView('chat');if(typeof initWorkspace==='function')initWorkspace();if(typeof refreshGoogleWorkspaceAfterAuth==='function')refreshGoogleWorkspaceAfterAuth();};
  const refreshGoogleWorkspaceAfterAuth=()=>{if(typeof refreshGoogleWorkspaceStatus==='function')refreshGoogleWorkspaceStatus();};
- document.querySelectorAll('#home [data-view]').forEach(button=>button.addEventListener('click',()=>switchMyloView(button.dataset.view)));
  const exploreToggle=document.getElementById('mylo-explore-toggle'),exploreList=document.getElementById('mylo-explore-list');
  if(exploreToggle&&exploreList){
   exploreToggle.addEventListener('click',()=>{const open=exploreToggle.getAttribute('aria-expanded')!=='true';exploreToggle.setAttribute('aria-expanded',String(open));exploreList.hidden=!open;});
-  exploreList.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{exploreToggle.setAttribute('aria-expanded','false');exploreList.hidden=true;}));
  }
 
  // Atalhos das áreas criativas e de produtividade abrem a conversa com o contexto escolhido.
@@ -358,8 +356,6 @@
  renderMyloMemories();
  $('mylo-export-threads')?.addEventListener('click',()=>{try{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),account:currentMyloUser?.email||null,conversations:chatThreads},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mylo-conversas.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);showToast('Exportação preparada.')}catch(e){showToast('Não foi possível exportar o histórico.')}});
  $('mylo-clear-threads')?.addEventListener('click',()=>{if(!confirm('Apagar todas as conversas salvas neste navegador? Essa ação não pode ser desfeita.'))return;chatThreads=[makeThread()];activeThreadId=chatThreads[0].id;saveThreads();renderChat();refreshSettingsData();showToast('Histórico local apagado.')});
- document.querySelectorAll('[data-menu-view="perfil"],[data-menu-view="configuracoes"]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.menuView==='perfil')syncProfileForm();refreshSettingsData()}));
- document.querySelectorAll('[data-view="perfil"],[data-view="configuracoes"]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.view==='perfil')syncProfileForm();refreshSettingsData()}));
  document.addEventListener('mylo:preferences-changed',event=>{const node=$('mylo-settings-theme-value');if(node)node.innerHTML='<span class="mylo-settings-status-dot"></span> '+(event.detail.theme==='light'?'Claro':'Escuro')});
 
  const now=new Date();const dateFmt=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long'});const myloDate=$('mylo-date');if(myloDate)myloDate.textContent=dateFmt.format(now);const myloShortDate=$('mylo-short-date');if(myloShortDate)myloShortDate.textContent=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short'}).format(now);const myloGreetingDate=$('mylo-greeting-date');if(myloGreetingDate)myloGreetingDate.textContent=dateFmt.format(now).toUpperCase();
