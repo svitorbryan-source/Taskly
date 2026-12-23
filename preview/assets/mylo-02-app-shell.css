@@ -537,7 +537,7 @@ html,body{background:#000!important}
 
 
 /* ===== Bloco 43: mylo-chatgpt-sidebar-menu-v1 ===== */
-#home.mylo-app-screen.active~#mylo-menu-panel,#home.mylo-app-screen.active .mylo-menu-panel{
+#home.mylo-app-screen.active .mylo-menu-panel{
  width:min(286px,88vw)!important;height:100dvh!important;max-height:100dvh!important;
  padding:12px 12px calc(12px + env(safe-area-inset-bottom))!important;
  display:flex!important;flex-direction:column!important;gap:0!important;
