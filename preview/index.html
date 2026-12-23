@@ -2185,7 +2185,7 @@ html,body{background:#000!important}
 <div class="mylo-menu-section-label account-label">PREFERÊNCIAS</div>
   <button class="mylo-menu-link" data-menu-view="personalizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg><span>Personalizar</span></button>
   <div class="mylo-menu-section-label account-label">CONTA</div>
-  <button class="mylo-menu-link" type="button" data-page="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Sobre o Mylo</span></button>
+
   <button class="mylo-menu-link" data-menu-view="configuracoes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.2-1.7l1.5-1.1-1.5-2.6-1.8.6a7 7 0 0 0-2.9-1.7L13.8 3h-3.1l-.3 2.5a7 7 0 0 0-2.9 1.7l-1.8-.6-1.5 2.6 1.5 1.1a7 7 0 0 0 0 3.4l-1.5 1.1 1.5 2.6 1.8-.6a7 7 0 0 0 2.9 1.7l.3 2.5h3.1l.3-2.5a7 7 0 0 0 2.9-1.7l1.8.6 1.5-2.6-1.5-1.1A7 7 0 0 0 19 12z"/></svg><span>Configurações</span></button>
   
   <div class="mylo-saved-heading">Conversas</div><div class="mylo-saved-chats" id="mylo-saved-chats" aria-label="Conversas salvas"></div>
@@ -4047,6 +4047,52 @@ html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb{background:#45414a!i
 #home[data-mylo-theme="light"] .mylo-card-link{color:#70517f!important}
 @media(max-width:760px){#home .mylo-workspace-view{padding:19px 17px 34px!important}#home .mylo-workspace-view .mylo-page-heading{margin:19px 0 18px!important}#home .mylo-workspace-view .mylo-feature-hero{min-height:0!important;padding:20px!important}#home .mylo-workspace-view .mylo-feature-symbol{width:52px!important;height:52px!important;flex-basis:52px!important;border-radius:15px!important}#home .mylo-workspace-grid{grid-template-columns:1fr!important;gap:9px!important}#home .mylo-workspace-card{min-height:112px!important;padding:14px!important}#home .mylo-workspace-icon{margin-bottom:9px!important}#home .mylo-explore-list{max-height:185px!important}}
 @media(prefers-reduced-motion:reduce){#home .mylo-explore-chevron{transition:none!important}}
+</style>
+
+<style id="mylo-chat-reference-refinement-v1">
+/* Conversa: hierarquia minimalista inspirada em ChatGPT, mantendo a identidade e mascote Mylo. */
+#home .mylo-chat-view{display:flex!important;flex-direction:column!important;align-items:stretch!important;min-width:0!important}
+#home .mylo-chat-heading{width:100%!important;max-width:900px!important;margin:0 auto!important;padding:5px 18px 12px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;border-bottom:1px solid #292929!important}
+#home .mylo-chat-heading .mylo-mascot{width:38px!important;height:38px!important;flex:0 0 38px!important}
+#home .mylo-chat-heading>div:nth-child(2){display:block!important;min-width:0}
+#home .mylo-chat-heading>div:nth-child(2) h1{margin:0!important;font-size:14px!important;font-weight:650!important;letter-spacing:-.2px!important;color:#f2f2f2!important}
+#home .mylo-chat-actions{display:flex!important;align-items:center!important;gap:5px!important;margin-left:auto!important}
+#home .mylo-chat-actions button{width:36px!important;height:36px!important;display:grid!important;place-items:center!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#bdbdbd!important;transition:background .18s,border-color .18s,color .18s!important}
+#home .mylo-chat-actions button:hover{background:#1b1b1b!important;border-color:#303030!important;color:#fff!important}
+#home .mylo-chat-actions button svg{width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#home .mylo-chat-actions #mylo-chat-menu{font-size:0!important}
+#home .mylo-chat-scroll{width:100%!important;max-width:800px!important;flex:1 1 auto!important;min-height:0!important;margin:0 auto!important;padding:24px 22px 18px!important;gap:20px!important;overscroll-behavior:contain!important}
+#home .mylo-chat-message{max-width:min(100%,760px)!important;font-size:14px!important;line-height:1.75!important;letter-spacing:.005em!important}
+#home .mylo-chat-message.user{max-width:min(82%,650px)!important;padding:11px 16px!important;border:1px solid #343434!important;border-radius:20px!important;background:#242424!important;color:#f3f3f3!important;line-height:1.6!important}
+#home .mylo-chat-compose{position:relative!important;width:calc(100% - 36px)!important;max-width:800px!important;flex:0 0 auto!important;margin:8px auto 0!important;padding:10px 12px 48px!important;border:1px solid #414141!important;border-radius:26px!important;background:#1b1b1b!important;box-shadow:0 7px 24px #0003!important;gap:0!important;transition:border-color .2s,box-shadow .2s!important}
+#home .mylo-chat-compose:focus-within{border-color:#666!important;box-shadow:0 0 0 1px #ffffff0b,0 8px 28px #0004!important}
+#home .mylo-chat-compose textarea{width:100%!important;min-height:32px!important;height:32px!important;max-height:180px!important;padding:5px 4px!important;margin:0!important;border:0!important;outline:0!important;background:transparent!important;color:#f4f4f4!important;font-size:14px!important;line-height:1.55!important;resize:none!important}
+#home .mylo-chat-compose textarea::placeholder{color:#929292!important}
+#home .mylo-chat-compose-bottom{position:absolute!important;right:10px!important;bottom:8px!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:0!important;margin:0!important;padding:0!important;min-height:36px!important}
+#home .mylo-chat-compose-bottom .compose-spacer{display:none!important}
+#home .mylo-chat-compose-bottom button{width:36px!important;height:36px!important;min-width:36px!important;border:0!important;border-radius:50%!important;background:#f1f1f1!important;color:#111!important}
+#home .mylo-chat-compose-bottom button:disabled{background:#555!important;color:#aaa!important;opacity:.75!important}
+#home .mylo-attach-button{position:absolute!important;left:11px!important;bottom:8px!important;z-index:2!important;width:36px!important;height:36px!important;min-width:36px!important;display:grid!important;place-items:center!important;border:1px solid #444!important;border-radius:50%!important;background:#292929!important;color:#eee!important;cursor:pointer!important}
+#home .mylo-attach-button:hover{background:#383838!important}
+#home .mylo-chat-disclaimer{display:block!important;width:calc(100% - 36px)!important;max-width:800px!important;margin:7px auto 0!important;padding-bottom:4px!important;color:#777!important;font-size:10px!important;text-align:center!important}
+#home .mylo-chat-welcome{max-width:100%!important}
+#home .mylo-chat-suggestions{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important}
+#home .mylo-chat-suggestions button{min-height:36px!important;padding:8px 13px!important;border:1px solid #353535!important;border-radius:18px!important;background:#171717!important;color:#cfcfcf!important;font-size:11px!important;transition:background .18s,border-color .18s,transform .18s!important}
+#home .mylo-chat-suggestions button:hover{background:#222!important;border-color:#555!important;transform:translateY(-1px)!important}
+#home .mylo-menu-panel .mylo-menu-section-label.account-label{margin-top:12px!important}
+@media(max-width:760px){
+ #home .mylo-chat-heading{padding:4px 8px 10px!important}
+ #home .mylo-chat-heading .mylo-mascot{width:35px!important;height:35px!important;flex-basis:35px!important}
+ #home .mylo-chat-scroll{padding:18px 12px 12px!important;gap:17px!important}
+ #home .mylo-chat-message{font-size:14px!important}
+ #home .mylo-chat-message.user{max-width:88%!important}
+ #home .mylo-chat-compose{width:calc(100% - 12px)!important;margin-top:5px!important;padding:9px 10px 46px!important}
+ #home .mylo-chat-compose textarea{font-size:14px!important;min-height:31px!important;height:31px!important}
+ #home .mylo-chat-disclaimer{width:calc(100% - 18px)!important;font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .mylo-chat-actions button,#home .mylo-chat-compose,#home .mylo-chat-suggestions button{transition:none!important}
+}
 </style>
 </body></html>
 <style id="mylo-fullscreen-wallpaper-and-home-removal">
