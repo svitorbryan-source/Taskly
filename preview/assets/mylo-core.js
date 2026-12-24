@@ -27,16 +27,18 @@
  }, true);
  const $ = id => document.getElementById(id);
  const auth = $('auth');
- const about = null;
+ const about = $('about');
  const home = $('home');
  const show = id => {
   document.getElementById('intro')?.classList.remove('active');
-  auth.classList.toggle('active', id === 'auth' || id === 'home' || id === 'about');
+  auth.classList.toggle('active', id === 'auth' || id === 'home');
+  about?.classList.toggle('active', id === 'about');
   home?.classList.toggle('active', id === 'home');
   if(id === 'home') history.replaceState(null,'',location.pathname+location.search+'#home');
+  else if(id === 'about') history.replaceState(null,'',location.pathname+location.search+'#about');
   window.scrollTo({top:0,behavior:'instant'});
   if(id === 'auth') $('username')?.focus({preventScroll:true});
-  history.replaceState(null,'',id === 'home' ? '#home' : location.pathname + location.search);
+  history.replaceState(null,'',id === 'home' ? '#home' : id === 'about' ? '#about' : location.pathname + location.search);
  };
  let aboutReturnTarget='auth';
  const openAbout=()=>{aboutReturnTarget=home?.classList.contains('active')?'home':'auth';document.getElementById('mylo-close-menu')?.click();show('about');};
