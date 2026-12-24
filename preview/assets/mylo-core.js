@@ -393,6 +393,7 @@
   $('auth-submit').textContent=step==='email'?'Continuar':(authMode==='register'?'Criar conta':'Entrar');
   if(step==='password')$('password')?.focus({preventScroll:true});
  };
+ setAuthStep('email');
  const setAuthMode=mode=>{
   authMode=mode;
   setAuthStep('email');
@@ -490,7 +491,7 @@
   if(!supabaseClient){error.textContent='Serviço de autenticação indisponível. Atualize a página.';return;}
   if(!email){error.textContent='Digite seu e-mail para continuar.';return;}
   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){error.textContent='Digite um endereço de e-mail válido.';return;}
-  if(authMode==='login'&&authStep==='email'){setAuthMessage('');setAuthStep('password');return;}
+  if(authStep==='email'){setAuthMessage('');setAuthStep('password');return;}
   if(!password){error.textContent='Digite sua senha.';return;}
   if(password.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return;}
   if(authMode==='register'&&password!==$('confirm-password').value){error.textContent='As senhas não coincidem.';return;}
