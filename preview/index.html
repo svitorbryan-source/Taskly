@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="assets/mylo-01-foundation.css?v=20261223-2">
 <link rel="stylesheet" href="assets/mylo-02-app-shell.css?v=20261223-2">
 <link rel="stylesheet" href="assets/mylo-03-features.css?v=20261223-2">
-<link rel="stylesheet" href="assets/mylo-04-refinements.css?v=20261223-chatgpt-home-1">
+<link rel="stylesheet" href="assets/mylo-04-refinements.css?v=20261223-chatgpt-home-2">
 </head>
 <body><main>
 <section class="screen intro intro-screen active" id="intro" aria-label="Mylo IA">
@@ -146,9 +146,9 @@
   </aside>
   <main class="mylo-main">
    <header class="mylo-topbar" aria-hidden="true"></header>
-   <section class="mylo-chat-view" data-panel="chat">
+   <section class="mylo-chat-view active" data-panel="chat" aria-hidden="false">
     <header class="mylo-chat-heading">
-     <div class="mylo-mascot" id="mylo-chat-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
+     <div class="mylo-chat-actions"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
  <defs>
   <linearGradient id="myloLilacBody_2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b8ff"/><stop offset=".48" stop-color="#bd8de9"/><stop offset="1" stop-color="#9060ca"/></linearGradient>
   <linearGradient id="myloLilacArm_2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4c2ff"/><stop offset="1" stop-color="#a777dc"/></linearGradient>
@@ -162,8 +162,7 @@
   <path d="M49 37 C57 27 77 25 94 29 C116 34 129 51 130 73 C130 94 115 107 93 108 L58 107 C36 106 26 93 29 72 C31 56 38 44 49 37Z" fill="url(#myloCreamFace_2)"/>
   <g class="mascot-eyes"><ellipse class="mascot-eye" cx="57" cy="72" rx="6.5" ry="9.5" fill="#241d25"/><ellipse class="mascot-eye" cx="99" cy="69" rx="6.5" ry="9.5" fill="#241d25"/><circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/></g>
  </g>
-</svg></div>
-     <div><h1>Mylo</h1></div>
+</div>
      <div class="mylo-chat-actions"><button type="button" id="mylo-header-new-chat" aria-label="Começar nova conversa" title="Nova conversa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="mylo-active-thread-more" aria-label="Opções da conversa" title="Opções"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button><button type="button" id="mylo-chat-menu" aria-label="Abrir menu">☰</button></div>
     </header>
     <div class="mylo-chat-scroll" id="mylo-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
@@ -184,7 +183,7 @@
     </form>
     <p class="mylo-chat-disclaimer">As conversas ficam salvas neste dispositivo. A Mylo pode cometer erros; evite compartilhar dados sensíveis.</p>
    </section>
-   <section class="mylo-view active" data-panel="inicio">
+   <section class="mylo-view" data-panel="inicio" aria-hidden="true">
     <img class="mylo-page-banner mylo-home-banner" src="assets/1797920890700.jpg" alt="" decoding="async" fetchpriority="high"><div class="mylo-greeting mylo-visually-hidden"><div><p class="mylo-eyebrow" id="mylo-greeting-date">SEU ESPAÇO, NO SEU RITMO</p><h1>Olá, <span id="mylo-greeting-name">bem-vindo</span>.</h1><p>Vamos deixar as coisas mais leves hoje?</p></div><div class="mylo-greeting-orb" aria-hidden="true"><span>m</span></div></div>
     <section class="mylo-assistant-card">
      <div class="mylo-assistant-top"><span class="mylo-ai-mark">✳</span><span class="mylo-ai-label">MYLO ASSISTENTE</span><span class="mylo-online-dot"></span></div>
@@ -391,7 +390,7 @@
 <script src="assets/mylo-core.js?v=20261224-app-restore-1"></script>
 <script src="assets/mylo-storage.js?v=20261224-app-restore-1"></script>
 <script src="assets/mylo-interface.js?v=20261224-app-restore-1"></script>
-<script src="assets/mylo-chat.js?v=20261223-chatgpt-home-1"></script>
+<script src="assets/mylo-chat.js?v=20261223-chatgpt-home-2"></script>
 <script src="assets/mylo-navigation.js?v=20261224-app-restore-1"></script>
 <script src="assets/mylo-audit.js?v=20261224-app-restore-1"></script>
 </body></html>
