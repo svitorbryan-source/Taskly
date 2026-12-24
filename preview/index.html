@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="assets/mylo-01-foundation.css?v=20261223-2">
 <link rel="stylesheet" href="assets/mylo-02-app-shell.css?v=20261223-2">
 <link rel="stylesheet" href="assets/mylo-03-features.css?v=20261223-2">
-<link rel="stylesheet" href="assets/mylo-04-refinements.css?v=20261223-about-4">
+<link rel="stylesheet" href="assets/mylo-04-refinements.css?v=20261223-login-1">
 </head>
 <body><main>
 <section class="screen intro intro-screen active" id="intro" aria-label="Mylo IA">
@@ -94,25 +94,17 @@
 </section>
 <section class="screen" id="auth">
  <div class="auth-wrap app-login">
-  <div class="login-banner" aria-label="Mylo — Suas ideias ganham vida">
-   <img src="assets/1797920890700.jpg" alt="Mylo: Suas ideias ganham vida. Seu espaço para criar, organizar e descobrir." fetchpriority="high" decoding="async">
-  </div>
   <div class="mini-brand"><svg viewBox="0 0 120 100" fill="none" aria-hidden="true"><path d="M12 68C18 56 25 32 35 27C45 22 42 63 51 69C60 75 66 32 77 27C88 22 83 64 92 69C100 73 106 57 110 45" stroke="url(#authBrandBlue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="authBrandBlue" x1="14" y1="12" x2="108" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#a216ff"/><stop offset="1" stop-color="#8507d9"/></linearGradient></defs></svg><span>mylo</span></div>
   <div class="login-heading" id="login-heading">
-   <p class="login-eyebrow">SEU ESPAÇO PESSOAL</p>
-   <h1>Bom ter você de volta.</h1>
-   <p>Entre na sua conta para continuar.</p>
+   <h1>Bem-vindo de volta</h1>
   </div>
   <div class="auth-glass">
-   <div class="auth-mode-tabs" role="tablist" aria-label="Tipo de acesso">
-    <button class="active" type="button" role="tab" aria-selected="true" data-auth-mode="login">Acesso</button>
-    <button type="button" role="tab" aria-selected="false" data-auth-mode="register">Criar conta</button>
-   </div>
    <form id="auth-form" novalidate>
-    <label class="field"><span id="username-label">Usuário ou e-mail</span><input id="username" name="username" autocomplete="username" placeholder="Digite seu usuário ou e-mail" required></label>
-    <label class="field"><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required minlength="6"></label>
+    <label class="field"><span id="username-label">E-mail</span><input id="username" name="username" type="email" autocomplete="email" placeholder="Digite seu e-mail" required></label>
+    <label class="field" id="password-field" hidden><span>Senha</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" minlength="6"></label>
+    <button id="auth-back-email" type="button" hidden>← Voltar</button>
     <label class="field" id="confirm-field" hidden><span>Confirmar senha</span><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Digite a senha novamente" minlength="6"></label>
-    <button class="primary" id="auth-submit" type="submit">Entrar</button><p class="auth-error" id="auth-error" aria-live="polite"></p><button id="resend-confirmation" type="button" hidden style="display:block;margin:10px auto 0;padding:7px 10px;border:1px solid #315a91;border-radius:9px;background:#10233b;color:#83baff;font-size:10px;font-weight:700">Reenviar confirmação</button>
+    <button class="primary" id="auth-submit" type="submit">Continuar</button><p class="auth-error" id="auth-error" aria-live="polite"></p><button id="resend-confirmation" type="button" hidden style="display:block;margin:10px auto 0;padding:7px 10px;border:1px solid #315a91;border-radius:9px;background:#10233b;color:#83baff;font-size:10px;font-weight:700">Reenviar confirmação</button>
    </form>
    <button id="forgot-password" type="button" style="display:block;margin:12px 0 0 auto;padding:5px 0;border:0;background:transparent;color:#d79bff;font-size:10px">Esqueci minha senha</button>
    <section id="password-recovery" hidden style="margin-top:16px;padding-top:16px;border-top:1px solid #25282e">
@@ -128,7 +120,7 @@
     </button>
    </div>
   </div>
-  <p class="login-footer">Ao continuar, você concorda com os termos de uso e a política de privacidade.</p>
+  <button id="auth-register-switch" type="button" class="auth-register-switch">Criar conta</button>
  </div>
  </section>
 <section class="screen page-screen login-about" id="about" aria-label="Sobre a Mylo"><div class="page-shell about-shell">
