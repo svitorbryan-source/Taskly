@@ -87,7 +87,7 @@
   if(role==='assistant'){
    source=source.split(/(```[\s\S]*?```)/g).map((part,index)=>{
     if(index%2===1)return part;
-    return part.split('\n').map(line=>line.replace(/(\S)\s+[\p{Extended_Pictographic}\uFE0F\u200D]+\s+(\S)/gu,'$1 $2')).join('\n');
+    return part.split('\n').map(line=>line.replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u200D]/gu,'').replace(/[ \t]{2,}/g,' ').trimEnd()).join('\n');
    }).join('');
   }
   if(window.marked?.parse&&window.DOMPurify?.sanitize){
