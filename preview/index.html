@@ -123,6 +123,249 @@
   <button id="auth-register-switch" type="button" class="auth-register-switch">Criar conta</button>
  </div>
  </section>
+<section class="screen mylo-app-screen" id="home" aria-label="Aplicativo Mylo">
+ <div class="mylo-app">
+  <aside class="mylo-sidebar">
+   <div class="mylo-app-brand"><span class="mylo-brand-symbol" aria-label="Mylo"><svg viewBox="0 0 40 40" role="img" aria-label="Logo Mylo" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="12" fill="#17101F" stroke="#A879D9" stroke-opacity=".55"/><path d="M9 28V13.5c0-1.8 2.2-2.5 3.2-1l7.8 10 7.8-10c1-1.5 3.2-.8 3.2 1V28" fill="none" stroke="#C58AF5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.7 7.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1Z" fill="#F0D9FF"/></svg></span><span>mylo</span></div>
+   <p class="mylo-nav-caption">ESPAÇO PESSOAL</p>
+   <nav class="mylo-side-nav" aria-label="Navegação principal">
+    <button class="mylo-nav-item" data-view="chat" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-7.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg><span>Conversar</span></button>
+    <button class="mylo-nav-item" data-view="criar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg><span>Criar</span></button>
+    <button class="mylo-nav-item" data-view="projetos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5z"/></svg><span>Projetos</span></button>
+    <button type="button" class="mylo-nav-item mylo-explore-toggle" id="mylo-explore-toggle" aria-expanded="false" aria-controls="mylo-explore-list"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4.5 4.5M8 11h6M11 8v6"/></svg><span>Explorar</span><svg class="mylo-explore-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+    <div class="mylo-explore-list" id="mylo-explore-list" hidden>
+     <button class="mylo-nav-item mylo-explore-link" data-view="biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8m-8 4h8"/></svg><span>Biblioteca</span></button>
+    </div>
+   </nav>
+   <div class="mylo-sidebar-bottom">
+    <button class="mylo-nav-item" data-view="personalizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg><span>Personalizar</span></button>
+    <button class="mylo-nav-item" data-view="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Meu perfil</span></button>
+    <button class="mylo-nav-item" data-view="configuracoes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.2-1.7l1.5-1.1-1.5-2.6-1.8.6a7 7 0 0 0-2.9-1.7L13.8 3h-3.1l-.3 2.5a7 7 0 0 0-2.9 1.7l-1.8-.6-1.5 2.6 1.5 1.1a7 7 0 0 0 0 3.4l-1.5 1.1 1.5 2.6 1.8-.6a7 7 0 0 0 2.9 1.7l.3 2.5h3.1l.3-2.5a7 7 0 0 0 2.9-1.7l1.8.6 1.5-2.6-1.5-1.1A7 7 0 0 0 19 12z"/></svg><span>Configurações</span></button>
+    <div class="mylo-account-mini"><span class="mylo-avatar" id="mylo-avatar">M</span><span class="mylo-account-text"><strong id="mylo-user-name">Minha conta</strong><small id="mylo-user-email">Conta conectada</small></span><button class="mylo-signout" id="account-logout" aria-label="Sair da conta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button></div>
+   </div>
+  </aside>
+  <main class="mylo-main">
+   <header class="mylo-topbar" aria-hidden="true"></header>
+   <section class="mylo-chat-view" data-panel="chat">
+    <header class="mylo-chat-heading">
+     <div class="mylo-mascot" id="mylo-chat-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
+ <defs>
+  <linearGradient id="myloLilacBody_2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b8ff"/><stop offset=".48" stop-color="#bd8de9"/><stop offset="1" stop-color="#9060ca"/></linearGradient>
+  <linearGradient id="myloLilacArm_2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4c2ff"/><stop offset="1" stop-color="#a777dc"/></linearGradient>
+  <radialGradient id="myloCreamFace_2" cx=".35" cy=".25" r=".8"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f4e9d7"/></radialGradient>
+ </defs>
+ <g class="mascot-antenna"><path d="M78 28 Q73 16 68 12" fill="none" stroke="#a979dc" stroke-width="8" stroke-linecap="round"/><circle cx="65" cy="10" r="10" fill="url(#myloLilacArm_2)"/></g>
+ <g class="mascot-arm-left"><ellipse cx="29" cy="105" rx="13" ry="19" transform="rotate(22 29 105)" fill="url(#myloLilacArm_2)"/></g>
+ <g class="mascot-arm-right"><ellipse cx="132" cy="91" rx="13" ry="19" transform="rotate(-24 132 91)" fill="url(#myloLilacArm_2)"/></g>
+ <g class="mascot-body">
+  <path d="M42 34 C45 17 65 10 91 13 C122 16 143 39 145 72 L148 116 C149 140 137 151 116 151 L100 151 C91 151 89 139 81 139 C73 139 71 151 61 151 L43 151 C22 151 13 138 15 116 L18 72 C20 54 28 41 42 34Z" fill="url(#myloLilacBody_2)"/>
+  <path d="M49 37 C57 27 77 25 94 29 C116 34 129 51 130 73 C130 94 115 107 93 108 L58 107 C36 106 26 93 29 72 C31 56 38 44 49 37Z" fill="url(#myloCreamFace_2)"/>
+  <g class="mascot-eyes"><ellipse class="mascot-eye" cx="57" cy="72" rx="6.5" ry="9.5" fill="#241d25"/><ellipse class="mascot-eye" cx="99" cy="69" rx="6.5" ry="9.5" fill="#241d25"/><circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/></g>
+ </g>
+</svg></div>
+     <div><h1>Mylo</h1></div>
+     <div class="mylo-chat-actions"><button type="button" id="mylo-header-new-chat" aria-label="Começar nova conversa" title="Nova conversa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="mylo-active-thread-more" aria-label="Opções da conversa" title="Opções"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button><button type="button" id="mylo-chat-menu" aria-label="Abrir menu">☰</button></div>
+    </header>
+    <div class="mylo-chat-scroll" id="mylo-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+     <div class="mylo-chat-welcome" id="mylo-chat-welcome">
+      <div class="mylo-mascot" id="mylo-chat-welcome-mascot"><svg viewBox="0 0 160 170" role="img" aria-label="Mascote roxo da Mylo">
+ <defs>
+  <linearGradient id="myloLilacBody_3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b8ff"/><stop offset=".48" stop-color="#bd8de9"/><stop offset="1" stop-color="#9060ca"/></linearGradient>
+  <linearGradient id="myloLilacArm_3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4c2ff"/><stop offset="1" stop-color="#a777dc"/></linearGradient>
+  <radialGradient id="myloCreamFace_3" cx=".35" cy=".25" r=".8"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f4e9d7"/></radialGradient>
+ </defs>
+ <g class="mascot-antenna"><path d="M78 28 Q73 16 68 12" fill="none" stroke="#a979dc" stroke-width="8" stroke-linecap="round"/><circle cx="65" cy="10" r="10" fill="url(#myloLilacArm_3)"/></g>
+ <g class="mascot-arm-left"><ellipse cx="29" cy="105" rx="13" ry="19" transform="rotate(22 29 105)" fill="url(#myloLilacArm_3)"/></g>
+ <g class="mascot-arm-right"><ellipse cx="132" cy="91" rx="13" ry="19" transform="rotate(-24 132 91)" fill="url(#myloLilacArm_3)"/></g>
+ <g class="mascot-body">
+  <path d="M42 34 C45 17 65 10 91 13 C122 16 143 39 145 72 L148 116 C149 140 137 151 116 151 L100 151 C91 151 89 139 81 139 C73 139 71 151 61 151 L43 151 C22 151 13 138 15 116 L18 72 C20 54 28 41 42 34Z" fill="url(#myloLilacBody_3)"/>
+  <path d="M49 37 C57 27 77 25 94 29 C116 34 129 51 130 73 C130 94 115 107 93 108 L58 107 C36 106 26 93 29 72 C31 56 38 44 49 37Z" fill="url(#myloCreamFace_3)"/>
+  <g class="mascot-eyes"><ellipse class="mascot-eye" cx="57" cy="72" rx="6.5" ry="9.5" fill="#241d25"/><ellipse class="mascot-eye" cx="99" cy="69" rx="6.5" ry="9.5" fill="#241d25"/><circle cx="59" cy="68" r="2.3" fill="#fff"/><circle cx="101" cy="65" r="2.3" fill="#fff"/></g>
+ </g>
+</svg></div>
+      <h2>Mylo</h2>
+      <p class="mylo-native-subtitle">Seu assistente pessoal</p>
+      <div class="mylo-chat-suggestions"><button type="button">Organizar meu dia</button><button type="button">Criar uma tarefa</button><button type="button">Planejar minha semana</button></div>
+     </div>
+    </div>
+    <form class="mylo-chat-compose" id="mylo-chat-form">
+     <div class="mylo-image-preview" id="mylo-image-preview" hidden><img id="mylo-image-preview-img" alt="Imagem selecionada"><span id="mylo-image-preview-name"></span><button type="button" id="mylo-image-remove" aria-label="Remover imagem">×</button></div>
+     <textarea id="mylo-chat-input" rows="2" placeholder="Converse com a Mylo..." aria-label="Mensagem para Mylo"></textarea>
+     <div class="mylo-chat-compose-bottom"><label class="mylo-attach-button" for="mylo-chat-image" aria-label="Adicionar imagem" title="Adicionar imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></label><input id="mylo-chat-image" type="file" accept="image/png,image/jpeg,image/webp" hidden><span class="compose-spacer" aria-hidden="true"></span><button id="mylo-chat-send" type="submit" aria-label="Enviar mensagem" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
+    </form>
+    <p class="mylo-chat-disclaimer">As conversas ficam salvas neste dispositivo. A Mylo pode cometer erros; evite compartilhar dados sensíveis.</p>
+   </section>
+   <section class="mylo-view active" data-panel="inicio">
+    <img class="mylo-page-banner mylo-home-banner" src="assets/1797920890700.jpg" alt="" decoding="async" fetchpriority="high"><div class="mylo-greeting mylo-visually-hidden"><div><p class="mylo-eyebrow" id="mylo-greeting-date">SEU ESPAÇO, NO SEU RITMO</p><h1>Olá, <span id="mylo-greeting-name">bem-vindo</span>.</h1><p>Vamos deixar as coisas mais leves hoje?</p></div><div class="mylo-greeting-orb" aria-hidden="true"><span>m</span></div></div>
+    <section class="mylo-assistant-card">
+     <div class="mylo-assistant-top"><span class="mylo-ai-mark">✳</span><span class="mylo-ai-label">MYLO ASSISTENTE</span><span class="mylo-online-dot"></span></div>
+     <h2>O que está na sua cabeça?</h2><p>Ideias, planos ou tarefas. Comece por aqui.</p>
+     <form id="mylo-prompt-form" class="mylo-prompt-box"><textarea id="mylo-prompt" rows="2" placeholder="Me ajude a organizar meu dia..." aria-label="Escreva para a Mylo"></textarea><button type="submit" aria-label="Enviar mensagem">↑</button></form>
+     <div class="mylo-prompt-hint">A Mylo está pronta para conversar com você.</div>
+    </section>
+    <div class="mylo-section-head"><div><p class="mylo-eyebrow">SEU ASSISTENTE</p><h2>Deixe a organização com a Mylo</h2></div><span class="mylo-section-date" id="mylo-short-date"></span></div>
+    <section class="mylo-bottom-note mylo-autopilot-note"><span>✳</span><div><strong>Tarefas e compromissos, direto na conversa.</strong><p>Peça para a Mylo criar lembretes, organizar prioridades, atualizar tarefas e planejar sua semana. Sem precisar abrir outras páginas.</p></div></section>
+    <section class="mylo-bottom-note"><span>✦</span><div><strong>Um passo de cada vez.</strong><p>Você não precisa organizar tudo agora. Comece pelo que importa.</p></div></section>
+   </section>
+   
+   
+   
+   
+<section class="mylo-view mylo-workspace-view" data-panel="projetos">
+ <button type="button" class="mylo-page-back" data-back-to-home><span aria-hidden="true">←</span><span>Voltar ao chat</span></button>
+ <div class="mylo-page-heading"><p class="mylo-eyebrow">SEU ESPAÇO DE TRABALHO</p><h1>Projetos</h1><p>Transforme ideias em planos e acompanhe cada trabalho com a ajuda da Mylo.</p></div>
+ <div class="mylo-feature-hero"><div><span class="mylo-feature-kicker">COMECE COM UMA IDEIA</span><h2>O que você quer construir?</h2><p>Descreva seu objetivo. A Mylo ajuda a estruturar etapas, decisões e próximos passos.</p><button type="button" class="mylo-feature-action" data-mylo-prompt="Quero começar um projeto novo. Ajude-me a definir o objetivo, o escopo, as etapas e as primeiras tarefas.">＋ Criar um projeto com a Mylo</button></div><span class="mylo-feature-symbol"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M12 10v6M9 13h6"/></svg></span></div>
+ <div class="mylo-workspace-grid">
+  <button type="button" class="mylo-workspace-card" data-mylo-prompt="Ajude-me a planejar um projeto pessoal do zero, com objetivo, etapas, prazo e prioridades."><span class="mylo-workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 10h18"/></svg></span><strong>Projeto pessoal</strong><small>Organize uma ideia ou objetivo próprio.</small><span class="mylo-card-link">Começar <b>↗</b></span></button>
+  <button type="button" class="mylo-workspace-card" data-mylo-prompt="Quero planejar um projeto de desenvolvimento de software. Ajude-me a definir requisitos, arquitetura, tarefas e entregas."><span class="mylo-workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><strong>Projeto de tecnologia</strong><small>Planeje um site, aplicativo ou sistema.</small><span class="mylo-card-link">Começar <b>↗</b></span></button>
+  <button type="button" class="mylo-workspace-card" data-mylo-prompt="Ajude-me a organizar um projeto de estudos, com objetivo, cronograma, matérias e metas semanais."><span class="mylo-workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><strong>Projeto de estudos</strong><small>Defina metas e organize seu aprendizado.</small><span class="mylo-card-link">Começar <b>↗</b></span></button>
+ </div><p class="mylo-page-footnote">Os projetos são planejados em conversa nesta versão. Um espaço persistente para arquivos, tarefas e acompanhamento será adicionado em uma etapa futura.</p>
+</section>
+<section class="mylo-view mylo-workspace-view" data-panel="criar">
+ <button type="button" class="mylo-page-back" data-back-to-home><span aria-hidden="true">←</span><span>Voltar ao chat</span></button>
+ <div class="mylo-page-heading"><p class="mylo-eyebrow">ESTÚDIO DE CRIAÇÃO</p><h1>Criar</h1><p>Transforme uma ideia em um projeto. A Mylo ajuda a planejar, desenvolver e revisar tudo em uma conversa contínua.</p></div>
+ <div class="mylo-feature-hero mylo-create-hero"><div><span class="mylo-feature-kicker">COMECE PELA SUA IDEIA</span><h2>O que vamos construir?</h2><p>Escolha um ponto de partida ou descreva livremente o que deseja criar.</p><button type="button" class="mylo-feature-action" data-mylo-prompt="Quero criar um projeto. Primeiro entenda meu objetivo e faça somente as perguntas essenciais. Depois organize o plano e desenvolva comigo por etapas.">Começar um projeto <b>↗</b></button></div><span class="mylo-feature-symbol"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.3 5.7L20 11l-5.7 2.3L12 19l-2.3-5.7L4 11l5.7-2.3z"/></svg></span></div>
+ <div class="mylo-workspace-grid">
+  <button type="button" class="mylo-workspace-card" data-mylo-prompt="Quero criar um site. Faça as perguntas essenciais sobre objetivo, público e recursos. Depois defina a arquitetura, a interface e implemente comigo por etapas."><span class="mylo-workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h4M7 12h2"/></svg></span><strong>Criar um site</strong><small>Estrutura, design, páginas e funcionalidades.</small><span class="mylo-card-link">Desenvolver <b>↗</b></span></button>
+  <button type="button" class="mylo-workspace-card" data-mylo-prompt="Quero criar um aplicativo. Ajude-me a definir a proposta, as funcionalidades, a experiência, a arquitetura e um plano de implementação e testes."><span class="mylo-workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></span><strong>Criar um aplicativo</strong><small>Aplicativos Android, iOS e experiências web.</small><span class="mylo-card-link">Planejar <b>↗</b></span></button>
+  <button type="button" class="mylo-workspace-card" data-mylo-prompt="Quero desenvolver uma imagem ou identidade visual. Entenda o objetivo, proponha direções criativas e refine comigo o conceito, a composição e o estilo visual."><span class="mylo-workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="2"/><path d="m20 15-5-5-8 9"/></svg></span><strong>Imagens e identidade</strong><small>Conceitos visuais, marcas e direção de arte.</small><span class="mylo-card-link">Criar conceito <b>↗</b></span></button>
+ </div>
+ <p class="mylo-page-footnote">A área Criar organiza o trabalho com a Mylo. Publicação, exportação ou geração de arquivos só serão indicadas como concluídas após confirmação real da ferramenta correspondente.</p>
+</section>
+<section class="mylo-view mylo-library-view" data-panel="biblioteca">
+ <button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button>
+ <div class="mylo-page-heading"><p class="mylo-eyebrow">SEUS ARQUIVOS</p><h1>Biblioteca</h1><p>Guarde seus arquivos neste dispositivo e mantenha tudo organizado em um só lugar.</p></div>
+ <div class="mylo-library-upload"><input id="mylo-library-input" type="file" multiple accept="image/*,.pdf,.txt,.md,.doc,.docx,.csv,.xlsx,.json" hidden><button type="button" id="mylo-library-add"><span>＋</span><strong>Adicionar arquivos</strong><small>Arquivos e imagens · análise de texto TXT, MD, CSV e JSON · até 20 MB</small></button></div>
+ <div class="mylo-library-toolbar"><strong>Arquivos salvos</strong><span id="mylo-library-count">0 arquivos</span></div>
+ <div id="mylo-library-list" class="mylo-library-list" aria-live="polite"><div class="mylo-library-empty">Nenhum arquivo salvo ainda.</div></div>
+ <p class="mylo-personalize-foot">Os arquivos ficam neste navegador. Use Analisar em arquivos TXT, MD, CSV ou JSON para enviar seu conteúdo ao chat. A sincronização entre dispositivos não está disponível.</p>
+</section>
+<section class="mylo-view mylo-memory-view" data-panel="memoria">
+ <button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button>
+ <img class="mylo-page-banner" src="assets/1797984136277.jpg" alt="" decoding="async"><div class="mylo-page-heading mylo-visually-hidden"><p class="mylo-eyebrow">CONTEXTO PESSOAL</p><h1>Memória</h1><p>Veja e controle tudo o que a Mylo guardou para entender suas preferências e manter contexto entre conversas.</p></div>
+ <article class="mylo-settings-card mylo-memory-control-card">
+  <div class="mylo-settings-card-head"><span class="mylo-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.75V19h8v-3.25A7 7 0 0 0 12 3Z"/><path d="M9 22h6"/></svg></span><div><strong>Memória da Mylo</strong><p id="mylo-memory-state-description">Controle se a Mylo pode usar e salvar memórias.</p></div></div>
+  <label class="mylo-memory-toggle-row" for="mylo-memory-enabled"><span><strong>Usar memória</strong><small id="mylo-memory-toggle-caption">Quando ativada, a Mylo considera as informações salvas nas respostas.</small></span><input id="mylo-memory-enabled" type="checkbox" role="switch" checked></label>
+ </article>
+ <div class="mylo-memory-section-head"><div><h2>O que a Mylo sabe</h2><p>Memórias salvas nesta conta e neste dispositivo.</p></div><span id="mylo-memory-count">0/20</span></div>
+ <form id="mylo-memory-form" class="mylo-memory-form"><input id="mylo-memory-input" type="text" maxlength="220" placeholder="Adicionar uma memória..." autocomplete="off"><button type="submit">Adicionar</button></form>
+ <div id="mylo-memory-list" class="mylo-memory-list" aria-live="polite"><p class="mylo-memory-empty">Nenhuma memória salva.</p></div>
+ <button type="button" class="mylo-settings-action danger" id="mylo-memory-clear">Apagar todas as memórias</button>
+ <p class="mylo-memory-note">As memórias ficam somente neste dispositivo. Desativar impede que sejam enviadas à IA ou que novas memórias automáticas sejam salvas. As memórias existentes não são apagadas.</p>
+</section>
+<section class="mylo-view mylo-profile-view" data-panel="perfil">
+ <button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button>
+ <img class="mylo-page-banner" src="assets/1797984208583.jpg" alt="" decoding="async"><div class="mylo-page-heading mylo-visually-hidden"><p class="mylo-eyebrow">SUA CONTA</p><h1>Meu perfil</h1><p>Gerencie suas informações pessoais e os dados de acesso.</p></div>
+ <div class="mylo-profile-hero"><div class="mylo-profile-avatar-wrap"><span class="mylo-avatar large" id="mylo-profile-avatar">M</span><button type="button" id="mylo-avatar-change" aria-label="Alterar foto do perfil">＋</button><input id="mylo-avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden></div><div class="mylo-profile-hero-copy"><strong id="mylo-profile-name">Minha conta</strong><span id="mylo-profile-email">Conta autenticada</span><small>Foto salva neste dispositivo</small></div></div>
+ <div class="mylo-profile-form">
+  <form id="mylo-profile-name-form" class="mylo-profile-section"><div class="mylo-profile-section-heading"><strong>Informações pessoais</strong><span>Nome exibido na Mylo</span></div><label class="mylo-profile-field">Nome de exibição<input id="mylo-profile-name-input" type="text" maxlength="60" autocomplete="name" placeholder="Como devemos chamar você?"></label><button class="mylo-profile-primary" type="submit" id="mylo-profile-save-name">Salvar nome</button></form>
+  <form id="mylo-profile-email-form" class="mylo-profile-section"><div class="mylo-profile-section-heading"><strong>Endereço de e-mail</strong><span>A alteração exige confirmação no novo endereço.</span></div><label class="mylo-profile-field">Novo e-mail<input id="mylo-profile-email-input" type="email" autocomplete="email" placeholder="novo@email.com"></label><button class="mylo-profile-secondary" type="submit">Solicitar alteração de e-mail</button></form>
+  <form id="mylo-profile-password-form" class="mylo-profile-section"><div class="mylo-profile-section-heading"><strong>Segurança</strong><span>Use uma senha forte com pelo menos 8 caracteres.</span></div><label class="mylo-profile-field">Nova senha<input id="mylo-profile-password-input" type="password" minlength="8" autocomplete="new-password" placeholder="Digite a nova senha"></label><label class="mylo-profile-field">Confirmar nova senha<input id="mylo-profile-password-confirm" type="password" minlength="8" autocomplete="new-password" placeholder="Repita a nova senha"></label><button class="mylo-profile-secondary" type="submit">Atualizar senha</button></form>
+  <p class="mylo-profile-feedback" id="mylo-profile-feedback" role="status" aria-live="polite"></p>
+ </div>
+ <button class="mylo-profile-logout" id="profile-logout">Sair da conta</button>
+</section>
+   <section class="mylo-view mylo-settings-view" data-panel="configuracoes">
+ <button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button>
+ <img class="mylo-page-banner" src="assets/1797984251377.jpg" alt="" decoding="async"><div class="mylo-page-heading mylo-visually-hidden"><p class="mylo-eyebrow">PREFERÊNCIAS</p><h1>Configurações</h1><p>Gerencie sua conta e a experiência do aplicativo.</p></div>
+ <div class="mylo-settings-grid">
+  <article class="mylo-settings-card">
+   <div class="mylo-settings-card-head"><span class="mylo-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="5"/></svg></span><div><strong>Aparência</strong><p>Visual atual do aplicativo.</p></div></div>
+   <div class="mylo-settings-value-row"><span>Modo de exibição</span><strong id="mylo-settings-theme-value"><span class="mylo-settings-status-dot"></span> Escuro</strong></div>
+   <p class="mylo-settings-description">A interface usa tons escuros e contraste discreto para manter a leitura confortável.</p>
+  </article>
+  <article class="mylo-settings-card">
+   <div class="mylo-settings-card-head"><span class="mylo-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><div><strong>Sua conta</strong><p>Informações da sessão atual.</p></div></div>
+   <div class="mylo-settings-account"><span class="mylo-settings-account-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><strong id="mylo-settings-email">Conta conectada</strong><small><span class="mylo-settings-status-dot"></span> Sessão ativa</small></div></div>
+   <button type="button" class="mylo-settings-action" data-settings-profile>Gerenciar perfil <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="mylo-settings-card">
+   <div class="mylo-settings-card-head"><span class="mylo-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5c0 5 3.2 8 7.5 10 4.3-2 7.5-5 7.5-10V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>Privacidade e dados</strong><p>Como suas conversas são armazenadas.</p></div></div>
+   <div class="mylo-settings-value-row"><span>Histórico de conversas</span><strong>Este dispositivo</strong></div>
+   <p class="mylo-settings-description">As conversas ficam salvas localmente neste navegador. A sincronização entre dispositivos ainda não está disponível.</p>
+  </article>
+  <article class="mylo-settings-card"><div class="mylo-settings-card-head"><span class="mylo-settings-icon">⇩</span><div><strong>Seus dados</strong><p>Controle o histórico armazenado neste navegador.</p></div></div><div class="mylo-settings-value-row"><span>Conversas salvas</span><strong id="mylo-settings-thread-count">—</strong></div><button type="button" class="mylo-settings-action" id="mylo-export-threads">Exportar conversas</button><button type="button" class="mylo-settings-action danger" id="mylo-clear-threads">Apagar histórico local</button></article>
+  
+  <article class="mylo-settings-card"><div class="mylo-settings-card-head"><span class="mylo-settings-icon">⌑</span><div><strong>Segurança da conta</strong><p>Revise os dados de acesso.</p></div></div><div class="mylo-settings-value-row"><span>Autenticação</span><strong>Supabase Auth</strong></div><button type="button" class="mylo-settings-action" data-settings-password>Alterar senha</button></article>
+  <article class="mylo-settings-card mylo-settings-danger-card">
+   <div class="mylo-settings-card-head"><span class="mylo-settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></span><div><strong>Sessão</strong><p>Encerre o acesso à sua conta neste dispositivo.</p></div></div>
+   <button type="button" class="mylo-settings-action danger" id="mylo-settings-logout">Sair da conta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/></svg></button>
+  </article>
+ </div>
+ <p class="mylo-settings-footer">Mylo · Assistente pessoal</p>
+</section> 
+   <section class="mylo-view mylo-personalize-view" data-panel="personalizar">
+    <button type="button" class="mylo-page-back" data-back-to-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Voltar</span></button>
+    <img class="mylo-page-banner" src="assets/1797984083203.jpg" alt="" decoding="async"><div class="mylo-page-heading mylo-visually-hidden"><p class="mylo-eyebrow">SUA EXPERIÊNCIA</p><h1>Personalizar</h1><p>Configure como a Mylo conversa com você e como o aplicativo aparece.</p></div>
+    <div class="mylo-personalize-group">
+     <div class="mylo-personalize-heading"><div><h2>Sobre você</h2><p>Essas informações ajudam a Mylo a adaptar exemplos e respostas.</p></div></div>
+     <div class="mylo-custom-grid">
+      <label>Como a Mylo deve chamar você<input id="mylo-custom-nickname" type="text" maxlength="60" placeholder="Seu apelido"></label>
+      <label>O que você faz?<input id="mylo-custom-occupation" type="text" maxlength="100" placeholder="Ex.: estudante, desenvolvedor..."></label>
+     </div>
+     <label class="mylo-custom-field">O que mais a Mylo deveria saber sobre você?<textarea id="mylo-custom-about" rows="4" maxlength="1200" placeholder="Seus interesses, objetivos, contexto e informações úteis..."></textarea></label>
+    </div>
+    <div class="mylo-personalize-group">
+     <div class="mylo-personalize-heading"><div><h2>Como a Mylo deve responder</h2><p>Defina o estilo padrão das conversas. Você pode pedir outro estilo a qualquer momento.</p></div></div>
+     <label class="mylo-custom-field">Estilo e tom base<select id="mylo-custom-style"><option value="balanced">Padrão — equilibrado e natural</option><option value="professional">Profissional — preciso e formal</option><option value="friendly">Amigável — acolhedor e descontraído</option><option value="candid">Direto — objetivo e franco</option><option value="quirky">Criativo — leve e imaginativo</option><option value="efficient">Eficiente — conciso e prático</option><option value="nerdy">Técnico — detalhado e analítico</option><option value="cynical">Irônico — humor seco e moderado</option></select></label>
+     <div class="mylo-custom-grid">
+      <label>Calor humano<select id="mylo-custom-warmth"><option value="low">Mais objetivo</option><option value="medium" selected>Equilibrado</option><option value="high">Mais acolhedor</option></select></label>
+      <label>Entusiasmo<select id="mylo-custom-enthusiasm"><option value="low">Discreto</option><option value="medium" selected>Moderado</option><option value="high">Animado</option></select></label>
+      <label>Formato das respostas<select id="mylo-custom-format"><option value="adaptive">Adaptável ao assunto</option><option value="concise">Curto e direto</option><option value="detailed">Explicativo e detalhado</option></select></label>
+      <label>Uso de emojis<select id="mylo-custom-emojis"><option value="none">Não usar</option><option value="rare">Raramente</option><option value="some" selected>Quando fizer sentido</option><option value="often">Com frequência</option></select></label>
+     </div>
+     <label class="mylo-custom-field">Instruções personalizadas<textarea id="mylo-custom-instructions" rows="5" maxlength="1800" placeholder="Ex.: explique assuntos técnicos passo a passo, use português brasileiro e priorize soluções gratuitas..."></textarea><small>As instruções são aplicadas ao contexto da IA em cada conversa.</small></label>
+    </div>
+    <div class="mylo-personalize-group">
+     <div class="mylo-personalize-heading"><div><h2>Aparência</h2><p>Escolha como o aplicativo é exibido.</p></div></div>
+     <div class="mylo-choice-grid theme-choices">
+      <button type="button" class="mylo-choice-card" data-mylo-theme-choice="dark"><span class="mylo-theme-preview dark-preview"><i></i><i></i><i></i></span><strong>Escuro</strong><small>Ideal para ambientes com pouca luz</small></button>
+      <button type="button" class="mylo-choice-card" data-mylo-theme-choice="light"><span class="mylo-theme-preview light-preview"><i></i><i></i><i></i></span><strong>Claro</strong><small>Visual claro e de alto contraste</small></button>
+      <button type="button" class="mylo-choice-card" data-mylo-theme-choice="system"><span class="mylo-theme-preview system-preview"><i></i><i></i><i></i></span><strong>Sistema</strong><small>Seguir o tema do dispositivo</small></button>
+     </div>
+    </div>
+    <div class="mylo-personalize-group">
+     <div class="mylo-personalize-heading"><div><h2>Cor de destaque</h2><p>Personalize detalhes e controles.</p></div></div>
+     <div class="mylo-accent-options" role="group" aria-label="Cor de destaque">
+      <button type="button" data-mylo-accent-choice="purple" aria-label="Roxo" title="Roxo"><span style="--swatch:#c084fc"></span><strong>Roxo</strong></button>
+      <button type="button" data-mylo-accent-choice="blue" aria-label="Azul" title="Azul"><span style="--swatch:#60a5fa"></span><strong>Azul</strong></button>
+      <button type="button" data-mylo-accent-choice="green" aria-label="Verde" title="Verde"><span style="--swatch:#4ade80"></span><strong>Verde</strong></button>
+      <button type="button" data-mylo-accent-choice="orange" aria-label="Laranja" title="Laranja"><span style="--swatch:#fb923c"></span><strong>Laranja</strong></button>
+     </div>
+    </div>
+    <div class="mylo-personalize-group">
+     <div class="mylo-personalize-heading"><div><h2>Leitura e conversa</h2><p>Ajuste o conforto visual do chat.</p></div></div>
+     <div class="mylo-text-size-options" role="group" aria-label="Tamanho do texto"><button type="button" data-mylo-text-choice="small">Pequeno</button><button type="button" data-mylo-text-choice="normal">Padrão</button><button type="button" data-mylo-text-choice="large">Grande</button></div>
+     <label class="mylo-preference-toggle"><span><strong>Reduzir animações</strong><small>Menos movimentos e transições.</small></span><input type="checkbox" id="mylo-pref-reduced-motion"></label>
+     <label class="mylo-preference-toggle"><span><strong>Mensagens compactas</strong><small>Mostra mais conteúdo na tela.</small></span><input type="checkbox" id="mylo-pref-compact"></label>
+    </div>
+    <div class="mylo-personalize-actions"><button type="button" id="mylo-reset-personalization">Restaurar aparência padrão</button><button type="button" id="mylo-reset-custom-profile">Limpar instruções personalizadas</button><span>Preferências salvas neste dispositivo e aplicadas automaticamente às próximas conversas.</span></div>
+   </section>
+  </main>
+  
+ </div>
+ <div class="mylo-menu-backdrop" id="mylo-menu-backdrop"></div>
+ <aside class="mylo-menu-panel" id="mylo-menu-panel" aria-label="Menu principal">
+  <div class="mylo-menu-head">
+   <div class="mylo-menu-brand"><span class="mylo-brand-symbol" aria-label="Logo Mylo"><svg viewBox="0 0 40 40" role="img" aria-label="Mylo" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="38" height="38" rx="12" fill="#17101F" stroke="#A879D9" stroke-opacity=".55"/><path d="M9 28V13.5c0-1.8 2.2-2.5 3.2-1l7.8 10 7.8-10c1-1.5 3.2-.8 3.2 1V28" fill="none" stroke="#C58AF5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.7 7.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1Z" fill="#F0D9FF"/></svg></span><strong>Mylo</strong></div>
+   <button type="button" id="mylo-close-menu" aria-label="Fechar menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="mylo-menu-primary">
+   <button class="mylo-menu-new-chat" type="button" id="mylo-menu-new-chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nova conversa</span></button>
+   <label class="mylo-chat-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="mylo-chat-search-input" type="search" placeholder="Buscar" autocomplete="off"></label>
+   <button class="mylo-menu-link" data-menu-view="biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8m-8 4h8"/></svg><span>Biblioteca</span></button>
+  </div>
+  <div class="mylo-menu-history">
+   <div class="mylo-saved-heading">Recentes</div>
+   <div class="mylo-saved-chats" id="mylo-saved-chats" aria-label="Conversas recentes"></div>
+   <p class="mylo-saved-empty mylo-search-empty" id="mylo-search-empty" hidden>Nenhuma conversa encontrada.</p>
+  </div>
+  <div class="mylo-menu-account">
+   <button type="button" class="mylo-menu-account-button" data-menu-view="perfil"><span class="mylo-avatar" id="mylo-menu-avatar">M</span><span class="mylo-menu-account-copy"><strong id="mylo-menu-user-name">Minha conta</strong><small id="mylo-menu-user-email">Conta conectada</small></span></button>
+   <button type="button" class="mylo-menu-settings" data-menu-view="configuracoes" aria-label="Configurações"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.2-1.7l1.5-1.1-1.5-2.6-1.8.6a7 7 0 0 0-2.9-1.7L13.8 3h-3.1l-.3 2.5a7 7 0 0 0-2.9 1.7l-1.8-.6-1.5 2.6 1.5 1.1a7 7 0 0 0 0 3.4l-1.5 1.1 1.5 2.6 1.8-.6a7 7 0 0 0 2.9 1.7l.3 2.5h3.1l.3-2.5a7 7 0 0 0 2.9-1.7l1.8.6 1.5-2.6-1.5-1.1A7 7 0 0 0 19 12z"/></svg></button>
+  </div>
+ </aside>
+</section>
 <section class="screen page-screen login-about" id="about" aria-label="Sobre a Mylo"><div class="page-shell about-shell">
   <div class="page-top">
    <button class="back" id="about-back" type="button"><span aria-hidden="true">←</span> Voltar ao login</button>
@@ -153,7 +396,13 @@
   <footer class="about-footer"><span>mylo</span><span>Inteligência que acompanha suas ideias.</span></footer>
  </div>
 </section></main>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/lib/marked.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/mylo-core.js?v=20261223-chat-1"></script>
-<script src="assets/mylo-interface.js?v=20261223-auth-only-1"></script>
+<script src="assets/mylo-core.js?v=20261224-app-restore-1"></script>
+<script src="assets/mylo-storage.js?v=20261224-app-restore-1"></script>
+<script src="assets/mylo-interface.js?v=20261224-app-restore-1"></script>
+<script src="assets/mylo-chat.js?v=20261224-app-restore-1"></script>
+<script src="assets/mylo-navigation.js?v=20261224-app-restore-1"></script>
+<script src="assets/mylo-audit.js?v=20261224-app-restore-1"></script>
 </body></html>
