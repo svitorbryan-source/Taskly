@@ -82,3 +82,20 @@
  const target=$('mylo-chat-messages');
  if(target){const observer=new MutationObserver(records=>{if(records.some(r=>r.addedNodes.length))markLastMessage()});observer.observe(target,{childList:true})}
 })();
+
+/* Starter prompts: send the selected suggestion into the active chat. */
+(()=>{
+ const input=document.getElementById('mylo-chat-input');
+ const form=document.getElementById('mylo-chat-form');
+ const welcome=document.getElementById('mylo-chat-welcome');
+ if(!input||!form||!welcome)return;
+ welcome.querySelectorAll('.mylo-chat-suggestions [data-prompt]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   const prompt=button.getAttribute('data-prompt')||button.textContent.trim();
+   if(!prompt)return;
+   input.value=prompt;
+   input.dispatchEvent(new Event('input',{bubbles:true}));
+   form.requestSubmit();
+  });
+ });
+})();
