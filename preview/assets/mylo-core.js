@@ -382,8 +382,20 @@
  document.querySelectorAll('[data-page="about"]').forEach(button=>button.addEventListener('click',openAbout));
  $('guest-continue')?.addEventListener('click',()=>show('about'));
  let authMode='login';
+ let authStep='email';
+ const setAuthStep=step=>{
+  authStep=step;
+  const passwordField=$('password-field');
+  if(passwordField)passwordField.hidden=step!=='password';
+  $('auth-back-email').hidden=step!=='password';
+  $('forgot-password').hidden=step!=='password';
+  $('login-heading').querySelector('h1').textContent=authMode==='register'?'Crie sua conta':(step==='password'?'Digite sua senha':'Bem-vindo de volta');
+  $('auth-submit').textContent=step==='email'?'Continuar':(authMode==='register'?'Criar conta':'Entrar');
+  if(step==='password')$('password')?.focus({preventScroll:true});
+ };
  const setAuthMode=mode=>{
   authMode=mode;
+  setAuthStep('email');
   const registering=mode==='register';
   document.querySelectorAll('[data-auth-mode]').forEach(button=>{
    const active=button.dataset.authMode===mode;
@@ -392,15 +404,16 @@
   });
   $('confirm-field').hidden=!registering;
   $('username-label').textContent='E-mail';
+  $('username').type='email';
   $('username').placeholder='Digite seu e-mail';
   $('username').autocomplete=registering?'email':'username';
   $('password').autocomplete=registering?'new-password':'current-password';
-  $('auth-submit').textContent=registering?'Criar conta':'Entrar';
-  $('login-heading').querySelector('h1').textContent=registering?'Crie sua conta.':'Bom ter você de volta.';
-  $('login-heading').querySelector('p:last-child').textContent=registering?'Comece a organizar sua rotina com a Mylo.':'Entre na sua conta para continuar.';
+  $('auth-submit').textContent='Continuar';
+  $('auth-register-switch').textContent=registering?'Já tem conta? Entrar':'Criar conta';
   $('auth-error').textContent='';$('auth-error').classList.remove('is-success','is-error');$('resend-confirmation').hidden=true;
  };
- document.querySelectorAll('[data-auth-mode]').forEach(button=>button.addEventListener('click',()=>setAuthMode(button.dataset.authMode)));
+ $('auth-register-switch')?.addEventListener('click',()=>setAuthMode(authMode==='register'?'login':'register'));
+ $('auth-back-email')?.addEventListener('click',()=>setAuthStep('email'));
  const SUPABASE_URL='https://frtzetxvfqyydmtmmxzs.supabase.co';
  const SUPABASE_PUBLISHABLE_KEY='sb_publishable_EccVHIjlzUwfZQZ9JxaBqw_mHpPAChZ';
  const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
@@ -475,8 +488,10 @@
   const password=$('password').value;
   const error=$('auth-error');
   if(!supabaseClient){error.textContent='Serviço de autenticação indisponível. Atualize a página.';return;}
-  if(!email||!password){error.textContent='Preencha seu e-mail e sua senha.';return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Digite um endereço de e-mail válido.';return;}
+  if(!email){error.textContent='Digite seu e-mail para continuar.';return;}
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){error.textContent='Digite um endereço de e-mail válido.';return;}
+  if(authMode==='login'&&authStep==='email'){setAuthMessage('');setAuthStep('password');return;}
+  if(!password){error.textContent='Digite sua senha.';return;}
   if(password.length<6){error.textContent='A senha precisa ter pelo menos 6 caracteres.';return;}
   if(authMode==='register'&&password!==$('confirm-password').value){error.textContent='As senhas não coincidem.';return;}
   setAuthMessage('');$('resend-confirmation').hidden=true;
