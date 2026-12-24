@@ -16,8 +16,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import org.json.JSONObject
 
-private const val MYLO_URL = "https://taskly-preview.onrender.com"
-private const val MYLO_HOST = "taskly-preview.onrender.com"
+private const val MYLO_URL = "https://mylo-ui-review.vercel.app"
+private const val MYLO_HOST = "mylo-ui-review.vercel.app"
 
 class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
@@ -300,14 +300,7 @@ class MainActivity : ComponentActivity() {
                 document.documentElement.classList.toggle('mylo-home-active', !!home);
                 const welcome = document.querySelector('#home #mylo-chat-welcome');
                 if (!welcome) return;
-                const heading = welcome.querySelector('h2');
-                if (heading && heading.textContent.trim() !== 'Mylo') heading.textContent = 'Mylo';
-                if (heading && !welcome.querySelector('.mylo-native-subtitle')) {
-                  const subtitle = document.createElement('p');
-                  subtitle.className = 'mylo-native-subtitle';
-                  subtitle.textContent = 'Seu assistente pessoal';
-                  heading.after(subtitle);
-                }
+                // Preserve o título e o conteúdo do chat web atual; o app só aplica ajustes de viewport.
               };
               setWelcomeBrand();
               if (document.body && !window.__myloNativeObserver) {
