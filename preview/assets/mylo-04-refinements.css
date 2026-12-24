@@ -1272,3 +1272,25 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
  #about.login-about{padding:20px 16px 34px!important}
  #about.login-about .page-top{margin-bottom:28px!important}
 }
+
+/* Login minimalista em duas etapas */
+#auth.active{min-height:100svh!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:28px 20px!important}
+#auth>.auth-wrap.app-login{width:min(100%,360px)!important;max-width:360px!important;align-items:stretch!important}
+#auth .login-banner{display:none!important}
+#auth .mini-brand{display:flex!important;justify-content:center!important;margin:0 0 42px!important;font-size:24px!important}
+#auth .mini-brand svg{width:36px!important;height:36px!important}
+#auth .login-heading{margin:0 0 28px!important;text-align:center!important}
+#auth .login-heading h1{font-size:27px!important;letter-spacing:-1px!important}
+#auth .login-heading>p{display:none!important}
+#auth .auth-mode-tabs{display:none!important}
+#auth .auth-glass{width:100%!important}
+#auth .field{margin-bottom:14px!important}
+#auth .field input{min-height:52px!important;font-size:14px!important}
+#auth #auth-submit{width:100%!important;min-height:50px!important;margin-top:8px!important}
+#auth #password-field[hidden],#auth #forgot-password[hidden],#auth #auth-back-email[hidden]{display:none!important}
+#auth #auth-back-email{display:block;width:max-content;margin:0 0 12px;padding:5px 0;border:0;background:transparent;color:#c9c2d1;font-size:12px}
+#auth #forgot-password{width:100%;text-align:left!important;margin:8px 0 0!important}
+#auth .login-divider{margin:22px 0 16px!important}
+#auth .auth-register-switch{display:block;margin:20px auto 0;padding:8px 12px;border:0;background:transparent;color:#bca6ca;font-size:12px}
+#auth .login-footer{display:none!important}
+@media(max-width:620px){#auth.active{padding:24px 22px calc(24px + env(safe-area-inset-bottom))!important}#auth .mini-brand{margin-bottom:36px!important}}
