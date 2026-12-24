@@ -105,23 +105,28 @@
   const thread=activeThread();const welcome=$('mylo-chat-welcome');
   if(welcome){const hasMessages=!!thread?.messages?.length;welcome.hidden=hasMessages;welcome.style.setProperty('display',hasMessages?'none':'','important');}
   (thread?.messages||[]).forEach(message=>{
-   const bubble=document.createElement('div');bubble.className='mylo-chat-message '+(message.role==='user'?'user':'');bubble.setAttribute('data-message-id',message.id);
+   const bubble=document.createElement('div');bubble.className='mylo-chat-message '+(message.role==='user'?'user':'assistant');bubble.setAttribute('data-message-id',message.id);
    if(message.image?.dataUrl){const image=document.createElement('img');image.className='chat-image';image.src=message.image.dataUrl;image.alt='Imagem enviada na conversa';bubble.appendChild(image);}
    if(message.text){
      const body=document.createElement('div');renderMessageContent(body,message.text,message.role);
      if(message.role==='assistant'){
       body.querySelectorAll('pre').forEach(pre=>{
        if(pre.querySelector('.mylo-code-copy'))return;
-       const code=pre.querySelector('code')?.innerText||pre.innerText||'';
+       const codeNode=pre.querySelector('code');
+       const code=codeNode?.innerText||pre.innerText||'';
+       const languageClass=[...(codeNode?.classList||[])].find(name=>name.startsWith('language-'));
+       const language=languageClass?languageClass.slice(9):'código';
+       const wrapper=document.createElement('div');wrapper.className='mylo-code-block';
+       const toolbar=document.createElement('div');toolbar.className='mylo-code-toolbar';
+       const languageLabel=document.createElement('span');languageLabel.className='mylo-code-language';languageLabel.textContent=language;
        const button=document.createElement('button');button.type='button';button.className='mylo-code-copy';button.setAttribute('aria-label','Copiar código');button.title='Copiar código';
        button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copiar</span>';
        button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code);button.classList.add('copied');button.querySelector('span').textContent='Copiado';button.setAttribute('aria-label','Código copiado');setTimeout(()=>{button.classList.remove('copied');button.querySelector('span').textContent='Copiar';button.setAttribute('aria-label','Copiar código')},1400)}catch(e){button.querySelector('span').textContent='Falha ao copiar'}});
-       pre.appendChild(button);
+       toolbar.append(languageLabel,button);pre.parentNode.insertBefore(wrapper,pre);wrapper.append(toolbar,pre);
       });
      }
      bubble.appendChild(body);
     }
-   const meta=document.createElement('span');meta.className='message-time';meta.textContent=formatTime(message.createdAt);bubble.appendChild(meta);
    if(message.text){
     const copy=document.createElement('button');copy.type='button';copy.className='message-copy';copy.setAttribute('aria-label','Copiar mensagem');copy.title='Copiar';copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>';
     copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.text);copy.title='Copiado';copy.setAttribute('aria-label','Copiado');copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>';setTimeout(()=>{copy.title='Copiar';copy.setAttribute('aria-label','Copiar mensagem');copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>'},1400)}catch(e){copy.title='Não foi possível copiar'}});
