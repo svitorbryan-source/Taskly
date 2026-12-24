@@ -1243,3 +1243,11 @@ html:has(#home.active) body{position:fixed!important;inset:0!important;width:100
  .login-about .about-principles{grid-template-columns:1fr;gap:12px;margin-top:29px}
 }
 @media(prefers-reduced-motion:reduce){.login-about .about-card{transition:none}}
+
+
+/* Tela de login com Sobre integrado em fluxo vertical e rolável */
+#auth.active{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;overflow-x:hidden!important;overflow-y:auto!important;}
+#auth>.auth-wrap.app-login{flex:0 0 auto;width:min(100%,420px);}
+#auth>.login-about{display:block;position:relative;z-index:2;flex:0 0 auto;width:min(100%,790px);max-width:790px;margin:54px auto 0;padding:0 0 42px;background:#050505;color:#f6f3f8;}
+#auth>.login-about .about-shell{width:100%;margin:0 auto;}
+@media(max-width:620px){#auth.active{padding-left:16px!important;padding-right:16px!important;}#auth>.login-about{margin-top:38px;padding-bottom:30px;}}
